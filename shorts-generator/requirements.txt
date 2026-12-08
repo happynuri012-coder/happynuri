@@ -1,0 +1,4 @@
+anthropic>=2.18
+edge-tts>=7.0
+pillow>=10.0
+pydantic>=2.0
