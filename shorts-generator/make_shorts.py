@@ -81,7 +81,14 @@ def main() -> int:
             p.error("주제가 필요합니다.")
         print(f"1) 시나리오 생성 중... (주제: {args.topic} / 컨셉: {args.concept})")
         t = time.time()
-        sc = generate_scenario(args.topic, args.concept, seconds=args.seconds, extra=args.extra)
+        try:
+            sc = generate_scenario(args.topic, args.concept, seconds=args.seconds, extra=args.extra)
+        except TypeError as e:
+            if "authentication" not in str(e):
+                raise
+            print("오류: Claude API 인증 정보가 없습니다. `ant auth login` 을 실행하거나 "
+                  "ANTHROPIC_API_KEY 환경변수를 설정하세요.", file=sys.stderr)
+            return 1
         out_dir = Path(args.out) / slugify(sc.title or args.topic)
         out_dir.mkdir(parents=True, exist_ok=True)
         sc.save(out_dir / "scenario.json")
@@ -97,7 +104,14 @@ def main() -> int:
         return 0
 
     print("2) 음성 + 영상 생성 중...")
-    video = build_video(sc, out_dir, args)
+    try:
+        video = build_video(sc, out_dir, args)
+    except Exception as e:
+        if args.tts == "edge" and "aiohttp" in type(e).__module__ + repr(e.__cause__ or ""):
+            print("오류: 음성 서버(edge-tts)에 접속하지 못했습니다. 인터넷 연결을 확인하거나 "
+                  "--tts espeak 으로 오프라인 음성을 써 보세요.", file=sys.stderr)
+            return 1
+        raise
     (out_dir / "upload.txt").write_text(
         f"{sc.title}\n\n{sc.description}\n\n{' '.join(sc.hashtags)}\n", encoding="utf-8"
     )
