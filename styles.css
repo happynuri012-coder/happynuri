@@ -222,3 +222,30 @@ html.js .page-hero .container>:nth-child(2){animation-delay:.15s}html.js .page-h
 .service-logo{flex:0 0 220px;width:220px;display:flex;align-items:center;justify-content:center}
 .service-logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(120,80,0,.18))}
 @media(max-width:700px){.service-logo{flex-basis:118px;width:118px}}
+
+/* v23: 서비스 안내 섹션 (구글 애드센스 콘텐츠 보강) */
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.guide-card{display:flex;flex-direction:column;min-width:0;padding:30px;background:#fff;border:1px solid #e7ebf1;transition:transform .2s,border-color .2s,box-shadow .2s}
+.guide-card:hover{transform:translateY(-4px);border-color:rgba(0,168,204,.45);box-shadow:0 16px 35px rgba(18,38,69,.06)}
+.guide-card-head{padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.guide-badge{display:inline-block;margin-bottom:10px;padding:4px 9px;border-radius:2px;background:#e3f8fc;color:#0089aa;font-size:10px;font-weight:700;letter-spacing:.06em}
+.guide-card h3{margin:0 0 4px;font-size:20px;letter-spacing:-.03em}
+.guide-url{margin:0;font-family:var(--en);font-size:11px;letter-spacing:.03em;color:#8491a5}
+.guide-desc{margin:0 0 18px;font-size:13px;line-height:1.95;color:#586780}
+.guide-list{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-direction:column;gap:9px}
+.guide-list li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.75;color:#4a5970}
+.guide-list li:before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.guide-list strong{margin-right:4px;color:var(--navy)}
+.guide-actions{margin-top:auto}
+.guide-link{display:inline-flex;align-items:center;gap:12px;padding-bottom:6px;border-bottom:1px solid var(--gold);font-size:13px;font-weight:700;color:var(--navy)}
+.guide-link span{color:var(--cyan)}
+.guide-link:hover{color:var(--cyan)}
+.guide-note{margin:20px 0 0;font-size:11px;line-height:1.8;color:#8d99ab}
+.ab-service-links{list-style:none;margin:0;padding:0;border-top:2px solid var(--navy)}
+.ab-service-links li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:18px 4px;border-bottom:1px solid var(--line)}
+.ab-service-links strong{font-size:14px;color:var(--navy)}
+.ab-service-links span{font-size:14px;line-height:1.85;color:#44536b}
+.ab-service-links a{white-space:nowrap;font-weight:700;color:var(--navy);border-bottom:1px solid var(--gold);margin-left:4px}
+.ab-service-links a:hover{color:var(--cyan)}
+@media(max-width:900px){.guide-grid{grid-template-columns:1fr;gap:14px}.guide-card{padding:25px}}
+@media(max-width:700px){.ab-service-links li{grid-template-columns:1fr;gap:4px}}
