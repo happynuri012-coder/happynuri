@@ -252,3 +252,23 @@ html.js .page-hero .container>:nth-child(2){animation-delay:.15s}html.js .page-h
 .ab-service-links a:hover{color:var(--cyan)}
 @media(max-width:900px){.guide-grid{grid-template-columns:1fr;gap:14px}.guide-grid>.guide-card,.guide-grid:has(>.guide-card:nth-child(4):last-child)>.guide-card,.guide-grid:has(>.guide-card:nth-child(5):last-child)>.guide-card:nth-child(n+4){grid-column:auto}.guide-card{padding:25px}}
 @media(max-width:700px){.ab-service-links li{grid-template-columns:1fr;gap:4px}}
+
+/* v25: 대표 인사말 영상 플레이어 (2026 연말 인사 ↔ 2027 새해 인사 자동 전환) */
+.greeting-player{display:grid;grid-template-columns:236px 1fr;gap:26px;align-items:center;margin:0 0 30px;padding:22px;border-radius:14px;border:1px solid rgba(212,175,55,.42);background:radial-gradient(130% 100% at 12% 0%,rgba(0,168,204,.20),transparent 46%),linear-gradient(135deg,#0B1A35 0%,#142C50 58%,#0B1A35 100%);box-shadow:0 22px 45px rgba(11,26,53,.16);position:relative;overflow:hidden;max-width:720px}
+.greeting-player:after{content:"";position:absolute;right:-110px;top:-130px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(212,175,55,.16);pointer-events:none}
+.greeting-media{position:relative;z-index:1}
+.greeting-video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#08152c;border:1px solid rgba(212,175,55,.4);box-shadow:0 12px 30px rgba(0,0,0,.38)}
+.greeting-player-copy{position:relative;z-index:1;min-width:0;color:#fff}
+.greeting-player .greeting-kicker{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-family:var(--en);font-size:10px;font-weight:700;letter-spacing:.22em;color:var(--gold-light);line-height:1.4;max-width:none}
+.greeting-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex:0 0 6px}
+.greeting-player h3{margin:0 0 10px;font-size:clamp(21px,2.1vw,27px);font-weight:700;letter-spacing:-.03em;color:#fff;line-height:1.3}
+.greeting-player .greeting-message{margin:0 0 14px;font-size:14px;line-height:1.85;color:#c9d5e6;max-width:40ch}
+.greeting-player .greeting-meta{margin:0 0 18px;font-size:11px;letter-spacing:.06em;color:#8ea2bf;line-height:1.5}
+.greeting-sound-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:4px;border:1px solid rgba(243,217,130,.65);background:linear-gradient(110deg,#d5b24b,#f0d782);color:#142542;font-family:inherit;font-size:14px;font-weight:800;letter-spacing:-.01em;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.greeting-sound-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(212,175,55,.3)}
+.greeting-sound-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.greeting-sound-btn[aria-pressed="true"]{background:linear-gradient(110deg,#122a4d,#1d3a63);color:var(--gold-light);border-color:rgba(243,217,130,.55)}
+.greeting-player .greeting-hint{margin:10px 0 0;font-size:11px;line-height:1.6;color:#8ea2bf;max-width:none}
+@media(max-width:900px){.greeting-player{grid-template-columns:190px 1fr;gap:20px;padding:18px}}
+@media(max-width:700px){.greeting-player{grid-template-columns:1fr;justify-items:center;text-align:center;padding:20px 18px;gap:18px}.greeting-media{width:min(232px,70%)}.greeting-player .greeting-kicker{justify-content:center}.greeting-player .greeting-message{max-width:none}.greeting-sound-btn{width:100%;max-width:320px}.greeting-player .greeting-hint{text-align:center}}
+@media(prefers-reduced-motion:reduce){.greeting-sound-btn{transition:none}}

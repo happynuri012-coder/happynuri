@@ -17,6 +17,7 @@
 - `assets/hero-bg.jpg` / `hero-bg-sm.jpg`: 히어로 배경 이미지 (PC 2400×1200 / 모바일 1200×600, 사람 옆모습 + AI 칩 두뇌 + 사방으로 뻗는 지능망)
 - `assets/page-bg.jpg`: 회사소개 페이지 상단 배경 (금색·청록 리본과 연결망)
 - `assets/signature.png`: 대표 인사말 옆 자필 서명 (투명 PNG, 같은 이름으로 교체 가능)
+- `assets/greeting/greeting-2026-yearend.mp4`, `greeting-2027-newyear.mp4` (+ `-poster.jpg`): 대표 인사말 영상 2종(720×1280, H.264 +faststart, 각 3.9MB / 5.0MB). `about.html`의 대표 인사말 섹션(`#greeting`) 플레이어에 나오며, 2027-01-01 00:00(KST) 기준으로 2026 연말 인사 → 2027 새해 인사 자동 전환(`script.js`). 미리보기는 `about.html?preview=newyear` / `?preview=yearend`.
 - `assets/happylotto-logo.png`: 서비스 목록의 해피로또 로고 (투명 PNG)
 - `assets/favicon.svg`: 구버전 CSS 모사 아이콘 (사용하지 않음)
 
