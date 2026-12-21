@@ -1421,6 +1421,7 @@ html, body {
       <button class="pill-btn" id="lyricsOpenBtn" title="가사보기 (페이드 모드)">🎤 가사</button>
       <button class="pill-btn" id="keyModalBtn" title="장조/단조 원키와 파생코드">🎹 키</button>
       <button class="pill-btn" id="tipsModalBtn" title="메뉴별 이용방법 & 꿀팁">📖 이용방법</button>
+      <button class="pill-btn" id="shareAppBtn" title="친구에게 키타런 웹앱 공유하기">📤</button>
       <button class="pill-btn" id="audioResetBtn" title="이어폰 연결 후 소리가 안 나면 눌러주세요">🎧</button>
     </div>
   </header>
@@ -1721,6 +1722,7 @@ html, body {
           <b>🔊 자동음</b>을 눌러 <b>🔇 내연주</b>로 바꾸면 자동 반주 기타 소리만 꺼지고 내가 치는 6줄 소리만 나옵니다. 가사 창만 보며 반주에 맞춰 치고 싶을 때는 <b>🎤 가사</b> 상단의 <b>🎵 반주 / 🔕 무음</b> 토글을 활용하세요.
         </div>
 
+        <button class="market-link-btn" id="shareModalBtn" type="button" style="cursor:pointer; width:100%; margin-top:2px; background:linear-gradient(135deg, rgba(212,168,83,0.28), rgba(62,36,20,0.95)); border-color:rgba(251,191,36,0.75); color:#fde68a;">📤 친구에게 키타런 무료 웹앱 공유하기</button>
         <a class="market-link-btn" href="https://happynuri.linkstory.co.kr/shorts-studio" style="margin-top:2px;">🎬 해피누리 쇼츠 스튜디오 보러가기</a>
         <a class="market-link-btn" href="https://pickle.com/i/CFBWVWBRFDYN" style="background:rgba(44,26,16,0.9); border-color:rgba(212,168,83,0.65); color:#fcd34d;">🥒 AI 비서 피클(Pickle) 시작하기 · 초대 혜택</a>
       </div>
@@ -4458,6 +4460,43 @@ Dm            G
     const body = cur && !cur.startsWith('[키타런') ? cur : '';
     fillAndSelect(ta, buildAiPrompt('lyrics', q) + body, '🤖 가사+코드 질문문 완성! 복사해 AI에 넣으세요');
   });
+
+  async function shareKitarunWebApp() {
+    const shareUrl = 'https://happy-nuri.kr/kitarun/';
+    const shareData = {
+      title: '🎸 키타런 스마트 기타',
+      text: '설치 없이 폰에서 바로 치는 무료 통기타 웹앱! (31종 주법 · 120코드 · 5밴드 EQ)',
+      url: shareUrl
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      showToast('🔗 키타런 웹앱 주소가 복사되었어요!', 'var(--good)');
+    } catch {
+      const tmp = document.createElement('textarea');
+      tmp.value = shareUrl;
+      tmp.style.position = 'fixed';
+      tmp.style.opacity = '0';
+      document.body.appendChild(tmp);
+      tmp.select();
+      try {
+        document.execCommand('copy');
+        showToast('🔗 키타런 웹앱 주소가 복사되었어요!', 'var(--good)');
+      } catch {
+        showToast('주소: happy-nuri.kr/kitarun/', 'var(--brass)');
+      }
+      document.body.removeChild(tmp);
+    }
+  }
+  document.getElementById('shareAppBtn').addEventListener('click', shareKitarunWebApp);
+  document.getElementById('shareModalBtn').addEventListener('click', shareKitarunWebApp);
 })();
 </script>
 </body>
