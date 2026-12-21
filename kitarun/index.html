@@ -1650,6 +1650,11 @@ body {
   letter-spacing: -0.2px;
 }
 .kr-footer-card p { margin: 0; font-size: 13px; line-height: 1.72; color: #d5deeb; }
+.kr-greet-head { display: flex; align-items: center; gap: 12px; }
+.kr-greet-headtext { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.kr-greet-figure { position: relative; flex: 0 0 128px; width: 128px; height: 176px; margin: -6px -2px -8px 0; overflow: hidden; }
+.kr-greet-figure::before { content: ''; position: absolute; left: 2%; right: 2%; top: 8%; bottom: 6%; border-radius: 50%; background: radial-gradient(circle at 50% 42%, rgba(245, 158, 11, 0.3) 0%, rgba(245, 158, 11, 0.1) 52%, transparent 72%); }
+.kr-greet-figure img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%); mask-image: linear-gradient(to bottom, #000 84%, transparent 100%); filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35)); }
 .kr-greeting-quote {
   padding: 9px 11px;
   border-left: 3px solid #f59e0b;
@@ -2379,10 +2384,17 @@ body {
 
     <!-- (1) 개발자 인사말 카드 -->
     <article class="kr-footer-card kr-greeting-card">
-      <span class="kr-card-badge">개발자 인사말</span>
-      <h3>“1984년, 사각필통에 고무줄 6개를 감고 코드 연습을 하던 중2 학생이었습니다”</h3>
+      <div class="kr-greet-head">
+        <div class="kr-greet-headtext">
+          <span class="kr-card-badge">개발자 인사말</span>
+          <h3>“1984년, 사각필통에 고무줄 6개를 감고 코드 연습을 하던 고2 학생이었습니다”</h3>
+        </div>
+        <figure class="kr-greet-figure">
+          <img src="../assets/ceo-character-guitar.png" alt="해피누리 대표 이지현 캐릭터" width="564" height="1342" loading="lazy" decoding="async">
+        </figure>
+      </div>
       <div class="kr-greeting-quote">
-        안녕하세요, 해피누리 대표 이지현입니다. 1984년, 기타를 곁에 두기 어려웠던 시절 사각필통에 고무줄 6개를 감아 놓고 코드를 짚으며 연습하던 중학교 2학년 학생이 있었습니다.
+        안녕하세요, 해피누리 대표 이지현입니다. 1984년, 기타를 곁에 두기 어려웠던 시절 사각필통에 고무줄 6개를 감아 놓고 코드를 짚으며 연습하던 고등학교 2학년 학생이 있었습니다.
       </div>
       <p>
         그때 손끝이 아프고 코드표·반주·가사를 따로 챙겨야 했던 불편했던 기억이 늘 마음 한켠에 남아 있었습니다.
