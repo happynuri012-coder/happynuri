@@ -69,17 +69,23 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 10px 14px 8px;
+  gap: 6px;
+  padding: 8px 10px 7px;
   background: rgba(13, 8, 6, 0.72);
   border-bottom: 1px solid rgba(212, 168, 83, 0.22);
   flex-shrink: 0;
 }
 .brand {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.brand img {
+  height: 25px;
+  width: auto;
+  display: block;
+  object-fit: contain;
 }
 .brand-title {
   font-family: 'Do Hyeon', 'Pretendard Variable', 'Pretendard', sans-serif;
@@ -90,7 +96,15 @@ html, body {
 }
 .tone-group {
   display: flex;
-  gap: 4px;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+.tone-group .pill-btn {
+  padding: 4px 7px;
+  font-size: 11px;
+  white-space: nowrap;
 }
 .pill-btn {
   border: 1px solid rgba(212, 168, 83, 0.35);
@@ -1414,7 +1428,7 @@ html, body {
 
   <header class="topbar">
     <div class="brand">
-      <img src="../assets/kitarun-logo.png" alt="KITARUN" style="height:28px; width:auto; max-width:96px; object-fit:contain; display:block;">
+      <img src="../assets/kitarun-logo.png" alt="KITARUN">
       <span id="menuSummary" style="display:none;">자유 연주 · 통기타</span>
     </div>
     <div class="tone-group">
