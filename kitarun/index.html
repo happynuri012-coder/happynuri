@@ -895,6 +895,121 @@ html, body {
   gap: 8px;
 }
 
+/* 🎙️ 실시간 마이크 연주 피드백 패널 (가사 화면) */
+.mic-panel {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 8px 10px 9px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 168, 83, 0.55);
+  background: linear-gradient(160deg, rgba(42, 25, 17, 0.97) 0%, rgba(20, 12, 8, 0.97) 100%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 226, 160, 0.08);
+  color: var(--cream);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.mic-panel.open { display: flex; }
+.mic-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.mic-head-title { display: flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; color: #fcd34d; white-space: nowrap; }
+.mic-rec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); opacity: 0.4; flex-shrink: 0; }
+.mic-panel.recording .mic-rec-dot {
+  background: var(--danger);
+  opacity: 1;
+  animation: micRecBlink 1s infinite;
+  box-shadow: 0 0 8px rgba(255, 107, 107, 0.8);
+}
+@keyframes micRecBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.mic-head-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+.mic-target {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--perfect);
+  background: rgba(212, 168, 83, 0.16);
+  border: 1px solid rgba(212, 168, 83, 0.45);
+  border-radius: 7px;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+.mic-x-btn {
+  width: 24px; height: 24px;
+  border-radius: 7px;
+  border: 1px solid rgba(212, 168, 83, 0.35);
+  background: rgba(20, 12, 8, 0.7);
+  color: var(--muted);
+  font-size: 11px; font-weight: 800;
+  cursor: pointer;
+  padding: 0;
+}
+.mic-tip { font-size: 10.5px; line-height: 1.35; color: #e7c98a; }
+.mic-status { font-size: 11px; line-height: 1.35; color: var(--muted); }
+.mic-status.error { color: #ffb3b3; }
+.mic-status.hint { color: #6ee7b7; }
+.mic-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.mic-stat {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 4px 2px;
+  border-radius: 8px;
+  background: rgba(13, 8, 6, 0.55);
+  border: 1px solid rgba(212, 168, 83, 0.18);
+  min-width: 0;
+}
+.mic-stat-label { font-size: 9px; font-weight: 700; color: var(--muted); white-space: nowrap; letter-spacing: -0.2px; }
+.mic-stat-val { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800; color: var(--cream); white-space: nowrap; }
+.mic-stat-val.good { color: #4cd98a; }
+.mic-stat-val.mid { color: var(--perfect); }
+.mic-stat-val.low { color: #ff8b8b; }
+.mic-meter-row { display: flex; align-items: center; gap: 6px; }
+.mic-meter-label { font-size: 9.5px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+.mic-meter {
+  flex: 1;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  border: 1px solid rgba(212, 168, 83, 0.18);
+}
+.mic-meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #4cd98a 0%, #ffd166 68%, #ff6b6b 100%);
+  transition: width 0.05s linear;
+}
+.mic-live-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 15px; }
+.mic-verdict { font-size: 11px; font-weight: 800; color: var(--muted); }
+.mic-verdict.hit { color: var(--good); }
+.mic-verdict.early { color: #fcd34d; }
+.mic-verdict.late { color: #ff9f43; }
+.mic-notes { font-size: 10px; color: var(--muted); white-space: nowrap; }
+.mic-actions { display: flex; gap: 6px; }
+.mic-mute-btn, .mic-stop-btn {
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 7px 8px;
+  min-height: 34px;
+  white-space: nowrap;
+}
+.mic-mute-btn { flex: 1; border: 1px solid rgba(212, 168, 83, 0.45); background: rgba(20, 12, 8, 0.75); color: var(--muted); }
+.mic-mute-btn.active { border-color: var(--danger); color: #ffb3b3; background: rgba(255, 107, 107, 0.12); }
+.mic-mute-btn:disabled { opacity: 0.45; cursor: default; }
+.mic-stop-btn { flex: 1.25; border: 1px solid var(--brass); background: linear-gradient(135deg, #d4a853, #b98832); color: #1c120c; }
+.mic-stop-btn:disabled { opacity: 0.45; cursor: default; }
+.mic-report { display: none; flex-direction: column; gap: 5px; padding-top: 6px; border-top: 1px dashed rgba(212, 168, 83, 0.3); }
+.mic-report.show { display: flex; }
+.mic-report-title { font-size: 11.5px; font-weight: 800; color: #fcd34d; }
+.mic-report-scores { font-size: 11px; color: var(--muted); line-height: 1.5; }
+.mic-report-scores b { color: var(--cream); font-family: 'JetBrains Mono', monospace; }
+.mic-report-line { font-size: 11.5px; line-height: 1.45; color: #6ee7b7; font-weight: 700; }
+.mic-audio-wrap { display: none; flex-direction: column; gap: 2px; }
+.mic-audio-wrap.show { display: flex; }
+.mic-audio-label { font-size: 10px; font-weight: 700; color: var(--muted); }
+.mic-report audio { width: 100%; height: 34px; }
+
 /* Fullscreen Landscape Guitar Neck Mode */
 .neck-overlay {
   display: none;
@@ -1826,9 +1941,48 @@ html, body {
         <button class="pill-btn active" id="lyricsGuitarToggle">🎸 6줄</button>
       </div>
       <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+        <button class="pill-btn" id="micCheckBtn" title="마이크로 내 연주 박자·음정을 실시간 피드백">🎙️ 연주체크</button>
         <button class="pill-btn" id="lyricsBoxToggle">📚 가사함</button>
         <button class="pill-btn" id="lyricsEditToggle">✏️ 가사넣기</button>
         <button class="pill-btn" id="lyricsCloseBtn">✕ 닫기</button>
+      </div>
+    </div>
+    <div id="micFeedbackPanel" class="mic-panel" aria-live="polite">
+      <div class="mic-head">
+        <div class="mic-head-title"><span class="mic-rec-dot" id="micRecDot"></span>🎙️ 실시간 연주 피드백</div>
+        <div class="mic-head-right">
+          <span class="mic-target" id="micTargetChord">🎯 C</span>
+          <button type="button" class="mic-x-btn" id="micPanelCloseBtn" title="연주 피드백 닫기">✕</button>
+        </div>
+      </div>
+      <div class="mic-tip">이어폰 착용 또는 🔕 무음 모드에서 측정하면 더 정확해요</div>
+      <div class="mic-status" id="micStatus">마이크 연결 중…</div>
+      <div class="mic-stats">
+        <div class="mic-stat"><span class="mic-stat-label">박자 정확도</span><span class="mic-stat-val" id="micRhythmPct">—</span></div>
+        <div class="mic-stat"><span class="mic-stat-label">음정·코드 일치율</span><span class="mic-stat-val" id="micPitchPct">—</span></div>
+        <div class="mic-stat"><span class="mic-stat-label">감지된 음</span><span class="mic-stat-val" id="micNoteName">—</span></div>
+        <div class="mic-stat"><span class="mic-stat-label">타격 수</span><span class="mic-stat-val" id="micHitCount">0</span></div>
+      </div>
+      <div class="mic-meter-row">
+        <span class="mic-meter-label">레벨</span>
+        <div class="mic-meter"><div class="mic-meter-fill" id="micMeterFill"></div></div>
+      </div>
+      <div class="mic-live-row">
+        <span class="mic-verdict" id="micVerdict">연주를 기다리는 중…</span>
+        <span class="mic-notes" id="micNotesCount">정박 0 · 빠름 0 · 느림 0</span>
+      </div>
+      <div class="mic-actions">
+        <button type="button" class="mic-mute-btn" id="micMuteBtn" title="앱 소리를 잠시 꺼서 마이크에 섞이지 않게 해요" disabled>🔕 무음</button>
+        <button type="button" class="mic-stop-btn" id="micStopBtn" disabled>⏹️ 종료·채점</button>
+      </div>
+      <div class="mic-report" id="micReport">
+        <div class="mic-report-title">📊 채점 결과</div>
+        <div class="mic-report-scores" id="micReportScores"></div>
+        <div class="mic-report-line" id="micFeedbackLine"></div>
+        <div class="mic-audio-wrap" id="micAudioWrap">
+          <span class="mic-audio-label">🎧 내 연주 다시 듣기</span>
+          <audio id="micPlayback" controls preload="metadata"></audio>
+        </div>
       </div>
     </div>
     <div id="lyricsBoxPanel" style="display:none; flex-direction:column; gap:8px; padding:12px; margin:6px 0; border-radius:12px; border:1px solid rgba(212,168,83,0.45); background:rgba(28,16,10,0.96); max-height:70dvh; overflow-y:auto;">
@@ -2976,8 +3130,8 @@ html, body {
     if (autoStrum && !manualGuitarOnly) {
       executeAutoStep(pattern[stepIdx]);
     }
-    // Soft metronome click on beat 0 & 4 (muted if autoStrum is playing sound)
-    if ((!autoStrum || manualGuitarOnly) && (stepIdx === 0 || stepIdx === 4)) {
+    // Soft metronome click on beat 0 & 4 (muted if autoStrum is playing sound / mic check is listening)
+    if (!micAppMuted && !micListening && (!autoStrum || manualGuitarOnly) && (stepIdx === 0 || stepIdx === 4)) {
       const audio = ensureAudio();
       if (audio) {
         const osc = audio.createOscillator();
@@ -3886,6 +4040,7 @@ Dm            G
   document.getElementById('lyricsCloseBtn').addEventListener('click', () => {
     toggleLyricsAutoScroll(true);
     document.getElementById('lyricsOverlay').classList.remove('open');
+    if (typeof micOnLyricsClosed === 'function') micOnLyricsClosed();
   });
   document.getElementById('lyricsEditToggle').addEventListener('click', () => {
     setLyricsEdit(!lyricsEditing);
@@ -4482,6 +4637,559 @@ Dm            G
     const body = cur && !cur.startsWith('[키타런') ? cur : '';
     fillAndSelect(ta, buildAiPrompt('lyrics', q) + body, '🤖 가사+코드 질문문 완성! 복사해 AI에 넣으세요');
   });
+
+  // ============================================================
+  // 🎙️ 마이크 실전 연주 피드백 — 박자(어택) 채점 · 코드 음정 일치율 · 녹음 다시 듣기
+  // (순수 Web Audio API + MediaRecorder, 외부 라이브러리 없음)
+  // ============================================================
+  let micAppMuted = false;
+  let micListening = false;
+  const MIC_NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  const MIC_ROOT_PC = { C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11 };
+  const micEls = {
+    btn: document.getElementById('micCheckBtn'),
+    panel: document.getElementById('micFeedbackPanel'),
+    target: document.getElementById('micTargetChord'),
+    close: document.getElementById('micPanelCloseBtn'),
+    status: document.getElementById('micStatus'),
+    rhythm: document.getElementById('micRhythmPct'),
+    pitch: document.getElementById('micPitchPct'),
+    note: document.getElementById('micNoteName'),
+    hits: document.getElementById('micHitCount'),
+    meter: document.getElementById('micMeterFill'),
+    verdict: document.getElementById('micVerdict'),
+    notesCount: document.getElementById('micNotesCount'),
+    mute: document.getElementById('micMuteBtn'),
+    stop: document.getElementById('micStopBtn'),
+    report: document.getElementById('micReport'),
+    reportScores: document.getElementById('micReportScores'),
+    feedbackLine: document.getElementById('micFeedbackLine'),
+    audioWrap: document.getElementById('micAudioWrap'),
+    playback: document.getElementById('micPlayback')
+  };
+  const micS = {
+    session: 0, starting: false, running: false,
+    stream: null, source: null, analyser: null, timeBuf: null, freqBuf: null, fftSize: 4096, freqBinCount: 2048, sampleRate: 48000,
+    recorder: null, chunks: [], playbackUrl: null,
+    timerId: null, startedAt: 0, lastUiAt: 0,
+    lastAttackAt: -9999, hits: 0, early: 0, late: 0,
+    pitchHits: 0, pitchTotal: 0, pitchedChords: [],
+    noiseFloor: 0.006, diffFloor: 0.0015, rms: 0, fastRms: 0,
+    gridStepMs: 0, gridOrigin: 0, lastAppStepAt: -1,
+    pitchDueAt: 0, nextLivePitchAt: 0,
+    detectedNote: '', detectedFreq: 0, detectedAt: -9999,
+    verdictUntil: 0
+  };
+  // 코드 이름 → 구성음(루트·3도·5도) 피치클래스
+  function micChordTonePcs(chordName) {
+    const m = /^([A-G][#b]?)(.*)$/.exec(String(chordName || 'C').trim());
+    if (!m) return [0, 4, 7];
+    const root = MIC_ROOT_PC[m[1]];
+    if (root === undefined) return [0, 4, 7];
+    const q = m[2] || '';
+    let third = 4;
+    let fifth = 7;
+    if (/^m(?!aj)/.test(q)) third = 3;
+    if (/sus4/.test(q)) third = 5;
+    else if (/sus2/.test(q)) third = 2;
+    if (/dim|m7b5/.test(q)) fifth = 6;
+    else if (/aug/.test(q)) fifth = 8;
+    return [root % 12, (root + third) % 12, (root + fifth) % 12];
+  }
+
+  // FFT 주요 피크(75~450Hz)로 기본주파수·음이름 추출 + 코드 구성음(루트·3도·5도) 에너지 비율 계산
+  // freqDb: AnalyserNode.getFloatFrequencyData() 결과(dB), fftSize: 분석 창 크기
+  function micAnalyseSpectrum(freqDb, sampleRate, fftSize, tones) {
+    const binHz = sampleRate / fftSize;
+    const lo = Math.max(1, Math.ceil(75 / binHz));
+    const hi = Math.min(freqDb.length - 2, Math.floor(450 / binHz));
+    const peaks = [];
+    for (let i = lo; i <= hi; i++) {
+      const db = freqDb[i];
+      if (!isFinite(db) || db < -110) continue;
+      if (db > freqDb[i - 1] && db >= freqDb[i + 1]) {
+        // 포물선 보간으로 피크 주파수 정밀화
+        const a = Math.pow(10, freqDb[i - 1] / 20);
+        const b = Math.pow(10, db / 20);
+        const c = Math.pow(10, freqDb[i + 1] / 20);
+        const denom = a - 2 * b + c;
+        let delta = 0;
+        if (Math.abs(denom) > 1e-12) {
+          delta = 0.5 * (a - c) / denom;
+          if (delta > 0.5) delta = 0.5;
+          else if (delta < -0.5) delta = -0.5;
+        }
+        const freq = (i + delta) * binHz;
+        if (freq >= 70 && freq <= 470) peaks.push({ freq, mag: b, db });
+      }
+    }
+    if (!peaks.length) return null;
+    peaks.sort((p, q) => q.mag - p.mag);
+    if (peaks[0].db < -90) return null;
+    const top = peaks.slice(0, 6);
+    const chroma = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    let total = 0;
+    for (const pk of top) {
+      const pc = ((Math.round(69 + 12 * Math.log2(pk.freq / 440)) % 12) + 12) % 12;
+      chroma[pc] += pk.mag;
+      total += pk.mag;
+    }
+    let tone = 0;
+    for (const t of tones) tone += chroma[t];
+    const mainMidi = Math.round(69 + 12 * Math.log2(top[0].freq / 440));
+    const mainPc = ((mainMidi % 12) + 12) % 12;
+    const toneRatio = total > 0 ? tone / total : 0;
+    return {
+      freq: top[0].freq,
+      pc: mainPc,
+      note: MIC_NOTE_NAMES[mainPc],
+      toneRatio,
+      toneMatch: total > 0 && toneRatio >= 0.55
+    };
+  }
+
+  function micOpenPanel() {
+    micEls.panel.classList.add('open');
+  }
+  function micSetStatus(text, cls) {
+    micEls.status.textContent = text;
+    micEls.status.className = 'mic-status' + (cls ? ' ' + cls : '');
+  }
+  function micRunningHint() {
+    if (playing && autoStrum && !manualGuitarOnly) return '⚠️ 자동 반주 소리가 켜져 있어요. 이어폰을 끼거나 🔕 무음을 누르면 내 연주만 정확히 측정돼요.';
+    if (playing) return '🎸 연주를 시작해 보세요! 앱 박자 격자에 맞춰 채점돼요.';
+    return '🎸 연주를 시작해 보세요! ▶ 시작을 누르면 앱 박자에 격자가 딱 맞춰져요.';
+  }
+  function micApplyMute() {
+    try { if (masterBus && masterBus.input) masterBus.input.gain.value = micAppMuted ? 0 : 1; } catch {}
+    try { mrAudio.muted = micAppMuted; } catch {}
+    micEls.mute.classList.toggle('active', micAppMuted);
+    micEls.mute.textContent = micAppMuted ? '🔕 무음 켜짐' : '🔕 무음';
+  }
+  function micRestoreMute() {
+    if (!micAppMuted) return;
+    micAppMuted = false;
+    micApplyMute();
+  }
+  function micToggleMute() {
+    if (!micS.running) return;
+    micAppMuted = !micAppMuted;
+    micApplyMute();
+    if (micAppMuted) micSetStatus('🔕 앱 소리를 껐어요. 박자 격자와 코드 진행은 그대로 이어져요.', 'hint');
+    else if (micS.running) micSetStatus(micRunningHint(), '');
+  }
+
+  function micApplyScoreClass(el, pct) {
+    el.classList.remove('good', 'mid', 'low');
+    if (pct === null) return;
+    if (pct >= 80) el.classList.add('good');
+    else if (pct >= 55) el.classList.add('mid');
+    else el.classList.add('low');
+  }
+
+  function micResetStatUI() {
+    micEls.rhythm.textContent = '—';
+    micEls.rhythm.className = 'mic-stat-val';
+    micEls.pitch.textContent = '—';
+    micEls.pitch.className = 'mic-stat-val';
+    micEls.note.textContent = '—';
+    micEls.note.className = 'mic-stat-val';
+    micEls.note.title = '';
+    micEls.hits.textContent = '0';
+    micEls.meter.style.width = '0%';
+    micEls.verdict.textContent = '연주를 기다리는 중…';
+    micEls.verdict.className = 'mic-verdict';
+    micEls.notesCount.textContent = '정박 0 · 빠름 0 · 느림 0';
+    micEls.report.classList.remove('show');
+    micEls.reportScores.innerHTML = '';
+    micEls.feedbackLine.textContent = '';
+    micEls.audioWrap.classList.remove('show');
+    if (micS.playbackUrl) {
+      try { URL.revokeObjectURL(micS.playbackUrl); } catch {}
+      micS.playbackUrl = null;
+    }
+    try { micEls.playback.pause(); } catch {}
+    micEls.playback.removeAttribute('src');
+    try { micEls.playback.load(); } catch {}
+    micEls.target.textContent = '🎯 ' + currentChord;
+    micS.hits = 0; micS.early = 0; micS.late = 0;
+    micS.pitchHits = 0; micS.pitchTotal = 0; micS.pitchedChords = [];
+    micS.detectedNote = ''; micS.detectedFreq = 0; micS.detectedAt = -9999;
+    micS.verdictUntil = 0;
+    micS.rms = 0;
+  }
+
+  // 앱 박자 격자(8분음표 스텝)에 동기화. 재생 중이면 앱 tick의 lastStepAt을 따라간다.
+  function micSyncGrid(now) {
+    const stepMs = (60000 / Math.max(40, bpm)) / 2;
+    if (!micS.gridStepMs || Math.abs(stepMs - micS.gridStepMs) > 0.5) {
+      micS.gridStepMs = stepMs;
+      micS.gridOrigin = now;
+      micS.lastAppStepAt = -1;
+    }
+    if (playing && lastStepAt && lastStepAt !== micS.lastAppStepAt) {
+      micS.lastAppStepAt = lastStepAt;
+      micS.gridOrigin = lastStepAt;
+    }
+  }
+  function micNearestGridDelta(t) {
+    const step = micS.gridStepMs || ((60000 / Math.max(40, bpm)) / 2);
+    const k = Math.round((t - micS.gridOrigin) / step);
+    return t - (micS.gridOrigin + k * step);
+  }
+
+  function micRenderLive(now) {
+    const attacks = micS.hits + micS.early + micS.late;
+    const rhythmPct = attacks > 0 ? Math.round((micS.hits / attacks) * 100) : null;
+    const pitchPct = micS.pitchTotal > 0 ? Math.round((micS.pitchHits / micS.pitchTotal) * 100) : null;
+    micEls.rhythm.textContent = rhythmPct === null ? '—' : rhythmPct + '%';
+    micApplyScoreClass(micEls.rhythm, rhythmPct);
+    micEls.pitch.textContent = pitchPct === null ? '—' : pitchPct + '%';
+    micApplyScoreClass(micEls.pitch, pitchPct);
+    const noteFresh = now - micS.detectedAt < 1300;
+    micEls.note.textContent = noteFresh ? micS.detectedNote : '—';
+    micEls.note.title = noteFresh && micS.detectedFreq ? Math.round(micS.detectedFreq) + 'Hz' : '';
+    micEls.hits.textContent = String(attacks);
+    micEls.notesCount.textContent = `정박 ${micS.hits} · 빠름 ${micS.early} · 느림 ${micS.late}`;
+    micEls.target.textContent = '🎯 ' + currentChord;
+    micEls.meter.style.width = Math.min(100, Math.round(micS.rms * 480)) + '%';
+    if (micS.verdictUntil && now > micS.verdictUntil) {
+      micS.verdictUntil = 0;
+      micEls.verdict.textContent = '연주를 기다리는 중…';
+      micEls.verdict.className = 'mic-verdict';
+    }
+  }
+
+  const MIC_INPUT_LATENCY_MS = 25; // 폰 마이크 입력·버퍼 지연 보정(어택 감지 시각에서 차감)
+
+  function micLoop() {
+    if (!micS.running || !micS.analyser) return;
+    const now = performance.now();
+    const buf = micS.timeBuf;
+    micS.analyser.getFloatTimeDomainData(buf);
+    const N = buf.length;
+    let sumSq = 0;
+    for (let i = 0; i < N; i++) sumSq += buf[i] * buf[i];
+    const rms = Math.sqrt(sumSq / N);
+    micS.rms = rms;
+
+    // 어택(스트럼) 감지: 마지막 ~11ms의 짧은 RMS(레벨 게이트) + 1차 차분 RMS(고역 트랜지언트)
+    // 긴 창(42ms)만 쓰면 어택이 늦게 잡혀 박자 오차가 커지므로 짧은 창의 상승 에지를 본다.
+    const shortLen = 512;
+    const start = Math.max(0, N - shortLen);
+    let fastSq = 0;
+    let diffSq = 0;
+    let prevSample = buf[start];
+    for (let i = start; i < N; i++) {
+      const v = buf[i];
+      fastSq += v * v;
+      const d = v - prevSample;
+      diffSq += d * d;
+      prevSample = v;
+    }
+    const fastLen = N - start;
+    const fastRms = Math.sqrt(fastSq / fastLen);
+    const diffRms = Math.sqrt(diffSq / Math.max(1, fastLen - 1));
+    micS.fastRms = fastRms;
+
+    const gate = Math.max(0.011, micS.noiseFloor * 0.8);
+    const diffGate = Math.max(0.0015, micS.diffFloor * 1.25);
+    const isAttack = fastRms > gate && diffRms > diffGate && now - micS.lastAttackAt >= 180;
+    if (isAttack) {
+      micS.lastAttackAt = now;
+      micS.noiseFloor = Math.max(micS.noiseFloor, fastRms * 0.6);
+      micS.diffFloor = Math.max(micS.diffFloor, diffRms * 0.9);
+    }
+    if (fastRms < micS.noiseFloor) micS.noiseFloor += (fastRms - micS.noiseFloor) * 0.08;
+    else micS.noiseFloor = Math.min(0.08, micS.noiseFloor + (fastRms - micS.noiseFloor) * 0.01);
+    if (diffRms < micS.diffFloor) micS.diffFloor += (diffRms - micS.diffFloor) * 0.1;
+    else micS.diffFloor = Math.min(0.05, micS.diffFloor + (diffRms - micS.diffFloor) * 0.02);
+
+    if (isAttack) {
+      // 입력·버퍼 지연(약 25ms)을 보정한 타격 시각으로 박자 격자 오차(ms) 계산
+      const tHit = now - MIC_INPUT_LATENCY_MS;
+      micSyncGrid(now);
+      const stepMs = micS.gridStepMs || 1;
+      const delta = micNearestGridDelta(tHit);
+      const hitWin = Math.min(90, stepMs * 0.46);
+      let verdict;
+      let cls;
+      if (Math.abs(delta) <= hitWin) {
+        micS.hits++;
+        verdict = `✅ 정박! (${delta >= 0 ? '+' : '−'}${Math.abs(Math.round(delta))}ms)`;
+        cls = 'hit';
+      } else if (delta < 0) {
+        micS.early++;
+        verdict = `⚡ 빠름 (−${Math.abs(Math.round(delta))}ms)`;
+        cls = 'early';
+      } else {
+        micS.late++;
+        verdict = `🐢 느림 (+${Math.round(delta)}ms)`;
+        cls = 'late';
+      }
+      micEls.verdict.textContent = verdict;
+      micEls.verdict.className = 'mic-verdict ' + cls;
+      micS.verdictUntil = now + 1500;
+      micS.pitchDueAt = now + 80;
+    }
+
+    // 타격 직후 FFT 주요 피크 → 목표 코드 구성음(루트·3도·5도) 일치 여부 채점 (타격당 1회)
+    if (micS.pitchDueAt && now >= micS.pitchDueAt) {
+      micS.pitchDueAt = 0;
+      micS.pitchTotal++;
+      micS.pitchedChords.push(currentChord);
+      micS.analyser.getFloatFrequencyData(micS.freqBuf);
+      const p = micAnalyseSpectrum(micS.freqBuf, micS.sampleRate, micS.fftSize, micChordTonePcs(currentChord));
+      if (p) {
+        micS.detectedNote = p.note;
+        micS.detectedFreq = p.freq;
+        micS.detectedAt = now;
+        if (p.toneMatch) micS.pitchHits++;
+      }
+    }
+
+    // 실시간 감지 음 표시(채점 카운트와 별개, 약 4Hz)
+    if (now >= micS.nextLivePitchAt && fastRms > 0.012) {
+      micS.nextLivePitchAt = now + 240;
+      micS.analyser.getFloatFrequencyData(micS.freqBuf);
+      const p = micAnalyseSpectrum(micS.freqBuf, micS.sampleRate, micS.fftSize, micChordTonePcs(currentChord));
+      if (p) {
+        micS.detectedNote = p.note;
+        micS.detectedFreq = p.freq;
+        micS.detectedAt = now;
+      }
+    }
+
+    if (now - micS.lastUiAt >= 120) {
+      micS.lastUiAt = now;
+      micRenderLive(now);
+    }
+  }
+
+  function micStartRecorder(stream) {
+    micS.chunks = [];
+    micS.recorder = null;
+    if (typeof MediaRecorder === 'undefined') return;
+    try {
+      const types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+      let mime = '';
+      for (const t of types) {
+        try { if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) { mime = t; break; } } catch {}
+      }
+      const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      micS.recorder = rec;
+      rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) micS.chunks.push(e.data); };
+      rec.onstop = () => {
+        if (micS.recorder !== rec) return;
+        if (!micS.chunks.length) return;
+        const blob = new Blob(micS.chunks, { type: rec.mimeType || mime || 'audio/webm' });
+        micS.chunks = [];
+        if (!blob.size) return;
+        if (micS.playbackUrl) { try { URL.revokeObjectURL(micS.playbackUrl); } catch {} }
+        micS.playbackUrl = URL.createObjectURL(blob);
+        micEls.playback.src = micS.playbackUrl;
+        try { micEls.playback.load(); } catch {}
+        micEls.audioWrap.classList.add('show');
+      };
+      // MediaRecorder WebM은 길이 메타데이터가 없어 duration이 Infinity로 나옴 → 강제로 길이 계산
+      micEls.playback.onloadedmetadata = () => {
+        const pl = micEls.playback;
+        if (pl.duration === Infinity) {
+          pl.currentTime = 1e9;
+          pl.ontimeupdate = () => {
+            pl.ontimeupdate = null;
+            pl.currentTime = 0;
+            pl.pause();
+          };
+        }
+      };
+      rec.start(250);
+    } catch (err) {
+      console.warn('[mic] MediaRecorder init failed:', err);
+      micS.recorder = null;
+    }
+  }
+
+  function micBuildFeedback(r, p, attacks) {
+    if (attacks === 0) return '아직 연주 소리가 감지되지 않았어요. 마이크를 기타 가까이 두고 조금 더 세게 쳐 보세요.';
+    let msg;
+    if (r >= 85) msg = '박자가 아주 안정적이에요!';
+    else if (r >= 70) msg = '박자감이 좋아요.';
+    else if (r >= 50) msg = '박자가 조금씩 흔들려요. 템포를 낮춰 격자에 맞춰 보세요.';
+    else if (micS.early > micS.hits && micS.early >= micS.late) msg = '박자보다 조금 빠르게 치는 경향이 있어요. 한 박 쉬어 가며 쳐 보세요.';
+    else if (micS.late > micS.hits && micS.late >= micS.early) msg = '박자보다 조금 늦게 치는 경향이 있어요. 손을 미리 준비해 박자 위에 떨어뜨려 보세요.';
+    else msg = '박자에 맞추는 연습이 조금 더 필요해요.';
+    if (p !== null) {
+      if (p >= 85) msg += ' 코드 구성음도 또렷하게 잘 잡혔어요.';
+      else if (p >= 60) msg += ' 코드 소리는 대체로 맞았어요.';
+      else msg += ' 코드 구성음이 잘 안 잡혔어요. 왼손 운지와 줄을 다시 확인해 보세요.';
+    }
+    return msg;
+  }
+
+  function micShowReport() {
+    const attacks = micS.hits + micS.early + micS.late;
+    const rhythmPct = attacks > 0 ? Math.round((micS.hits / attacks) * 100) : null;
+    const pitchPct = micS.pitchTotal > 0 ? Math.round((micS.pitchHits / micS.pitchTotal) * 100) : null;
+    micEls.reportScores.innerHTML = '';
+    const line1 = document.createElement('div');
+    line1.innerHTML = `박자 정확도 <b>${rhythmPct === null ? '—' : rhythmPct + '%'}</b> · 음정/코드 일치율 <b>${pitchPct === null ? '—' : pitchPct + '%'}</b> · 감지 타격 <b>${attacks}회</b>`;
+    const line2 = document.createElement('div');
+    const uniqueChords = [...new Set(micS.pitchedChords)];
+    const chordLabel = uniqueChords.length ? uniqueChords.slice(0, 5).join(' · ') + (uniqueChords.length > 5 ? ' 외' : '') : currentChord;
+    line2.textContent = `정박 ${micS.hits} · 빠름 ${micS.early} · 느림 ${micS.late} · 채점 코드 ${chordLabel}`;
+    micEls.reportScores.appendChild(line1);
+    micEls.reportScores.appendChild(line2);
+    micEls.feedbackLine.textContent = micBuildFeedback(rhythmPct, pitchPct, attacks);
+    micEls.report.classList.add('show');
+    micSetStatus('✅ 채점 완료! 리포트와 내 연주를 확인해 보세요.', 'hint');
+    if (!micS.recorder) micEls.audioWrap.classList.remove('show');
+  }
+
+  function micFinish(withReport) {
+    if (!micS.running) return;
+    micS.running = false;
+    micListening = false;
+    if (micS.timerId) { clearInterval(micS.timerId); micS.timerId = null; }
+    micRestoreMute();
+    try { if (micS.recorder && micS.recorder.state !== 'inactive') micS.recorder.stop(); } catch {}
+    try { if (micS.source) micS.source.disconnect(); } catch {}
+    try { if (micS.stream) micS.stream.getTracks().forEach(t => t.stop()); } catch {}
+    micS.source = null;
+    micS.analyser = null;
+    micS.stream = null;
+    micEls.panel.classList.remove('recording');
+    micEls.btn.classList.remove('active');
+    micEls.btn.textContent = '🎙️ 연주체크';
+    micEls.stop.disabled = true;
+    micEls.mute.disabled = true;
+    micEls.meter.style.width = '0%';
+    micEls.verdict.textContent = '측정 종료';
+    micEls.verdict.className = 'mic-verdict';
+    micS.rms = 0;
+    micS.fastRms = 0;
+    if (withReport) {
+      micRenderLive(performance.now());
+      micEls.meter.style.width = '0%';
+      micShowReport();
+    }
+  }
+
+  function micClosePanel() {
+    micS.session++;
+    if (micS.running) micFinish(false);
+    micS.starting = false;
+    micS.running = false;
+    micListening = false;
+    if (micS.timerId) { clearInterval(micS.timerId); micS.timerId = null; }
+    micRestoreMute();
+    try { if (micS.stream) micS.stream.getTracks().forEach(t => t.stop()); } catch {}
+    try { if (micS.source) micS.source.disconnect(); } catch {}
+    micS.stream = null;
+    micS.source = null;
+    micS.analyser = null;
+    micEls.panel.classList.remove('open', 'recording');
+    micEls.btn.classList.remove('active');
+    micEls.btn.textContent = '🎙️ 연주체크';
+    micEls.stop.disabled = true;
+    micEls.mute.disabled = true;
+    micEls.meter.style.width = '0%';
+  }
+  function micOnLyricsClosed() {
+    if (micS.running || micS.starting || micEls.panel.classList.contains('open')) micClosePanel();
+  }
+
+  async function micStart() {
+    if (micS.running || micS.starting) return;
+    const md = navigator.mediaDevices;
+    if (!md || typeof md.getUserMedia !== 'function') {
+      micOpenPanel();
+      micResetStatUI();
+      micSetStatus('이 브라우저는 마이크 입력을 지원하지 않아요. 최신 Chrome·Safari에서 https 주소로 열어 주세요.', 'error');
+      micEls.stop.disabled = true;
+      showToast('🎙️ 마이크를 쓸 수 없는 브라우저예요', 'var(--danger)');
+      return;
+    }
+    micS.starting = true;
+    const sess = ++micS.session;
+    micOpenPanel();
+    micResetStatUI();
+    micSetStatus('🎙️ 마이크 권한을 허용해 주세요…', '');
+    micEls.btn.classList.add('active');
+    micEls.btn.textContent = '🎙️ 권한 확인 중…';
+    micEls.stop.disabled = true;
+    let stream = null;
+    try {
+      stream = await md.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });
+      if (sess !== micS.session) { stream.getTracks().forEach(t => t.stop()); return; }
+      const audio = ensureAudio();
+      if (!audio) { stream.getTracks().forEach(t => t.stop()); throw new Error('no-audio-context'); }
+      if (audio.state === 'suspended' || audio.state === 'interrupted') { try { await audio.resume(); } catch {} }
+      const source = audio.createMediaStreamSource(stream);
+      const analyser = audio.createAnalyser();
+      analyser.fftSize = 4096;
+      analyser.smoothingTimeConstant = 0.2;
+      source.connect(analyser);
+      micS.stream = stream;
+      micS.source = source;
+      micS.analyser = analyser;
+      micS.sampleRate = audio.sampleRate || 48000;
+      micS.fftSize = analyser.fftSize;
+      micS.freqBinCount = analyser.frequencyBinCount;
+      micS.timeBuf = new Float32Array(analyser.fftSize);
+      micS.freqBuf = new Float32Array(analyser.frequencyBinCount);
+      micS.starting = false;
+      micS.running = true;
+      micListening = true;
+      micS.startedAt = performance.now();
+      micS.gridStepMs = 0;
+      micS.lastAppStepAt = -1;
+      micSyncGrid(micS.startedAt);
+      micS.noiseFloor = 0.006;
+      micS.diffFloor = 0.0015;
+      micS.rms = 0;
+      micS.fastRms = 0;
+      micS.lastUiAt = 0;
+      micS.nextLivePitchAt = 0;
+      micS.lastAttackAt = -9999;
+      micStartRecorder(stream);
+      micEls.panel.classList.add('recording');
+      micEls.btn.classList.add('active');
+      micEls.btn.textContent = '🎙️ 측정 중…';
+      micEls.stop.disabled = false;
+      micEls.mute.disabled = false;
+      micApplyMute();
+      micSetStatus(micRunningHint(), 'hint');
+      micS.timerId = setInterval(micLoop, 16);
+      showToast('🎙️ 연주 체크 시작!', 'var(--good)');
+    } catch (err) {
+      if (stream) { try { stream.getTracks().forEach(t => t.stop()); } catch {} }
+      if (sess !== micS.session) return;
+      micS.starting = false;
+      micS.running = false;
+      micListening = false;
+      micEls.btn.classList.remove('active');
+      micEls.btn.textContent = '🎙️ 연주체크';
+      micEls.stop.disabled = true;
+      micEls.panel.classList.remove('recording');
+      let msg = '마이크를 열지 못했어요. 잠시 후 다시 시도해 주세요.';
+      const name = err && err.name;
+      if (name === 'NotAllowedError' || name === 'SecurityError') msg = '마이크 권한이 거부되었어요. 주소창의 자물쇠(사이트 설정)에서 마이크를 “허용”으로 바꾼 뒤 다시 눌러 주세요.';
+      else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') msg = '마이크를 찾을 수 없어요. 이어폰 마이크 등이 연결됐는지 확인해 주세요.';
+      else if (name === 'NotReadableError' || name === 'TrackStartError') msg = '마이크를 다른 앱이 쓰고 있어요. 통화·녹음 앱을 닫고 다시 시도해 주세요.';
+      else if (name === 'NotSupportedError') msg = '이 브라우저·기기에서는 마이크를 열 수 없어요. Chrome·Safari 최신 버전에서 https 주소로 다시 열어 주세요.';
+      micSetStatus(msg, 'error');
+      showToast('🎙️ 마이크 권한·연결을 확인해 주세요', 'var(--danger)');
+    }
+  }
+
+  micEls.btn.addEventListener('click', () => {
+    if (micS.running) micFinish(true);
+    else if (!micS.starting) micStart();
+  });
+  micEls.stop.addEventListener('click', () => micFinish(true));
+  micEls.mute.addEventListener('click', micToggleMute);
+  micEls.close.addEventListener('click', micClosePanel);
 
   async function shareKitarunWebApp() {
     const shareUrl = 'https://happy-nuri.kr/kitarun/';
