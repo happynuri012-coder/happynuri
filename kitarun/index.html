@@ -1924,6 +1924,21 @@ body {
   word-break: keep-all;
 }
 .kr-share-mail-btn:active { background: rgba(245, 158, 11, 0.24); }
+.kr-share-form-btn {
+  display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 9px 12px;
+  border-radius: 10px; border: 1px solid #fde68a;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
+  color: #101a2c; font-size: 13.5px; font-weight: 900; line-height: 1.3; text-align: center; text-decoration: none;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25); word-break: keep-all;
+}
+.kr-share-form-btn:active { transform: scale(0.985); }
+.kr-footer-card .kr-share-box p.kr-share-alt { font-size: 11.5px; line-height: 1.6; color: #b9c6d8; }
+.kr-share-inline-link {
+  display: inline-block; padding: 1px 6px; border-radius: 6px;
+  border: 1px solid rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.1);
+  color: #fcd34d; font-size: 11px; font-weight: 800; text-decoration: none; white-space: nowrap;
+}
+.kr-share-inline-link:active { background: rgba(245, 158, 11, 0.24); }
 @media (max-width: 340px) { .kr-sheet-btn { flex-basis: 100%; } }
 </style>
 </head>
@@ -2526,9 +2541,10 @@ body {
         <button type="button" class="kr-sheets-page-btn" id="sharedSheetsNext" aria-label="다음 페이지">다음 ▶</button>
       </div>
       <div class="kr-share-box" id="sharedSheetsShareBox">
-        <h4>✉️ 내 작업 파일 공유 신청하기</h4>
-        <p>직접 만든 코드 진행이나 자작곡 악보(<code>.txt</code>)를 <b>happynuri012@gmail.com</b>으로 보내 주시면 대표님 검수 후 자료실에 등재해 드립니다.</p>
-        <a class="kr-share-mail-btn" id="sharedSheetsMailBtn" href="mailto:happynuri012@gmail.com?subject=%5B%ED%82%A4%ED%83%80%EB%9F%B0%5D%20%EC%B6%94%EC%B2%9C%20%EC%95%85%EB%B3%B4%C2%B7%EC%BD%94%EB%93%9C%20%EC%9E%90%EB%A3%8C%EC%8B%A4%20%EA%B3%B5%EC%9C%A0%20%EC%8B%A0%EC%B2%AD">📧 메일로 공유 신청하기</a>
+        <h4>📝 내 악보 공유 신청하기</h4>
+        <p>직접 만든 코드 진행이나 자작곡 악보를 <b>구글 폼</b>으로 보내 주세요. 대표님이 검수해 승인(<code>Y</code>)한 악보만 이 자료실에 자동으로 등재됩니다. (개인정보 보호를 위해 이메일·전화번호는 수집하지 않아요.)</p>
+        <a class="kr-share-form-btn" id="sharedSheetsFormBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSfeS7usQ_nGJ8zWQzyWW--WVzLkzk_7hrH8Lceh5R6nd4g8GQ/viewform" target="_blank" rel="noopener">📝 구글 폼으로 악보 공유 신청하기</a>
+        <p class="kr-share-alt">파일(<code>.txt</code>) 첨부는 기존처럼 <b>happynuri012@gmail.com</b> 메일로도 받습니다. <a class="kr-share-inline-link" id="sharedSheetsMailBtn" href="mailto:happynuri012@gmail.com?subject=%5B%ED%82%A4%ED%83%80%EB%9F%B0%5D%20%EC%B6%94%EC%B2%9C%20%EC%95%85%EB%B3%B4%C2%B7%EC%BD%94%EB%93%9C%20%EC%9E%90%EB%A3%8C%EC%8B%A4%20%EA%B3%B5%EC%9C%A0%20%EC%8B%A0%EC%B2%AD">📧 메일로 보내기</a></p>
         <p class="kr-copy-note">※ 저작권이 있는 타인의 가사 전문 무단 첨부는 등재가 제한될 수 있습니다.</p>
       </div>
     </article>
@@ -5775,6 +5791,288 @@ Dm            G
   const sharedSheetsState = { loaded: false, loading: false, error: '', items: [], query: '', styleFilter: '', keyFilter: '', page: 1 };
   const sharedSheetStyleLabel = (styleKey) => (styleKey && STYLES[styleKey] ? STYLES[styleKey].name : (styleKey || '자유 주법'));
 
+  // === 📊 구글 폼 응답·승인 시트 실시간 연동 ===
+  // 응답 시트(공개 뷰어): https://docs.google.com/spreadsheets/d/11XRY8BIAVGILLqvS-wCMr4UiuyqCDhOHbJBEfIdpOwA
+  // '승인(Y)' 열이 Y/TRUE인 행만 공개 gviz(JSONP) 엔드포인트에서 읽어 자료실 목록에 합친다.
+  // 시트가 비어 있거나 로드에 실패해도 shared-sheets.json 기본 곡들은 그대로 표시된다.
+  const SHARED_GOOGLE_SHEET_ID = '11XRY8BIAVGILLqvS-wCMr4UiuyqCDhOHbJBEfIdpOwA';
+  const SHARED_GOOGLE_SHEET_TAB = '응답';
+  const SHARED_SHEET_LOAD_TIMEOUT_MS = 9000;
+
+  function normalizeSheetText(v) {
+    if (v === null || v === undefined) return '';
+    if (typeof v === 'boolean') return v ? 'true' : 'false';
+    return String(v).replace(/\u00a0/g, ' ').trim();
+  }
+
+  function isSheetApproved(value) {
+    if (value === true) return true;
+    if (value === false || value === null || value === undefined) return false;
+    const s = normalizeSheetText(value).toUpperCase().replace(/\s+/g, '');
+    return ['Y', 'TRUE', 'T', 'YES', 'O', '1', '승인', '예', '✓', '✔', 'OK'].indexOf(s) !== -1;
+  }
+
+  // 시트의 '주법' 자유 입력 텍스트 → 키타런 내부 STYLES 키
+  function mapSheetStyleToKey(styleText) {
+    const raw = normalizeSheetText(styleText);
+    if (!raw) return 'calypso';
+    if (STYLES[raw]) return raw;
+    const lower = raw.toLowerCase();
+    const exactKey = Object.keys(STYLES).find(k => k.toLowerCase() === lower);
+    if (exactKey) return exactKey;
+    const t = raw.replace(/\s+/g, '').toLowerCase();
+    const has = (...words) => words.some(w => t.indexOf(w) !== -1);
+    if (has('트래비스', 'travis')) return 'arptravis';
+    if (has('슬로우록', 'slowrock')) {
+      if (has('아르', '핑거', 'arp')) return has('잔잔', '조용') ? 'arpslowrock2' : 'arpslowrock';
+      if (has('커팅', 'cut')) return 'slowrockcut';
+      return 'slowrock';
+    }
+    if (has('슬로우고고', 'slowgogo')) return has('커팅', 'cut') ? 'slowgogocut' : 'slowgogo';
+    if (has('칼립소', 'calypso')) return has('커팅', 'cut') ? 'calypsocut' : 'calypso';
+    if (has('고고', 'gogo')) return has('커팅', 'cut') ? 'gogocut' : 'gogo';
+    if (has('왈츠', 'waltz')) return has('아르', 'arp') ? 'arpwaltz' : 'waltz';
+    if (has('보사', 'bossa')) return has('핑거', '아르', 'arp') && !has('스트럼', 'strum') ? 'arpbossa' : 'bossa';
+    if (has('트로트', 'trot')) return 'trot';
+    if (has('핀치', 'pinch')) return 'arppinch';
+    if (has('쓰리핑거', 'threefinger')) return has('7080') ? 'arp3f2' : 'arp3f1';
+    if (has('7080') && has('아르', '포크', 'arp')) return 'arpballad2';
+    if (has('서정')) return 'arp16';
+    if (has('발라드', 'ballad')) return has('스트럼', 'strum') ? 'folk' : 'arp16';
+    if (has('아르페지오', '아르', 'arp')) {
+      if (has('상행')) return 'arpup';
+      if (has('하행')) return 'arpdown';
+      if (has('16')) return 'arp16';
+      return 'arp';
+    }
+    if (has('포크3', '포크3박') || (has('포크', 'folk') && has('3박', '3/4'))) return 'folk3';
+    if (has('포크', 'folk')) return 'folk';
+    if (has('컨트리', 'country')) return 'country';
+    if (has('셔플', 'shuffle', '바운스')) return 'shuffle';
+    if (has('소울', 'soul')) return 'soul';
+    if (has('레게', 'reggae')) return 'reggae';
+    if (has('커팅', 'cut')) return 'calypsocut';
+    return 'calypso';
+  }
+
+  function normalizeSheetKey(keyText) {
+    const raw = normalizeSheetText(keyText);
+    if (!raw) return '';
+    const m = raw.match(/[A-Ga-g][#b]?/);
+    if (!m) return raw.slice(0, 8);
+    const first = m[0].charAt(0).toUpperCase() + m[0].slice(1).toLowerCase();
+    const rest = raw.slice(m.index + m[0].length);
+    const minor = /m(?!aj)/i.test(rest) || /minor|단조/i.test(rest);
+    return minor ? `${first}m` : first;
+  }
+
+  function parseSheetBpm(bpmText) {
+    const m = normalizeSheetText(bpmText).match(/\d{2,3}/);
+    const n = m ? parseInt(m[0], 10) : NaN;
+    return (Number.isFinite(n) && n >= 40 && n <= 200) ? n : 92;
+  }
+
+  function normalizeSheetChord(token) {
+    let t = normalizeSheetText(token).replace(/[\[\](){}]/g, '').replace(/\s+/g, '');
+    if (!t) return '';
+    if (CHORDS[t]) return t;
+    let lower = t.toLowerCase();
+    let found = Object.keys(CHORDS).find(k => k.toLowerCase() === lower);
+    if (found) return found;
+    t = t.replace(/major/ig, '').replace(/minor/ig, 'm').replace(/^([a-g])/, (x) => x.toUpperCase());
+    lower = t.toLowerCase();
+    found = Object.keys(CHORDS).find(k => k.toLowerCase() === lower);
+    return found || '';
+  }
+
+  // 'C, G, Am' 또는 'C → G → Am' / 'C G Am' 모두 코드 배열로 파싱 (CHORDS에 없는 토큰은 제외)
+  function parseSheetChords(text) {
+    const raw = normalizeSheetText(text);
+    if (!raw) return [];
+    const tokens = raw.split(/\s*(?:,|，|→|->|=>|⇒|➜|➡|>|\n|\r|\||·)\s*/).map(s => s.trim()).filter(Boolean);
+    const out = [];
+    tokens.forEach((tok) => {
+      const parts = /\s/.test(tok) ? tok.split(/\s+/) : [tok];
+      parts.forEach((p) => {
+        const c = normalizeSheetChord(p);
+        if (c) out.push(c);
+      });
+    });
+    return out;
+  }
+
+  function sharedSheetDateFromTimestamp(ts, tsV) {
+    const src = String(ts || '');
+    let m = src.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+    if (m) return `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`;
+    const dv = String(tsV || '');
+    m = dv.match(/Date\((\d+),(\d+),(\d+)/);
+    if (m) return `${m[1]}-${String(Number(m[2]) + 1).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`;
+    return '';
+  }
+
+  // gviz 응답(table.cols / table.rows) → 승인 여부 포함 레코드 배열
+  function sharedSheetGvizParse(resp) {
+    const table = resp && resp.table;
+    if (!table || !Array.isArray(table.cols)) return [];
+    const cols = table.cols;
+    const labelAt = (i) => String((cols[i] && cols[i].label) || '').replace(/\s+/g, '').toLowerCase();
+    const findCol = (tests) => {
+      for (let i = 0; i < cols.length; i++) {
+        const label = labelAt(i);
+        if (tests.some(t => label.indexOf(t) !== -1)) return i;
+      }
+      return -1;
+    };
+    let idx = {
+      ts: findCol(['타임스탬프', 'timestamp']),
+      title: findCol(['곡명', '제목', 'title']),
+      nickname: findCol(['닉네임', '작성자']),
+      style: findCol(['주법']),
+      key: findCol(['원곡', 'key']),
+      bpm: findCol(['bpm', '템포']),
+      chords: findCol(['코드진행', 'chord']),
+      tip: findCol(['팁', '설명', 'tip']),
+      lyrics: findCol(['가사', '악보', 'lyrics']),
+      approve: findCol(['승인'])
+    };
+    if (idx.title === -1) {
+      // 라벨이 없으면 시트 열 순서(폼 응답 시트 기본 순서)로 읽는다.
+      idx = { ts: 0, title: 1, nickname: 2, style: 3, key: 4, bpm: 5, chords: 6, tip: 7, lyrics: 8, approve: 9 };
+    }
+    const cellRaw = (row, i) => {
+      if (i < 0 || !row || !Array.isArray(row.c)) return null;
+      return row.c[i] || null;
+    };
+    const cellValue = (row, i) => {
+      const cell = cellRaw(row, i);
+      if (!cell) return '';
+      if (cell.f !== undefined && cell.f !== null && cell.f !== '') return cell.f;
+      return cell.v === undefined || cell.v === null ? '' : cell.v;
+    };
+    const rows = Array.isArray(table.rows) ? table.rows : [];
+    const out = [];
+    rows.forEach((row, r) => {
+      const title = normalizeSheetText(cellValue(row, idx.title));
+      if (!title || title === '곡명 (제목)' || title === '곡명(제목)') return;
+      const approveCell = cellRaw(row, idx.approve);
+      const approveRaw = approveCell ? (approveCell.v !== undefined ? approveCell.v : approveCell.f) : '';
+      const tsCell = cellRaw(row, idx.ts);
+      out.push({
+        rowNumber: r + 1,
+        title,
+        nickname: normalizeSheetText(cellValue(row, idx.nickname)),
+        styleText: normalizeSheetText(cellValue(row, idx.style)),
+        keyText: normalizeSheetText(cellValue(row, idx.key)),
+        bpmText: normalizeSheetText(cellValue(row, idx.bpm)),
+        chordsText: normalizeSheetText(cellValue(row, idx.chords)),
+        tip: normalizeSheetText(cellValue(row, idx.tip)),
+        lyrics: normalizeSheetText(cellValue(row, idx.lyrics)),
+        approved: isSheetApproved(approveRaw),
+        date: sharedSheetDateFromTimestamp(normalizeSheetText(cellValue(row, idx.ts)), tsCell && tsCell.v)
+      });
+    });
+    return out;
+  }
+
+  let sharedSheetGvizResolve = null;
+  function handleSharedSheetGvizResponse(resp) {
+    if (typeof sharedSheetGvizResolve === 'function') {
+      const fn = sharedSheetGvizResolve;
+      sharedSheetGvizResolve = null;
+      fn(resp);
+    }
+  }
+  function ensureSharedSheetGvizCallback() {
+    window.google = window.google || {};
+    window.google.visualization = window.google.visualization || {};
+    window.google.visualization.Query = window.google.visualization.Query || {};
+    window.google.visualization.Query.setResponse = handleSharedSheetGvizResponse;
+  }
+
+  // JSONP(<script>)로 구글 시트 gviz 읽기. 실패·차단·타임아웃 시 빈 배열로 안전 종료.
+  function loadSharedGoogleSheetRows() {
+    return new Promise((resolve) => {
+      let settled = false;
+      let timer = null;
+      let script = null;
+      const finish = (rows) => {
+        if (settled) return;
+        settled = true;
+        sharedSheetGvizResolve = null;
+        if (timer) clearTimeout(timer);
+        if (script && script.parentNode) script.parentNode.removeChild(script);
+        resolve(Array.isArray(rows) ? rows : []);
+      };
+      timer = setTimeout(() => finish([]), SHARED_SHEET_LOAD_TIMEOUT_MS);
+      ensureSharedSheetGvizCallback();
+      sharedSheetGvizResolve = (resp) => {
+        try { finish(sharedSheetGvizParse(resp)); } catch (err) { finish([]); }
+      };
+      try {
+        script = document.createElement('script');
+        script.async = true;
+        script.src = `https://docs.google.com/spreadsheets/d/${SHARED_GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(SHARED_GOOGLE_SHEET_TAB)}&_=${Date.now()}`;
+        script.onerror = () => finish([]);
+        document.head.appendChild(script);
+      } catch (err) {
+        finish([]);
+      }
+    });
+  }
+
+  function buildSharedSheetGuide(title, chords) {
+    return [
+      `🎸 ${title} (${chords.join(' → ')})`,
+      '',
+      ...chords.map((c, i) => `[${c}] ${i + 1}마디`),
+      '',
+      '※ 키타런 사용자 공유 신청으로 승인된 코드 진행입니다.'
+    ].join('\n');
+  }
+
+  // 승인(Y/TRUE)된 시트 행만 자료실 항목으로 변환
+  function sharedGoogleSheetRowsToItems(records) {
+    const items = [];
+    (records || []).forEach((rec) => {
+      if (!rec || !rec.approved) return;
+      const chords = parseSheetChords(rec.chordsText);
+      if (!chords.length) return;
+      const title = rec.title.slice(0, 60);
+      items.push({
+        id: `google-sheet-row-${rec.rowNumber}`,
+        title,
+        author: rec.nickname.slice(0, 24) || '익명',
+        key: normalizeSheetKey(rec.keyText),
+        bpm: parseSheetBpm(rec.bpmText),
+        style: mapSheetStyleToKey(rec.styleText),
+        chords,
+        lyrics: rec.lyrics || buildSharedSheetGuide(title, chords),
+        note: rec.tip,
+        addedAt: rec.date || '',
+        source: 'googleSheet'
+      });
+    });
+    return items;
+  }
+
+  function sharedSheetDedupeKey(item) {
+    const norm = (s) => String(s || '').toLowerCase().replace(/\s+/g, '');
+    return norm(item.title) + '|' + (item.chords || []).map(c => norm(c)).join(',');
+  }
+
+  function mergeSharedSheetItems(jsonItems, sheetItems) {
+    const out = [];
+    const seen = new Set();
+    [...(jsonItems || []), ...(sheetItems || [])].forEach((item) => {
+      const key = sharedSheetDedupeKey(item);
+      if (seen.has(key)) return;
+      seen.add(key);
+      out.push(item);
+    });
+    return out;
+  }
+
   function sharedSheetEl(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -5987,7 +6285,7 @@ Dm            G
     badges.appendChild(sharedSheetEl('span', 'kr-sheet-badge', `🎼 ${sharedSheetStyleLabel(item.style)}`));
     if (item.key) badges.appendChild(sharedSheetEl('span', 'kr-sheet-badge kr-badge-key', `🎹 Key ${item.key}`));
     if (item.bpm) badges.appendChild(sharedSheetEl('span', 'kr-sheet-badge kr-badge-bpm', `🎵 ${item.bpm} BPM`));
-    badges.appendChild(sharedSheetEl('span', 'kr-sheet-badge kr-badge-author', `✅ 검수 · ${item.author || '해피누리 대표 추천'}`));
+    badges.appendChild(sharedSheetEl('span', 'kr-sheet-badge kr-badge-author', `${item.source === 'googleSheet' ? '✅ 공유 승인' : '✅ 검수'} · ${item.author || '해피누리 대표 추천'}`));
     head.appendChild(badges);
     card.appendChild(head);
 
@@ -6100,23 +6398,39 @@ Dm            G
     sharedSheetsState.loading = true;
     sharedSheetsState.error = '';
     renderSharedSheets();
+    // 1) 구글 시트(승인 자료)를 먼저 요청해 두고 2) 기본 shared-sheets.json을 읽어 합친다.
+    let sheetPromise;
+    try {
+      sheetPromise = loadSharedGoogleSheetRows().then(sharedGoogleSheetRowsToItems).catch(() => []);
+    } catch (err) {
+      sheetPromise = Promise.resolve([]);
+    }
+    let jsonItems = [];
+    let jsonError = '';
     try {
       const res = await fetch('./shared-sheets.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const rawItems = Array.isArray(data) ? data : (data && Array.isArray(data.sheets) ? data.sheets : null);
       if (!rawItems) throw new Error('형식 오류');
-      sharedSheetsState.items = rawItems.filter(it => it && typeof it === 'object' && it.title && Array.isArray(it.chords) && it.chords.length > 0);
-      sharedSheetsState.loaded = true;
-      sharedSheetsState.loading = false;
-      sharedSheetsState.page = 1;
-      rebuildSharedSheetFilters();
-      renderSharedSheets();
+      jsonItems = rawItems.filter(it => it && typeof it === 'object' && it.title && Array.isArray(it.chords) && it.chords.length > 0);
     } catch (err) {
-      sharedSheetsState.loading = false;
-      sharedSheetsState.error = (err && err.message) ? err.message : '네트워크 오류';
-      renderSharedSheets();
+      jsonError = (err && err.message) ? err.message : '네트워크 오류';
     }
+    let sheetItems = [];
+    try { sheetItems = await sheetPromise; } catch (err) { sheetItems = []; }
+    sharedSheetsState.items = mergeSharedSheetItems(jsonItems, sheetItems);
+    if (!sharedSheetsState.items.length && jsonError) {
+      sharedSheetsState.loading = false;
+      sharedSheetsState.error = jsonError;
+      renderSharedSheets();
+      return;
+    }
+    sharedSheetsState.loaded = true;
+    sharedSheetsState.loading = false;
+    sharedSheetsState.page = 1;
+    rebuildSharedSheetFilters();
+    renderSharedSheets();
   }
 
   const sharedSheetsMailBtn = document.getElementById('sharedSheetsMailBtn');
