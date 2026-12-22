@@ -1704,86 +1704,72 @@ body {
 .kr-btn-ghost:active { background: rgba(245, 158, 11, 0.16); }
 .kr-manual-meta { font-size: 10.5px !important; color: #8fa1ba !important; text-align: center; line-height: 1.4 !important; }
 
-/* 🎛️ KITARUN MR 추출기(MR Maker) 구매 배너 · '준비 중' 안내 모달 */
-.kr-mrmaker-banner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px 12px;
-  width: 100%;
-  margin: 0;
-  padding: 15px 15px 14px;
-  border-radius: 16px;
-  border: 1px solid rgba(251, 191, 36, 0.55);
-  background:
-    radial-gradient(circle at 0% 0%, rgba(251, 191, 36, 0.22) 0%, transparent 48%),
-    linear-gradient(135deg, #132c55 0%, #0b1d3a 52%, #07142a 100%);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(253, 230, 138, 0.18);
-  color: #eef2f8;
-  font-family: inherit;
-  text-align: left;
-  cursor: pointer;
+/* ===== 🗂️ 접이식 아코디언 카드 (추천 악보·사용설명서·MR 추출기) — 기본 닫힘 ===== */
+.kr-acc-card {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  scroll-margin-top: 12px;
   word-break: keep-all;
   overflow-wrap: break-word;
-  -webkit-appearance: none;
-  appearance: none;
+}
+.kr-acc-card > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 14px 14px 15px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.08s ease, filter 0.15s ease;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
-.kr-mrmaker-banner:active { transform: scale(0.988); filter: brightness(1.1); }
-.kr-mrmaker-banner:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
-.kr-mrmaker-banner-text { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
-.kr-mrmaker-banner-badge {
-  display: inline-block;
-  padding: 3px 9px;
-  border-radius: 999px;
-  border: 1px solid rgba(251, 191, 36, 0.55);
-  background: rgba(251, 191, 36, 0.16);
-  color: #fde68a;
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.2px;
-  line-height: 1.4;
-}
-.kr-mrmaker-banner-title {
-  display: block;
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1.35;
-  letter-spacing: -0.2px;
-  color: #ffffff;
-}
-.kr-mrmaker-banner-sub {
-  display: block;
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.55;
-  color: #c7d6ee;
-}
-.kr-mrmaker-banner-cta {
+.kr-acc-card > summary::-webkit-details-marker { display: none; }
+.kr-acc-card > summary::marker { content: ''; }
+.kr-acc-card > summary:focus-visible { outline: 2px solid #fbbf24; outline-offset: -2px; border-radius: 15px; }
+.kr-acc-card > summary:active { background: rgba(245, 158, 11, 0.06); }
+.kr-acc-sum-body { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.kr-acc-title { font-size: 16px; font-weight: 800; line-height: 1.35; color: #ffffff; letter-spacing: -0.2px; }
+.kr-acc-sub { font-size: 12px; font-weight: 600; line-height: 1.5; color: #c7d6ee; }
+.kr-acc-arrow {
   flex: 0 0 auto;
-  margin-left: auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 38px;
-  padding: 7px 14px;
-  border-radius: 10px;
-  border: 1px solid #fde68a;
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
-  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
-  color: #101a2c;
-  font-size: 12.5px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  font-size: 14px;
   font-weight: 900;
-  line-height: 1.3;
-  white-space: nowrap;
+  line-height: 1;
+  transition: transform 0.22s ease, background 0.15s ease;
 }
+.kr-acc-card[open] > summary { border-bottom: 1px solid rgba(245, 158, 11, 0.28); }
+.kr-acc-card[open] > summary .kr-acc-arrow { transform: rotate(180deg); background: rgba(245, 158, 11, 0.26); }
+.kr-acc-body { display: flex; flex-direction: column; gap: 9px; padding: 13px 15px 15px; }
+.kr-acc-body code { padding: 1px 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); color: #fde6b3; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+.kr-acc-actions { display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
+.kr-acc-btn { width: 100%; font-family: inherit; -webkit-appearance: none; appearance: none; }
+.kr-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .kr-acc-arrow { transition: none; } }
 @media (max-width: 360px) {
-  .kr-mrmaker-banner { padding: 14px 13px; }
-  .kr-mrmaker-banner-title { font-size: 15px; }
-  .kr-mrmaker-banner-cta { width: 100%; }
+  .kr-acc-card > summary { padding: 14px 12px 13px 13px; }
+  .kr-acc-title { font-size: 15px; }
 }
+/* 🎛️ MR 추출기 카드만 골드 강조 */
+#krMrMakerCard {
+  border-color: rgba(251, 191, 36, 0.55);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(251, 191, 36, 0.18) 0%, transparent 52%),
+    linear-gradient(135deg, #132c55 0%, #0b1d3a 52%, #07142a 100%);
+}
+
+/* 🎛️ KITARUN MR 추출기(MR Maker) '준비 중' 안내 모달 */
 .kr-mrmaker-modal { z-index: 60; background: rgba(4, 10, 22, 0.82); }
 .kr-mrmaker-modal-card {
   width: 100%;
@@ -2740,81 +2726,117 @@ body {
       </div>
     </article>
 
-    <!-- (2) 📚 추천 악보 · 코드 자료실 (대표님 검수 · shared-sheets.json 연동) -->
-    <article class="kr-footer-card kr-sheets-card" id="sharedSheetsCard">
-      <span class="kr-card-badge">대표님 검수 · 추천 악보</span>
-      <h3>📚 추천 악보 · 코드 자료실 (대표님 검수)</h3>
-      <p class="kr-sheets-intro">
-        대표님이 직접 검수한 <b>추천 악보 자료실</b>입니다. 마음에 드는 코드 진행을 골라 <b>🎸 바로 연주 적용</b>을 누르면 코드·주법·BPM·가이드가 연주 화면에 바로 불러와지고, 내 곡함(💾)에도 저장됩니다. <b>📥 .txt 받기</b>로 코드·가이드 파일을 내려받을 수도 있어요.
-      </p>
-      <div class="kr-sheets-controls" id="sharedSheetsControls" hidden>
-        <div class="kr-sheets-search-wrap">
-          <input type="search" id="sharedSheetsSearch" class="kr-sheets-search" placeholder="곡명, 주법, 키 검색…" aria-label="추천 악보 검색" autocomplete="off" enterkeyhint="search">
-          <button type="button" id="sharedSheetsSearchClear" class="kr-sheets-search-clear" aria-label="검색어 지우기" hidden>✕</button>
+    <!-- (2) 📚 추천 악보 · 코드 자료실 (대표님 검수 · shared-sheets.json 연동) — 접이식 아코디언 -->
+    <details class="kr-footer-card kr-acc-card kr-sheets-card" id="sharedSheetsCard">
+      <summary>
+        <span class="kr-acc-sum-body">
+          <span class="kr-card-badge">대표님 검수 · 추천 악보</span>
+          <span class="kr-acc-title">📚 추천 악보 · 코드 자료실</span>
+          <span class="kr-acc-sub">검색·필터·바로 연주 적용 · 구글 폼 공유</span>
+        </span>
+        <span class="kr-acc-arrow" aria-hidden="true">▾</span>
+      </summary>
+      <div class="kr-acc-body">
+        <p class="kr-sheets-intro">
+          대표님이 직접 검수한 <b>추천 악보 자료실</b>입니다. 마음에 드는 코드 진행을 골라 <b>🎸 바로 연주 적용</b>을 누르면 코드·주법·BPM·가이드가 연주 화면에 바로 불러와지고, 내 곡함(💾)에도 저장됩니다. <b>📥 .txt 받기</b>로 코드·가이드 파일을 내려받을 수도 있어요.
+        </p>
+        <div class="kr-sheets-controls" id="sharedSheetsControls" hidden>
+          <div class="kr-sheets-search-wrap">
+            <input type="search" id="sharedSheetsSearch" class="kr-sheets-search" placeholder="곡명, 주법, 키 검색…" aria-label="추천 악보 검색" autocomplete="off" enterkeyhint="search">
+            <button type="button" id="sharedSheetsSearchClear" class="kr-sheets-search-clear" aria-label="검색어 지우기" hidden>✕</button>
+          </div>
+          <div class="kr-sheets-filter-row">
+            <select id="sharedSheetsStyleFilter" class="kr-sheets-select" aria-label="주법 필터">
+              <option value="">전체 주법</option>
+            </select>
+            <select id="sharedSheetsKeyFilter" class="kr-sheets-select" aria-label="키 필터">
+              <option value="">전체 키</option>
+            </select>
+          </div>
+          <div class="kr-sheets-meta">
+            <span class="kr-sheets-count" id="sharedSheetsCount" aria-live="polite">총 0곡</span>
+          </div>
         </div>
-        <div class="kr-sheets-filter-row">
-          <select id="sharedSheetsStyleFilter" class="kr-sheets-select" aria-label="주법 필터">
-            <option value="">전체 주법</option>
-          </select>
-          <select id="sharedSheetsKeyFilter" class="kr-sheets-select" aria-label="키 필터">
-            <option value="">전체 키</option>
-          </select>
+        <div id="sharedSheetsList" class="kr-sheets-list" aria-live="polite">
+          <div class="kr-sheets-status" id="sharedSheetsStatus">📚 추천 악보를 불러오는 중…</div>
         </div>
-        <div class="kr-sheets-meta">
-          <span class="kr-sheets-count" id="sharedSheetsCount" aria-live="polite">총 0곡</span>
+        <div class="kr-sheets-pager" id="sharedSheetsPager" hidden>
+          <button type="button" class="kr-sheets-page-btn" id="sharedSheetsPrev" aria-label="이전 페이지">◀ 이전</button>
+          <span class="kr-sheets-page-info" id="sharedSheetsPageInfo" aria-live="polite">1 / 1</span>
+          <button type="button" class="kr-sheets-page-btn" id="sharedSheetsNext" aria-label="다음 페이지">다음 ▶</button>
+        </div>
+        <div class="kr-share-box" id="sharedSheetsShareBox">
+          <h4>📝 내 악보 공유 신청하기</h4>
+          <p>직접 만든 코드 진행이나 자작곡 악보를 <b>구글 폼</b>으로 보내 주세요. 대표님이 검수해 <b>승인</b>한 악보만 이 자료실에 자동으로 등재됩니다. (개인정보 보호를 위해 이메일·전화번호는 수집하지 않아요.)</p>
+          <a class="kr-share-form-btn" id="sharedSheetsFormBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSfeS7usQ_nGJ8zWQzyWW--WVzLkzk_7hrH8Lceh5R6nd4g8GQ/viewform" target="_blank" rel="noopener">📝 구글 폼으로 악보 공유 신청하기</a>
+          <p class="kr-share-alt">파일(<code>.txt</code>) 첨부는 기존처럼 <b>happynuri012@gmail.com</b> 메일로도 받습니다. <a class="kr-share-inline-link" id="sharedSheetsMailBtn" href="mailto:happynuri012@gmail.com?subject=%5B%ED%82%A4%ED%83%80%EB%9F%B0%5D%20%EC%B6%94%EC%B2%9C%20%EC%95%85%EB%B3%B4%C2%B7%EC%BD%94%EB%93%9C%20%EC%9E%90%EB%A3%8C%EC%8B%A4%20%EA%B3%B5%EC%9C%A0%20%EC%8B%A0%EC%B2%AD">📧 메일로 보내기</a></p>
+          <p class="kr-copy-note">※ 저작권이 있는 타인의 가사 전문 무단 첨부는 등재가 제한될 수 있습니다.</p>
         </div>
       </div>
-      <div id="sharedSheetsList" class="kr-sheets-list" aria-live="polite">
-        <div class="kr-sheets-status" id="sharedSheetsStatus">📚 추천 악보를 불러오는 중…</div>
-      </div>
-      <div class="kr-sheets-pager" id="sharedSheetsPager" hidden>
-        <button type="button" class="kr-sheets-page-btn" id="sharedSheetsPrev" aria-label="이전 페이지">◀ 이전</button>
-        <span class="kr-sheets-page-info" id="sharedSheetsPageInfo" aria-live="polite">1 / 1</span>
-        <button type="button" class="kr-sheets-page-btn" id="sharedSheetsNext" aria-label="다음 페이지">다음 ▶</button>
-      </div>
-      <div class="kr-share-box" id="sharedSheetsShareBox">
-        <h4>📝 내 악보 공유 신청하기</h4>
-        <p>직접 만든 코드 진행이나 자작곡 악보를 <b>구글 폼</b>으로 보내 주세요. 대표님이 검수해 <b>승인</b>한 악보만 이 자료실에 자동으로 등재됩니다. (개인정보 보호를 위해 이메일·전화번호는 수집하지 않아요.)</p>
-        <a class="kr-share-form-btn" id="sharedSheetsFormBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSfeS7usQ_nGJ8zWQzyWW--WVzLkzk_7hrH8Lceh5R6nd4g8GQ/viewform" target="_blank" rel="noopener">📝 구글 폼으로 악보 공유 신청하기</a>
-        <p class="kr-share-alt">파일(<code>.txt</code>) 첨부는 기존처럼 <b>happynuri012@gmail.com</b> 메일로도 받습니다. <a class="kr-share-inline-link" id="sharedSheetsMailBtn" href="mailto:happynuri012@gmail.com?subject=%5B%ED%82%A4%ED%83%80%EB%9F%B0%5D%20%EC%B6%94%EC%B2%9C%20%EC%95%85%EB%B3%B4%C2%B7%EC%BD%94%EB%93%9C%20%EC%9E%90%EB%A3%8C%EC%8B%A4%20%EA%B3%B5%EC%9C%A0%20%EC%8B%A0%EC%B2%AD">📧 메일로 보내기</a></p>
-        <p class="kr-copy-note">※ 저작권이 있는 타인의 가사 전문 무단 첨부는 등재가 제한될 수 있습니다.</p>
-      </div>
-    </article>
+    </details>
 
-    <!-- (3) 사용설명서 상세본 다운로드 카드 -->
-    <article class="kr-footer-card kr-manual-card">
-      <span class="kr-card-badge">상세 사용설명서</span>
-      <h3>KITARUN 사용설명서 상세본 (PDF)</h3>
-      <p>
-        상단 버튼 설명부터 연주·연습·설정·가사·연주체크·마켓까지, 기능을 하나하나 그림처럼 풀어 쓴 상세 안내서입니다.
-        내려받아 소지하거나 새 탭에서 바로 펼쳐 보세요.
-      </p>
-      <ul class="kr-manual-list">
-        <li>상단 바 버튼 5가지 해설</li>
-        <li>연주·연습 탭 전체 기능</li>
-        <li>31종 주법 전체 목록</li>
-        <li>가로넥 · 복붙 · AI 질문문</li>
-        <li>음색 3종 · 5밴드 EQ 14프리셋</li>
-        <li>가사·코드집·마이크 연주체크</li>
-        <li>마켓 · 홈 화면 추가 방법</li>
-        <li>자주 묻는 질문 · 용어 사전</li>
-      </ul>
-      <div class="kr-manual-actions">
-        <a class="kr-btn kr-btn-gold" href="./KITARUN_사용설명서_상세본.pdf" download="KITARUN_사용설명서_상세본.pdf">⬇ 사용설명서 PDF 내려받기</a>
-        <a class="kr-btn kr-btn-ghost" href="./KITARUN_사용설명서_상세본.pdf" target="_blank" rel="noopener">📖 새 탭에서 바로 보기</a>
+    <!-- (3) 사용설명서 상세본 다운로드 카드 — 접이식 아코디언 -->
+    <details class="kr-footer-card kr-acc-card" id="krManualCard">
+      <summary>
+        <span class="kr-acc-sum-body">
+          <span class="kr-card-badge">상세 사용설명서</span>
+          <span class="kr-acc-title">📖 KITARUN 사용설명서 상세본 (PDF)</span>
+          <span class="kr-acc-sub">A4 · 15쪽 · 버튼·기능·EQ·마이크 연주체크 해설</span>
+        </span>
+        <span class="kr-acc-arrow" aria-hidden="true">▾</span>
+      </summary>
+      <div class="kr-acc-body">
+        <p>
+          상단 버튼 설명부터 연주·연습·설정·가사·연주체크·마켓까지, 기능을 하나하나 그림처럼 풀어 쓴 상세 안내서입니다.
+          내려받아 소지하거나 새 탭에서 바로 펼쳐 보세요.
+        </p>
+        <ul class="kr-manual-list">
+          <li>상단 바 버튼 5가지 해설</li>
+          <li>연주·연습 탭 전체 기능</li>
+          <li>31종 주법 전체 목록</li>
+          <li>가로넥 · 복붙 · AI 질문문</li>
+          <li>음색 3종 · 5밴드 EQ 14프리셋</li>
+          <li>가사·코드집·마이크 연주체크</li>
+          <li>마켓 · 홈 화면 추가 방법</li>
+          <li>자주 묻는 질문 · 용어 사전</li>
+        </ul>
+        <div class="kr-manual-actions">
+          <a class="kr-btn kr-btn-gold" href="./KITARUN_사용설명서_상세본.pdf" download="KITARUN_사용설명서_상세본.pdf">⬇ 사용설명서 PDF 내려받기</a>
+          <a class="kr-btn kr-btn-ghost" href="./KITARUN_사용설명서_상세본.pdf" target="_blank" rel="noopener">📖 새 탭에서 바로 보기</a>
+        </div>
+        <p class="kr-manual-meta">A4 · 15쪽 · 2026년 12월 기준 · 무료 제공</p>
       </div>
-      <p class="kr-manual-meta">A4 · 15쪽 · 2026년 12월 기준 · 무료 제공</p>
-    </article>
+    </details>
 
-    <!-- (3-0) 🎛️ PC용 KITARUN MR 추출기(MR Maker) 구매 배너 · '준비 중' 안내 -->
-    <button type="button" class="kr-mrmaker-banner" id="krMrMakerBuyBtn" aria-haspopup="dialog" aria-controls="krMrMakerModal" aria-label="PC용 KITARUN MR 추출기 구매하기 · 준비 중 안내 보기">
-      <span class="kr-mrmaker-banner-text">
-        <span class="kr-mrmaker-banner-badge">PC 전용 프로그램 · 평생 소장</span>
-        <span class="kr-mrmaker-banner-title">🎛️ KITARUN MR 추출기 (MR Maker)</span>
-        <span class="kr-mrmaker-banner-sub">보컬·반주 자동 분리 · 9,900원 (1월 정식 오픈 예정)</span>
-      </span>
-      <span class="kr-mrmaker-banner-cta">구매하기 · 준비 중</span>
-    </button>
+    <!-- (3-0) 🎛️ PC용 KITARUN MR 추출기(MR Maker) — 접이식 아코디언 상세 카드 -->
+    <details class="kr-footer-card kr-acc-card" id="krMrMakerCard">
+      <summary>
+        <span class="kr-acc-sum-body">
+          <span class="kr-card-badge">PC 전용 프로그램 · 평생 소장</span>
+          <span class="kr-acc-title">🎛️ KITARUN MR 추출기 (MR Maker)</span>
+          <span class="kr-acc-sub">보컬·반주 자동 분리 · 9,900원 (1월 정식 오픈 예정)</span>
+        </span>
+        <span class="kr-acc-arrow" aria-hidden="true">▾</span>
+      </summary>
+      <div class="kr-acc-body">
+        <p>
+          내 PC(Windows 10/11)에서 MP3·WAV 등 음원 파일을 <b>보컬 · 반주(MR) · 기타 트랙</b>으로 분리해 주는 전용 프로그램입니다.
+          서버 업로드 없이 내 PC에서 100% 로컬로 동작하며 평생 소장할 수 있어요.
+        </p>
+        <ul class="kr-manual-list">
+          <li>보컬 · 반주 · 기타 분리 추출</li>
+          <li>100% PC 로컬 실행 (개인정보·음원 보호)</li>
+          <li>키타런 웹앱 <code>📂 MR</code> 열기 바로 연동</li>
+          <li>횟수 제한·월 구독료 없음 (단일 구매)</li>
+          <li>오프라인 환경에서도 사용 가능</li>
+          <li>권장: Windows 10/11 · 64bit PC</li>
+        </ul>
+        <div class="kr-acc-actions">
+          <button type="button" class="kr-btn kr-btn-gold kr-acc-btn" id="krMrMakerBuyBtn" aria-haspopup="dialog" aria-controls="krMrMakerModal" aria-label="PC용 KITARUN MR 추출기 구매하기 · 준비 중 안내 보기">🛒 구매하기 · 준비 중</button>
+          <a class="kr-btn kr-btn-ghost kr-acc-btn" href="https://happynuri.linkstory.co.kr/kitarun" target="_blank" rel="noopener noreferrer">📄 제품 소개 미리 보기</a>
+        </div>
+      </div>
+    </details>
 
     <!-- (3-1) 🪙 추천 배너: 금캐기 리워드 앱 (초대 링크) -->
     <a class="kr-promo-banner" href="https://goldmining.onelink.me/mGQ8/5ngpgqvr" target="_blank" rel="noopener noreferrer" aria-label="금캐기 리워드 앱 초대 링크 바로가기">
@@ -6716,7 +6738,11 @@ Dm            G
     songsToSheetsBtn.addEventListener('click', () => {
       document.getElementById('songsModal').classList.remove('open');
       const card = document.getElementById('sharedSheetsCard');
-      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (card) {
+        // 추천 자료실 카드는 접이식 <details>이므로, 곡함에서 이동할 때 자동으로 펼친다.
+        if (card.tagName === 'DETAILS' && !card.open) card.open = true;
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   }
 
