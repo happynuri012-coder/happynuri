@@ -2194,6 +2194,153 @@ body {
 }
 .kr-share-inline-link:active { background: rgba(245, 158, 11, 0.24); }
 @media (max-width: 340px) { .kr-sheet-btn { flex-basis: 100%; } }
+
+/* ✨ AI 통합 허브 버튼 (상단 바 · 딥 네이비·골드 강조) */
+.kr-ai-hub-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1.5px solid #f5c451;
+  background: linear-gradient(135deg, #17305c 0%, #0c1b36 55%, #142a52 100%);
+  color: #ffe08a;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.1px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(245, 196, 81, 0.18), 0 2px 8px rgba(245, 196, 81, 0.26);
+  animation: kr-ai-glow 2.8s ease-in-out infinite;
+  transition: transform 0.08s;
+}
+.kr-ai-hub-btn:active { transform: scale(0.94); }
+.kr-ai-hub-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+@keyframes kr-ai-glow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(245, 196, 81, 0.18), 0 2px 8px rgba(245, 196, 81, 0.26); }
+  50% { box-shadow: 0 0 0 1px rgba(245, 196, 81, 0.42), 0 2px 14px rgba(245, 196, 81, 0.6); }
+}
+@media (prefers-reduced-motion: reduce) { .kr-ai-hub-btn { animation: none; } }
+@media (max-width: 374px) {
+  .topbar { padding-left: 8px; padding-right: 8px; gap: 4px; }
+  .tone-group .pill-btn { padding-left: 5px; padding-right: 5px; }
+  .kr-ai-hub-btn { padding: 0 5px; }
+}
+
+/* ✨ AI 통합 허브 모달 (#krAiHubModal) */
+.kr-aihub-modal { z-index: 65; background: rgba(4, 10, 22, 0.84); }
+.kr-aihub-card {
+  width: 100%;
+  max-width: 400px;
+  max-height: 86dvh;
+  overflow-y: auto;
+  padding: 16px 14px 13px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(245, 196, 81, 0.78);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(245, 196, 81, 0.18) 0%, transparent 52%),
+    linear-gradient(180deg, #12294e 0%, #0a1a33 55%, #071224 100%);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(253, 230, 138, 0.2);
+  color: #eef2f8;
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.kr-aihub-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.kr-aihub-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 1.2px; color: #f5c451; }
+.kr-aihub-title {
+  margin: 2px 0 0;
+  font-family: 'Do Hyeon', 'Pretendard Variable', 'Pretendard', sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.3;
+  color: #fff7e0;
+}
+.kr-aihub-close {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 196, 81, 0.5);
+  background: rgba(7, 18, 36, 0.75);
+  color: #fde68a;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.kr-aihub-close:active { background: rgba(245, 196, 81, 0.22); }
+.kr-aihub-cards { display: flex; flex-direction: column; gap: 9px; }
+.kr-aihub-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 11px;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 196, 81, 0.42);
+  background: linear-gradient(135deg, rgba(245, 196, 81, 0.12), rgba(10, 22, 44, 0.9));
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+button.kr-aihub-item:active { background: linear-gradient(135deg, rgba(245, 196, 81, 0.24), rgba(10, 22, 44, 0.95)); }
+button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-aihub-item-mood { cursor: default; flex-direction: column; align-items: stretch; gap: 9px; }
+.kr-aihub-mood-head { display: flex; align-items: center; gap: 10px; }
+.kr-aihub-item-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(245, 196, 81, 0.16);
+  border: 1px solid rgba(245, 196, 81, 0.4);
+  font-size: 20px;
+  line-height: 1;
+}
+.kr-aihub-item-body { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.kr-aihub-item-title { font-size: 14.5px; font-weight: 900; line-height: 1.3; color: #fff5d6; }
+.kr-aihub-item-desc { font-size: 11.5px; line-height: 1.45; color: #bfd0e6; font-weight: 500; }
+.kr-aihub-item-arrow { flex-shrink: 0; font-size: 20px; line-height: 1; color: #f5c451; font-weight: 800; margin-left: 2px; }
+.kr-aihub-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.kr-aihub-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 46px;
+  padding: 7px 9px;
+  border-radius: 11px;
+  border: 1px solid rgba(245, 196, 81, 0.55);
+  background: rgba(245, 196, 81, 0.1);
+  color: #ffe08a;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+.kr-aihub-chip:nth-child(5) { grid-column: 1 / -1; }
+.kr-aihub-chip:active { background: rgba(245, 196, 81, 0.26); }
+.kr-aihub-chip:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-aihub-chip-name { font-size: 13px; font-weight: 900; color: #fff5d6; }
+.kr-aihub-chip-sub { font-size: 10px; font-weight: 600; color: #b9c9de; line-height: 1.35; }
+.kr-aihub-foot { font-size: 10.5px; line-height: 1.5; color: #93a7c2; text-align: center; }
 </style>
 </head>
 <body>
@@ -2205,6 +2352,7 @@ body {
       <img src="../assets/kitarun-logo.png" alt="KITARUN">
       <span id="menuSummary" style="display:none;">자유 연주 · 통기타</span>
     </div>
+    <button type="button" class="kr-ai-hub-btn" id="krAiHubBtn" aria-haspopup="dialog" aria-controls="krAiHubModal" title="키타런 AI 도우미 — AI 악보 · 연주체크 · 분위기 추천">✨ AI</button>
     <div class="tone-group">
       <button class="pill-btn" id="lyricsOpenBtn" title="가사보기 (페이드 모드)">🎤 가사</button>
       <button class="pill-btn" id="keyModalBtn" title="장조/단조 원키와 파생코드">🎹 키</button>
@@ -2590,6 +2738,54 @@ body {
         <button class="action-btn secondary" id="appendProgTextBtn" style="flex:1;">➕ 뒤에 이어붙이기</button>
         <button class="action-btn" id="replaceProgTextBtn" style="flex:1;">🔄 이걸로 새로 채우기</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ✨ AI 통합 도우미 허브 모달 -->
+  <div class="modal-backdrop kr-aihub-modal" id="krAiHubModal" aria-hidden="true">
+    <div class="kr-aihub-card" role="dialog" aria-modal="true" aria-labelledby="krAiHubTitle">
+      <div class="kr-aihub-head">
+        <div>
+          <div class="kr-aihub-kicker">✨ KITARUN AI 도우미</div>
+          <h3 class="kr-aihub-title" id="krAiHubTitle">AI로 더 쉽게 연주해요</h3>
+        </div>
+        <button type="button" class="kr-aihub-close" id="krAiHubClose" aria-label="AI 도우미 닫기">✕</button>
+      </div>
+      <div class="kr-aihub-cards">
+        <button type="button" class="kr-aihub-item" id="krAiCardLyrics">
+          <span class="kr-aihub-item-icon" aria-hidden="true">📝</span>
+          <span class="kr-aihub-item-body">
+            <span class="kr-aihub-item-title">AI로 가사·코드 악보 만들기</span>
+            <span class="kr-aihub-item-desc">질문문 복사 → 제미나이/챗GPT → 붙여넣으면 2단 악보 자동 완성</span>
+          </span>
+          <span class="kr-aihub-item-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="kr-aihub-item" id="krAiCardMic">
+          <span class="kr-aihub-item-icon" aria-hidden="true">🎙️</span>
+          <span class="kr-aihub-item-body">
+            <span class="kr-aihub-item-title">내 연주 박자·음정 체크</span>
+            <span class="kr-aihub-item-desc">폰 마이크로 내 통기타 연주의 박자·음정 일치율 확인</span>
+          </span>
+          <span class="kr-aihub-item-arrow" aria-hidden="true">›</span>
+        </button>
+        <div class="kr-aihub-item kr-aihub-item-mood" id="krAiCardMood">
+          <div class="kr-aihub-mood-head">
+            <span class="kr-aihub-item-icon" aria-hidden="true">🎯</span>
+            <span class="kr-aihub-item-body">
+              <span class="kr-aihub-item-title">분위기별 코드·주법 자동 추천</span>
+              <span class="kr-aihub-item-desc">한 번 누르면 코드 진행·주법·BPM·EQ가 바로 세팅돼요</span>
+            </span>
+          </div>
+          <div class="kr-aihub-chips" id="krAiMoodChips">
+            <button type="button" class="kr-aihub-chip" data-mood="ballad" title="캐논 진행 · 슬로우고고 · 72 BPM · 감성 발라드 EQ"><span class="kr-aihub-chip-name">발라드</span><span class="kr-aihub-chip-sub">슬로우고고 · 72 BPM · 감성 발라드 EQ</span></button>
+            <button type="button" class="kr-aihub-chip" data-mood="retro7080" title="G-Em-C-D · 칼립소 · 96 BPM · 7080 통기타 EQ"><span class="kr-aihub-chip-name">7080 통기타</span><span class="kr-aihub-chip-sub">칼립소 · 96 BPM · 7080 통기타 EQ</span></button>
+            <button type="button" class="kr-aihub-chip" data-mood="exciting" title="C-G-Am-F · 고고 8비트 · 120 BPM · 찰랑한 스트럼 EQ"><span class="kr-aihub-chip-name">신나는 곡</span><span class="kr-aihub-chip-sub">고고 8비트 · 120 BPM · 찰랑한 스트럼 EQ</span></button>
+            <button type="button" class="kr-aihub-chip" data-mood="quietnight" title="Am-Dm-G-C · 아르페지오 · 68 BPM · 따뜻한 어쿠스틱 EQ"><span class="kr-aihub-chip-name">조용한 밤</span><span class="kr-aihub-chip-sub">아르페지오 · 68 BPM · 따뜻한 어쿠스틱 EQ</span></button>
+            <button type="button" class="kr-aihub-chip" data-mood="trot" title="Am-Dm-E7-Am · 트로트 · 126 BPM · 재즈 웜 EQ"><span class="kr-aihub-chip-name">트로트/흥겹게</span><span class="kr-aihub-chip-sub">트로트 · 126 BPM · 재즈 웜 EQ</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="kr-aihub-foot">키타런은 무료·로컬 방식만 사용해요. 유료 AI API 키 없이 바로 눌러 보세요.</div>
     </div>
   </div>
 
@@ -6852,6 +7048,127 @@ Dm            G
     });
   }
   loadSharedSheets();
+
+  // ============================================================
+  // ✨ AI 통합 도우미 허브 (#krAiHubModal)
+  //  ① AI로 가사·코드 악보 만들기 → 기존 ✏️ 가사넣기(가사 편집기) 바로 열기
+  //  ② 내 연주 박자·음정 체크 → 기존 🎙️ 연주체크(마이크 피드백) 바로 시작
+  //  ③ 분위기별 코드·주법 자동 추천 → 코드 진행·주법·BPM·EQ 즉시 세팅
+  // ============================================================
+  const KR_AI_MOODS = {
+    ballad:      { label: '발라드',       chords: ['C', 'G', 'Am', 'Em', 'F', 'C', 'Dm', 'G'], style: 'slowgogo', bpm: 72,  eq: 'ballad_deep' },
+    retro7080:   { label: '7080 통기타',  chords: ['G', 'Em', 'C', 'D'],                              style: 'calypso',  bpm: 96,  eq: 'folk7080' },
+    exciting:    { label: '신나는 곡',     chords: ['C', 'G', 'Am', 'F'],                               style: 'gogo',     bpm: 120, eq: 'bright_strum' },
+    quietnight:  { label: '조용한 밤',     chords: ['Am', 'Dm', 'G', 'C'],                              style: 'arp',      bpm: 68,  eq: 'warm_acoustic' },
+    trot:        { label: '트로트/흥겹게', chords: ['Am', 'Dm', 'E7', 'Am'],                            style: 'trot',     bpm: 126, eq: 'jazz_warm' }
+  };
+  const krAiHubModal = document.getElementById('krAiHubModal');
+  const krAiHubBtn = document.getElementById('krAiHubBtn');
+
+  function openKrAiHub() {
+    if (!krAiHubModal) return;
+    krAiHubModal.classList.add('open');
+    krAiHubModal.setAttribute('aria-hidden', 'false');
+  }
+  function closeKrAiHub(restoreFocus) {
+    if (!krAiHubModal || !krAiHubModal.classList.contains('open')) return;
+    krAiHubModal.classList.remove('open');
+    krAiHubModal.setAttribute('aria-hidden', 'true');
+    if (restoreFocus && krAiHubBtn) krAiHubBtn.focus();
+  }
+
+  function applyKrAiMood(moodKey) {
+    const mood = KR_AI_MOODS[moodKey];
+    if (!mood) return;
+    const validChords = mood.chords.filter(c => !!CHORDS[c]);
+    if (validChords.length === 0) return;
+    if (playing) togglePlay();
+    if (transposeSteps !== 0) applyTranspose(-transposeSteps); // 프리셋은 원키 기준
+    switchMainPage('play');
+    customChords = validChords;
+    selectedBarIdx = null;
+    barIdx = 0;
+    stepIdx = 0;
+    localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords));
+    if (STYLES[mood.style]) {
+      currentStyle = mood.style;
+      const sel = document.getElementById('styleSelect');
+      if (sel) sel.value = currentStyle;
+    }
+    bpm = mood.bpm;
+    document.getElementById('bpmBtn').textContent = `${bpm}`;
+    const eqPreset = EQ_PRESETS.find(p => p.id === mood.eq);
+    if (eqPreset) {
+      fxState.eq = [...eqPreset.bands];
+      fxState.eqPreset = eqPreset.id;
+      localStorage.setItem('kitarun_fx', JSON.stringify(fxState));
+      syncEqUI();
+    }
+    currentSong = 'custom';
+    document.querySelectorAll('.song-chip').forEach(c => c.classList.toggle('active', c.dataset.song === 'custom'));
+    currentChord = getBarChord(customChords[0]);
+    document.getElementById('chordBadge').textContent = currentChord;
+    const lp = document.getElementById('lyricsChordPill');
+    if (lp) lp.textContent = currentChord;
+    renderCustomProgBar();
+    renderFretboard();
+    renderChordGrid();
+    renderBeatSlots();
+    updateMenuSummary();
+    if (typeof renderLyricsView === 'function') renderLyricsView();
+    if (typeof renderNeckBoard === 'function') renderNeckBoard();
+    closeKrAiHub();
+    showToast(`🎯 ${mood.label} 분위기 세팅 완료!`, 'var(--perfect)', 2400);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const badge = document.getElementById('chordBadge');
+    if (badge && typeof badge.animate === 'function') {
+      try { badge.animate([{ transform: 'scale(1.22)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'ease-out' }); } catch {}
+    }
+  }
+
+  if (krAiHubBtn && krAiHubModal) {
+    krAiHubBtn.addEventListener('click', openKrAiHub);
+    const krAiHubCloseBtn = document.getElementById('krAiHubClose');
+    if (krAiHubCloseBtn) krAiHubCloseBtn.addEventListener('click', () => closeKrAiHub(true));
+    krAiHubModal.addEventListener('click', (e) => {
+      if (e.target === krAiHubModal) closeKrAiHub(true);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && krAiHubModal.classList.contains('open')) closeKrAiHub(true);
+    });
+
+    // ① AI로 가사·코드 악보 만들기 → 기존 ✏️ 가사넣기 편집기로 바로 이동
+    const cardLyrics = document.getElementById('krAiCardLyrics');
+    if (cardLyrics) {
+      cardLyrics.addEventListener('click', () => {
+        closeKrAiHub();
+        renderLyricsView();
+        setLyricsEdit(true);
+        document.getElementById('lyricsOverlay').classList.add('open');
+      });
+    }
+
+    // ② 내 연주 박자·음정 체크 → 기존 🎙️ 연주체크(마이크 피드백 패널) 바로 시작
+    const cardMic = document.getElementById('krAiCardMic');
+    if (cardMic) {
+      cardMic.addEventListener('click', () => {
+        closeKrAiHub();
+        renderLyricsView();
+        setLyricsEdit(false);
+        document.getElementById('lyricsOverlay').classList.add('open');
+        if (typeof micStart === 'function' && !micS.running && !micS.starting) micStart();
+      });
+    }
+
+    // ③ 분위기별 코드·주법 자동 추천 → 칩 클릭 시 즉시 세팅
+    const moodChipsBox = document.getElementById('krAiMoodChips');
+    if (moodChipsBox) {
+      moodChipsBox.addEventListener('click', (e) => {
+        const chip = e.target.closest('.kr-aihub-chip');
+        if (chip && chip.dataset.mood) applyKrAiMood(chip.dataset.mood);
+      });
+    }
+  }
 })();
 </script>
 <script>
