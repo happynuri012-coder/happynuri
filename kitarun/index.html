@@ -916,9 +916,12 @@ body {
   resize: none;
 }
 .lyrics-edit-actions {
-  display: flex;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 8px;
+  flex-shrink: 0;
 }
+.lyrics-edit-actions .action-btn { width: 100%; }
 .lyrics-ai-hint {
   flex-shrink: 0;
   font-size: 10.5px;
@@ -2467,6 +2470,20 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 }
 .kr-ai-prompt-song-input::placeholder { color: rgba(147, 167, 194, 0.78); font-weight: 600; }
 .kr-ai-prompt-song-input:focus { outline: 2px solid #fde68a; outline-offset: 1px; }
+/* 🔗 AI 코드 합치기 팝업 (#krMergeChordsModal) */
+.kr-ai-merge-guide {
+  padding: 8px 10px; border-radius: 10px;
+  border: 1px solid rgba(245, 196, 81, 0.32);
+  background: rgba(245, 196, 81, 0.08);
+  color: #dbe6f5; font-size: 11.5px; font-weight: 600; line-height: 1.45;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.kr-ai-merge-guide b { color: #ffe08a; font-weight: 800; }
+.kr-ai-merge-input {
+  min-height: 120px; max-height: 30dvh; resize: none;
+  font-size: 12px; word-break: break-word;
+}
+.kr-ai-merge-input::placeholder { color: rgba(147, 167, 194, 0.72); }
 .kr-ai-prompt-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .kr-ai-prompt-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
@@ -2976,6 +2993,27 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     </div>
   </div>
 
+  <!-- 🔗 AI 코드 합치기 전용 팝업 (#krMergeChordsModal) — 챗GPT·제미나이의 줄별 코드(1줄: [C] [G])를 현재 가사 위에 자동 배치 -->
+  <div class="modal-backdrop kr-aihub-modal" id="krMergeChordsModal" aria-hidden="true">
+    <div class="kr-aihub-card kr-ai-prompt-card" role="dialog" aria-modal="true" aria-labelledby="krMergeChordsTitle">
+      <div class="kr-aihub-head">
+        <div>
+          <div class="kr-aihub-kicker">✨ KITARUN AI 도우미</div>
+          <h3 class="kr-aihub-title" id="krMergeChordsTitle">🔗 AI 코드 합치기</h3>
+        </div>
+        <button type="button" class="kr-aihub-close" id="krMergeChordsClose" aria-label="AI 코드 합치기 팝업 닫기">✕</button>
+      </div>
+      <div class="kr-ai-merge-guide">챗GPT·제미나이가 준 <b>1줄: [C] [G]</b> 결과를 아래에 붙여넣으면, 현재 가사 줄 위에 코드를 자동으로 올려 드려요!</div>
+      <textarea class="kr-ai-prompt-preview kr-ai-merge-input" id="krMergeChordsInput" rows="6" placeholder="1줄: [C] [Am] [Dm] [G7]&#10;2줄: [C] [G] [Am] [F]" aria-label="줄별 코드 붙여넣기"></textarea>
+      <div class="kr-ai-prompt-actions">
+        <button type="button" class="kr-ai-prompt-btn primary" id="krMergeChordsApplyBtn">✅ 가사 위에 합치기</button>
+      </div>
+      <div class="kr-ai-prompt-status" id="krMergeChordsStatus" aria-live="polite"></div>
+      <button type="button" class="kr-ai-prompt-close-btn" id="krMergeChordsCloseBtn">닫기</button>
+      <div class="kr-ai-prompt-tip">현재 가사넣기 창의 비어 있지 않은 가사 줄을 1줄부터 차례대로 맞춰요. 합친 뒤 <b>✅ 저장 &amp; 보기</b>를 누르세요.</div>
+    </div>
+  </div>
+
   <div class="lyrics-overlay" id="lyricsOverlay">
     <div class="lyrics-topbar">
       <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
@@ -3071,9 +3109,10 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       <textarea class="lyrics-textarea" id="lyricsTextarea" placeholder="삼성 노트나 네이버에서 가사를 복사해 붙여넣고, 위 [코드] 버튼으로 글자 사이에 코드를 콕콕 넣어보세요!"></textarea>
       <div class="lyrics-edit-actions">
         <input type="file" id="lyricsFileInput" accept=".txt,text/*" style="display:none">
-        <button class="action-btn secondary" id="aiPromptLyricsBtn" style="flex:1;">🤖 AI 질문문</button>
-        <button class="action-btn secondary" id="lyricsLoadTxtBtn" style="flex:1;">📂 .txt 열기</button>
-        <button class="action-btn" id="lyricsSaveBtn" style="flex:1.2;">✅ 저장 & 보기</button>
+        <button class="action-btn secondary" id="aiPromptLyricsBtn">🤖 AI 질문문</button>
+        <button class="action-btn secondary" id="krMergeChordsBtn">🔗 AI 코드 합치기</button>
+        <button class="action-btn secondary" id="lyricsLoadTxtBtn">📂 .txt 열기</button>
+        <button class="action-btn" id="lyricsSaveBtn">✅ 저장 & 보기</button>
       </div>
       <div class="lyrics-ai-hint" id="lyricsAiHint">※ 챗GPT/제미나이가 줄별 코드만 주면 가사 위 빈 줄에 옮기거나, <b>[코드줄]</b>만 넣어도 바로 연주돼요</div>
     </div>
@@ -5646,6 +5685,153 @@ Dm            G
       const modalTitleInput = document.getElementById('krAiPromptTitleInput');
       if (modalTitleInput) modalTitleInput.value = '';
       showToast('입력창을 비웠어요', 'var(--good)', 1800);
+    });
+  }
+
+  // ============================================================
+  // 🔗 AI 코드 합치기 (#krMergeChordsModal)
+  //   챗GPT·제미나이의 "1줄: [C] [G]" 결과를 현재 가사 줄 위에 균등 간격으로 자동 배치
+  // ============================================================
+  const krMergeModal = document.getElementById('krMergeChordsModal');
+  const krMergeInputEl = document.getElementById('krMergeChordsInput');
+  function krMergeStripChords(line) {
+    return String(line || '').replace(/\[[A-G][#b]?[a-zA-Z0-9]*(?:@[a-z0-9_]+)?\]/g, ' ').replace(/[ \t]+/g, ' ').trim();
+  }
+  function isKrMergeSampleText(t) {
+    return !t || t.includes('※ 가사 없이 코드와 마디만 담은 연주용 가이드입니다.') || /^🎸/.test(t) || /^\[가사 예시/.test(t) || t.startsWith('[키타런');
+  }
+  function isKrMergeLyricLine(line) {
+    const t = String(line || '').trim();
+    if (!t) return false;
+    // 제목·구간 표시줄([1절], [후렴], Intro 등)과 장식 기호·메모줄은 제외
+    if (/^[\[(]?\s*(?:\d+\s*절|후렴(?:구)?|브릿지|간주|전주|인트로|아웃트로|엔딩|반복|코드줄|verse|chorus|bridge|intro|outro|pre-?chorus)\s*[\])]?\s*[:：]?$/i.test(t)) return false;
+    if (/^(?:(?:노래\s*)?제목|곡명|가수|작사|작곡|연습\s*기준\s*키|박자|템포|BPM|추천\s*주법)\s*[:：]/i.test(t)) return false;
+    if (/^[🎸🎵🎶🎤🎹🔊📌▶▷■◆◇★☆#>*\-—=~_·•※]/.test(t)) return false;
+    if (!krMergeStripChords(t)) return false; // 코드만 있는 줄
+    return true;
+  }
+  function krMergeChordsIntoLine(line, tags) {
+    const plain = krMergeStripChords(line);
+    const words = plain ? plain.split(/\s+/) : [];
+    const k = tags.length;
+    if (!k) return line;
+    if (!words.length) return tags.join(' ');
+    const at = words.map(() => []);
+    for (let i = 0; i < k; i++) {
+      const idx = Math.min(words.length - 1, Math.round((i * words.length) / k));
+      at[idx].push(tags[i]);
+    }
+    return words.map((w, j) => (at[j].length ? at[j].join(' ') + ' ' + w : w)).join(' ');
+  }
+  function parseKrMergeChordInput(text) {
+    const byLine = new Map();
+    let codeLine = '';
+    String(text || '').split(/\r?\n/).forEach(raw => {
+      const t = raw.trim();
+      if (!t) return;
+      const codeM = t.match(/^\[?코드줄\]?\s*[:：]?\s*(.*)$/);
+      if (codeM) { if (codeM[1] && codeM[1].trim()) codeLine = codeM[1].trim(); return; }
+      const m = t.match(/^\s*(\d+)\s*(?:줄|번)?\s*[:：.)]\s*(.+)$/);
+      if (!m) return;
+      const n = parseInt(m[1], 10);
+      if (!(n >= 1)) return;
+      const tags = m[2].match(/\[[A-G][#b]?[a-zA-Z0-9]*(?:@[a-z0-9_]+)?\]/g) || [];
+      if (tags.length) byLine.set(n, tags);
+    });
+    return { byLine, codeLine };
+  }
+  function setKrMergeStatus(msg, color) {
+    const st = document.getElementById('krMergeChordsStatus');
+    if (!st) return;
+    st.textContent = msg || '';
+    st.style.color = color || '#fcd34d';
+  }
+  function applyKrMergeChords() {
+    const ta = document.getElementById('lyricsTextarea');
+    const src = ta ? ta.value : '';
+    const lines = src.split('\n');
+    const lyricIdx = [];
+    if (!isKrMergeSampleText(src.trim())) {
+      lines.forEach((line, i) => { if (isKrMergeLyricLine(line)) lyricIdx.push(i); });
+    }
+    if (!lyricIdx.length) {
+      const msg = '먼저 가사넣기 창에 일반 가사를 붙여 넣어 주세요';
+      setKrMergeStatus(msg, '#fcd34d');
+      showToast(msg, 'var(--good)', 2200);
+      return;
+    }
+    const parsed = parseKrMergeChordInput(krMergeInputEl ? krMergeInputEl.value : '');
+    if (!parsed.byLine.size) {
+      const msg = '1줄: [C] [G] 형식의 줄별 코드를 찾지 못했어요';
+      setKrMergeStatus(msg, '#fcd34d');
+      showToast(msg, 'var(--good)', 2200);
+      return;
+    }
+    let mergedCount = 0;
+    parsed.byLine.forEach((tags, n) => {
+      const pos = lyricIdx[n - 1];
+      if (pos === undefined) return;
+      lines[pos] = krMergeChordsIntoLine(lines[pos], tags);
+      mergedCount += 1;
+    });
+    if (!mergedCount) {
+      const msg = `현재 가사는 ${lyricIdx.length}줄이라 맞는 줄 번호가 없어요`;
+      setKrMergeStatus(msg, '#fcd34d');
+      showToast(msg, 'var(--good)', 2200);
+      return;
+    }
+    // 마지막 [코드줄] 라인이 있으면 코드 진행(customChords)에도 반영
+    if (parsed.codeLine && typeof parseChordTokens === 'function') {
+      const toks = parseChordTokens(parsed.codeLine);
+      if (toks.length) {
+        customChords = toks;
+        localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords));
+        const firstStyle = typeof customChords[0] === 'object' && customChords[0].s ? customChords[0].s : null;
+        if (firstStyle && STYLES[firstStyle]) {
+          currentStyle = firstStyle;
+          const sel = document.getElementById('styleSelect');
+          if (sel) sel.value = currentStyle;
+        }
+        renderCustomProgBar();
+        renderBeatSlots();
+      }
+    }
+    if (ta) {
+      ta.value = lines.join('\n');
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
+      try { ta.focus(); } catch (e) {}
+    }
+    closeKrMergeModal();
+    showToast(`${mergedCount}줄에 코드를 자동으로 올렸어요! 저장 & 보기를 눌러 보세요`, 'var(--perfect)', 2600);
+  }
+  function openKrMergeModal() {
+    if (!krMergeModal) return;
+    setKrMergeStatus('', '#fcd34d');
+    krMergeModal.classList.add('open');
+    krMergeModal.setAttribute('aria-hidden', 'false');
+    if (krMergeInputEl) { try { krMergeInputEl.focus(); } catch (e) {} }
+  }
+  function closeKrMergeModal(restoreFocus) {
+    if (!krMergeModal || !krMergeModal.classList.contains('open')) return;
+    krMergeModal.classList.remove('open');
+    krMergeModal.setAttribute('aria-hidden', 'true');
+    if (restoreFocus) {
+      const b = document.getElementById('krMergeChordsBtn');
+      if (b && typeof b.focus === 'function') { try { b.focus(); } catch (e) {} }
+    }
+  }
+  const krMergeBtnEl = document.getElementById('krMergeChordsBtn');
+  if (krMergeBtnEl) krMergeBtnEl.addEventListener('click', openKrMergeModal);
+  if (krMergeModal) {
+    const krMergeApplyBtn = document.getElementById('krMergeChordsApplyBtn');
+    if (krMergeApplyBtn) krMergeApplyBtn.addEventListener('click', applyKrMergeChords);
+    const krMergeCloseTop = document.getElementById('krMergeChordsClose');
+    if (krMergeCloseTop) krMergeCloseTop.addEventListener('click', () => closeKrMergeModal(true));
+    const krMergeCloseBottom = document.getElementById('krMergeChordsCloseBtn');
+    if (krMergeCloseBottom) krMergeCloseBottom.addEventListener('click', () => closeKrMergeModal(true));
+    krMergeModal.addEventListener('click', (e) => { if (e.target === krMergeModal) closeKrMergeModal(true); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && krMergeModal.classList.contains('open')) closeKrMergeModal(true);
     });
   }
   document.getElementById('lyricsLoadTxtBtn').addEventListener('click', () => {
