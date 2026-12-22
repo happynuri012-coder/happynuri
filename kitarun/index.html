@@ -1885,7 +1885,16 @@ body {
   color: #7f93ad;
 }
 .kr-ad-box ins.adsbygoogle[data-ad-status="filled"] + .kr-ad-placeholder { display: none; }
-.kr-ad-adfit { min-height: 100px; }
+/* 카카오 애드핏 슬롯(DAN-KxNDUqpcOm8kzEe8 · 320×200): 320px 폭 중앙 정렬 컨테이너 */
+.kr-ad-adfit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  padding: 0;
+  overflow: hidden;
+}
+.kr-ad-adfit ins.kakao_ad_area { max-width: 100% !important; margin: 0 auto; }
 
 .kr-footer-foot {
   display: flex;
@@ -2853,13 +2862,10 @@ body {
         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3753501748210087" data-ad-format="auto" data-full-width-responsive="true"></ins>
         <div class="kr-ad-placeholder">광고 영역 — Google AdSense 광고 단위가 연결되면 이곳에 표시됩니다.</div>
       </div>
-      <!-- 카카오 애드핏 슬롯: 광고 단위 발급 후 아래 ins의 data-ad-unit에 unit ID를 넣고 주석을 해제하세요 -->
-      <div class="kr-ad-box kr-ad-adfit" data-ad-unit="">
-        <!--
-        <ins class="kakao_ad_area" style="display:none;" data-ad-unit="YOUR_ADFIT_UNIT_ID" data-ad-width="320" data-ad-height="100"></ins>
-        <script async src="//t1.daumcdn.net/kas/static/ba.min.js"></script>
-        -->
-        <div class="kr-ad-placeholder">광고 영역 — 카카오 애드핏 광고 단위 준비 중입니다.</div>
+      <!-- 카카오 애드핏 슬롯 (광고단위 DAN-KxNDUqpcOm8kzEe8 · 320×200) -->
+      <div class="kr-ad-box kr-ad-adfit">
+        <ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-KxNDUqpcOm8kzEe8" data-ad-width="320" data-ad-height="200"></ins>
+        <script type="text/javascript" src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
       </div>
     </aside>
 
