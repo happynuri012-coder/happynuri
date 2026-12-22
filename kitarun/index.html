@@ -1927,6 +1927,75 @@ body {
 }
 .kr-top-btn:active { background: rgba(245, 158, 11, 0.18); }
 
+/* ===== 실시간 방문자 수 카운터 (hits.sh) ===== */
+.kr-visitor-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 20px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  background: linear-gradient(180deg, rgba(19, 35, 59, 0.95) 0%, rgba(10, 23, 43, 0.95) 100%);
+  box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.1), 0 6px 16px rgba(0, 0, 0, 0.24);
+  opacity: 0.92;
+  overflow: hidden;
+}
+.kr-visitor-counter img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 20px;
+  font-size: 11px;
+  line-height: 20px;
+  color: #9fb0c8;
+}
+
+/* ===== 💬 플로팅 카카오톡 1:1 문의 버튼 ===== */
+.kr-kakao-float {
+  position: fixed;
+  right: 16px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 8px 13px 8px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(25, 25, 25, 0.14);
+  background: linear-gradient(180deg, #fff066 0%, #fee500 52%, #f2d600 100%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38), 0 2px 5px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  color: #191919;
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease, bottom 0.16s ease;
+}
+/* 연주 화면 하단 조작 버튼(.bottom-bar · .footer-scroll-cue)과 기본 위치가 겹칠 때는 그 위로 살짝 올려 가리지 않게 한다 (JS가 --kr-kakao-lift 설정) */
+.kr-kakao-float.is-lifted {
+  bottom: calc(var(--kr-kakao-lift, 86px) + env(safe-area-inset-bottom, 0px));
+}
+.kr-kakao-float:active { transform: scale(0.96); filter: brightness(0.97); }
+.kr-kakao-float:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-kakao-float-icon { display: block; flex: 0 0 auto; width: 18px; height: 18px; }
+.kr-kakao-float-label { display: block; }
+/* 모달·전체 화면 연주 모드가 열려 있을 때는 플로팅 버튼을 숨겨 화면을 가리지 않는다 */
+body:has(.modal-backdrop.open) .kr-kakao-float,
+body:has(.neck-overlay.open) .kr-kakao-float,
+body:has(.lyrics-overlay.open) .kr-kakao-float { display: none; }
+@media (max-width: 360px) {
+  .kr-kakao-float { right: 12px; width: 42px; height: 42px; min-height: 0; padding: 0; gap: 0; }
+  .kr-kakao-float-label { display: none; }
+  .kr-kakao-float-icon { width: 20px; height: 20px; }
+}
+
 /* ===== 📚 추천 악보 · 코드 자료실 (shared-sheets.json) ===== */
 .kr-sheets-card { scroll-margin-top: 12px; word-break: keep-all; overflow-wrap: break-word; }
 .kr-footer-card p.kr-sheets-intro { font-size: 12.5px; line-height: 1.65; color: #c7d3e4; }
@@ -2771,6 +2840,11 @@ body {
       </div>
     </aside>
 
+    <!-- (5) 실시간 방문자 수 카운터 (hits.sh · 오늘 / 전체) -->
+    <div class="kr-visitor-counter" aria-label="방문자 수">
+      <img src="https://hits.sh/happy-nuri.kr/kitarun.svg?view=today-total&style=flat-square&label=%EB%B0%A9%EB%AC%B8%EC%9E%90&color=d97706&labelColor=13233b" alt="키타런 방문자 수 (오늘 / 전체)" loading="lazy" />
+    </div>
+
     <footer class="kr-footer-foot">
       <p>해피누리 · 대표 이지현 · happy-nuri.kr</p>
       <p>© 2026 Happy Nuri. KITARUN 스마트 기타는 무료로 제공됩니다.</p>
@@ -2778,6 +2852,14 @@ body {
     </footer>
   </div>
 </section>
+
+<!-- 💬 플로팅 카카오톡 1:1 문의 버튼 (스크롤해도 화면 우측 하단 고정) -->
+<a class="kr-kakao-float" href="https://open.kakao.com/o/sCEwhx2i" target="_blank" rel="noopener noreferrer" aria-label="키타런 카카오톡 1:1 오픈채팅 문의">
+  <svg class="kr-kakao-float-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path fill="#191919" d="M12 3C6.477 3 2 6.596 2 11c0 2.75 1.83 5.17 4.62 6.64-.2.72-.72 2.6-.83 3.01-.13.5.19.49.4.36.16-.11 2.6-1.77 3.66-2.49.7.1 1.42.15 2.15.15 5.523 0 10-3.596 10-8s-4.477-8-10-8z"/>
+  </svg>
+  <span class="kr-kakao-float-label">카톡 문의</span>
+</a>
 
 <!-- 🎛️ KITARUN MR 추출기(MR Maker) 구매 준비 중 안내 모달 -->
 <div class="modal-backdrop kr-mrmaker-modal" id="krMrMakerModal" aria-hidden="true">
@@ -6728,6 +6810,51 @@ Dm            G
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && mrmakerModal.classList.contains('open')) closeMrMakerModal();
   });
+})();
+</script>
+<script>
+(() => {
+  // 💬 플로팅 카톡 버튼: 연주 화면 하단 조작 버튼(.bottom-bar / .footer-scroll-cue)과
+  //       기본 우하단 위치가 겹치면 그 버튼들 바로 위로 올려 화면을 가리지 않게 한다.
+  const kakaoFloat = document.querySelector('.kr-kakao-float');
+  if (!kakaoFloat) return;
+  const BASE_BOTTOM = 18; // CSS 기본 bottom 값과 동일
+  const GAP = 8;
+  let rafId = 0;
+
+  function updateKakaoFloatLift() {
+    rafId = 0;
+    const vh = window.innerHeight;
+    const h = kakaoFloat.offsetHeight;
+    const baseTop = vh - BASE_BOTTOM - h;
+    const baseBottom = vh - BASE_BOTTOM;
+    let lift = null;
+    for (const sel of ['.bottom-bar', '#footerScrollCue']) {
+      const el = document.querySelector(sel);
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      if (r.height === 0 || r.width === 0) continue; // display:none이면 무시
+      if (r.bottom > baseTop && r.top < baseBottom) {
+        const needed = vh - r.top + GAP; // 이 요소 바로 위에 놓이는 bottom 값
+        if (lift === null || needed > lift) lift = needed;
+      }
+    }
+    if (lift !== null) {
+      kakaoFloat.style.setProperty('--kr-kakao-lift', Math.max(BASE_BOTTOM, Math.ceil(lift)) + 'px');
+      kakaoFloat.classList.add('is-lifted');
+    } else {
+      kakaoFloat.classList.remove('is-lifted');
+      kakaoFloat.style.removeProperty('--kr-kakao-lift');
+    }
+  }
+
+  function scheduleKakaoFloatLift() {
+    if (!rafId) rafId = requestAnimationFrame(updateKakaoFloatLift);
+  }
+
+  window.addEventListener('scroll', scheduleKakaoFloatLift, { passive: true });
+  window.addEventListener('resize', scheduleKakaoFloatLift);
+  updateKakaoFloatLift();
 })();
 </script>
 </body>
