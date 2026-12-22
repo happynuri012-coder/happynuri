@@ -6854,6 +6854,11 @@ Dm            G
 
   window.addEventListener('scroll', scheduleKakaoFloatLift, { passive: true });
   window.addEventListener('resize', scheduleKakaoFloatLift);
+  // 연주 외 탭(연습·설정·마켓)으로 전환해 바텀바가 숨겨지거나 다시 나타날 때도 다시 계산
+  const appEl = document.querySelector('.app');
+  if (appEl && window.MutationObserver) {
+    new MutationObserver(scheduleKakaoFloatLift).observe(appEl, { attributes: true, attributeFilter: ['class'] });
+  }
   updateKakaoFloatLift();
 })();
 </script>
