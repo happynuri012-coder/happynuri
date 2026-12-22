@@ -5044,6 +5044,9 @@ Dm            G
   let lyricsEditing = false;
   let lyricsScrolling = false;
   let lyricsScrollTimer = null;
+  // 🔗 AI 코드 합치기에서 적용한 [코드줄] 진행(JSON). 가사 textarea를 직접 고치면 해제된다.
+  let krMergeAppliedCodeLine = null;
+  let krMergeApplying = false;
 
   // 🎵 가사 자동 스크롤 싱크 타임라인 (현재 줄 골드 하이라이트 + 싱크 -/+ 배율 0.5x~2.0x)
   let lyricsSyncFactor = (() => {
@@ -5097,6 +5100,7 @@ Dm            G
       loadBtn.addEventListener('click', () => {
         lyricsText = item.text;
         localStorage.setItem('kitarun_lyrics', lyricsText);
+        krMergeAppliedCodeLine = null;
         const titleInput = document.getElementById('aiLyricsSongInput');
         if (titleInput) titleInput.value = item.title;
         document.getElementById('lyricsBoxPanel').style.display = 'none';
@@ -5608,6 +5612,7 @@ Dm            G
   });
   document.getElementById('lyricsSaveBtn').addEventListener('click', () => {
     const raw = document.getElementById('lyricsTextarea').value.trim();
+    let savedToSongbook = false;
     if (raw) {
       // Auto-detect BPM if present (e.g. "약 80 BPM" or "BPM: 80")
       const bpmMatch = raw.match(/(?:템포|BPM)\s*[:：]?\s*약?\s*(\d{2,3})/i);
@@ -5667,12 +5672,59 @@ Dm            G
       }
       lyricsText = kept.join('\n').trim() || raw;
       localStorage.setItem('kitarun_lyrics', lyricsText);
-      const songTitle = document.getElementById('aiLyricsSongInput').value.trim();
+      // [코드줄]·단독 코드줄이 없으면 가사 줄 안의 인라인 [코드] 태그도 코드 진행(customChords)으로 추출
+      // (단, 🔗 AI 코드 합치기에서 방금 [코드줄]을 적용한 그대로면 그 코드줄을 유지)
+      let inlineChordCount = 0;
+      if (extractedTokens.length === 0) {
+        const inlineTokens = [];
+        lyricsText.split('\n').forEach(line => {
+          const re = /\[([A-G][#b]?[a-zA-Z0-9]*)(?:@([a-z0-9_]+))?\]/g;
+          for (const m of line.matchAll(re)) inlineTokens.push(...parseChordTokens(m[2] ? `${m[1]}@${m[2]}` : m[1]));
+        });
+        inlineChordCount = inlineTokens.length;
+        const mergedCodeLineKept = krMergeAppliedCodeLine !== null && JSON.stringify(customChords) === krMergeAppliedCodeLine;
+        if (inlineTokens.length > 0 && !mergedCodeLineKept) {
+          customChords = inlineTokens;
+          localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords));
+          renderCustomProgBar();
+          renderBeatSlots();
+        }
+      }
+      const songTitleInputEl = document.getElementById('aiLyricsSongInput');
+      let songTitle = songTitleInputEl ? songTitleInputEl.value.trim() : '';
+      if (!songTitle) {
+        const firstLyricLine = lyricsText.split('\n').map(l => l.replace(/\[[^\]]+\]/g, ' ').replace(/\s+/g, ' ').trim()).find(Boolean) || '';
+        songTitle = firstLyricLine.slice(0, 20).trim() || '제목 없는 곡';
+        if (songTitleInputEl) {
+          songTitleInputEl.value = songTitle;
+          songTitleInputEl.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }
       saveToLyricsBox(songTitle, lyricsText);
+      // 코드가 1개 이상 추출됐다면 💾 곡함에도 같은 제목으로 자동 저장(같은 제목이 이미 있으면 덮어쓰기 갱신)
+      if (extractedTokens.length > 0 || inlineChordCount > 0) {
+        const styleSelEl = document.getElementById('styleSelect');
+        const entryStyle = (styleSelEl && STYLES[styleSelEl.value]) ? styleSelEl.value : currentStyle;
+        const entry = {
+          title: songTitle,
+          chords: [...customChords],
+          style: entryStyle,
+          bpm,
+          tone: currentTone,
+          lyrics: lyricsText
+        };
+        const existSongIdx = savedSongs.findIndex(s => s && s.title === entry.title);
+        if (existSongIdx >= 0) savedSongs[existSongIdx] = entry;
+        else savedSongs.unshift(entry);
+        localStorage.setItem('kitarun_saved_songs', JSON.stringify(savedSongs));
+        renderSavedSongsList();
+        savedToSongbook = true;
+      }
     }
     renderLyricsView();
     setLyricsEdit(false);
-    showToast('가사함 저장 & 보기 완료!', 'var(--good)');
+    if (savedToSongbook) showToast('가사함·곡함에 동시 저장했어요!', 'var(--good)');
+    else showToast('가사함 저장 & 보기 완료!', 'var(--good)');
   });
   // 🧹 비우기: 가사 입력창·곡명 입력칸을 즉시 비우고 포커스 + 토스트
   const lyricsClearBtnEl = document.getElementById('lyricsClearBtn');
@@ -5680,6 +5732,7 @@ Dm            G
     lyricsClearBtnEl.addEventListener('click', () => {
       const ta = document.getElementById('lyricsTextarea');
       if (ta) { ta.value = ''; ta.focus(); }
+      krMergeAppliedCodeLine = null;
       const titleInput = document.getElementById('aiLyricsSongInput');
       if (titleInput) titleInput.value = '';
       const modalTitleInput = document.getElementById('krAiPromptTitleInput');
@@ -5694,6 +5747,8 @@ Dm            G
   // ============================================================
   const krMergeModal = document.getElementById('krMergeChordsModal');
   const krMergeInputEl = document.getElementById('krMergeChordsInput');
+  const krMergeLyricsTaEl = document.getElementById('lyricsTextarea');
+  if (krMergeLyricsTaEl) krMergeLyricsTaEl.addEventListener('input', () => { if (!krMergeApplying) krMergeAppliedCodeLine = null; });
   function krMergeStripChords(line) {
     return String(line || '').replace(/\[[A-G][#b]?[a-zA-Z0-9]*(?:@[a-z0-9_]+)?\]/g, ' ').replace(/[ \t]+/g, ' ').trim();
   }
@@ -5786,6 +5841,7 @@ Dm            G
       if (toks.length) {
         customChords = toks;
         localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords));
+        krMergeAppliedCodeLine = JSON.stringify(customChords);
         const firstStyle = typeof customChords[0] === 'object' && customChords[0].s ? customChords[0].s : null;
         if (firstStyle && STYLES[firstStyle]) {
           currentStyle = firstStyle;
@@ -5797,8 +5853,10 @@ Dm            G
       }
     }
     if (ta) {
+      krMergeApplying = true;
       ta.value = lines.join('\n');
       ta.dispatchEvent(new Event('input', { bubbles: true }));
+      krMergeApplying = false;
       try { ta.focus(); } catch (e) {}
     }
     closeKrMergeModal();
@@ -5846,6 +5904,7 @@ Dm            G
       if (txt) {
         lyricsText = txt;
         localStorage.setItem('kitarun_lyrics', lyricsText);
+        krMergeAppliedCodeLine = null;
         const fname = f.name.replace(/\.[^.]+$/, '').trim();
         const ti = document.getElementById('aiLyricsSongInput');
         if (ti && fname) ti.value = fname;
@@ -5945,9 +6004,16 @@ Dm            G
             b.classList.toggle('active', b.dataset.tone === currentTone);
           });
         }
-        if (typeof item.lyrics === 'string') {
+        if (typeof item.lyrics === 'string' && item.lyrics.trim()) {
           lyricsText = item.lyrics;
           localStorage.setItem('kitarun_lyrics', lyricsText);
+          krMergeAppliedCodeLine = null;
+          const songbookTitleInput = document.getElementById('aiLyricsSongInput');
+          if (songbookTitleInput) {
+            songbookTitleInput.value = item.title;
+            songbookTitleInput.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+          if (typeof renderLyricsView === 'function') renderLyricsView();
         }
         currentSong = 'custom';
         document.querySelectorAll('.song-chip').forEach(c => c.classList.toggle('active', c.dataset.song === 'custom'));
