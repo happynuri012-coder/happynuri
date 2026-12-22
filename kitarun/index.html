@@ -919,6 +919,14 @@ body {
   display: flex;
   gap: 8px;
 }
+.lyrics-ai-hint {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: rgba(255, 248, 231, 0.68);
+  word-break: keep-all;
+}
+.lyrics-ai-hint b { color: #fcd34d; font-weight: 800; }
 
 /* 🎙️ 실시간 마이크 연주 피드백 패널 (가사 화면) */
 .mic-panel {
@@ -2449,6 +2457,16 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   font-size: 11px; line-height: 1.55;
   white-space: pre-wrap; word-break: break-word;
 }
+.kr-ai-prompt-song-field { display: flex; flex-direction: column; }
+.kr-ai-prompt-song-input {
+  width: 100%; min-height: 40px; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid rgba(245, 196, 81, 0.5);
+  background: rgba(5, 13, 27, 0.88); color: #e9eff8;
+  font-family: inherit; font-size: 13px; font-weight: 700;
+  word-break: keep-all;
+}
+.kr-ai-prompt-song-input::placeholder { color: rgba(147, 167, 194, 0.78); font-weight: 600; }
+.kr-ai-prompt-song-input:focus { outline: 2px solid #fde68a; outline-offset: 1px; }
 .kr-ai-prompt-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .kr-ai-prompt-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
@@ -2939,6 +2957,10 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         <div class="kr-ai-prompt-step"><span class="kr-ai-step-num">2</span><span><b>제미나이·챗GPT 열고</b> 가사와 함께 붙여넣기</span></div>
         <div class="kr-ai-prompt-step"><span class="kr-ai-step-num">3</span><span>나온 답변을 <b>키타런에 붙여넣고 저장 &amp; 보기</b></span></div>
       </div>
+      <div class="kr-ai-prompt-song-field">
+        <label class="kr-ai-prompt-label" for="krAiPromptTitleInput">🎵 노래 제목</label>
+        <input class="kr-ai-prompt-song-input" id="krAiPromptTitleInput" type="text" placeholder="곡명 입력 (예: 이문세 광화문 연가)" autocomplete="off" enterkeyhint="next" aria-label="노래 제목 입력">
+      </div>
       <div>
         <div class="kr-ai-prompt-label" id="krAiPromptKindLabel">가사·코드 악보 질문문 미리보기</div>
         <textarea class="kr-ai-prompt-preview" id="krAiPromptText" rows="7" readonly aria-label="AI 질문문 미리보기"></textarea>
@@ -3025,6 +3047,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     <div class="lyrics-editor" id="lyricsEditor">
       <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
         <input id="aiLyricsSongInput" type="text" placeholder="저장할 파일명(곡 제목) · 검색용 (예: 이문세 광화문 연가)" style="flex:1; min-width:0; min-height:36px; border-radius:8px; border:1px solid rgba(212,168,83,0.45); background:rgba(20,12,8,0.95); color:var(--cream); padding:0 10px; font-size:13px;">
+        <button type="button" class="action-btn secondary" id="lyricsClearBtn" title="가사 입력창과 곡명을 비웁니다" style="flex:0 0 auto; padding:4px 9px; font-size:12px;">🧹 비우기</button>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; flex-shrink:0;">
         <a id="naverBannerLink" href="https://m.naver.com" style="text-decoration:none; display:flex; flex-direction:column; gap:2px; padding:8px 10px; border-radius:10px; border:1px solid rgba(52,211,153,0.45); background:linear-gradient(135deg, rgba(16,185,129,0.18), rgba(20,12,8,0.92)); color:var(--cream);">
@@ -3052,6 +3075,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         <button class="action-btn secondary" id="lyricsLoadTxtBtn" style="flex:1;">📂 .txt 열기</button>
         <button class="action-btn" id="lyricsSaveBtn" style="flex:1.2;">✅ 저장 & 보기</button>
       </div>
+      <div class="lyrics-ai-hint" id="lyricsAiHint">※ 챗GPT/제미나이가 줄별 코드만 주면 가사 위 빈 줄에 옮기거나, <b>[코드줄]</b>만 넣어도 바로 연주돼요</div>
     </div>
     <div id="lyricsMiniStrum" style="display:flex; flex-direction:column; justify-content:space-between; height:96px; flex-shrink:0; margin-top:6px; padding:5px 8px; border-radius:10px; border:1px solid rgba(212,168,83,0.45); background:radial-gradient(circle at 50% 50%, #1a0f0a 0%, #2c190f 68%, #472817 100%); touch-action:none; user-select:none;"></div>
   </div>
@@ -5611,6 +5635,19 @@ Dm            G
     setLyricsEdit(false);
     showToast('가사함 저장 & 보기 완료!', 'var(--good)');
   });
+  // 🧹 비우기: 가사 입력창·곡명 입력칸을 즉시 비우고 포커스 + 토스트
+  const lyricsClearBtnEl = document.getElementById('lyricsClearBtn');
+  if (lyricsClearBtnEl) {
+    lyricsClearBtnEl.addEventListener('click', () => {
+      const ta = document.getElementById('lyricsTextarea');
+      if (ta) { ta.value = ''; ta.focus(); }
+      const titleInput = document.getElementById('aiLyricsSongInput');
+      if (titleInput) titleInput.value = '';
+      const modalTitleInput = document.getElementById('krAiPromptTitleInput');
+      if (modalTitleInput) modalTitleInput.value = '';
+      showToast('입력창을 비웠어요', 'var(--good)', 1800);
+    });
+  }
   document.getElementById('lyricsLoadTxtBtn').addEventListener('click', () => {
     document.getElementById('lyricsFileInput').click();
   });
@@ -6085,7 +6122,7 @@ Dm            G
       return `[키타런 코드·주법 요청]\n노래 제목(또는 가사 한 소절): ${q}\n1. 곡명을 모르면 위 가사 한 소절로 먼저 곡 제목과 가수를 찾아 알려 줘.\n2. 원곡 키 그대로(쉬운 키 원하면 카포 프렛도 추천) 마디별 코드 진행을 뽑아 줘.\n3. 키타런 주법 ID(calypso, gogo, slowgogo, folk, bossa, waltz, slowrock, arp, arp16, arp3f1, arptravis, trot) 중 곡과 구간에 맞는 걸 골라\n   C@arp16 Am@arp16 F@calypso G7\n   형태로 한 줄에 4~8마디씩 구분해 줘.\n4. 추천 BPM과 박자(4/4, 3/4, 6/8)도 함께 적어 줘.`;
     }
     if (kind === 'lyrics') {
-      return `[키타런 가사+코드 편집 요청]\n노래 제목: ${q}\n※ 인사말·설명·주석·요약 일절 쓰지 말고 아래 규칙대로만 출력해 줘.\n1. 내가 아래에 직접 제공한 가사 텍스트의 각 줄 위에 원곡 키 기타 코드를 [C] [G] [Am] 대괄호로 달아서 가사 전체를 그대로 출력해 줘. (구간 주법이 바뀌면 [C@calypso]처럼 @주법ID: calypso, gogo, slowgogo, waltz, slowrock, arp, arp16, arp3f1, arptravis 도 붙여 줘)\n2. 맨 마지막 줄에는 [코드줄] 표시와 함께 코드만 한 줄(예: [코드줄] C@arp16 Am F@calypso G7) 적어 줘.\n\n--- 아래 가사 위에 코드 달아줘 ---\n`;
+      return `[키타런 기타 코드 정리 요청]\n노래 제목: ${q}\n※ 인사말·설명·주석·요약 일절 쓰지 말고 아래 규칙대로만 출력해 줘. 가사 문장은 다시 출력하지 마.\n1. 가사 문장을 다시 출력하지 말고, 내가 아래에 제공한 가사의 각 줄 번호에 맞는 원곡 키 기타 코드만 [C] [G] 대괄호로 정리해 줘. (구간 주법이 바뀌면 [C@calypso]처럼 @주법ID: calypso, gogo, slowgogo, waltz, slowrock, arp, arp16, arp3f1, arptravis 도 붙여 줘)\n2. 출력 예시처럼 줄 번호와 코드만 적어 줘.\n1줄: [C] [G]\n2줄: [Am] [Em]\n3줄: [F] [C] [Dm] [G]\n3. 맨 마지막 줄에는 [코드줄] 표시와 함께 코드만 한 줄(예: [코드줄] C@arp16 Am F@calypso G7) 적어 줘.\n\n--- 아래 가사(줄 번호 기준)에 맞는 코드만 정리해 줘 ---\n`;
     }
     if (kind === 'mr') {
       return `[MR Maker 반주 매칭 요청]\n곡명: ${q}\nMR Maker로 분리한 음원 정보:\n- 추정 BPM: (예: 82)\n- 추정 원키: (예: E)\n- 사용 트랙: 보컬·기타 제외 반주(또는 드럼+베이스만)\n이 반주에 맞춰 키타런으로 칠 때 가장 자연스러운 주법(calypso, gogo, slowgogo, waltz, slowrock, arp16, arptravis 등)과 카포/이조 세팅을 추천해 줘.`;
@@ -7597,12 +7634,25 @@ Dm            G
   const krAiPromptModal = document.getElementById('krAiPromptModal');
   const krAiPromptTextEl = document.getElementById('krAiPromptText');
   const krAiPromptKindLabel = document.getElementById('krAiPromptKindLabel');
+  const krAiPromptTitleInput = document.getElementById('krAiPromptTitleInput');
   let krAiPromptKind = 'lyrics';
+  const KR_AI_PROMPT_LYRICS_PLACEHOLDER = '(여기에 실제 가사 텍스트를 붙여 넣으세요)';
 
   // 곡명 입력칸: 명세상 #lyricsTitle, 실제 DOM은 #aiLyricsSongInput(가사넣기 상단 제목 입력란)
   function getKrLyricsTitleValue() {
     const titleEl = document.getElementById('lyricsTitle') || document.getElementById('aiLyricsSongInput');
     return titleEl ? titleEl.value.trim() : '';
+  }
+  // 샘플 가사·연주용 가이드·이미 코드가 붙은 완성 악보인지 판별 (질문문 본문에 넣지 않음)
+  function isKrSampleOrChordedLyrics(raw) {
+    const t = String(raw || '').trim();
+    if (!t) return true;
+    if (t.includes('※ 가사 없이 코드와 마디만 담은 연주용 가이드입니다.')) return true;
+    if (/^🎸/.test(t)) return true;
+    if (/^\[가사 예시/.test(t) || t.includes('삼성 노트 가사를 붙여넣어 보세요]')) return true;
+    if (t.startsWith('[키타런')) return true;
+    const chordTags = t.match(/\[[A-G][#b]?(?:m|maj7|m7|m7b5|7|sus4|add9|dim|aug)?(?:@[a-z0-9]+|·[^\]]+)?\]/g) || [];
+    return chordTags.length >= 3;
   }
   function buildKrAiPromptText(kind) {
     if (kind === 'chord') {
@@ -7613,9 +7663,39 @@ Dm            G
     const q = getKrLyricsTitleValue();
     const ta = document.getElementById('lyricsTextarea');
     const cur = ta ? ta.value.trim() : '';
-    const body = cur && !cur.startsWith('[키타런') ? cur : '';
+    // 비어 있거나 샘플/가이드/완성 악보면 그대로 붙이지 않고 안내 문구만 표시
+    const body = isKrSampleOrChordedLyrics(cur) ? KR_AI_PROMPT_LYRICS_PLACEHOLDER : cur;
     return buildAiPrompt('lyrics', q) + body;
   }
+  // 팝업 곡명 입력칸 ↔ #aiLyricsSongInput 양방향 동기화 + 미리보기 실시간 갱신
+  function syncKrAiPromptTitle(fromModal) {
+    const songEl = document.getElementById('aiLyricsSongInput');
+    if (!krAiPromptTitleInput || !songEl) return;
+    if (fromModal) {
+      if (songEl.value !== krAiPromptTitleInput.value) songEl.value = krAiPromptTitleInput.value;
+    } else if (krAiPromptTitleInput.value !== songEl.value) {
+      krAiPromptTitleInput.value = songEl.value;
+    }
+  }
+  function refreshKrAiPromptPreview() {
+    if (!krAiPromptModal || !krAiPromptModal.classList.contains('open')) return;
+    if (krAiPromptTextEl) krAiPromptTextEl.value = buildKrAiPromptText(krAiPromptKind);
+  }
+  if (krAiPromptTitleInput) {
+    krAiPromptTitleInput.addEventListener('input', () => {
+      syncKrAiPromptTitle(true);
+      refreshKrAiPromptPreview();
+    });
+  }
+  const krLyricsSongInputEl = document.getElementById('aiLyricsSongInput');
+  if (krLyricsSongInputEl) {
+    krLyricsSongInputEl.addEventListener('input', () => {
+      syncKrAiPromptTitle(false);
+      refreshKrAiPromptPreview();
+    });
+  }
+  const krLyricsTextareaEl = document.getElementById('lyricsTextarea');
+  if (krLyricsTextareaEl) krLyricsTextareaEl.addEventListener('input', refreshKrAiPromptPreview);
   function setKrAiPromptStatus(text, color) {
     const st = document.getElementById('krAiPromptStatus');
     if (!st) return;
@@ -7625,6 +7705,7 @@ Dm            G
   function openKrAiPromptModal(kind) {
     if (!krAiPromptModal) return;
     krAiPromptKind = kind === 'chord' ? 'chord' : 'lyrics';
+    if (krAiPromptTitleInput) krAiPromptTitleInput.value = getKrLyricsTitleValue();
     if (krAiPromptTextEl) krAiPromptTextEl.value = buildKrAiPromptText(krAiPromptKind);
     if (krAiPromptKindLabel) {
       krAiPromptKindLabel.textContent = krAiPromptKind === 'chord'
@@ -7632,6 +7713,15 @@ Dm            G
         : '가사·코드 악보 질문문 미리보기';
     }
     setKrAiPromptStatus('', '#6ee7b7');
+    if (krAiPromptKind === 'lyrics') {
+      const ta = document.getElementById('lyricsTextarea');
+      const raw = ta ? ta.value.trim() : '';
+      if (!raw) {
+        setKrAiPromptStatus('가사를 붙여넣으면 질문문 아래에 자동으로 들어가요', '#fcd34d');
+      } else if (isKrSampleOrChordedLyrics(raw)) {
+        setKrAiPromptStatus('🎸 샘플 가이드·완성 악보는 질문문에서 자동으로 뺐어요 — 실제 가사를 붙여넣어 주세요', '#fcd34d');
+      }
+    }
     krAiPromptModal.classList.add('open');
     krAiPromptModal.setAttribute('aria-hidden', 'false');
     const copyBtn = document.getElementById('krAiPromptCopyBtn');
