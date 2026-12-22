@@ -2341,6 +2341,139 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-aihub-chip-name { font-size: 13px; font-weight: 900; color: #fff5d6; }
 .kr-aihub-chip-sub { font-size: 10px; font-weight: 600; color: #b9c9de; line-height: 1.35; }
 .kr-aihub-foot { font-size: 10.5px; line-height: 1.5; color: #93a7c2; text-align: center; }
+
+/* ===== 🔁 반복 / 1️⃣ 1회 재생 토글 (모든 연주 위치 공통 · 딥 네이비·골드) ===== */
+.repeat-toggle-btn,
+.repeat-toggle-btn.action-btn,
+.repeat-toggle-btn.mr-btn,
+.repeat-toggle-btn.pill-btn,
+.repeat-toggle-btn.neck-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 196, 81, 0.62);
+  background: linear-gradient(135deg, rgba(23, 48, 92, 0.96), rgba(12, 27, 54, 0.96));
+  color: #ffe08a;
+  font-family: inherit;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 3px 7px;
+  font-size: 11px;
+  min-height: 27px;
+  transition: transform 0.08s, background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.repeat-toggle-btn:active { transform: scale(0.95); }
+.repeat-toggle-btn.once {
+  background: linear-gradient(135deg, #f5c451 0%, #f0a52e 100%);
+  color: #1c120c;
+  border-color: #fde68a;
+  box-shadow: 0 0 0 1px rgba(253, 230, 138, 0.35), 0 2px 8px rgba(245, 196, 81, 0.35);
+}
+.repeat-toggle-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.play-quick-bar .repeat-toggle-btn { padding: 2px 6px; font-size: 10.5px; min-height: 27px; }
+.play-ctrl .repeat-toggle-btn { padding: 4px 7px; font-size: 11px; min-height: 34px; }
+.lyrics-topbar .repeat-toggle-btn { padding: 4px 6px; font-size: 11px; min-height: 30px; }
+.neck-topbar .repeat-toggle-btn { padding: 4px 8px; font-size: 11.5px; min-height: 30px; }
+
+/* 390px 모바일: 반복 토글이 들어가도 퀵바·재생 제어가 한 줄에 콤팩트하게 유지 */
+.play-quick-bar { gap: 4px; padding: 4px 5px; }
+.play-quick-row { gap: 3px; }
+.quick-trans-group { gap: 2px; }
+.play-quick-bar .mr-btn:not(.repeat-toggle-btn),
+.play-quick-bar .pill-btn:not(.repeat-toggle-btn) { padding: 2px 5px; font-size: 10.5px; }
+
+/* ===== 🎵 가사 싱크 컨트롤 + 현재 줄 골드 하이라이트 ===== */
+.lyrics-topbar { gap: 4px 5px; }
+.lyrics-topbar .action-btn,
+.lyrics-topbar .pill-btn { padding: 4px 6px; font-size: 11px; min-height: 30px; }
+.lyrics-chord-pill { font-size: 13px; padding: 3px 8px; min-width: 44px; }
+.lyrics-sync-group { display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.lyrics-topbar .lyrics-sync-btn {
+  padding: 4px 6px; font-size: 10.5px; min-height: 30px; border-radius: 8px;
+  border: 1px solid rgba(245, 196, 81, 0.45);
+  background: rgba(15, 26, 46, 0.92); color: #ffe08a; font-weight: 800;
+}
+.lyrics-topbar .lyrics-sync-btn:disabled { opacity: 0.38; }
+.lyrics-sync-val {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 36px; min-height: 30px; padding: 4px 4px; border-radius: 8px;
+  border: 1px solid rgba(245, 196, 81, 0.5);
+  background: rgba(10, 20, 38, 0.95);
+  color: #ffe08a; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 800;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.lyrics-body .lyric-line {
+  border-left: 3px solid transparent;
+  border-radius: 9px;
+  padding-left: 5px;
+  padding-right: 5px;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+.lyrics-body .lyric-line.lyric-now {
+  border-left-color: #f5c451;
+  background: linear-gradient(90deg, rgba(245, 196, 81, 0.28) 0%, rgba(245, 196, 81, 0.11) 70%, rgba(245, 196, 81, 0.02) 100%);
+  box-shadow: 0 0 0 1px rgba(245, 196, 81, 0.32), 0 4px 16px rgba(245, 196, 81, 0.16);
+  color: #ffe9a8;
+}
+
+/* ===== 🤖 AI 질문문 전용 팝업 (#krAiPromptModal) ===== */
+.kr-ai-prompt-card { max-width: 410px; }
+.kr-ai-prompt-steps { display: flex; flex-direction: column; gap: 5px; }
+.kr-ai-prompt-step {
+  display: flex; align-items: flex-start; gap: 7px;
+  padding: 7px 9px; border-radius: 10px;
+  border: 1px solid rgba(245, 196, 81, 0.32);
+  background: rgba(245, 196, 81, 0.08);
+  color: #dbe6f5; font-size: 11.5px; font-weight: 600; line-height: 1.45;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.kr-ai-prompt-step b { color: #ffe08a; font-weight: 800; }
+.kr-ai-step-num {
+  flex-shrink: 0; width: 18px; height: 18px; margin-top: 1px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; background: #f5c451; color: #101a2c;
+  font-size: 11px; font-weight: 900; line-height: 1;
+}
+.kr-ai-prompt-label { margin-bottom: 4px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px; color: #f5c451; }
+.kr-ai-prompt-preview {
+  width: 100%; min-height: 128px; max-height: 30dvh; resize: none;
+  padding: 9px 10px; border-radius: 10px;
+  border: 1px solid rgba(245, 196, 81, 0.5);
+  background: rgba(5, 13, 27, 0.88); color: #e9eff8;
+  font-family: 'JetBrains Mono', 'Pretendard Variable', Pretendard, monospace;
+  font-size: 11px; line-height: 1.55;
+  white-space: pre-wrap; word-break: break-word;
+}
+.kr-ai-prompt-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.kr-ai-prompt-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 42px; padding: 8px 10px; border-radius: 11px;
+  border: 1px solid rgba(245, 196, 81, 0.55);
+  background: rgba(245, 196, 81, 0.1);
+  color: #ffe08a; font-family: inherit; font-size: 12.5px; font-weight: 800; line-height: 1.25;
+  text-decoration: none; text-align: center; cursor: pointer; word-break: keep-all;
+}
+.kr-ai-prompt-btn:active { transform: scale(0.985); }
+.kr-ai-prompt-btn.primary {
+  grid-column: 1 / -1;
+  border-color: #fde68a;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
+  color: #101a2c; font-size: 14px; font-weight: 900; min-height: 46px;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+}
+.kr-ai-prompt-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-ai-prompt-close-btn {
+  width: 100%; min-height: 38px; border-radius: 10px;
+  border: 1px solid rgba(245, 196, 81, 0.4); background: rgba(7, 18, 36, 0.7);
+  color: #c9d6e8; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+}
+.kr-ai-prompt-status { min-height: 15px; font-size: 11px; font-weight: 700; line-height: 1.4; color: #6ee7b7; text-align: center; }
+.kr-ai-prompt-tip { font-size: 10.5px; line-height: 1.5; color: #93a7c2; text-align: center; }
 </style>
 </head>
 <body>
@@ -2492,11 +2625,12 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
           <button class="mr-btn" id="mrLoadBtn">📂 MR</button>
           <button class="mr-btn" id="mrPlayBtn" disabled>▶ 재생</button>
           <button class="mr-btn" id="mrSyncStartBtn" disabled title="MR과 기타 동시 시작">🔗 동시</button>
+          <button class="mr-btn repeat-toggle-btn" id="repeatToggleQuick" type="button" aria-pressed="false" title="계속 반복 / 1회 재생 전환">🔁 반복</button>
           <button class="mr-btn" id="syncBeatBtn" style="display:none;" title="노래 1박에 맞춰 누르면 박자 싱크가 딱 맞아요">⚡1박</button>
         </div>
         <div class="quick-trans-group">
           <button class="pill-btn" id="transDownBtn">키-</button>
-          <span id="transLabel" title="누르면 원키로 초기화" style="font-size:11px;font-weight:800;color:var(--perfect);min-width:44px;text-align:center;cursor:pointer;">원키</span>
+          <span id="transLabel" title="누르면 원키로 초기화" style="font-size:10.5px;font-weight:800;color:var(--perfect);min-width:38px;text-align:center;cursor:pointer;">원키</span>
           <button class="pill-btn" id="transUpBtn">키+</button>
         </div>
       </div>
@@ -2610,6 +2744,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
           <button class="action-btn secondary" id="manualSoundBtn" style="padding:4px 7px; font-size:11px;" title="자동 진행 중 앱 기타 소리를 끄고 내 연주 소리만 냅니다">🔊 자동음</button>
           <button class="action-btn secondary phone-guitar-btn" id="phoneGuitarBtn" style="padding:4px 7px; font-size:11px;" title="가로 기타 넥 모드로 열기">📐 가로넥</button>
           <button class="action-btn secondary" id="bpmBtn" style="padding:4px 7px; font-size:11px;">92</button>
+          <button class="action-btn secondary repeat-toggle-btn" id="repeatToggleCtrl" type="button" aria-pressed="false" title="계속 반복 / 1회 재생 전환">🔁 반복</button>
           <button class="action-btn" id="playBtn" style="padding:4px 10px; font-size:11px;">시작</button>
         </div>
       </div>
@@ -2789,13 +2924,49 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     </div>
   </div>
 
+  <!-- 🤖 AI 질문문 전용 팝업 (#krAiPromptModal) — 가사 textarea를 덮어쓰지 않고 질문문만 미리보기·복사 -->
+  <div class="modal-backdrop kr-aihub-modal" id="krAiPromptModal" aria-hidden="true">
+    <div class="kr-aihub-card kr-ai-prompt-card" role="dialog" aria-modal="true" aria-labelledby="krAiPromptTitle">
+      <div class="kr-aihub-head">
+        <div>
+          <div class="kr-aihub-kicker">✨ KITARUN AI 도우미</div>
+          <h3 class="kr-aihub-title" id="krAiPromptTitle">🤖 AI 질문문</h3>
+        </div>
+        <button type="button" class="kr-aihub-close" id="krAiPromptClose" aria-label="AI 질문문 팝업 닫기">✕</button>
+      </div>
+      <div class="kr-ai-prompt-steps">
+        <div class="kr-ai-prompt-step"><span class="kr-ai-step-num">1</span><span><b>질문문 복사</b> — 아래 <b>📋 질문문 복사</b> 버튼을 누르세요</span></div>
+        <div class="kr-ai-prompt-step"><span class="kr-ai-step-num">2</span><span><b>제미나이·챗GPT 열고</b> 가사와 함께 붙여넣기</span></div>
+        <div class="kr-ai-prompt-step"><span class="kr-ai-step-num">3</span><span>나온 답변을 <b>키타런에 붙여넣고 저장 &amp; 보기</b></span></div>
+      </div>
+      <div>
+        <div class="kr-ai-prompt-label" id="krAiPromptKindLabel">가사·코드 악보 질문문 미리보기</div>
+        <textarea class="kr-ai-prompt-preview" id="krAiPromptText" rows="7" readonly aria-label="AI 질문문 미리보기"></textarea>
+      </div>
+      <div class="kr-ai-prompt-actions">
+        <button type="button" class="kr-ai-prompt-btn primary" id="krAiPromptCopyBtn">📋 질문문 복사</button>
+        <a class="kr-ai-prompt-btn" id="krAiGeminiLink" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">제미나이 열기</a>
+        <a class="kr-ai-prompt-btn" id="krAiChatgptLink" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">챗GPT 열기</a>
+      </div>
+      <div class="kr-ai-prompt-status" id="krAiPromptStatus" aria-live="polite"></div>
+      <button type="button" class="kr-ai-prompt-close-btn" id="krAiPromptCloseBtn">닫기</button>
+      <div class="kr-ai-prompt-tip">가사 입력 내용은 그대로 유지돼요. 복사한 질문문은 제미나이·챗GPT에 붙여넣으세요.</div>
+    </div>
+  </div>
+
   <div class="lyrics-overlay" id="lyricsOverlay">
     <div class="lyrics-topbar">
       <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
         <span class="lyrics-chord-pill" id="lyricsChordPill">C</span>
         <button class="action-btn" id="lyricsPlayBtn">▶ 시작</button>
         <button class="pill-btn" id="lyricsSoundBtn">🔊 자동음</button>
+        <button class="pill-btn repeat-toggle-btn" id="repeatToggleLyrics" type="button" aria-pressed="false" title="계속 반복 / 1회 재생 전환">🔁 반복</button>
         <button class="pill-btn" id="lyricsScrollBtn">📜 자동스크롤</button>
+        <span class="lyrics-sync-group" aria-label="가사 자동 스크롤 싱크 조절">
+          <button type="button" class="pill-btn lyrics-sync-btn" id="lyricsSyncDownBtn" title="가사 싱크 느리게 (0.5x까지)">싱크 -</button>
+          <span class="lyrics-sync-val" id="lyricsSyncValue" title="현재 가사 싱크 배율">1.0x</span>
+          <button type="button" class="pill-btn lyrics-sync-btn" id="lyricsSyncUpBtn" title="가사 싱크 빠르게 (2.0x까지)">싱크 +</button>
+        </span>
         <button class="pill-btn active" id="lyricsGuitarToggle">🎸 6줄</button>
       </div>
       <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
@@ -2901,6 +3072,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
           <button class="neck-btn" id="neckPrevBarBtn" title="이전 마디">◀◀</button>
           <button class="neck-btn primary" id="neckPlayBtn">▶ 시작</button>
           <button class="neck-btn" id="neckNextBarBtn" title="다음 마디">▶▶</button>
+          <button class="neck-btn repeat-toggle-btn" id="repeatToggleNeck" type="button" aria-pressed="false" title="계속 반복 / 1회 재생 전환">🔁 반복</button>
         </div>
         <div class="neck-group">
           <button class="neck-btn" id="neckRotateBtn" title="가로/세로 방향 전환">🔄 회전</button>
@@ -3361,6 +3533,26 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     canon:        { name: '캐논 진행', bpm: 86, chords: ['C','G','Am','Em','F','C','Dm','G'], style: 'calypso' }
   };
 
+  // 지금 연주 중인 코드 시퀀스 (1회 모드에서는 oncePlaySeq가 우선)
+  function getActiveChords() {
+    if (oncePlaySeq && oncePlaySeq.length) return oncePlaySeq;
+    return SONGS[currentSong].chords;
+  }
+
+  // 가사에 달린 [코드] 태그를 줄 순서대로 모아 전체 가사 코드 시퀀스 생성
+  function getLyricsChordSequence() {
+    const src = (typeof lyricsText === 'string' && lyricsText) ? lyricsText : '';
+    if (!src) return [];
+    const seq = [];
+    const re = /\[([A-G][#b]?[a-zA-Z0-9]*)(?:@([a-z0-9_]+))?\]/g;
+    src.split('\n').forEach((line) => {
+      for (const m of line.matchAll(re)) {
+        if (CHORDS[m[1]]) seq.push(m[1]);
+      }
+    });
+    return seq;
+  }
+
   function formatFingeringText(chordName) {
     const frets = (CHORDS[chordName] || CHORDS.C).frets;
     const parts = [];
@@ -3467,6 +3659,10 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   let goodHits = 0;
   let bestScore = Number(localStorage.getItem('kitarun_best_score') || '0');
   let activeSources = [];
+
+  // 🔁 반복 모드: 'loop'(계속 반복, 기본) | 'once'(1회 재생 후 자동 정지) — localStorage 키 kitarun_repeat_mode
+  let repeatMode = localStorage.getItem('kitarun_repeat_mode') === 'once' ? 'once' : 'loop';
+  let oncePlaySeq = null; // 1회 모드: 이번 재생에 쓸 코드 시퀀스(가사 [코드] 전체 또는 곡 진행 1바퀴)
 
   function getPattern() {
     return STYLES[currentStyle].pattern;
@@ -3891,7 +4087,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   function renderChordGrid() {
     const grid = document.getElementById('chordGrid');
     grid.innerHTML = '';
-    const songChords = SONGS[currentSong].chords;
+    const songChords = getActiveChords();
     const nextChord = playing ? songChords[(barIdx + 1) % songChords.length] : null;
     activePadChords.forEach((name, padIdx) => {
       const info = CHORDS[name];
@@ -4176,15 +4372,20 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 
   function tick() {
     lastStepAt = performance.now();
-    const song = SONGS[currentSong];
+    const chords = getActiveChords();
     let pattern = getPattern();
     stepIdx = (stepIdx + 1) % pattern.length;
     if (stepIdx === 0) {
-      barIdx = (barIdx + 1) % song.chords.length;
+      // 1회 모드: 마지막 마디의 마지막 박까지 연주했으면 자동 정지
+      if (repeatMode === 'once' && barIdx >= chords.length - 1) {
+        finishOncePlayback();
+        return;
+      }
+      barIdx = (barIdx + 1) % chords.length;
       applyBarStyleIfPresent(barIdx);
       pattern = getPattern();
       if (currentSong !== 'free') {
-        const nextC = song.chords[barIdx];
+        const nextC = chords[barIdx];
         currentChord = nextC;
         document.getElementById('chordBadge').textContent = nextC;
         const lp = document.getElementById('lyricsChordPill');
@@ -4226,13 +4427,21 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     playing = !playing;
     const btn = document.getElementById('playBtn');
     if (playing) {
+      // 1회 모드: 가사에 [코드]가 있으면 전체 가사 코드 시퀀스, 없으면 현재 곡 진행 1바퀴
+      if (repeatMode === 'once') {
+        const lyricsSeq = currentSong === 'custom' ? getLyricsChordSequence() : [];
+        oncePlaySeq = lyricsSeq.length > 0 ? lyricsSeq : null;
+      } else {
+        oncePlaySeq = null;
+      }
+      const startChords = getActiveChords();
       stepIdx = 0;
       barIdx = 0;
       lastStepAt = performance.now();
       applyBarStyleIfPresent(0);
       if (currentSong !== 'free') {
         score = 0; combo = 0; totalHits = 0; goodHits = 0;
-        currentChord = SONGS[currentSong].chords[0];
+        currentChord = startChords[0];
         document.getElementById('chordBadge').textContent = currentChord;
         renderFretboard();
         renderChordGrid();
@@ -4251,8 +4460,11 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       }
       const intervalMs = Math.round((60000 / bpm) / 2);
       timerId = setInterval(tick, intervalMs);
+      startLyricsSyncLoop();
     } else {
       clearInterval(timerId);
+      oncePlaySeq = null;
+      stopLyricsSyncLoop(true);
       btn.textContent = '시작';
       const lpb = document.getElementById('lyricsPlayBtn');
       if (lpb) lpb.textContent = '▶ 시작';
@@ -4264,6 +4476,57 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       if (typeof renderNeckBoard === 'function') renderNeckBoard();
     }
   }
+
+  function finishOncePlayback() {
+    if (playing) togglePlay(); // 정지 (oncePlaySeq 해제 포함)
+    showToast('1회 연주 완료!', 'var(--perfect)', 2200);
+  }
+
+  // 🔁 반복 / 1️⃣ 1회 토글 — 연주 화면 상단 퀵바 · 재생 제어 · 가사 오버레이 · 가로넥 모두 같은 상태로 동기화
+  const REPEAT_TOGGLE_IDS = ['repeatToggleQuick', 'repeatToggleCtrl', 'repeatToggleLyrics', 'repeatToggleNeck'];
+  function renderRepeatToggleUI() {
+    const isOnce = repeatMode === 'once';
+    REPEAT_TOGGLE_IDS.forEach((id) => {
+      const b = document.getElementById(id);
+      if (!b) return;
+      b.textContent = isOnce ? '1️⃣ 1회' : '🔁 반복';
+      b.classList.toggle('once', isOnce);
+      b.setAttribute('aria-pressed', isOnce ? 'true' : 'false');
+      b.title = isOnce
+        ? '1회 재생 모드 — 한 바퀴 끝나면 자동 정지 (누르면 계속 반복)'
+        : '계속 반복 모드 — 누르면 1회 재생으로 전환';
+    });
+  }
+  function setRepeatMode(mode) {
+    repeatMode = mode === 'once' ? 'once' : 'loop';
+    localStorage.setItem('kitarun_repeat_mode', repeatMode);
+    if (repeatMode === 'loop' && oncePlaySeq) {
+      // 1회 재생 중에 계속 반복으로 바꾸면 원래 곡 진행으로 복귀
+      oncePlaySeq = null;
+      const chords = getActiveChords();
+      barIdx = chords.length ? barIdx % chords.length : 0;
+      if (playing && currentSong !== 'free') {
+        const c = chords[barIdx] || chords[0];
+        if (c) {
+          currentChord = c;
+          document.getElementById('chordBadge').textContent = currentChord;
+          const lp = document.getElementById('lyricsChordPill');
+          if (lp) lp.textContent = currentChord;
+          renderFretboard();
+          renderChordGrid();
+          renderCustomProgBar();
+          if (typeof renderNeckBoard === 'function') renderNeckBoard();
+        }
+      }
+    }
+    renderRepeatToggleUI();
+    showToast(repeatMode === 'once' ? '1️⃣ 1회 재생 — 한 바퀴 끝나면 정지!' : '🔁 계속 반복 모드', 'var(--perfect)', 1500);
+  }
+  REPEAT_TOGGLE_IDS.forEach((id) => {
+    const b = document.getElementById(id);
+    if (b) b.addEventListener('click', () => setRepeatMode(repeatMode === 'once' ? 'loop' : 'once'));
+  });
+  renderRepeatToggleUI();
 
   const TONE_LABELS = { acoustic: '통기타', nylon: '나일론', electric: '클린일렉' };
   function updateMenuSummary() {
@@ -4719,6 +4982,17 @@ Dm            G
   let lyricsScrolling = false;
   let lyricsScrollTimer = null;
 
+  // 🎵 가사 자동 스크롤 싱크 타임라인 (현재 줄 골드 하이라이트 + 싱크 -/+ 배율 0.5x~2.0x)
+  let lyricsSyncFactor = (() => {
+    const v = parseFloat(localStorage.getItem('kitarun_lyrics_sync') || '1');
+    return (Number.isFinite(v) && v >= 0.5 && v <= 2) ? Math.round(v * 10) / 10 : 1;
+  })();
+  let lyricsLineEls = [];     // renderLyricsView가 만든 각 줄 { el, chords, skip }
+  let lyricsTimeline = null;  // { lines: [{el, start, end, chords}], totalBars, hasChords }
+  let lyricsActiveLineIdx = -1;
+  let lyricsSyncRaf = null;
+  let lyricsPlayStartedAt = 0;
+
   function saveToLyricsBox(titleRaw, textVal) {
     const cleanText = String(textVal || '').trim();
     if (!cleanText || cleanText === DEFAULT_LYRICS) return;
@@ -4796,6 +5070,7 @@ Dm            G
   function renderLyricsView() {
     const body = document.getElementById('lyricsBody');
     body.innerHTML = '';
+    lyricsLineEls = [];
     const lines = (lyricsText || DEFAULT_LYRICS).split('\n');
     const makeChordBtn = (chordName, styleKey) => {
       const tagBtn = document.createElement('button');
@@ -4821,13 +5096,16 @@ Dm            G
       const matches = [...line.matchAll(regex)];
       if (matches.length === 0) {
         const lineDiv = document.createElement('div');
+        lineDiv.className = 'lyric-line lyric-plain';
         lineDiv.style.cssText = 'min-height:1.45em; margin-bottom:2px;';
         lineDiv.textContent = line;
         body.appendChild(lineDiv);
+        lyricsLineEls.push({ el: lineDiv, chords: 0, skip: isLyricsSkipLine(line) });
         return;
       }
 
       const lineDiv = document.createElement('div');
+      lineDiv.className = 'lyric-line lyric-chord-line';
       lineDiv.style.cssText = 'display:flex; flex-wrap:wrap; align-items:flex-end; row-gap:4px; margin:6px 0 8px 0;';
 
       const firstIdx = matches[0].index;
@@ -4858,11 +5136,148 @@ Dm            G
       });
 
       body.appendChild(lineDiv);
+      lyricsLineEls.push({ el: lineDiv, chords: matches.length, skip: false });
     });
     document.getElementById('lyricsTextarea').value = lyricsText === DEFAULT_LYRICS ? '' : lyricsText;
     document.getElementById('lyricsChordPill').textContent = currentChord;
     document.getElementById('lyricsPlayBtn').textContent = playing ? '⏸ 정지' : '▶ 시작';
+    buildLyricsTimeline();
   }
+
+  // 빈 줄·구간 표시·제목 장식 줄은 타임라인에서 제외
+  function isLyricsSkipLine(line) {
+    const t = String(line || '').trim();
+    if (!t) return true;
+    if (/^[\[(]?(?:\d+절|후렴|후렴구|브릿지|간주|전주|인트로|아웃트로|엔딩|반복|코드줄)[\])]?[:：]?$/.test(t)) return true;
+    if (/^[🎸🎵🎶🎤🎹🔊📌▶▷■◆◇★☆#>*\-—=~_·•]+/.test(t)) return true;
+    return false;
+  }
+
+  // 각 가사 줄의 [코드] 개수를 세어 누적 마디 타임라인 생성 (없는 줄은 1마디, 코드가 전혀 없으면 2마디 기준 등속 스크롤)
+  function buildLyricsTimeline() {
+    const hasChords = lyricsLineEls.some(info => info.chords > 0);
+    let cum = 0;
+    const lines = [];
+    lyricsLineEls.forEach((info) => {
+      info.start = -1;
+      info.end = -1;
+      if (info.skip) return;
+      const w = info.chords > 0 ? info.chords : (hasChords ? 1 : 2);
+      info.start = cum;
+      info.end = cum + w;
+      cum += w;
+      lines.push(info);
+    });
+    lyricsTimeline = { lines, totalBars: cum, hasChords };
+    lyricsActiveLineIdx = -1;
+  }
+
+  function findLyricsTimelineIndex(tl, barPos) {
+    const lines = tl.lines;
+    for (let i = 0; i < lines.length; i++) {
+      if (barPos >= lines[i].start && barPos < lines[i].end) return i;
+    }
+    return lines.length ? lines.length - 1 : -1;
+  }
+
+  function setLyricsActiveLine(idx) {
+    const tl = lyricsTimeline;
+    if (!tl || idx === lyricsActiveLineIdx) return;
+    const prev = tl.lines[lyricsActiveLineIdx];
+    if (prev && prev.el) prev.el.classList.remove('lyric-now');
+    lyricsActiveLineIdx = idx;
+    const cur = tl.lines[idx];
+    if (!cur || !cur.el) return;
+    cur.el.classList.add('lyric-now');
+    if (tl.hasChords) {
+      // 현재 연주 중인 코드/마디가 속한 가사 줄을 화면 중앙으로 부드럽게 따라 이동
+      try { cur.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      catch (e) { try { cur.el.scrollIntoView(); } catch (e2) {} }
+    }
+  }
+
+  function clearLyricsHighlight() {
+    if (lyricsTimeline) {
+      lyricsTimeline.lines.forEach((info) => { if (info.el) info.el.classList.remove('lyric-now'); });
+    }
+    lyricsActiveLineIdx = -1;
+  }
+
+  function updateLyricsSync() {
+    if (!playing || lyricsEditing) return;
+    const overlay = document.getElementById('lyricsOverlay');
+    if (!overlay || !overlay.classList.contains('open')) return;
+    const tl = lyricsTimeline;
+    if (!tl || !tl.lines.length || tl.totalBars <= 0) return;
+    const body = document.getElementById('lyricsBody');
+    const pattern = getPattern();
+    const progLen = Math.max(1, getActiveChords().length);
+    if (tl.hasChords) {
+      // 연주 중인 코드/마디 인덱스 → 가사 줄 타임라인 비율 매핑 (어긋나도 progress 비율 폴백)
+      const barFrac = ((barIdx % progLen) + ((stepIdx + 0.5) / pattern.length)) / progLen;
+      const scaledBar = Math.min(tl.totalBars - 0.0001, Math.max(0, barFrac * tl.totalBars * lyricsSyncFactor));
+      setLyricsActiveLine(findLyricsTimelineIndex(tl, scaledBar));
+    } else {
+      // [코드]가 전혀 없는 일반 텍스트 가사: BPM·총 길이 기준 부드러운 등속 스크롤 (+ 싱크 배율)
+      const barMs = (pattern.length / 2) * (60000 / Math.max(40, bpm));
+      const totalMs = Math.max(1500, (tl.totalBars * barMs) / Math.max(0.1, lyricsSyncFactor));
+      const elapsed = performance.now() - lyricsPlayStartedAt;
+      const prog = Math.min(1, Math.max(0, elapsed / totalMs));
+      const maxScroll = Math.max(0, body.scrollHeight - body.clientHeight);
+      body.scrollTop = Math.round(prog * maxScroll);
+      const scaledBar = Math.min(tl.totalBars - 0.0001, prog * tl.totalBars);
+      setLyricsActiveLine(findLyricsTimelineIndex(tl, scaledBar));
+    }
+  }
+
+  function startLyricsSyncLoop() {
+    clearLyricsHighlight();
+    lyricsPlayStartedAt = performance.now();
+    if (lyricsSyncRaf !== null) {
+      cancelAnimationFrame(lyricsSyncRaf);
+      lyricsSyncRaf = null;
+    }
+    const loop = () => {
+      const overlay = document.getElementById('lyricsOverlay');
+      if (!playing || lyricsEditing || !overlay || !overlay.classList.contains('open')) {
+        lyricsSyncRaf = null;
+        return;
+      }
+      updateLyricsSync();
+      lyricsSyncRaf = requestAnimationFrame(loop);
+    };
+    lyricsSyncRaf = requestAnimationFrame(loop);
+  }
+
+  function stopLyricsSyncLoop(clear) {
+    if (lyricsSyncRaf !== null) {
+      cancelAnimationFrame(lyricsSyncRaf);
+      lyricsSyncRaf = null;
+    }
+    if (clear) clearLyricsHighlight();
+  }
+
+  function renderLyricsSyncUI() {
+    const val = document.getElementById('lyricsSyncValue');
+    if (val) val.textContent = lyricsSyncFactor.toFixed(1) + 'x';
+    const down = document.getElementById('lyricsSyncDownBtn');
+    const up = document.getElementById('lyricsSyncUpBtn');
+    if (down) down.disabled = lyricsSyncFactor <= 0.5 + 1e-9;
+    if (up) up.disabled = lyricsSyncFactor >= 2 - 1e-9;
+  }
+  function changeLyricsSync(delta) {
+    const next = Math.min(2.0, Math.max(0.5, Math.round((lyricsSyncFactor + delta) * 10) / 10));
+    if (next === lyricsSyncFactor) return;
+    lyricsSyncFactor = next;
+    localStorage.setItem('kitarun_lyrics_sync', String(lyricsSyncFactor));
+    renderLyricsSyncUI();
+    showToast(`🎵 가사 싱크 ${lyricsSyncFactor.toFixed(1)}x`, 'var(--perfect)', 1200);
+  }
+  const lyricsSyncDownBtnEl = document.getElementById('lyricsSyncDownBtn');
+  if (lyricsSyncDownBtnEl) lyricsSyncDownBtnEl.addEventListener('click', () => changeLyricsSync(-0.1));
+  const lyricsSyncUpBtnEl = document.getElementById('lyricsSyncUpBtn');
+  if (lyricsSyncUpBtnEl) lyricsSyncUpBtnEl.addEventListener('click', () => changeLyricsSync(0.1));
+  renderLyricsSyncUI();
 
   let lyricsBookRoot = 'C';
   function insertChordIntoLyrics(c) {
@@ -5000,7 +5415,12 @@ Dm            G
     document.getElementById('lyricsEditor').classList.toggle('open', on);
     document.getElementById('lyricsBody').style.display = on ? 'none' : 'block';
     document.getElementById('lyricsEditToggle').textContent = on ? '👀 보기' : '✏️ 가사넣기';
-    if (on) renderLyricsChordBar();
+    if (on) {
+      stopLyricsSyncLoop(true);
+      renderLyricsChordBar();
+    } else if (playing && document.getElementById('lyricsOverlay').classList.contains('open')) {
+      startLyricsSyncLoop();
+    }
   }
 
   document.getElementById('lyricsBoxToggle').addEventListener('click', () => {
@@ -5112,9 +5532,11 @@ Dm            G
     renderLyricsView();
     setLyricsEdit(false);
     document.getElementById('lyricsOverlay').classList.add('open');
+    if (playing) startLyricsSyncLoop();
   });
   document.getElementById('lyricsCloseBtn').addEventListener('click', () => {
     toggleLyricsAutoScroll(true);
+    stopLyricsSyncLoop(true);
     document.getElementById('lyricsOverlay').classList.remove('open');
     if (typeof micOnLyricsClosed === 'function') micOnLyricsClosed();
   });
@@ -5510,7 +5932,7 @@ Dm            G
       if (currentSong === 'free') {
         pt.textContent = '자유';
       } else {
-        const len = SONGS[currentSong].chords.length;
+        const len = getActiveChords().length;
         pt.textContent = `${(barIdx % len) + 1}/${len}마디`;
       }
     }
@@ -5616,12 +6038,12 @@ Dm            G
       showToast('자유 연주 모드예요', 'var(--muted)');
       return;
     }
-    const song = SONGS[currentSong];
-    if (!song || !song.chords.length) return;
-    barIdx = (barIdx + delta + song.chords.length) % song.chords.length;
+    const chords = getActiveChords();
+    if (!chords.length) return;
+    barIdx = (barIdx + delta + chords.length) % chords.length;
     stepIdx = 0;
     applyBarStyleIfPresent(barIdx);
-    const nextC = song.chords[barIdx];
+    const nextC = chords[barIdx];
     currentChord = nextC;
     document.getElementById('chordBadge').textContent = nextC;
     const lp = document.getElementById('lyricsChordPill');
@@ -5682,9 +6104,9 @@ Dm            G
     showToast(toastMsg, 'var(--perfect)');
   }
 
+  // 🤖 AI 질문문: textarea를 덮어쓰지 않고 전용 팝업(#krAiPromptModal)을 연다
   document.getElementById('aiPromptPasteBtn').addEventListener('click', () => {
-    const q = document.getElementById('aiPasteSongInput').value;
-    fillAndSelect(document.getElementById('pasteProgTextarea'), buildAiPrompt('chord', q), '🤖 질문문 완성! 복사해 AI에 붙여넣으세요');
+    openKrAiPromptModal('chord');
   });
   const aiLyricsSongEl = document.getElementById('aiLyricsSongInput');
   const getCombinedSongQuery = () => (aiLyricsSongEl ? aiLyricsSongEl.value.trim() : '');
@@ -5706,12 +6128,9 @@ Dm            G
   bindSongCopy('naverBannerLink', '가사', '검색어 복사됨! 네이버에 붙여넣기 하세요');
   bindSongCopy('globalSheetBannerLink', '', '가수·곡명 복사됨! 악보 사이트에서 붙여넣기 하세요');
 
+  // 🤖 AI 질문문: 가사 textarea 내용은 절대 덮어쓰지 않고 전용 팝업(#krAiPromptModal)을 연다
   document.getElementById('aiPromptLyricsBtn').addEventListener('click', () => {
-    const q = getCombinedSongQuery();
-    const ta = document.getElementById('lyricsTextarea');
-    const cur = ta.value.trim();
-    const body = cur && !cur.startsWith('[키타런') ? cur : '';
-    fillAndSelect(ta, buildAiPrompt('lyrics', q) + body, '🤖 가사+코드 질문문 완성! 복사해 AI에 넣으세요');
+    openKrAiPromptModal('lyrics');
   });
 
   // ============================================================
@@ -7156,6 +7575,7 @@ Dm            G
         renderLyricsView();
         setLyricsEdit(false);
         document.getElementById('lyricsOverlay').classList.add('open');
+        if (playing) startLyricsSyncLoop();
         if (typeof micStart === 'function' && !micS.running && !micS.starting) micStart();
       });
     }
@@ -7168,6 +7588,100 @@ Dm            G
         if (chip && chip.dataset.mood) applyKrAiMood(chip.dataset.mood);
       });
     }
+  }
+
+  // ============================================================
+  // 🤖 AI 질문문 전용 팝업 (#krAiPromptModal)
+  //   가사 textarea를 덮어쓰지 않고 질문문 미리보기·복사·제미나이/챗GPT 열기까지 한 번에
+  // ============================================================
+  const krAiPromptModal = document.getElementById('krAiPromptModal');
+  const krAiPromptTextEl = document.getElementById('krAiPromptText');
+  const krAiPromptKindLabel = document.getElementById('krAiPromptKindLabel');
+  let krAiPromptKind = 'lyrics';
+
+  // 곡명 입력칸: 명세상 #lyricsTitle, 실제 DOM은 #aiLyricsSongInput(가사넣기 상단 제목 입력란)
+  function getKrLyricsTitleValue() {
+    const titleEl = document.getElementById('lyricsTitle') || document.getElementById('aiLyricsSongInput');
+    return titleEl ? titleEl.value.trim() : '';
+  }
+  function buildKrAiPromptText(kind) {
+    if (kind === 'chord') {
+      const pasteSongEl = document.getElementById('aiPasteSongInput');
+      const q = pasteSongEl ? pasteSongEl.value.trim() : '';
+      return buildAiPrompt('chord', q);
+    }
+    const q = getKrLyricsTitleValue();
+    const ta = document.getElementById('lyricsTextarea');
+    const cur = ta ? ta.value.trim() : '';
+    const body = cur && !cur.startsWith('[키타런') ? cur : '';
+    return buildAiPrompt('lyrics', q) + body;
+  }
+  function setKrAiPromptStatus(text, color) {
+    const st = document.getElementById('krAiPromptStatus');
+    if (!st) return;
+    st.textContent = text || '';
+    st.style.color = color || '#6ee7b7';
+  }
+  function openKrAiPromptModal(kind) {
+    if (!krAiPromptModal) return;
+    krAiPromptKind = kind === 'chord' ? 'chord' : 'lyrics';
+    if (krAiPromptTextEl) krAiPromptTextEl.value = buildKrAiPromptText(krAiPromptKind);
+    if (krAiPromptKindLabel) {
+      krAiPromptKindLabel.textContent = krAiPromptKind === 'chord'
+        ? '코드 진행 질문문 미리보기'
+        : '가사·코드 악보 질문문 미리보기';
+    }
+    setKrAiPromptStatus('', '#6ee7b7');
+    krAiPromptModal.classList.add('open');
+    krAiPromptModal.setAttribute('aria-hidden', 'false');
+    const copyBtn = document.getElementById('krAiPromptCopyBtn');
+    if (copyBtn && typeof copyBtn.focus === 'function') { try { copyBtn.focus(); } catch (e) {} }
+  }
+  function closeKrAiPromptModal(restoreFocus) {
+    if (!krAiPromptModal || !krAiPromptModal.classList.contains('open')) return;
+    krAiPromptModal.classList.remove('open');
+    krAiPromptModal.setAttribute('aria-hidden', 'true');
+    if (restoreFocus) {
+      const b = document.getElementById('aiPromptLyricsBtn');
+      if (b && typeof b.focus === 'function') { try { b.focus(); } catch (e) {} }
+    }
+  }
+  function copyKrAiPromptText() {
+    if (!krAiPromptTextEl) return;
+    const text = krAiPromptTextEl.value;
+    const markCopied = () => {
+      setKrAiPromptStatus('✅ 질문문 복사 완료! 제미나이·챗GPT에 붙여넣으세요', '#6ee7b7');
+      showToast('📋 질문문 복사 완료!', 'var(--perfect)', 2000);
+    };
+    const fallback = () => {
+      krAiPromptTextEl.focus();
+      krAiPromptTextEl.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      if (ok) {
+        markCopied();
+      } else {
+        setKrAiPromptStatus('질문문이 전체 선택됐어요 — 길게 눌러 복사하세요', '#fcd34d');
+        showToast('전체 선택됨 — 길게 눌러 복사하세요', 'var(--good)', 2400);
+      }
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(markCopied).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+  if (krAiPromptModal) {
+    const pCopy = document.getElementById('krAiPromptCopyBtn');
+    if (pCopy) pCopy.addEventListener('click', copyKrAiPromptText);
+    const pCloseTop = document.getElementById('krAiPromptClose');
+    if (pCloseTop) pCloseTop.addEventListener('click', () => closeKrAiPromptModal(true));
+    const pCloseBottom = document.getElementById('krAiPromptCloseBtn');
+    if (pCloseBottom) pCloseBottom.addEventListener('click', () => closeKrAiPromptModal(true));
+    krAiPromptModal.addEventListener('click', (e) => { if (e.target === krAiPromptModal) closeKrAiPromptModal(true); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && krAiPromptModal.classList.contains('open')) closeKrAiPromptModal(true);
+    });
   }
 })();
 </script>
