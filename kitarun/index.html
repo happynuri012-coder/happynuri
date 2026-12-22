@@ -1704,6 +1704,20 @@ body {
 .kr-btn-ghost:active { background: rgba(245, 158, 11, 0.16); }
 .kr-manual-meta { font-size: 10.5px !important; color: #8fa1ba !important; text-align: center; line-height: 1.4 !important; }
 
+/* 🪙 금캐기 리워드 앱 추천 배너 (제휴 초대 링크) */
+.kr-promo-banner {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(218, 173, 72, 0.35);
+  background: rgba(10, 22, 40, 0.72);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  text-decoration: none;
+}
+.kr-promo-banner img { display: block; width: 100%; height: auto; }
+.kr-promo-banner:active { filter: brightness(1.08); }
+
 .kr-footer-ads { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
 .kr-ad-label { display: flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; color: #7f93ad; }
 .kr-ad-label::before, .kr-ad-label::after { content: ''; flex: 1; height: 1px; background: rgba(159, 176, 200, 0.22); }
@@ -2573,6 +2587,11 @@ body {
       </div>
       <p class="kr-manual-meta">A4 · 15쪽 · 2026년 12월 기준 · 무료 제공</p>
     </article>
+
+    <!-- (3-1) 🪙 추천 배너: 금캐기 리워드 앱 (초대 링크) -->
+    <a class="kr-promo-banner" href="https://goldmining.onelink.me/mGQ8/5ngpgqvr" target="_blank" rel="noopener noreferrer" aria-label="금캐기 리워드 앱 초대 링크 바로가기">
+      <img src="../assets/banner-goldmining.png" alt="가만히 있어도 금이 쌓이는 금캐기 — 24시간 자동 채굴, 기프티콘 및 실물 순금 교환" loading="lazy" />
+    </a>
 
     <!-- (4) 하단 광고 영역: 구글 애드센스 + 카카오 애드핏 슬롯 -->
     <aside class="kr-footer-ads" aria-label="광고">
