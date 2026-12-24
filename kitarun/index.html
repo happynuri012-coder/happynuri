@@ -1849,6 +1849,8 @@ body {
   line-height: 1.5;
 }
 .kr-sign strong { font-size: 15px; color: #fbbf24; font-weight: 800; letter-spacing: 0.5px; }
+.kr-sign-name { display: flex; align-items: center; justify-content: flex-end; gap: 7px; min-width: 0; max-width: 100%; }
+.kr-sign-name img { display: block; flex: 0 0 auto; height: 46px; width: auto; max-width: 52vw; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)); }
 
 .kr-manual-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 8px; }
 .kr-manual-list li { position: relative; padding-left: 13px; font-size: 11.5px; line-height: 1.45; color: #c7d3e4; }
@@ -3388,7 +3390,10 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </p>
       <div class="kr-sign">
         <span>해피누리 대표 · 키타런 제작자</span>
-        <strong>이지현</strong>
+        <div class="kr-sign-name">
+          <strong>이지현</strong>
+          <img src="../assets/ceo-signature.png" width="789" height="761" alt="이지현 서명" loading="lazy" decoding="async">
+        </div>
       </div>
     </article>
 
