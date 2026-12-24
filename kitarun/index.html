@@ -1565,6 +1565,156 @@ body {
 }
 .derived-btn:active { transform: scale(0.95); background: var(--accent); color: #1c120c; }
 
+/* 🧭 5도권 휠 (Circle of Fifths) — 딥 네이비(#071426 / #0D2342) + 골드(#C9A449) */
+#keyModal .modal-card { max-height: calc(100dvh - 24px); gap: 8px; }
+.kr-key-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.kr-key-tab {
+  min-height: 36px;
+  padding: 5px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 164, 73, 0.45);
+  background: #0D2342;
+  color: #a9bcd6;
+  font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.kr-key-tab.active {
+  background: linear-gradient(135deg, #E3C36A 0%, #C9A449 100%);
+  color: #071426;
+  border-color: #f0d48a;
+  box-shadow: 0 0 10px rgba(201, 164, 73, 0.35);
+}
+.kr-key-pane[hidden] { display: none !important; }
+.kr-key-pane { display: flex; flex-direction: column; gap: 10px; }
+.practice-cof-btn {
+  grid-column: 1 / -1;
+  min-height: 36px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid #C9A449;
+  background: linear-gradient(135deg, #0D2342 0%, #071426 100%);
+  color: #f3d98b;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+}
+.practice-cof-btn:active { transform: scale(0.98); background: #C9A449; color: #071426; }
+.kr-cof { display: flex; flex-direction: column; gap: 8px; }
+.kr-cof-wheel-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 4px 6px 3px;
+  border-radius: 14px;
+  border: 1px solid rgba(201, 164, 73, 0.6);
+  background: radial-gradient(circle at 50% 45%, #0D2342 0%, #071426 78%);
+  box-shadow: inset 0 0 18px rgba(7, 20, 38, 0.9);
+}
+.kr-cof-wheel-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #C9A449;
+  text-align: center;
+  line-height: 1.3;
+}
+#krCofSvg { width: 100%; max-width: 300px; height: auto; display: block; touch-action: manipulation; }
+.cof-sec { stroke: #06101f; stroke-width: 2.6; cursor: pointer; transition: fill .16s ease; }
+.cof-sec-outer.cof-off { fill: #0f2746; }
+.cof-sec-inner.cof-off { fill: #0b1d37; }
+.cof-sec-outer.cof-on { fill: url(#cofGold); }
+.cof-sec-inner.cof-on { fill: url(#cofGoldSoft); }
+.cof-sec.cof-on { stroke: #ffe9a8; stroke-width: 2.2; }
+.cof-sec:active { opacity: 0.85; }
+.cof-txt {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.cof-txt.cof-off { fill: #8ea3bf; }
+.cof-txt.cof-on { fill: #071426; }
+.cof-center-key { font-family: 'Do Hyeon', 'JetBrains Mono', monospace; font-size: 38px; fill: #f7d67e; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.cof-center-sub { font-family: 'Pretendard Variable', 'Pretendard', sans-serif; font-size: 13px; font-weight: 800; fill: #C9A449; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.kr-cof-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px 9px;
+  border-radius: 14px;
+  border: 1px solid rgba(201, 164, 73, 0.6);
+  background: linear-gradient(180deg, #0D2342 0%, #071426 100%);
+}
+.kr-cof-keyhead { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 8px; row-gap: 1px; }
+.kr-cof-keyname { font-size: 20px; font-weight: 900; color: #f7d67e; letter-spacing: 0.2px; }
+.kr-cof-rel { font-size: 13.5px; font-weight: 800; color: #e6eefb; }
+.kr-cof-sig { font-size: 13px; font-weight: 700; color: #a9bcd6; }
+.kr-cof-sub { font-size: 12.5px; font-weight: 800; color: #C9A449; margin-bottom: 3px; }
+.kr-cof-fam { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.kr-cof-chord {
+  min-height: 48px;
+  padding: 4px 4px;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 164, 73, 0.55);
+  background: linear-gradient(180deg, #14355e 0%, #0a1d38 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  cursor: pointer;
+}
+.kr-cof-chord .role { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 800; color: #C9A449; line-height: 1.2; }
+.kr-cof-chord .name { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 800; color: #ffffff; line-height: 1.15; }
+.kr-cof-chord:active { transform: scale(0.96); background: linear-gradient(135deg, #E3C36A, #C9A449); }
+.kr-cof-chord:active .role, .kr-cof-chord:active .name { color: #071426; }
+.kr-cof-prog { display: flex; flex-direction: column; gap: 4px; }
+.kr-cof-prog-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(201, 164, 73, 0.3);
+  background: rgba(7, 20, 38, 0.9);
+}
+.kr-cof-prog-tag { font-size: 12px; font-weight: 800; color: #C9A449; white-space: nowrap; }
+.kr-cof-prog-chords { font-family: 'JetBrains Mono', monospace; font-size: 14.5px; font-weight: 800; color: #f7efe2; text-align: right; }
+.kr-cof-capo {
+  font-size: 13px;
+  font-weight: 700;
+  color: #dbe7f7;
+  line-height: 1.4;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px dashed rgba(201, 164, 73, 0.55);
+  background: rgba(7, 20, 38, 0.9);
+}
+.kr-cof-apply {
+  min-height: 44px;
+  width: 100%;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #E9CD7E 0%, #C9A449 100%);
+  color: #071426;
+  font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
+  font-size: 15.5px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(201, 164, 73, 0.3);
+}
+.kr-cof-apply:active { transform: scale(0.98); }
+
 .audio-warn {
   display: none;
   padding: 8px 12px;
@@ -2559,6 +2709,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   <div class="practice-subtabs" id="practiceSubtabs">
     <button class="practice-sub-btn active" data-subpage="chord">🎯 코드 연습</button>
     <button class="practice-sub-btn" data-subpage="stroke">🥁 스트록 연습</button>
+    <button type="button" class="practice-cof-btn" id="practiceCofBtn" title="5도권 휠에서 키와 가족 6코드 찾기">🧭 5도권으로 코드 찾기</button>
   </div>
 
   <section class="market-page" id="marketPage">
@@ -2871,27 +3022,55 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         <span class="modal-title">🎹 원키 & 파생 코드 선택</span>
         <button class="pill-btn" id="keyModalClose">닫기</button>
       </div>
-      <div>
-        <div class="key-section-label">장조 (Major Key)</div>
-        <div class="key-pills" id="majorKeyPills"></div>
+      <div class="kr-key-tabs" role="tablist" aria-label="키 선택 방식">
+        <button type="button" class="kr-key-tab active" id="krKeyTabDerived" data-keytab="derived" role="tab" aria-selected="true">파생 코드</button>
+        <button type="button" class="kr-key-tab" id="krKeyTabCof" data-keytab="cof" role="tab" aria-selected="false">🧭 5도권 휠</button>
       </div>
-      <div>
-        <div class="key-section-label">단조 (Minor Key)</div>
-        <div class="key-pills" id="minorKeyPills"></div>
+      <div class="kr-key-pane" id="krKeyPaneDerived">
+        <div>
+          <div class="key-section-label">장조 (Major Key)</div>
+          <div class="key-pills" id="majorKeyPills"></div>
+        </div>
+        <div>
+          <div class="key-section-label">단조 (Minor Key)</div>
+          <div class="key-pills" id="minorKeyPills"></div>
+        </div>
+        <div>
+          <div class="key-section-label" id="derivedFamLabel">패밀리 기본 코드</div>
+          <div class="derived-grid" id="derivedFamGrid"></div>
+        </div>
+        <div>
+          <div class="key-section-label">파생 · 텐션 코드 (누르면 즉시 선택/담기)</div>
+          <div class="derived-grid" id="derivedExtGrid"></div>
+        </div>
+        <div>
+          <div class="key-section-label" id="padSlotLabel">패드 자리 개별 교체 (교체할 자리를 누른 뒤 위 코드를 고르세요)</div>
+          <div class="key-pills" id="padSlotRow"></div>
+        </div>
+        <button class="action-btn" id="applyKeyPadBtn" style="width:100%; min-height:40px;">✨ 이 키의 대표 8코드를 아래 패드에 채우기</button>
       </div>
-      <div>
-        <div class="key-section-label" id="derivedFamLabel">패밀리 기본 코드</div>
-        <div class="derived-grid" id="derivedFamGrid"></div>
+      <div class="kr-key-pane" id="krKeyPaneCof" hidden>
+        <div class="kr-cof">
+          <div class="kr-cof-wheel-wrap">
+            <div class="kr-cof-wheel-title">🧭 5도권 휠 · 키를 누르면 가족 6코드가 골드로 켜져요</div>
+            <svg id="krCofSvg" viewBox="0 0 320 320" role="img" aria-label="5도권 원형 휠 — 바깥 12장조, 안쪽 12나란한 단조"></svg>
+          </div>
+          <div class="kr-cof-card" id="krCofCard">
+            <div class="kr-cof-keyhead">
+              <span class="kr-cof-keyname" id="krCofKeyName">C 메이저</span>
+              <span class="kr-cof-rel" id="krCofRel">나란한 단조 Am</span>
+            </div>
+            <div class="kr-cof-sig" id="krCofSig">조표 0개 (샵·플랫 없음)</div>
+            <div class="kr-cof-fam" id="krCofFam"></div>
+            <div>
+              <div class="kr-cof-sub">대표 진행 추천</div>
+              <div class="kr-cof-prog" id="krCofProg"></div>
+            </div>
+            <div class="kr-cof-capo" id="krCofCapo"></div>
+            <button type="button" class="kr-cof-apply" id="krCofApplyBtn">✅ 이 키로 연주 적용</button>
+          </div>
+        </div>
       </div>
-      <div>
-        <div class="key-section-label">파생 · 텐션 코드 (누르면 즉시 선택/담기)</div>
-        <div class="derived-grid" id="derivedExtGrid"></div>
-      </div>
-      <div>
-        <div class="key-section-label" id="padSlotLabel">패드 자리 개별 교체 (교체할 자리를 누른 뒤 위 코드를 고르세요)</div>
-        <div class="key-pills" id="padSlotRow"></div>
-      </div>
-      <button class="action-btn" id="applyKeyPadBtn" style="width:100%; min-height:40px;">✨ 이 키의 대표 8코드를 아래 패드에 채우기</button>
     </div>
   </div>
 
@@ -3576,6 +3755,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   } catch {}
   let modalSelectedKey = 'C';
   let editingPadSlot = null;
+  let keyModalTab = 'derived';
 
   const STYLES = {
     calypso:      { name: '칼립소 (4/4)',        pattern: ['↓','·','↓','↑','·','↑','↓','↑'] },
@@ -4215,6 +4395,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         holdTid = setTimeout(() => {
           held = true;
           editingPadSlot = padIdx;
+          keyModalTab = 'derived';
           if (KEY_MAPS[currentChord]) modalSelectedKey = currentChord;
           renderKeyModal();
           document.getElementById('keyModal').classList.add('open');
@@ -4296,20 +4477,247 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     };
     map.fam.forEach(c => famGrid.appendChild(makeDerivedBtn(c)));
     map.ext.forEach(c => extGrid.appendChild(makeDerivedBtn(c)));
+
+    // 탭 상태 · 페인 전환 (파생 코드 100% 보존 / 5도권 휠)
+    document.querySelectorAll('.kr-key-tab').forEach(btn => {
+      const on = btn.dataset.keytab === keyModalTab;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    const paneDerived = document.getElementById('krKeyPaneDerived');
+    const paneCof = document.getElementById('krKeyPaneCof');
+    if (paneDerived && paneCof) {
+      paneDerived.hidden = keyModalTab !== 'derived';
+      paneCof.hidden = keyModalTab !== 'cof';
+    }
+    if (keyModalTab === 'cof') renderCof();
   }
 
-  document.getElementById('keyModalBtn').addEventListener('click', () => {
+  // ================= 🧭 5도권 휠 (Circle of Fifths) =================
+  // 12 메이저 키 · 가족 6코드(I·IV·V·ii·iii·vi). chord = CHORDS 사전의 실제 코드명, disp = 화면 표기
+  const COF_KEYS = [
+    { name: 'C',  alt: '',   pc: 'C',  rel: 'Am',
+      sig: '0개 (샵·플랫 없음)',
+      fam: [['I','C','C'], ['IV','F','F'], ['V','G','G'], ['ii','Dm','Dm'], ['iii','Em','Em'], ['vi','Am','Am']],
+      v7: 'G7', imaj7: 'Cmaj7' },
+    { name: 'G',  alt: '',   pc: 'G',  rel: 'Em',
+      sig: '1♯ (F#)',
+      fam: [['I','G','G'], ['IV','C','C'], ['V','D','D'], ['ii','Am','Am'], ['iii','Bm','Bm'], ['vi','Em','Em']],
+      v7: 'D7', imaj7: 'Gmaj7' },
+    { name: 'D',  alt: '',   pc: 'D',  rel: 'Bm',
+      sig: '2♯ (F#, C#)',
+      fam: [['I','D','D'], ['IV','G','G'], ['V','A','A'], ['ii','Em','Em'], ['iii','F#m','F#m'], ['vi','Bm','Bm']],
+      v7: 'A7', imaj7: 'Dmaj7' },
+    { name: 'A',  alt: '',   pc: 'A',  rel: 'F#m',
+      sig: '3♯ (F#, C#, G#)',
+      fam: [['I','A','A'], ['IV','D','D'], ['V','E','E'], ['ii','Bm','Bm'], ['iii','C#m','C#m'], ['vi','F#m','F#m']],
+      v7: 'E7', imaj7: 'Amaj7' },
+    { name: 'E',  alt: '',   pc: 'E',  rel: 'C#m',
+      sig: '4♯ (F#, C#, G#, D#)',
+      fam: [['I','E','E'], ['IV','A','A'], ['V','B','B'], ['ii','F#m','F#m'], ['iii','G#m','G#m'], ['vi','C#m','C#m']],
+      v7: 'B7', imaj7: 'Emaj7' },
+    { name: 'B',  alt: '',   pc: 'B',  rel: 'G#m',
+      sig: '5♯ (F#, C#, G#, D#, A#)',
+      fam: [['I','B','B'], ['IV','E','E'], ['V','F#','F#'], ['ii','C#m','C#m'], ['iii','Ebm','Ebm'], ['vi','G#m','G#m']],
+      v7: 'F#7', imaj7: 'Bmaj7' },
+    { name: 'F#', alt: 'Gb', pc: 'F#', rel: 'Ebm',
+      sig: '6♯ (F# C# G# D# A# E#) · 또는 Gb 6♭',
+      fam: [['I','F#','F#'], ['IV','B','B'], ['V','C#','C#'], ['ii','G#m','G#m'], ['iii','Bbm','Bbm'], ['vi','Ebm','Ebm']],
+      v7: 'C#7', imaj7: 'F#maj7' },
+    { name: 'Db', alt: 'C#', pc: 'C#', rel: 'Bbm',
+      sig: '5♭ (Bb, Eb, Ab, Db, Gb)',
+      fam: [['I','C#','Db'], ['IV','F#','Gb'], ['V','Ab','Ab'], ['ii','Ebm','Ebm'], ['iii','Fm','Fm'], ['vi','Bbm','Bbm']],
+      v7: 'Ab7', imaj7: 'C#maj7' },
+    { name: 'Ab', alt: '',   pc: 'Ab', rel: 'Fm',
+      sig: '4♭ (Bb, Eb, Ab, Db)',
+      fam: [['I','Ab','Ab'], ['IV','C#','Db'], ['V','Eb','Eb'], ['ii','Bbm','Bbm'], ['iii','Cm','Cm'], ['vi','Fm','Fm']],
+      v7: 'Eb7', imaj7: 'Abmaj7' },
+    { name: 'Eb', alt: '',   pc: 'Eb', rel: 'Cm',
+      sig: '3♭ (Bb, Eb, Ab)',
+      fam: [['I','Eb','Eb'], ['IV','Ab','Ab'], ['V','Bb','Bb'], ['ii','Fm','Fm'], ['iii','Gm','Gm'], ['vi','Cm','Cm']],
+      v7: 'Bb7', imaj7: 'Ebmaj7' },
+    { name: 'Bb', alt: '',   pc: 'Bb', rel: 'Gm',
+      sig: '2♭ (Bb, Eb)',
+      fam: [['I','Bb','Bb'], ['IV','Eb','Eb'], ['V','F','F'], ['ii','Cm','Cm'], ['iii','Dm','Dm'], ['vi','Gm','Gm']],
+      v7: 'F7', imaj7: 'Bbmaj7' },
+    { name: 'F',  alt: '',   pc: 'F',  rel: 'Dm',
+      sig: '1♭ (Bb)',
+      fam: [['I','F','F'], ['IV','Bb','Bb'], ['V','C','C'], ['ii','Gm','Gm'], ['iii','Am','Am'], ['vi','Dm','Dm']],
+      v7: 'C7', imaj7: 'Fmaj7' }
+  ];
+  const MINOR_TO_MAJOR = { Am: 'C', Em: 'G', Dm: 'F', Bm: 'D', Cm: 'Eb', Gm: 'Bb' };
+  let cofSelectedIdx = 0;
+
+  function cofCapoTip(key) {
+    // CHROMA(기존 이조 계산용 12음 반음 배열)로 목표 키까지의 반음 차 = 카포 프렛을 계산
+    const targetIdx = CHROMA.indexOf(key.pc);
+    const shapes = ['C', 'G', 'D', 'A', 'E'];
+    let best = null;
+    shapes.forEach((n, order) => {
+      const fret = (targetIdx - CHROMA.indexOf(n) + 12) % 12;
+      const score = fret * 10 + order;
+      if (!best || score < best.score) best = { n, fret, score };
+    });
+    if (best.fret === 0) return `💡 카포 없이 ${best.n}폼 그대로 — 개방현으로 쉽게!`;
+    return `💡 카포 ${best.fret}프렛 + ${best.n}폼 = ${key.name} 키! (${best.n}폼 +${best.fret}반음)`;
+  }
+
+  function renderCofCard(key) {
+    const nameEl = document.getElementById('krCofKeyName');
+    if (!nameEl) return;
+    nameEl.textContent = key.alt ? `${key.name} (${key.alt}) 메이저` : `${key.name} 메이저`;
+    document.getElementById('krCofRel').textContent = `나란한 단조 ${key.rel}`;
+    document.getElementById('krCofSig').textContent = `조표 ${key.sig}`;
+
+    const fam = document.getElementById('krCofFam');
+    fam.innerHTML = '';
+    key.fam.forEach(([role, chord, disp]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kr-cof-chord';
+      b.dataset.role = role;
+      b.dataset.chord = chord;
+      b.dataset.disp = disp;
+      b.innerHTML = `<span class="role">${role}</span><span class="name">${disp}</span>`;
+      b.addEventListener('click', () => {
+        ensureAudio();
+        if (editingPadSlot !== null) {
+          const targetIdx = editingPadSlot;
+          activePadChords[targetIdx] = chord;
+          localStorage.setItem('kitarun_pad_chords', JSON.stringify(activePadChords));
+          editingPadSlot = null;
+          selectChord(chord, false);
+          strumChord('down', true);
+          renderKeyModal();
+          showToast(`${targetIdx + 1}번 패드 → ${disp}`, 'var(--good)');
+          return;
+        }
+        previewChordSound(chord);
+      });
+      fam.appendChild(b);
+    });
+
+    const byRole = {};
+    key.fam.forEach(([role, chord, disp]) => { byRole[role] = { chord, disp }; });
+    const progs = [
+      { tag: '팝·발라드', roles: ['I', 'V', 'vi', 'IV'] },
+      { tag: '포크·트로트', roles: ['I', 'IV', 'V'] }
+    ];
+    const progBox = document.getElementById('krCofProg');
+    progBox.innerHTML = '';
+    progs.forEach(p => {
+      const row = document.createElement('div');
+      row.className = 'kr-cof-prog-row';
+      row.innerHTML = `<span class="kr-cof-prog-tag">${p.tag} · ${p.roles.join(' - ')}</span>`
+        + `<span class="kr-cof-prog-chords">${p.roles.map(r => byRole[r].disp).join(' - ')}</span>`;
+      progBox.appendChild(row);
+    });
+    document.getElementById('krCofCapo').textContent = cofCapoTip(key);
+  }
+
+  function renderCof() {
+    const svg = document.getElementById('krCofSvg');
+    if (!svg) return;
+    const sel = cofSelectedIdx;
+    const cx = 160, cy = 160, R1 = 154, R2 = 92, R3 = 42;
+    const pt = (r, deg) => {
+      const rad = (deg - 90) * Math.PI / 180;
+      return [(cx + r * Math.cos(rad)).toFixed(2), (cy + r * Math.sin(rad)).toFixed(2)];
+    };
+    const sector = (r0, r1, a0, a1) => {
+      const [x0o, y0o] = pt(r1, a0), [x1o, y1o] = pt(r1, a1);
+      const [x0i, y0i] = pt(r0, a1), [x1i, y1i] = pt(r0, a0);
+      return `M ${x0o} ${y0o} A ${r1} ${r1} 0 0 1 ${x1o} ${y1o} L ${x0i} ${y0i} A ${r0} ${r0} 0 0 0 ${x1i} ${y1i} Z`;
+    };
+    const famIdxs = [(sel + 11) % 12, sel, (sel + 1) % 12];
+    let out = '<defs>'
+      + '<linearGradient id="cofGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F2DA92"/><stop offset="55%" stop-color="#D9B45A"/><stop offset="100%" stop-color="#C9A449"/></linearGradient>'
+      + '<linearGradient id="cofGoldSoft" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E9CD7E"/><stop offset="100%" stop-color="#B88F36"/></linearGradient>'
+      + '</defs>';
+    COF_KEYS.forEach((k, i) => {
+      const a0 = i * 30 - 15, a1 = i * 30 + 15, mid = i * 30;
+      const on = famIdxs.includes(i);
+      const [txo, tyo] = pt((R1 + R2) / 2, mid);
+      const [txi, tyi] = pt((R2 + R3) / 2, mid);
+      out += `<g class="cof-sec-g" data-idx="${i}" data-ring="outer" role="button" tabindex="0" aria-label="${k.name} 메이저 — 나란한 단조 ${k.rel}">`
+        + `<path class="cof-sec cof-sec-outer ${on ? 'cof-on' : 'cof-off'}" data-idx="${i}" data-ring="outer" d="${sector(R2, R1, a0, a1)}"/>`
+        + `<text class="cof-txt ${on ? 'cof-on' : 'cof-off'}" x="${txo}" y="${tyo}" font-size="${on ? 23 : 20}">${k.name}</text>`
+        + '</g>';
+      out += `<g class="cof-sec-g" data-idx="${i}" data-ring="inner" role="button" tabindex="0" aria-label="${k.rel} 단조 — ${k.name} 메이저의 나란한 단조">`
+        + `<path class="cof-sec cof-sec-inner ${on ? 'cof-on' : 'cof-off'}" data-idx="${i}" data-ring="inner" d="${sector(R3, R2, a0, a1)}"/>`
+        + `<text class="cof-txt ${on ? 'cof-on' : 'cof-off'}" x="${txi}" y="${tyi}" font-size="${on ? 18.5 : 16}">${k.rel}</text>`
+        + '</g>';
+    });
+    out += `<circle cx="${cx}" cy="${cy}" r="${R3}" fill="#071426" stroke="#C9A449" stroke-width="2"/>`;
+    out += `<text class="cof-center-key" x="${cx}" y="${cy - 8}">${COF_KEYS[sel].name}</text>`;
+    out += `<text class="cof-center-sub" x="${cx}" y="${cy + 20}">메이저</text>`;
+    svg.innerHTML = out;
+    renderCofCard(COF_KEYS[sel]);
+  }
+
+  function selectCofSector(idx, ring) {
+    if (!(idx >= 0 && idx < COF_KEYS.length)) return;
+    ensureAudio();
+    cofSelectedIdx = idx;
+    const k = COF_KEYS[idx];
+    renderCof();
+    if (ring === 'inner') {
+      previewChordSound(k.rel);
+      showToast(`나란한 단조 ${k.rel} → ${k.name} 메이저`, 'var(--perfect)', 1400);
+    } else {
+      previewChordSound(k.fam[0][1]);
+    }
+  }
+
+  (function initCofWheel() {
+    const svg = document.getElementById('krCofSvg');
+    if (!svg) return;
+    svg.addEventListener('click', (e) => {
+      const sec = e.target && e.target.closest ? e.target.closest('.cof-sec') : null;
+      if (!sec) return;
+      selectCofSector(Number(sec.dataset.idx), sec.dataset.ring);
+    });
+    svg.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const g = e.target && e.target.closest ? e.target.closest('.cof-sec-g') : null;
+      if (!g) return;
+      e.preventDefault();
+      selectCofSector(Number(g.dataset.idx), g.dataset.ring);
+    });
+  })();
+
+  function openKeyModal(tab) {
+    keyModalTab = (tab === 'cof') ? 'cof' : 'derived';
     editingPadSlot = null;
-    if (KEY_MAPS[currentChord]) modalSelectedKey = currentChord;
+    if (keyModalTab === 'cof') {
+      const mapped = MINOR_TO_MAJOR[modalSelectedKey] || modalSelectedKey;
+      const idx = COF_KEYS.findIndex(k => k.name === mapped);
+      if (idx >= 0) cofSelectedIdx = idx;
+    } else if (KEY_MAPS[currentChord]) {
+      modalSelectedKey = currentChord;
+    }
     renderKeyModal();
-    document.getElementById('keyModal').classList.add('open');
+    const modal = document.getElementById('keyModal');
+    modal.classList.add('open');
+    const card = modal.querySelector('.modal-card');
+    if (card) card.scrollTop = 0;
+  }
+
+  document.getElementById('keyModalBtn').addEventListener('click', () => openKeyModal('derived'));
+  document.getElementById('chordBadge').addEventListener('click', () => openKeyModal('derived'));
+  document.querySelectorAll('.kr-key-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      keyModalTab = btn.dataset.keytab === 'cof' ? 'cof' : 'derived';
+      if (keyModalTab === 'cof') {
+        const mapped = MINOR_TO_MAJOR[modalSelectedKey] || modalSelectedKey;
+        const idx = COF_KEYS.findIndex(k => k.name === mapped);
+        if (idx >= 0) cofSelectedIdx = idx;
+      }
+      renderKeyModal();
+    });
   });
-  document.getElementById('chordBadge').addEventListener('click', () => {
-    editingPadSlot = null;
-    if (KEY_MAPS[currentChord]) modalSelectedKey = currentChord;
-    renderKeyModal();
-    document.getElementById('keyModal').classList.add('open');
-  });
+  const practiceCofBtn = document.getElementById('practiceCofBtn');
+  if (practiceCofBtn) practiceCofBtn.addEventListener('click', () => openKeyModal('cof'));
   document.getElementById('keyModalClose').addEventListener('click', () => {
     editingPadSlot = null;
     document.getElementById('keyModal').classList.remove('open');
@@ -4327,6 +4735,17 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     selectChord(activePadChords[0], false);
     document.getElementById('keyModal').classList.remove('open');
     showToast(`${modalSelectedKey} 키 패드 적용!`, 'var(--good)');
+  });
+  document.getElementById('krCofApplyBtn').addEventListener('click', () => {
+    const key = COF_KEYS[cofSelectedIdx];
+    const pads = key.fam.map(f => f[1]).concat([key.v7, key.imaj7]).filter(c => CHORDS[c]);
+    activePadChords = pads.slice(0, 8);
+    localStorage.setItem('kitarun_pad_chords', JSON.stringify(activePadChords));
+    if (KEY_MAPS[key.name]) modalSelectedKey = key.name;
+    editingPadSlot = null;
+    selectChord(activePadChords[0], false);
+    document.getElementById('keyModal').classList.remove('open');
+    showToast(`✅ ${key.name} 메이저 키 적용! 패드 8코드 채움`, 'var(--good)', 2200);
   });
 
   function renderStrings() {
