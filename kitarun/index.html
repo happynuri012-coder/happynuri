@@ -1592,20 +1592,30 @@ body {
 }
 .kr-key-pane[hidden] { display: none !important; }
 .kr-key-pane { display: flex; flex-direction: column; gap: 10px; }
-.practice-cof-btn {
+.practice-cof-row {
   grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.practice-cof-btn {
+  width: 100%;
+  min-width: 0;
   min-height: 36px;
-  padding: 5px 10px;
+  padding: 5px 8px;
   border-radius: 9px;
   border: 1px solid #C9A449;
   background: linear-gradient(135deg, #0D2342 0%, #071426 100%);
   color: #f3d98b;
+  font-family: inherit;
   font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 0.2px;
+  white-space: nowrap;
   cursor: pointer;
 }
 .practice-cof-btn:active { transform: scale(0.98); background: #C9A449; color: #071426; }
+.practice-tuner-btn { border-color: #f5c451; color: #ffe08a; box-shadow: inset 0 0 10px rgba(245, 196, 81, 0.12); }
 .kr-cof { display: flex; flex-direction: column; gap: 8px; }
 .kr-cof-wheel-wrap {
   display: flex;
@@ -2724,6 +2734,129 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 }
 .kr-ai-prompt-status { min-height: 15px; font-size: 11px; font-weight: 700; line-height: 1.4; color: #6ee7b7; text-align: center; }
 .kr-ai-prompt-tip { font-size: 10.5px; line-height: 1.5; color: #93a7c2; text-align: center; }
+
+/* 🎯 실시간 통기타 튜너 (#krTunerModal) — 딥 네이비(#071426/#0D2342) + 골드(#C9A449/#f5c451) + 정음 초록(#34d399) */
+.kr-tuner-card { max-width: 400px; gap: 7px; padding: 14px 13px 11px; }
+.kr-tuner-card > * { flex-shrink: 0; }
+.kr-tuner-panel {
+  display: flex; flex-direction: column; align-items: stretch;
+  padding: 6px 8px 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(201, 164, 73, 0.5);
+  background: radial-gradient(circle at 50% 24%, #12305a 0%, #0a1f3d 55%, #071426 100%);
+  box-shadow: inset 0 0 22px rgba(4, 12, 26, 0.85), 0 6px 16px rgba(0, 0, 0, 0.28);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.kr-tuner-panel.state-tuned { border-color: rgba(52, 211, 153, 0.88); box-shadow: inset 0 0 22px rgba(4, 12, 26, 0.85), 0 0 20px rgba(52, 211, 153, 0.24); }
+.kr-tuner-panel.state-low { border-color: rgba(245, 196, 81, 0.88); }
+.kr-tuner-panel.state-high { border-color: rgba(251, 113, 133, 0.75); }
+.kr-tuner-gauge { width: 100%; max-width: 300px; margin: 0 auto; }
+.kr-tuner-gauge svg { display: block; width: 100%; height: auto; overflow: visible; }
+.kr-tuner-arc { fill: none; stroke-width: 12; stroke-linecap: round; }
+.kr-tuner-arc-base { stroke: rgba(201, 164, 73, 0.16); stroke-width: 17; }
+.kr-tuner-arc-low { stroke: #e8a63c; opacity: 0.72; }
+.kr-tuner-arc-high { stroke: #e8806e; opacity: 0.72; }
+.kr-tuner-arc-mid { stroke: #34d399; opacity: 1; }
+.kr-tuner-panel.state-low .kr-tuner-arc-low { opacity: 1; filter: drop-shadow(0 0 4px rgba(245, 196, 81, 0.6)); }
+.kr-tuner-panel.state-high .kr-tuner-arc-high { opacity: 1; filter: drop-shadow(0 0 4px rgba(251, 113, 133, 0.6)); }
+.kr-tuner-panel.state-tuned .kr-tuner-arc-mid { stroke: #4ade80; filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.8)); }
+.kr-tuner-tick { stroke: rgba(245, 196, 81, 0.45); stroke-width: 1.6; stroke-linecap: round; }
+.kr-tuner-tick-major { stroke: rgba(253, 230, 138, 0.92); stroke-width: 2.1; }
+.kr-tuner-tick-label { fill: #9fb4cf; font-size: 10.5px; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+.kr-tuner-needle { stroke: #f5c451; stroke-width: 3.6; stroke-linecap: round; }
+.kr-tuner-pivot { fill: #f5c451; stroke: #071426; stroke-width: 3; }
+.kr-tuner-panel.state-tuned .kr-tuner-needle { stroke: #4ade80; }
+.kr-tuner-panel.state-tuned .kr-tuner-pivot { fill: #4ade80; }
+.kr-tuner-panel.state-low .kr-tuner-needle { stroke: #fbbf24; }
+.kr-tuner-panel.state-high .kr-tuner-needle { stroke: #fb7185; }
+.kr-tuner-panel.state-high .kr-tuner-pivot { fill: #fb7185; }
+.kr-tuner-note-row { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: -2px; min-height: 34px; }
+.kr-tuner-note { font-family: 'Do Hyeon', 'Pretendard Variable', 'Pretendard', sans-serif; font-size: 32px; line-height: 1.05; color: #fff7e0; letter-spacing: 1px; }
+.kr-tuner-note-ko { font-size: 13.5px; font-weight: 800; color: #f5c451; }
+.kr-tuner-note-sub { min-height: 15px; margin-top: 1px; text-align: center; font-size: 11px; font-weight: 600; line-height: 1.35; color: #9fb4cf; word-break: keep-all; }
+.kr-tuner-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 7px; }
+.kr-tuner-num-box { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 5px 4px; border-radius: 10px; background: rgba(7, 18, 36, 0.68); border: 1px solid rgba(201, 164, 73, 0.28); }
+.kr-tuner-num-label { font-size: 9.5px; font-weight: 800; letter-spacing: 0.4px; color: #8fa5c2; }
+.kr-tuner-num-val { font-family: 'JetBrains Mono', 'Pretendard Variable', monospace; font-size: 16.5px; font-weight: 800; line-height: 1.2; color: #fff7e0; }
+.kr-tuner-num-val.cents.tuned { color: #6ee7b7; }
+.kr-tuner-num-val.cents.low { color: #fcd34d; }
+.kr-tuner-num-val.cents.high { color: #fda4af; }
+.kr-tuner-verdict {
+  align-self: center;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 30px; margin-top: 8px; padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 164, 73, 0.35);
+  background: rgba(201, 164, 73, 0.12);
+  color: #c9d6e8; font-size: 13px; font-weight: 900; line-height: 1.3; text-align: center; word-break: keep-all;
+}
+.kr-tuner-verdict.tuned { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.8); color: #6ee7b7; box-shadow: 0 0 12px rgba(52, 211, 153, 0.28); }
+.kr-tuner-verdict.low { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 196, 81, 0.7); color: #fcd34d; }
+.kr-tuner-verdict.high { background: rgba(251, 113, 133, 0.14); border-color: rgba(251, 113, 133, 0.62); color: #fda4af; }
+.kr-tuner-verdict.hint { color: #c9d6e8; }
+.kr-tuner-mic-row { display: flex; align-items: center; gap: 8px; }
+.kr-tuner-mic-btn {
+  flex: 1; min-height: 42px; padding: 6px 10px;
+  border-radius: 12px; border: 1px solid #fde68a;
+  background: linear-gradient(135deg, #f5c451 0%, #d99a3d 100%);
+  color: #071426; font-family: inherit; font-size: 13.5px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+}
+.kr-tuner-mic-btn:active { transform: scale(0.985); }
+.kr-tuner-mic-btn.active { background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%); border-color: #fda4af; color: #fff; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3); }
+.kr-tuner-mic-btn:disabled { opacity: 0.65; cursor: default; }
+.kr-tuner-level { flex: 0 0 54px; height: 8px; border-radius: 999px; background: rgba(7, 18, 36, 0.8); border: 1px solid rgba(201, 164, 73, 0.35); overflow: hidden; }
+.kr-tuner-level span { display: block; width: 0%; height: 100%; border-radius: 999px; background: #f5c451; transition: width 0.08s linear; }
+.kr-tuner-msg { min-height: 16px; margin-top: -2px; text-align: center; font-size: 11px; font-weight: 600; line-height: 1.45; color: #9fb4cf; word-break: keep-all; }
+.kr-tuner-msg.ok { color: #6ee7b7; }
+.kr-tuner-msg.error { color: #fda4af; }
+.kr-tuner-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kr-tuner-sec-label { font-size: 11px; font-weight: 800; letter-spacing: 0.3px; color: #f5c451; }
+.kr-tuner-mode-tag { color: #8fa5c2; font-weight: 700; }
+.kr-tuner-auto-btn {
+  flex-shrink: 0; min-height: 30px; padding: 3px 12px;
+  border-radius: 999px; border: 1px solid rgba(201, 164, 73, 0.5);
+  background: rgba(7, 18, 36, 0.7); color: #c9d6e8;
+  font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+}
+.kr-tuner-auto-btn.active { background: linear-gradient(135deg, #E3C36A 0%, #C9A449 100%); border-color: #f0d48a; color: #071426; box-shadow: 0 0 10px rgba(201, 164, 73, 0.35); }
+.kr-tuner-str-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.kr-tuner-str-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-width: 0; min-height: 45px; padding: 4px 3px;
+  border-radius: 12px; border: 1px solid rgba(201, 164, 73, 0.38);
+  background: linear-gradient(180deg, rgba(18, 41, 78, 0.92) 0%, rgba(8, 22, 44, 0.95) 100%);
+  color: #eef2f8; font-family: inherit; cursor: pointer;
+}
+.kr-tuner-str-btn b { font-family: 'JetBrains Mono', monospace; font-size: 14.5px; font-weight: 800; line-height: 1.15; color: #fff7e0; }
+.kr-tuner-str-btn small { font-size: 9.5px; font-weight: 700; line-height: 1.2; color: #9fb4cf; white-space: nowrap; }
+.kr-tuner-str-btn.active {
+  border-color: #f0d48a;
+  background: linear-gradient(135deg, #E3C36A 0%, #C9A449 100%);
+  box-shadow: 0 0 12px rgba(201, 164, 73, 0.42);
+}
+.kr-tuner-str-btn.active b, .kr-tuner-str-btn.active small { color: #071426; }
+.kr-tuner-str-btn:active { transform: scale(0.97); }
+.kr-tuner-ref-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+.kr-tuner-ref-btn {
+  min-height: 42px; padding: 5px 8px;
+  border-radius: 12px; border: 1px solid rgba(245, 196, 81, 0.75);
+  background: rgba(245, 196, 81, 0.12); color: #ffe08a;
+  font-family: inherit; font-size: 13.5px; font-weight: 900; cursor: pointer;
+}
+.kr-tuner-ref-btn.playing { background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%); border-color: #fde68a; color: #0b1626; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28); }
+.kr-tuner-ref-btn:active { transform: scale(0.985); }
+.kr-tuner-repeat-btn {
+  min-height: 42px; padding: 5px 11px; white-space: nowrap;
+  border-radius: 12px; border: 1px solid rgba(201, 164, 73, 0.45);
+  background: rgba(7, 18, 36, 0.7); color: #c9d6e8;
+  font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.kr-tuner-repeat-btn[aria-pressed="true"] { background: rgba(201, 164, 73, 0.28); border-color: #f0d48a; color: #ffe08a; }
+.kr-tuner-ref-info { min-height: 15px; text-align: center; font-size: 11px; font-weight: 700; line-height: 1.4; color: #9fb4cf; word-break: keep-all; }
+.kr-tuner-ref-info.playing { color: #ffe08a; }
+.kr-tuner-foot { text-align: center; font-size: 9.5px; line-height: 1.5; color: #7e93ae; word-break: keep-all; }
+.kr-tuner-foot b { color: #c9d6e8; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -2754,7 +2887,10 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   <div class="practice-subtabs" id="practiceSubtabs">
     <button class="practice-sub-btn active" data-subpage="chord">🎯 코드 연습</button>
     <button class="practice-sub-btn" data-subpage="stroke">🥁 스트록 연습</button>
-    <button type="button" class="practice-cof-btn" id="practiceCofBtn" title="5도권 휠에서 키와 가족 6코드 찾기">🧭 5도권으로 코드 찾기</button>
+    <div class="practice-cof-row">
+      <button type="button" class="practice-cof-btn" id="practiceCofBtn" title="5도권 휠에서 키와 가족 6코드 찾기">🧭 5도권</button>
+      <button type="button" class="practice-cof-btn practice-tuner-btn" id="practiceTunerBtn" title="실시간 마이크 통기타 튜너 · 기준음 듣기" aria-haspopup="dialog" aria-controls="krTunerModal">🎯 튜너</button>
+    </div>
   </div>
 
   <section class="market-page" id="marketPage">
@@ -3255,6 +3391,73 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       <div class="kr-ai-prompt-status" id="krMergeChordsStatus" aria-live="polite"></div>
       <button type="button" class="kr-ai-prompt-close-btn" id="krMergeChordsCloseBtn">닫기</button>
       <div class="kr-ai-prompt-tip">현재 가사넣기 창의 비어 있지 않은 가사 줄을 1줄부터 차례대로 맞춰요. 합친 뒤 <b>✅ 저장 &amp; 보기</b>를 누르세요.</div>
+    </div>
+  </div>
+
+  <!-- 🎯 실시간 통기타 튜너 전용 팝업 (#krTunerModal) — Web Audio API 자체 피치 검출 + 기준음(귀 튜닝) -->
+  <div class="modal-backdrop kr-aihub-modal" id="krTunerModal" aria-hidden="true">
+    <div class="kr-aihub-card kr-tuner-card" role="dialog" aria-modal="true" aria-labelledby="krTunerTitle">
+      <div class="kr-aihub-head">
+        <div>
+          <div class="kr-aihub-kicker">🎯 KITARUN 실시간 튜너</div>
+          <h3 class="kr-aihub-title" id="krTunerTitle">🎯 통기타 튜너</h3>
+        </div>
+        <button type="button" class="kr-aihub-close" id="krTunerClose" aria-label="튜너 팝업 닫기">✕</button>
+      </div>
+
+      <div class="kr-tuner-panel" id="krTunerPanel">
+        <div class="kr-tuner-gauge">
+          <svg viewBox="0 0 320 152" role="img" aria-label="센트 게이지 -50에서 +50센트">
+            <path class="kr-tuner-arc kr-tuner-arc-base" d="M 68 134 A 92 92 0 0 1 252 134"></path>
+            <path class="kr-tuner-arc kr-tuner-arc-low" d="M 68 134 A 92 92 0 0 1 145.6 43.1"></path>
+            <path class="kr-tuner-arc kr-tuner-arc-high" d="M 174.4 43.1 A 92 92 0 0 1 252 134"></path>
+            <path class="kr-tuner-arc kr-tuner-arc-mid" d="M 145.6 43.1 A 92 92 0 0 1 174.4 43.1"></path>
+            <g id="krTunerTicks"></g>
+            <g id="krTunerNeedle" transform="rotate(0 160 134)">
+              <line class="kr-tuner-needle" x1="160" y1="134" x2="160" y2="54"></line>
+              <circle class="kr-tuner-pivot" cx="160" cy="134" r="7.5"></circle>
+            </g>
+          </svg>
+        </div>
+        <div class="kr-tuner-note-row">
+          <span class="kr-tuner-note" id="krTunerNote">—</span>
+          <span class="kr-tuner-note-ko" id="krTunerNoteKo"></span>
+        </div>
+        <div class="kr-tuner-note-sub" id="krTunerNoteSub">자동 선택 · 가장 가까운 표준 줄을 찾아요</div>
+        <div class="kr-tuner-nums">
+          <div class="kr-tuner-num-box">
+            <span class="kr-tuner-num-label">검출 주파수</span>
+            <span class="kr-tuner-num-val" id="krTunerHz">— Hz</span>
+          </div>
+          <div class="kr-tuner-num-box">
+            <span class="kr-tuner-num-label">기준 대비 편차</span>
+            <span class="kr-tuner-num-val cents" id="krTunerCents">—¢</span>
+          </div>
+        </div>
+        <div class="kr-tuner-verdict hint" id="krTunerVerdict">줄을 튕겨 주세요</div>
+      </div>
+
+      <div class="kr-tuner-mic-row">
+        <button type="button" class="kr-tuner-mic-btn" id="krTunerMicBtn" aria-pressed="false">🎤 마이크 켜기</button>
+        <div class="kr-tuner-level" aria-hidden="true"><span id="krTunerLevelFill"></span></div>
+      </div>
+      <div class="kr-tuner-msg" id="krTunerMsg">마이크를 켜면 튕긴 줄의 음을 자동으로 인식해요. 기준음 듣기만으로도 조율할 수 있어요.</div>
+
+      <div class="kr-tuner-sec-head">
+        <span class="kr-tuner-sec-label">🎯 조율할 줄 <span class="kr-tuner-mode-tag" id="krTunerModeTag">· 자동</span></span>
+        <button type="button" class="kr-tuner-auto-btn active" id="krTunerAutoBtn" aria-pressed="true" title="가장 가까운 표준 줄을 자동으로 선택">🔀 자동 선택</button>
+      </div>
+      <div class="kr-tuner-str-grid" id="krTunerStrGrid"></div>
+
+      <div class="kr-tuner-sec-head">
+        <span class="kr-tuner-sec-label">🔊 기준음 듣기 (귀 튜닝 — 마이크 없이도 OK)</span>
+      </div>
+      <div class="kr-tuner-ref-row">
+        <button type="button" class="kr-tuner-ref-btn" id="krTunerRefBtn" aria-pressed="false">🔊 기준음 듣기</button>
+        <button type="button" class="kr-tuner-repeat-btn" id="krTunerRepeatBtn" aria-pressed="false" title="기준음을 반복해서 들려드려요">🔁 반복</button>
+      </div>
+      <div class="kr-tuner-ref-info" id="krTunerRefInfo">기준음: 6E · 미 · 82.41 Hz</div>
+      <div class="kr-tuner-foot"><b>A4 = 440 Hz</b> 표준 튜닝<br>6E 82.41 · 5A 110.00 · 4D 146.83 · 3G 196.00 · 2B 246.94 · 1e 329.63 Hz</div>
     </div>
   </div>
 
@@ -8550,6 +8753,688 @@ Dm            G
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && krAiPromptModal.classList.contains('open')) closeKrAiPromptModal(true);
     });
+  }
+
+  // ============================================================
+  // 🎯 실시간 통기타 튜너 (#krTunerModal)
+  // Web Audio API만으로 60~450Hz 피치 검출(YIN) + 기준음(귀 튜닝)
+  // ============================================================
+  // >>> KR_TUNER_DSP (순수 DSP 함수 — 합성 파형 단위 테스트에서 그대로 추출)
+  function krTunerCents(freq, refFreq) {
+    if (!freq || !refFreq) return 0;
+    return 1200 * Math.log2(freq / refFreq);
+  }
+  function krTunerNearestIdx(freq, freqs) {
+    let best = 0;
+    let bestAbs = Infinity;
+    for (let i = 0; i < freqs.length; i++) {
+      const c = Math.abs(krTunerCents(freq, freqs[i]));
+      if (c < bestAbs) { bestAbs = c; best = i; }
+    }
+    return best;
+  }
+  function krTunerMedian(values) {
+    const arr = Array.from(values).filter(v => v > 0).sort((a, b) => a - b);
+    if (!arr.length) return 0;
+    const mid = arr.length >> 1;
+    return arr.length % 2 ? arr[mid] : (arr[mid - 1] + arr[mid]) / 2;
+  }
+  function krTunerDetectPitch(samples, sampleRate, minFreq, maxFreq) {
+    // YIN(차분 함수 + 누적 평균 정규화 + 절대 임계값 + 포물선 보간). 60~450Hz.
+    // 입력이 조용하거나 주기성이 없으면 { freq: 0, confidence: 0 }
+    const n = samples.length;
+    minFreq = minFreq || 60;
+    maxFreq = maxFreq || 450;
+    if (!n || !sampleRate) return { freq: 0, confidence: 0 };
+    // 16kHz 전후로 다운샘플(박스 평균) — 모바일 연산량 절감, 저역 분해능 유지
+    const factor = Math.max(1, Math.round(sampleRate / 16000));
+    const dsRate = sampleRate / factor;
+    const dsLen = Math.floor(n / factor);
+    if (dsLen < 600) return { freq: 0, confidence: 0 };
+    const x = new Float32Array(dsLen);
+    for (let i = 0; i < dsLen; i++) {
+      let s = 0;
+      const base = i * factor;
+      for (let k = 0; k < factor; k++) s += samples[base + k];
+      x[i] = s / factor;
+    }
+    const minTau = Math.max(2, Math.floor(dsRate / maxFreq));
+    const maxTau = Math.min(Math.floor(dsRate / minFreq), Math.floor(dsLen * 0.45));
+    const maxLag = maxTau + 1;
+    if (maxLag <= minTau + 2 || dsLen <= maxLag + 64) return { freq: 0, confidence: 0 };
+    const w = dsLen - maxLag;
+    const diff = new Float64Array(maxLag + 1);
+    for (let tau = 1; tau <= maxLag; tau++) {
+      let sum = 0;
+      for (let j = 0; j < w; j++) {
+        const d = x[j] - x[j + tau];
+        sum += d * d;
+      }
+      diff[tau] = sum;
+    }
+    const cmnd = new Float64Array(maxLag + 1);
+    cmnd[0] = 1;
+    let running = 0;
+    for (let tau = 1; tau <= maxLag; tau++) {
+      running += diff[tau];
+      cmnd[tau] = running > 1e-12 ? (diff[tau] * tau) / running : 1;
+    }
+    const threshold = 0.15;
+    let bestTau = -1;
+    for (let tau = minTau; tau <= maxTau; tau++) {
+      if (cmnd[tau] < threshold) {
+        while (tau + 1 <= maxLag && cmnd[tau + 1] < cmnd[tau]) tau++;
+        bestTau = tau;
+        break;
+      }
+    }
+    if (bestTau < 0) {
+      let minVal = Infinity;
+      for (let tau = minTau; tau <= maxTau; tau++) {
+        if (cmnd[tau] < minVal) { minVal = cmnd[tau]; bestTau = tau; }
+      }
+      if (bestTau < 0 || minVal > 0.45) return { freq: 0, confidence: 0 };
+    }
+    // 1차: 차분 함수의 지역 최솟값을 포물선으로 보간
+    const y0 = diff[bestTau - 1];
+    const y1 = diff[bestTau];
+    const y2 = diff[bestTau + 1];
+    const denom = y0 - 2 * y1 + y2;
+    let shift = 0;
+    if (Math.abs(denom) > 1e-12) shift = 0.5 * (y0 - y2) / denom;
+    if (shift > 0.5) shift = 0.5;
+    else if (shift < -0.5) shift = -0.5;
+    let tauRefined = bestTau + shift;
+    // 2차 정밀화: 시작 어택 구간(약 6ms)을 건너뛴 정규화 자기상관(NSDF) 피크를 포물선 보간.
+    //        — 정규화 상관은 감쇠 진폭 차이에 영향받지 않아 어택·감쇠로 인한 +편향을 제거한다.
+    const skip = Math.min(Math.floor(dsRate * 0.006), Math.floor(dsLen * 0.1));
+    const wNsdf = dsLen - skip - maxLag;
+    if (wNsdf >= 64 && bestTau >= 1 && bestTau + 1 <= maxLag) {
+      const nsdfAt = (tau) => {
+        if (tau < 1 || tau > maxLag) return 0;
+        let xy = 0;
+        let xx = 0;
+        let yy = 0;
+        for (let j = 0; j < wNsdf; j++) {
+          const a = x[skip + j];
+          const b = x[skip + j + tau];
+          xy += a * b;
+          xx += a * a;
+          yy += b * b;
+        }
+        const den = xx + yy;
+        return den > 1e-15 ? (2 * xy) / den : 0;
+      };
+      const n0 = nsdfAt(bestTau - 1);
+      const n1 = nsdfAt(bestTau);
+      const n2 = nsdfAt(bestTau + 1);
+      if (n1 >= 0.8) {
+        const denomN = n0 - 2 * n1 + n2;
+        let shiftN = 0;
+        if (Math.abs(denomN) > 1e-12) shiftN = 0.5 * (n0 - n2) / denomN;
+        if (shiftN > 0.5) shiftN = 0.5;
+        else if (shiftN < -0.5) shiftN = -0.5;
+        tauRefined = bestTau + shiftN;
+      }
+    }
+    const freq = dsRate / tauRefined;
+    const confidence = Math.max(0, Math.min(1, 1 - cmnd[bestTau]));
+    if (!isFinite(freq) || freq < minFreq * 0.98 || freq > maxFreq * 1.02) return { freq: 0, confidence: 0 };
+    return { freq: freq, confidence: confidence };
+  }
+  function krTunerBuildTone(freq, sampleRate, durationSec) {
+    // 정확한 기준음용 가산 합성(정수 배음 + 배음별 감쇠 → 조율 오차 0, 맑은 통기타 느낌)
+    const sr = sampleRate || 48000;
+    const dur = durationSec || 1.9;
+    const len = Math.max(1, Math.floor(sr * dur));
+    const out = new Float32Array(len);
+    const harmAmps = [1, 0.52, 0.32, 0.2, 0.13, 0.085, 0.055, 0.035, 0.022, 0.014];
+    const decayBase = 2.15;
+    const nyq = sr * 0.45;
+    for (let h = 0; h < harmAmps.length; h++) {
+      const mult = h + 1;
+      const fh = freq * mult;
+      if (fh > nyq) break;
+      const amp = harmAmps[h];
+      const decay = decayBase + 0.55 * (mult - 1);
+      const omega = (2 * Math.PI * fh) / sr;
+      for (let i = 0; i < len; i++) {
+        out[i] += amp * Math.sin(omega * i) * Math.exp(-decay * (i / sr));
+      }
+    }
+    const attackN = Math.max(1, Math.floor(sr * 0.006));
+    const releaseN = Math.max(1, Math.floor(sr * 0.14));
+    let peak = 0;
+    for (let i = 0; i < len; i++) {
+      let env = 1;
+      if (i < attackN) env = i / attackN;
+      const rem = len - 1 - i;
+      if (rem < releaseN) env *= rem / releaseN;
+      out[i] *= env;
+      const a = Math.abs(out[i]);
+      if (a > peak) peak = a;
+    }
+    const norm = peak > 1e-9 ? 0.55 / peak : 1;
+    for (let i = 0; i < len; i++) out[i] *= norm;
+    return out;
+  }
+  // <<< KR_TUNER_DSP
+
+  const krTunerModal = document.getElementById('krTunerModal');
+  if (krTunerModal) {
+    const KR_TUNER_NOTE_KO = ['미', '라', '레', '솔', '시', '미'];
+    const KR_TUNER_NOTE_SCI = ['E2', 'A2', 'D3', 'G3', 'B3', 'E4'];
+    const KR_TUNER_RMS_GATE = 0.012; // 노이즈 게이트: 이보다 조용하면 대기 상태 유지
+    const KR_TUNER_FFT_SIZE = 8192;  // 48kHz 기준 약 170ms 창 → 82Hz 저음도 안정 검출
+    const KR_TUNER_REF_DUR = 1.9;    // 기준음 1회 재생 길이(초)
+    const krTunerEls = {
+      panel: document.getElementById('krTunerPanel'),
+      note: document.getElementById('krTunerNote'),
+      noteKo: document.getElementById('krTunerNoteKo'),
+      noteSub: document.getElementById('krTunerNoteSub'),
+      hz: document.getElementById('krTunerHz'),
+      cents: document.getElementById('krTunerCents'),
+      verdict: document.getElementById('krTunerVerdict'),
+      needle: document.getElementById('krTunerNeedle'),
+      ticks: document.getElementById('krTunerTicks'),
+      micBtn: document.getElementById('krTunerMicBtn'),
+      levelFill: document.getElementById('krTunerLevelFill'),
+      msg: document.getElementById('krTunerMsg'),
+      modeTag: document.getElementById('krTunerModeTag'),
+      autoBtn: document.getElementById('krTunerAutoBtn'),
+      strGrid: document.getElementById('krTunerStrGrid'),
+      refBtn: document.getElementById('krTunerRefBtn'),
+      repeatBtn: document.getElementById('krTunerRepeatBtn'),
+      refInfo: document.getElementById('krTunerRefInfo')
+    };
+    const tunerS = {
+      micSession: 0, starting: false, micOn: false,
+      stream: null, source: null, analyser: null, timeBuf: null, sampleRate: 48000,
+      rafId: 0, lastDetectAt: 0, lastLevelAt: 0,
+      hist: [], smoothFreq: 0, quietCount: 0, lastNearestIdx: -1, lastRms: 0
+    };
+    const tunerSel = { idx: -1 }; // -1 = 자동, 0~5 = 6E~1e 고정
+    const tunerRef = { playing: false, repeat: false, token: 0, source: null, gain: null, timer: null, bufCache: {}, bufCtx: null };
+
+    // ---- SVG 센트 게이지 눈금·라벨 생성 (-50 ~ +50, 10¢ 간격) ----
+    (function krTunerBuildTicks() {
+      const g = krTunerEls.ticks;
+      if (!g) return;
+      const ns = 'http://www.w3.org/2000/svg';
+      const cx = 160, cy = 134;
+      for (let c = -50; c <= 50; c += 10) {
+        const ang = ((90 - c * 1.8) * Math.PI) / 180;
+        const major = (c === 0 || Math.abs(c) === 50);
+        const r1 = 102, r2 = major ? 114 : 108;
+        const line = document.createElementNS(ns, 'line');
+        line.setAttribute('x1', (cx + r1 * Math.cos(ang)).toFixed(2));
+        line.setAttribute('y1', (cy - r1 * Math.sin(ang)).toFixed(2));
+        line.setAttribute('x2', (cx + r2 * Math.cos(ang)).toFixed(2));
+        line.setAttribute('y2', (cy - r2 * Math.sin(ang)).toFixed(2));
+        line.setAttribute('class', major ? 'kr-tuner-tick kr-tuner-tick-major' : 'kr-tuner-tick');
+        g.appendChild(line);
+      }
+      [-50, 0, 50].forEach(c => {
+        const ang = ((90 - c * 1.8) * Math.PI) / 180;
+        const txt = document.createElementNS(ns, 'text');
+        txt.setAttribute('x', (cx + 126 * Math.cos(ang)).toFixed(2));
+        txt.setAttribute('y', (cy - 126 * Math.sin(ang) + 3.6).toFixed(2));
+        txt.setAttribute('text-anchor', 'middle');
+        txt.setAttribute('class', 'kr-tuner-tick-label');
+        txt.textContent = c > 0 ? '+' + c : String(c);
+        g.appendChild(txt);
+      });
+    })();
+
+    // ---- 줄 선택 버튼 6개 (6E·5A·4D·3G·2B·1e) ----
+    OPEN_FREQS.forEach((f, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kr-tuner-str-btn';
+      b.dataset.idx = String(i);
+      b.setAttribute('aria-pressed', 'false');
+      b.title = STRING_NAMES[i] + ' · ' + KR_TUNER_NOTE_KO[i] + ' ' + f.toFixed(2) + ' Hz 기준음';
+      b.innerHTML = '<b>' + STRING_NAMES[i] + '</b><small>' + KR_TUNER_NOTE_KO[i] + ' · ' + f.toFixed(2) + ' Hz</small>';
+      b.addEventListener('click', () => tunerSelectString(i));
+      krTunerEls.strGrid.appendChild(b);
+    });
+
+    // ---- 상태 표시 헬퍼 ----
+    function tunerSetPanelState(state) {
+      const p = krTunerEls.panel;
+      p.classList.remove('state-tuned', 'state-low', 'state-high');
+      if (state === 'tuned') p.classList.add('state-tuned');
+      else if (state === 'low') p.classList.add('state-low');
+      else if (state === 'high') p.classList.add('state-high');
+    }
+    function tunerSetNeedle(cents) {
+      const clamped = Math.max(-50, Math.min(50, cents || 0));
+      const deg = clamped * 1.8;
+      if (krTunerEls.needle) krTunerEls.needle.setAttribute('transform', 'rotate(' + deg.toFixed(2) + ' 160 134)');
+    }
+    function tunerSetVerdict(text, cls) {
+      krTunerEls.verdict.textContent = text;
+      krTunerEls.verdict.className = 'kr-tuner-verdict' + (cls ? ' ' + cls : '');
+    }
+    function tunerSetMsg(text, cls) {
+      krTunerEls.msg.textContent = text;
+      krTunerEls.msg.className = 'kr-tuner-msg' + (cls ? ' ' + cls : '');
+    }
+    function tunerUpdateModeTag() {
+      if (!krTunerEls.modeTag) return;
+      krTunerEls.modeTag.textContent = tunerSel.idx >= 0 ? '· ' + STRING_NAMES[tunerSel.idx] + ' 고정' : '· 자동';
+    }
+    function tunerShowIdle() {
+      tunerSetPanelState('');
+      tunerSetNeedle(0);
+      tunerUpdateModeTag();
+      if (tunerSel.idx >= 0) {
+        krTunerEls.note.textContent = STRING_NAMES[tunerSel.idx];
+        krTunerEls.noteKo.textContent = KR_TUNER_NOTE_KO[tunerSel.idx] + ' (' + KR_TUNER_NOTE_SCI[tunerSel.idx] + ')';
+        krTunerEls.noteSub.textContent = '목표 고정 · 기준 ' + OPEN_FREQS[tunerSel.idx].toFixed(2) + ' Hz';
+      } else {
+        krTunerEls.note.textContent = '—';
+        krTunerEls.noteKo.textContent = '';
+        krTunerEls.noteSub.textContent = '자동 선택 · 가장 가까운 표준 줄을 찾아요';
+      }
+      krTunerEls.hz.textContent = '— Hz';
+      krTunerEls.cents.textContent = '—¢';
+      krTunerEls.cents.className = 'kr-tuner-num-val cents';
+      if (tunerRef.playing) tunerSetVerdict('🔊 기준음 재생 중…', 'hint');
+      else tunerSetVerdict('줄을 튕겨 주세요', 'hint');
+    }
+    function tunerRenderPitch(freq) {
+      const nearest = krTunerNearestIdx(freq, OPEN_FREQS);
+      let idx;
+      let cents;
+      if (tunerSel.idx >= 0) {
+        idx = tunerSel.idx;
+        cents = krTunerCents(freq, OPEN_FREQS[idx]);
+      } else {
+        idx = nearest;
+        cents = krTunerCents(freq, OPEN_FREQS[idx]);
+      }
+      tunerS.lastNearestIdx = nearest;
+      const ac = Math.abs(cents);
+      const cRound = Math.round(cents);
+      let state, verdict, vcls;
+      if (ac <= 5) { state = 'tuned'; verdict = '딱 맞았어요! (정음)'; vcls = 'tuned'; }
+      else if (cents < 0) { state = 'low'; verdict = '너무 낮아요 (조이세요)'; vcls = 'low'; }
+      else { state = 'high'; verdict = '너무 높아요 (푸세요)'; vcls = 'high'; }
+      tunerSetPanelState(state);
+      tunerSetNeedle(cents);
+      krTunerEls.note.textContent = STRING_NAMES[idx];
+      krTunerEls.noteKo.textContent = KR_TUNER_NOTE_KO[idx] + ' (' + KR_TUNER_NOTE_SCI[idx] + ')';
+      krTunerEls.noteSub.textContent = (tunerSel.idx >= 0 ? '목표 고정' : '자동 감지') + ' · 기준 ' + OPEN_FREQS[idx].toFixed(2) + ' Hz'
+        + (tunerSel.idx >= 0 && nearest !== idx && ac > 150 ? ' · 지금 ' + STRING_NAMES[nearest] + ' 소리' : '');
+      krTunerEls.hz.textContent = freq.toFixed(2) + ' Hz';
+      krTunerEls.cents.textContent = (cRound > 0 ? '+' : '') + cRound + '¢';
+      krTunerEls.cents.className = 'kr-tuner-num-val cents ' + state;
+      tunerSetVerdict(verdict, vcls);
+      tunerUpdateModeTag();
+      tunerUpdateRefInfo();
+    }
+
+    // ---- 줄 선택 (자동 / 6줄 고정) ----
+    function tunerUpdateSelectionUI() {
+      const autoOn = tunerSel.idx < 0;
+      krTunerEls.autoBtn.classList.toggle('active', autoOn);
+      krTunerEls.autoBtn.setAttribute('aria-pressed', autoOn ? 'true' : 'false');
+      krTunerEls.strGrid.querySelectorAll('.kr-tuner-str-btn').forEach(b => {
+        const on = Number(b.dataset.idx) === tunerSel.idx;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      tunerS.hist.length = 0;
+      tunerS.smoothFreq = 0;
+      tunerS.quietCount = 0;
+      tunerShowIdle();
+      tunerUpdateRefInfo();
+    }
+    function tunerSelectString(idx) {
+      tunerSel.idx = idx;
+      tunerUpdateSelectionUI();
+      if (tunerRef.playing) tunerPlayTone(idx);
+    }
+    function tunerSelectAuto() {
+      tunerSel.idx = -1;
+      tunerUpdateSelectionUI();
+      if (tunerRef.playing) tunerPlayTone(tunerRefTargetIndex());
+    }
+
+    // ---- 기준음 (귀 튜닝) ----
+    function tunerRefTargetIndex() {
+      if (tunerSel.idx >= 0) return tunerSel.idx;
+      if (tunerS.lastNearestIdx >= 0) return tunerS.lastNearestIdx;
+      return 0; // 자동 · 감지 전 기본값: 6E
+    }
+    function tunerUpdateRefInfo() {
+      const idx = tunerRefTargetIndex();
+      const f = OPEN_FREQS[idx];
+      const info = krTunerEls.refInfo;
+      if (tunerRef.playing) {
+        info.textContent = '🔊 ' + STRING_NAMES[idx] + ' (' + KR_TUNER_NOTE_KO[idx] + ') 기준음 · ' + f.toFixed(2) + ' Hz 재생 중' + (tunerRef.repeat ? ' (반복)' : '');
+        info.className = 'kr-tuner-ref-info playing';
+      } else {
+        info.textContent = '기준음: ' + STRING_NAMES[idx] + ' · ' + KR_TUNER_NOTE_KO[idx] + ' · ' + f.toFixed(2) + ' Hz'
+          + (tunerSel.idx < 0 && tunerS.lastNearestIdx >= 0 ? ' (자동 감지 줄)' : '');
+        info.className = 'kr-tuner-ref-info';
+      }
+      const rb = krTunerEls.refBtn;
+      rb.textContent = tunerRef.playing ? '⏹ 기준음 멈춤' : '🔊 기준음 듣기';
+      rb.classList.toggle('playing', tunerRef.playing);
+      rb.setAttribute('aria-pressed', tunerRef.playing ? 'true' : 'false');
+      const rep = krTunerEls.repeatBtn;
+      rep.setAttribute('aria-pressed', tunerRef.repeat ? 'true' : 'false');
+      rep.textContent = tunerRef.repeat ? '🔁 반복 켜짐' : '🔁 반복';
+    }
+    function tunerStopToneSource() {
+      const src = tunerRef.source;
+      const gain = tunerRef.gain;
+      tunerRef.source = null;
+      tunerRef.gain = null;
+      tunerRef.token++;
+      if (src) {
+        try { src.onended = null; } catch (e) {}
+        try { src.stop(); } catch (e) {}
+        try { src.disconnect(); } catch (e) {}
+      }
+      if (gain) {
+        try { gain.disconnect(); } catch (e) {}
+      }
+    }
+    function tunerPlayTone(idx) {
+      const audio = ensureAudio();
+      if (!audio) {
+        tunerSetMsg('이 브라우저에서는 기준음을 재생할 수 없어요.', 'error');
+        return;
+      }
+      if (audio.state === 'suspended' || audio.state === 'interrupted') { try { audio.resume(); } catch (e) {} }
+      tunerStopToneSource();
+      const sr = audio.sampleRate || 48000;
+      const freq = OPEN_FREQS[idx];
+      // 줄별 기준음 버퍼 캐시 (반복 재생 시 합성 연산 반복 없음 · AudioContext가 바뀌면 자동 초기화)
+      if (tunerRef.bufCtx !== audio) { tunerRef.bufCtx = audio; tunerRef.bufCache = {}; }
+      const cacheKey = idx + '@' + sr;
+      let buf = tunerRef.bufCache[cacheKey];
+      if (!buf) {
+        const data = krTunerBuildTone(freq, sr, KR_TUNER_REF_DUR);
+        buf = audio.createBuffer(1, data.length, sr);
+        if (buf.copyToChannel) buf.copyToChannel(data, 0);
+        else buf.getChannelData(0).set(data);
+        tunerRef.bufCache[cacheKey] = buf;
+      }
+      const src = audio.createBufferSource();
+      src.buffer = buf;
+      const gain = audio.createGain();
+      gain.gain.value = 1.0;
+      src.connect(gain);
+      gain.connect(audio.destination);
+      tunerRef.playing = true;
+      tunerRef.source = src;
+      tunerRef.gain = gain;
+      const token = ++tunerRef.token;
+      src.onended = () => {
+        if (token !== tunerRef.token) return; // 중지·교체됨
+        tunerRef.source = null;
+        tunerRef.gain = null;
+        try { gain.disconnect(); } catch (e) {}
+        if (tunerRef.playing && tunerRef.repeat && krTunerModal.classList.contains('open')) {
+          tunerRef.timer = setTimeout(() => {
+            tunerRef.timer = null;
+            if (!tunerRef.playing) return;
+            if (tunerRef.repeat && krTunerModal.classList.contains('open')) tunerPlayTone(tunerRefTargetIndex());
+            else {
+              // 반복이 꺼진 채 대기 중이었다면 재생 종료 처리
+              tunerRef.playing = false;
+              tunerUpdateRefInfo();
+              tunerShowIdle();
+              if (tunerS.micOn) tunerSetMsg('🎤 마이크 켜짐 · 줄을 튕겨 주세요. (이어폰을 끼면 앱 소리와 섞이지 않아 더 정확해요)', 'ok');
+            }
+          }, 260);
+        } else if (tunerRef.playing) {
+          tunerRef.playing = false;
+          tunerUpdateRefInfo();
+          tunerShowIdle();
+          if (tunerS.micOn) tunerSetMsg('🎤 마이크 켜짐 · 줄을 튕겨 주세요. (이어폰을 끼면 앱 소리와 섞이지 않아 더 정확해요)', 'ok');
+        }
+      };
+      src.start();
+      tunerUpdateRefInfo();
+      tunerShowIdle(); // 게이지 리드아웃을 대기 상태로 되돌리고 '🔊 기준음 재생 중…' 표시
+      if (tunerS.micOn) tunerSetMsg('🔊 기준음 재생 중에는 마이크 피치 감지를 잠시 멈춰요. (스피커 소리 오감지 방지)', '');
+    }
+    function tunerStopRef() {
+      if (tunerRef.timer) { clearTimeout(tunerRef.timer); tunerRef.timer = null; }
+      const wasPlaying = tunerRef.playing;
+      tunerRef.playing = false;
+      tunerStopToneSource();
+      tunerUpdateRefInfo();
+      tunerShowIdle();
+      if (wasPlaying && tunerS.micOn) tunerSetMsg('🎤 마이크 켜짐 · 줄을 튕겨 주세요. (이어폰을 끼면 앱 소리와 섞이지 않아 더 정확해요)', 'ok');
+      else if (wasPlaying && !tunerS.micOn) tunerSetMsg('마이크를 켜면 튕긴 줄의 음을 자동으로 인식해요. 기준음 듣기만으로도 조율할 수 있어요.', '');
+    }
+
+    // ---- 마이크 (실시간 피치 검출 루프) ----
+    function tunerUpdateMicUI() {
+      const b = krTunerEls.micBtn;
+      if (tunerS.starting) {
+        b.disabled = true;
+        b.textContent = '🎤 마이크 여는 중…';
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      } else if (tunerS.micOn) {
+        b.disabled = false;
+        b.textContent = '⏹ 마이크 정지';
+        b.classList.add('active');
+        b.setAttribute('aria-pressed', 'true');
+      } else {
+        b.disabled = false;
+        b.textContent = '🎤 마이크 켜기';
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+        if (krTunerEls.levelFill) krTunerEls.levelFill.style.width = '0%';
+      }
+    }
+    function tunerStopMic() {
+      tunerS.micSession++;
+      tunerS.starting = false;
+      tunerS.micOn = false;
+      if (tunerS.rafId) { cancelAnimationFrame(tunerS.rafId); tunerS.rafId = 0; }
+      try { if (tunerS.source) tunerS.source.disconnect(); } catch (e) {}
+      try { if (tunerS.stream) tunerS.stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); } catch (e) {}
+      tunerS.source = null;
+      tunerS.analyser = null;
+      tunerS.stream = null;
+      tunerS.timeBuf = null;
+      tunerS.hist.length = 0;
+      tunerS.smoothFreq = 0;
+      tunerS.quietCount = 0;
+      tunerS.lastRms = 0;
+      tunerUpdateMicUI();
+      tunerShowIdle();
+      tunerUpdateRefInfo();
+    }
+    function tunerLoop(now) {
+      if (!tunerS.micOn) { tunerS.rafId = 0; return; }
+      tunerS.rafId = requestAnimationFrame(tunerLoop);
+      if (now - tunerS.lastDetectAt < 45) return; // 약 22Hz로 검출 (모바일 연산·배터리 절약)
+      tunerS.lastDetectAt = now;
+      if (!tunerS.analyser || !tunerS.timeBuf) return;
+      const buf = tunerS.timeBuf;
+      tunerS.analyser.getFloatTimeDomainData(buf);
+      let sum = 0;
+      for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+      const rms = Math.sqrt(sum / buf.length);
+      tunerS.lastRms = rms;
+      if (krTunerEls.levelFill) krTunerEls.levelFill.style.width = Math.min(100, Math.round(rms * 520)) + '%';
+      if (tunerRef.playing) return; // 기준음 재생 중에는 피치 감지를 잠시 멈춤
+      if (rms < KR_TUNER_RMS_GATE) {
+        tunerS.quietCount++;
+        if (tunerS.quietCount >= 4 && (tunerS.hist.length || tunerS.smoothFreq)) {
+          // 노이즈 게이트: 조용하면 대기 상태로 — 스무딩 버퍼도 비움
+          tunerS.hist.length = 0;
+          tunerS.smoothFreq = 0;
+          tunerShowIdle();
+          tunerUpdateRefInfo();
+        }
+        return;
+      }
+      tunerS.quietCount = 0;
+      const det = krTunerDetectPitch(buf, tunerS.sampleRate, 60, 450);
+      if (!det || !det.freq || det.confidence < 0.55) return;
+      const f = det.freq;
+      const h = tunerS.hist;
+      if (h.length) {
+        const prevMed = krTunerMedian(h);
+        if (prevMed > 0 && Math.abs(1200 * Math.log2(f / prevMed)) > 300) {
+          // 3반음 이상 점프 = 다른 줄 → 스무딩 버퍼 초기화
+          h.length = 0;
+          tunerS.smoothFreq = 0;
+        }
+      }
+      h.push(f);
+      if (h.length > 5) h.shift();
+      const med = krTunerMedian(h);
+      tunerS.smoothFreq = tunerS.smoothFreq > 0 ? tunerS.smoothFreq + 0.5 * (med - tunerS.smoothFreq) : med;
+      tunerRenderPitch(tunerS.smoothFreq);
+    }
+    async function tunerStartMic() {
+      if (tunerS.micOn || tunerS.starting) return;
+      const md = navigator.mediaDevices;
+      if (!md || typeof md.getUserMedia !== 'function') {
+        tunerSetMsg('이 브라우저는 마이크 입력을 지원하지 않아요. 최신 Chrome·Safari에서 https 주소로 열거나 🔊 기준음 듣기로 조율해 보세요.', 'error');
+        showToast('🎤 마이크를 쓸 수 없는 브라우저예요', 'var(--danger)');
+        return;
+      }
+      // 기존 '연주체크' 마이크가 열려 있으면 정리 (마이크 동시 점유 방지)
+      if (micS.running || micS.starting || micEls.panel.classList.contains('open')) micClosePanel();
+      if (tunerRef.playing) tunerStopRef();
+      tunerS.starting = true;
+      const sess = ++tunerS.micSession;
+      tunerUpdateMicUI();
+      tunerSetMsg('🎤 마이크 권한을 허용해 주세요…', '');
+      let stream = null;
+      try {
+        stream = await md.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+        if (sess !== tunerS.micSession || !krTunerModal.classList.contains('open')) {
+          try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+          return;
+        }
+        const audio = ensureAudio();
+        if (!audio) {
+          try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+          throw new Error('no-audio-context');
+        }
+        if (audio.state === 'suspended' || audio.state === 'interrupted') { try { await audio.resume(); } catch (e) {} }
+        if (sess !== tunerS.micSession || !krTunerModal.classList.contains('open')) {
+          try { stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+          return;
+        }
+        const source = audio.createMediaStreamSource(stream);
+        const analyser = audio.createAnalyser();
+        analyser.fftSize = KR_TUNER_FFT_SIZE;
+        analyser.smoothingTimeConstant = 0;
+        source.connect(analyser);
+        tunerS.stream = stream;
+        tunerS.source = source;
+        tunerS.analyser = analyser;
+        tunerS.sampleRate = audio.sampleRate || 48000;
+        tunerS.timeBuf = new Float32Array(analyser.fftSize);
+        tunerS.starting = false;
+        tunerS.micOn = true;
+        tunerS.lastDetectAt = 0;
+        tunerS.hist.length = 0;
+        tunerS.smoothFreq = 0;
+        tunerS.quietCount = 0;
+        tunerS.lastNearestIdx = -1;
+        tunerUpdateMicUI();
+        tunerSetMsg('🎤 마이크 켜짐 · 줄을 튕겨 주세요. (이어폰을 끼면 앱 소리와 섞이지 않아 더 정확해요)', 'ok');
+        tunerShowIdle();
+        if (tunerS.rafId) cancelAnimationFrame(tunerS.rafId);
+        tunerS.rafId = requestAnimationFrame(tunerLoop);
+        showToast('🎯 튜너 마이크 시작!', 'var(--good)');
+      } catch (err) {
+        if (stream) { try { stream.getTracks().forEach(t => t.stop()); } catch (e) {} }
+        if (sess !== tunerS.micSession) return;
+        tunerS.starting = false;
+        tunerS.micOn = false;
+        tunerUpdateMicUI();
+        let msg = '마이크를 열지 못했어요. 잠시 후 다시 시도하거나 🔊 기준음 듣기로도 조율할 수 있어요.';
+        const name = err && err.name;
+        if (name === 'NotAllowedError' || name === 'SecurityError') msg = '마이크 권한이 거부되었어요. 주소창의 자물쇠(사이트 설정)에서 마이크를 “허용”으로 바꾼 뒤 다시 눌러 주세요. 지금은 🔊 기준음 듣기로도 조율할 수 있어요.';
+        else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') msg = '마이크를 찾을 수 없어요. 이어폰 마이크 등이 연결됐는지 확인해 주거나 🔊 기준음 듣기로 조율해 보세요.';
+        else if (name === 'NotReadableError' || name === 'TrackStartError') msg = '마이크를 다른 앱이 쓰고 있어요. 통화·녹음 앱을 닫고 다시 시도해 주세요. 지금은 🔊 기준음 듣기로도 조율할 수 있어요.';
+        else if (name === 'NotSupportedError') msg = '이 브라우저·기기에서는 마이크를 열 수 없어요. Chrome·Safari 최신 버전에서 https 주소로 열거나 🔊 기준음 듣기로 조율해 보세요.';
+        tunerSetMsg(msg, 'error');
+        showToast('🎯 마이크 권한·연결을 확인해 주세요', 'var(--danger)');
+      }
+    }
+
+    // ---- 모달 열기 / 닫기 (닫을 때 마이크·기준음·RAF 전부 정리) ----
+    function tunerOpenModal() {
+      if (micS.running || micS.starting || micEls.panel.classList.contains('open')) micClosePanel();
+      if (tunerRef.playing) tunerStopRef();
+      tunerSel.idx = -1;
+      tunerS.lastNearestIdx = -1;
+      tunerS.hist.length = 0;
+      tunerS.smoothFreq = 0;
+      tunerS.quietCount = 0;
+      tunerUpdateSelectionUI();
+      tunerSetMsg('마이크를 켜면 튕긴 줄의 음을 자동으로 인식해요. 기준음 듣기만으로도 조율할 수 있어요.', '');
+      tunerShowIdle();
+      tunerUpdateRefInfo();
+      krTunerModal.classList.add('open');
+      krTunerModal.setAttribute('aria-hidden', 'false');
+      const card = krTunerModal.querySelector('.kr-tuner-card');
+      if (card) card.scrollTop = 0;
+    }
+    function tunerCloseModal(restoreFocus) {
+      if (tunerRef.timer) { clearTimeout(tunerRef.timer); tunerRef.timer = null; }
+      tunerRef.playing = false;
+      tunerStopToneSource();
+      tunerStopMic();
+      tunerUpdateRefInfo();
+      krTunerModal.classList.remove('open');
+      krTunerModal.setAttribute('aria-hidden', 'true');
+      if (restoreFocus) {
+        const b = document.getElementById('practiceTunerBtn');
+        if (b && typeof b.focus === 'function') { try { b.focus(); } catch (e) {} }
+      }
+    }
+
+    // ---- 이벤트 연결 ----
+    const practiceTunerBtn = document.getElementById('practiceTunerBtn');
+    if (practiceTunerBtn) practiceTunerBtn.addEventListener('click', tunerOpenModal);
+    document.getElementById('krTunerClose').addEventListener('click', () => tunerCloseModal(true));
+    krTunerModal.addEventListener('click', (e) => { if (e.target === krTunerModal) tunerCloseModal(true); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && krTunerModal.classList.contains('open')) tunerCloseModal(true);
+    });
+    window.addEventListener('pagehide', () => {
+      if (krTunerModal.classList.contains('open')) tunerCloseModal(false);
+    });
+    krTunerEls.autoBtn.addEventListener('click', tunerSelectAuto);
+    krTunerEls.micBtn.addEventListener('click', () => {
+      if (tunerS.micOn) {
+        tunerStopMic();
+        tunerSetMsg('⏹ 마이크를 정지했어요. 🔊 기준음 듣기로도 조율할 수 있어요.', '');
+        showToast('🎯 튜너 마이크 정지', 'var(--good)');
+      } else if (!tunerS.starting) {
+        tunerStartMic();
+      }
+    });
+    krTunerEls.refBtn.addEventListener('click', () => {
+      if (tunerRef.playing) tunerStopRef();
+      else tunerPlayTone(tunerRefTargetIndex());
+    });
+    krTunerEls.repeatBtn.addEventListener('click', () => {
+      tunerRef.repeat = !tunerRef.repeat;
+      tunerUpdateRefInfo();
+    });
+    tunerUpdateSelectionUI();
+    tunerUpdateRefInfo();
+    tunerShowIdle();
   }
 })();
 </script>
