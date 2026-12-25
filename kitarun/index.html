@@ -4507,7 +4507,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver" id="krFooterVer">v12.25-g</p>
+      <p class="kr-footer-ver" id="krFooterVer">v12.25-h</p>
     </footer>
   </div>
 </section>
@@ -7130,6 +7130,11 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     stopLyricsSyncLoop(false);
     krSyncMrPlayUi();
   });
+  // (v12.25-h) seek(되감기·구간 이동) 직후에도 가사 줄을 즉시 그 초로 맞춘다
+  mrAudio.addEventListener('seeked', () => {
+    const ov = document.getElementById('lyricsOverlay');
+    if (ov && ov.classList.contains('open') && !lyricsEditing) updateLyricsSync();
+  });
 
   document.getElementById('mrVol').addEventListener('input', (e) => {
     mrAudio.volume = Number(e.target.value);
@@ -7452,6 +7457,24 @@ Dm            G
     });
   }
 
+  // (v12.25-h) LRC 타임스탬프 — 줄 맨 앞의 [mm:ss], [mm:ss.x], [mm:ss.xx] 만 인식한다.
+  //   예: "[00:14.2] [Em]말없이 먼저 나가시던 [C]새벽 문소리" → lrcTime 14.2, 표시 텍스트 "[Em]말없이 먼저 나가시던 [C]새벽 문소리"
+  //   화면에는 타임스탬프를 숨기고 lyricsText 원본·저장값에는 그대로 보존한다 (전조·곱함 저장 후에도 유지).
+  const KR_LRC_PREFIX_RE = /^\s*\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]\s*/;
+  function krParseLrcLine(rawLine) {
+    let rest = String(rawLine == null ? '' : rawLine);
+    let lrcTime = null;
+    let m;
+    while ((m = KR_LRC_PREFIX_RE.exec(rest))) {
+      if (lrcTime === null) {
+        const frac = m[3] ? parseInt(m[3], 10) / Math.pow(10, m[3].length) : 0;
+        lrcTime = parseInt(m[1], 10) * 60 + parseInt(m[2], 10) + frac;
+      }
+      rest = rest.slice(m[0].length);
+    }
+    return { lrcTime, text: rest };
+  }
+
   function renderLyricsView() {
     const body = document.getElementById('lyricsBody');
     body.innerHTML = '';
@@ -7478,7 +7501,10 @@ Dm            G
       return tagBtn;
     };
 
-    lines.forEach((line) => {
+    lines.forEach((rawLine) => {
+      const lrc = krParseLrcLine(rawLine);
+      const line = lrc.text;
+      const lrcTime = lrc.lrcTime;
       const regex = /\[([A-G][#b]?[a-zA-Z0-9]*)(?:@([a-z0-9_]+))?\]/g;
       const matches = [...line.matchAll(regex)];
       if (matches.length === 0) {
@@ -7487,7 +7513,7 @@ Dm            G
         lineDiv.style.cssText = 'min-height:1.45em; margin-bottom:2px;';
         lineDiv.textContent = line;
         body.appendChild(lineDiv);
-        lyricsLineEls.push({ el: lineDiv, chords: 0, skip: isLyricsSkipLine(line) });
+        lyricsLineEls.push({ el: lineDiv, chords: 0, skip: isLyricsSkipLine(line), lrcTime });
         return;
       }
 
@@ -7523,7 +7549,7 @@ Dm            G
       });
 
       body.appendChild(lineDiv);
-      lyricsLineEls.push({ el: lineDiv, chords: matches.length, skip: false });
+      lyricsLineEls.push({ el: lineDiv, chords: matches.length, skip: false, lrcTime });
     });
     document.getElementById('lyricsTextarea').value = lyricsText === DEFAULT_LYRICS ? '' : lyricsText;
     document.getElementById('lyricsChordPill').textContent = currentChord;
@@ -7545,6 +7571,7 @@ Dm            G
     const hasChords = lyricsLineEls.some(info => info.chords > 0);
     let cum = 0;
     const lines = [];
+    const lrcLines = [];
     lyricsLineEls.forEach((info) => {
       info.start = -1;
       info.end = -1;
@@ -7553,9 +7580,12 @@ Dm            G
       info.start = cum;
       info.end = cum + w;
       cum += w;
+      // (v12.25-h) 타임스탬프가 있는 줄은 LRC 후보로 모은다 (2줄 이상이면 LRC 모드)
+      if (Number.isFinite(info.lrcTime)) lrcLines.push({ time: info.lrcTime, idx: lines.length });
       lines.push(info);
     });
-    lyricsTimeline = { lines, totalBars: cum, hasChords };
+    lrcLines.sort((a, b) => a.time - b.time);
+    lyricsTimeline = { lines, totalBars: cum, hasChords, lrcLines, lrcMode: lrcLines.length >= 2 };
     lyricsActiveLineIdx = -1;
   }
 
@@ -7616,6 +7646,19 @@ Dm            G
     body.scrollTop = (Math.abs(target - next) < 0.5) ? target : next;
   }
 
+  // (v12.25-h) LRC 모드 타임 오프셋(초) — 0이면 [mm:ss.x] 타임스탬프 그대로. 싱크가 밀리면 이 값만 조절한다.
+  const KR_LRC_OFFSET = 0;
+  // 지금 시각까지 지나간 LRC 줄 중 가장 최근 줄의 인덱스(첫 타임스탬프 전이면 -1)
+  function findLyricsLrcIndex(tl, currentTime) {
+    const list = tl.lrcLines || [];
+    let idx = -1;
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].time <= currentTime + KR_LRC_OFFSET) idx = i;
+      else break;
+    }
+    return idx;
+  }
+
   // MR이 실제로 재생 중일 때만 현재 currentSongId 의 가사를 mrAudio.currentTime 에 맞춰 이동
   function updateLyricsSync() {
     if (!krLyricsMrActive() || lyricsEditing) return;
@@ -7623,6 +7666,23 @@ Dm            G
     if (!overlay || !overlay.classList.contains('open')) return;
     if (!krLyricsHasLines()) return; // 가사가 비어 있으면 절대 스크롤하지 않음
     const tl = lyricsTimeline;
+    // (v12.25-h) LRC 타임스탬프 모드 — 줄별 [mm:ss.x] 시각에 정확히 맞춘다
+    if (tl.lrcMode) {
+      const lrcIdx = findLyricsLrcIndex(tl, mrAudio.currentTime);
+      if (lrcIdx < 0) {
+        // 전주(첫 타임스탬프 이전) — 활성 줄 없음 + 맨 위 유지
+        setLyricsActiveLine(-1);
+        if (lyricsAutoScrollEnabled) {
+          const body = document.getElementById('lyricsBody');
+          if (body) body.scrollTop = 0;
+        }
+        return;
+      }
+      const lineIdx = tl.lrcLines[lrcIdx].idx;
+      setLyricsActiveLine(lineIdx);
+      if (lyricsAutoScrollEnabled) krLyricsScrollToLine(tl.lines[lineIdx]);
+      return;
+    }
     const frac = Math.max(0, Math.min(1, mrAudio.currentTime / mrAudio.duration));
     const scaledBar = Math.min(tl.totalBars - 0.0001, Math.max(0, frac * tl.totalBars * lyricsSyncFactor));
     const idx = findLyricsTimelineIndex(tl, scaledBar);
@@ -8012,7 +8072,7 @@ Dm            G
         if (/^(?:곡명|가수|작사|작곡|연습\s*기준\s*키|박자|템포|추천\s*주법|참고|※|이\s*문서는|원곡\s*음원|가사\s*위\s*코드\s*위치는|아래는\s*\d+절|실제\s*음원에\s*맞춰|붙여넣어\s*주신\s*가사를)/.test(t)) {
           continue;
         }
-        if (/\[[A-G][#b]?[^\]]*\]/.test(t) || /^(?:\[?\d+절\]?|후렴|브릿지|간주|전주|엔딩)/.test(t) || !inChatter) {
+        if (/\[[A-G][#b]?[^\]]*\]/.test(t) || KR_LRC_PREFIX_RE.test(t) || /^(?:\[?\d+절\]?|후렴|브릿지|간주|전주|엔딩)/.test(t) || !inChatter) {
           kept.push(line);
         }
       }
