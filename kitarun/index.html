@@ -2540,6 +2540,9 @@ body {
   .tone-group .pill-btn { padding-left: 5px; padding-right: 5px; }
   .kr-ai-hub-btn { padding: 0 5px; }
 }
+@media (max-width: 340px) {
+  .tone-group .pill-btn { padding: 4px 3px; font-size: 10px; }
+}
 
 /* ✨ AI 통합 허브 모달 (#krAiHubModal) */
 .kr-aihub-modal { z-index: 65; background: rgba(4, 10, 22, 0.84); }
@@ -2931,6 +2934,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .lyrics-topbar .pill-btn { padding: 4px 6px; font-size: 11px; min-height: 30px; }
 .lyrics-chord-pill { font-size: 13px; padding: 3px 8px; min-width: 44px; }
 .lyrics-sync-group { display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.lyrics-topbar .pill-btn:disabled { opacity: 0.4; cursor: default; }
+.lyrics-topbar .pill-btn.mr-off { opacity: 0.45; }
 .lyrics-topbar .lyrics-sync-btn {
   padding: 4px 6px; font-size: 10.5px; min-height: 30px; border-radius: 8px;
   border: 1px solid rgba(245, 196, 81, 0.45);
@@ -4101,10 +4106,11 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     <div class="lyrics-topbar">
       <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
         <span class="lyrics-chord-pill" id="lyricsChordPill">C</span>
-        <button class="action-btn" id="lyricsPlayBtn">▶ 시작</button>
+        <button class="action-btn" id="lyricsPlayBtn">🎸 기타 시작</button>
+        <button class="pill-btn" id="lyricsMrPlayBtn" type="button" disabled title="MR 보관함에서 반주를 먼저 골라 주세요">🎵 반주</button>
         <button class="pill-btn" id="lyricsSoundBtn">🔊 자동음</button>
         <button class="pill-btn repeat-toggle-btn" id="repeatToggleLyrics" type="button" aria-pressed="false" title="계속 반복 / 1회 재생 전환">🔁 반복</button>
-        <button class="pill-btn" id="lyricsScrollBtn">📜 자동스크롤</button>
+        <button class="pill-btn" id="lyricsScrollBtn" aria-pressed="false" title="MR 반주를 재생하면 가사가 따라가요">📜 가사 따라가기</button>
         <span class="lyrics-sync-group" aria-label="가사 자동 스크롤 싱크 조절">
           <button type="button" class="pill-btn lyrics-sync-btn" id="lyricsSyncDownBtn" title="가사 싱크 느리게 (0.5x까지)">싱크 -</button>
           <span class="lyrics-sync-val" id="lyricsSyncValue" title="현재 가사 싱크 배율">1.0x</span>
@@ -4501,7 +4507,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver" id="krFooterVer">v12.25-e</p>
+      <p class="kr-footer-ver" id="krFooterVer">v12.25-f</p>
     </footer>
   </div>
 </section>
@@ -4517,7 +4523,13 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 </div>
 <script>
   (function () {
-    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    // 광고 슬롯 ID가 들어 있고 실제 폭이 있을 때만 push (숨김·폭 0 상태의 availableWidth=0 에러 방지)
+    try {
+      var adIns = document.querySelector('.kr-ad-adsense ins.adsbygoogle');
+      if (adIns && adIns.dataset.adSlot && adIns.offsetWidth > 0) {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      }
+    } catch (e) {}
   })();
 </script>
 
@@ -5294,6 +5306,31 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     renderChordGrid();
   }
 
+  // 🎹 코드 패드 롱프레스 안전망 (v12.25-f) — pointerdown 에서 패드 DOM 을 다시 그려도
+  //    손을 떼면(document pointerup·pointercancel·pointerleave) 어떤 holdTid 도 반드시 해제한다.
+  //    그리고 그 탭에서 생기는 click 이 밀려난 버튼에 떨어지지 않게 삼킨다.
+  let chordPadHoldTid = null;
+  let chordPadHoldPadIdx = null;
+  let chordPadGestureActive = false;
+  let chordPadSwallowClickUntil = 0;
+  function krChordPadReleaseGesture() {
+    if (chordPadHoldTid !== null) { clearTimeout(chordPadHoldTid); chordPadHoldTid = null; }
+    if (chordPadGestureActive) {
+      chordPadGestureActive = false;
+      chordPadSwallowClickUntil = performance.now() + 500;
+    }
+  }
+  document.addEventListener('pointerup', krChordPadReleaseGesture, true);
+  document.addEventListener('pointercancel', krChordPadReleaseGesture, true);
+  document.addEventListener('pointerleave', krChordPadReleaseGesture, true);
+  document.addEventListener('pointerdown', () => { chordPadSwallowClickUntil = 0; }, true);
+  document.addEventListener('click', (e) => {
+    if (performance.now() > chordPadSwallowClickUntil) return;
+    chordPadSwallowClickUntil = 0;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+
   function renderChordGrid() {
     const grid = document.getElementById('chordGrid');
     grid.innerHTML = '';
@@ -5307,15 +5344,16 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         + (name === currentChord ? ' selected' : '')
         + (name === nextChord && name !== currentChord ? ' next-target' : '');
       btn.innerHTML = `${name}<small>${info.sub}</small>`;
-      let holdTid = null;
-      let held = false;
       btn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         ensureAudio();
-        held = false;
-        holdTid = setTimeout(() => {
-          held = true;
-          editingPadSlot = padIdx;
+        if (chordPadHoldTid !== null) { clearTimeout(chordPadHoldTid); chordPadHoldTid = null; }
+        chordPadGestureActive = true;
+        chordPadHoldPadIdx = padIdx;
+        chordPadHoldTid = setTimeout(() => {
+          chordPadHoldTid = null;
+          if (chordPadHoldPadIdx === null) return;
+          editingPadSlot = chordPadHoldPadIdx;
           keyModalTab = 'derived';
           if (KEY_MAPS[currentChord]) modalSelectedKey = currentChord;
           renderKeyModal();
@@ -5323,10 +5361,6 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         }, 420);
         selectChord(name, true);
       });
-      const clearHold = () => { if (holdTid) { clearTimeout(holdTid); holdTid = null; } };
-      btn.addEventListener('pointerup', clearHold);
-      btn.addEventListener('pointercancel', clearHold);
-      btn.addEventListener('pointerleave', clearHold);
       grid.appendChild(btn);
     });
   }
@@ -5923,7 +5957,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       }
       btn.textContent = '정지';
       const lpb = document.getElementById('lyricsPlayBtn');
-      if (lpb) lpb.textContent = '⏸ 정지';
+      if (lpb) lpb.textContent = '⏸ 정지';   // v12.25-f: 🎸 기타 시작 / ⏸ 정지
       const npb = document.getElementById('neckPlayBtn');
       if (npb) { npb.textContent = '⏸ 멈춤'; npb.classList.add('playing'); }
       renderBeatSlots();
@@ -5939,7 +5973,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       oncePlaySeq = null;
       btn.textContent = '시작';
       const lpb = document.getElementById('lyricsPlayBtn');
-      if (lpb) lpb.textContent = '▶ 시작';
+      if (lpb) lpb.textContent = '🎸 기타 시작';
       const npb = document.getElementById('neckPlayBtn');
       if (npb) { npb.textContent = '▶ 시작'; npb.classList.remove('playing'); }
       renderBeatSlots();
@@ -6329,7 +6363,14 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     const sb = document.getElementById('syncBeatBtn');
     if (sb) sb.style.display = hasAudio ? 'inline-flex' : 'none';
     const lmp = document.getElementById('lyricsMrPlayBtn');
-    if (lmp) { lmp.disabled = !hasAudio; lmp.textContent = '🎵 반주'; lmp.classList.remove('active'); }
+    if (lmp) {
+      lmp.disabled = !hasAudio;
+      lmp.textContent = '🎵 반주';
+      lmp.classList.remove('active');
+      lmp.title = hasAudio ? 'MR 반주 재생 / 정지' : 'MR 보관함에서 반주를 먼저 골라 주세요';
+    }
+    // 초기 호출(lyricsAutoScrollEnabled 선언 전)에는 TDZ 로 던져도 조용히 넘긴다
+    try { if (typeof renderLyricsAutoScrollBtn === 'function') renderLyricsAutoScrollBtn(); } catch (e) {}
     const aBtn = document.getElementById('mrLoopABtn');
     const bBtn = document.getElementById('mrLoopBBtn');
     if (aBtn) { aBtn.disabled = !hasAudio; aBtn.textContent = 'A'; }
@@ -6411,9 +6452,11 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     if (mrCurrentId && !mrLibrary.some(m => m.id === mrCurrentId)) mrCurrentId = null;
   }
   function krMrSaveMeta() {
-    try { localStorage.setItem(KR_MR_META_KEY, JSON.stringify(mrLibrary)); } catch (e) {}
+    // sessionOnly(메모리 폴백) 항목은 영구 저장하지 않는다 — 새로고침 후 blob 없는 유령 메타 방지
+    try { localStorage.setItem(KR_MR_META_KEY, JSON.stringify(mrLibrary.filter(m => m && !m.sessionOnly))); } catch (e) {}
     try {
-      if (mrCurrentId) localStorage.setItem(KR_MR_CURRENT_KEY, mrCurrentId);
+      const cur = mrLibrary.find(m => m.id === mrCurrentId);
+      if (mrCurrentId && cur && !cur.sessionOnly) localStorage.setItem(KR_MR_CURRENT_KEY, mrCurrentId);
       else localStorage.removeItem(KR_MR_CURRENT_KEY);
     } catch (e) {}
   }
@@ -6437,9 +6480,12 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       return null;
     }
     mrLibrary.unshift(meta);
-    krMrSaveMeta();
     if (res.storage === 'memory') {
-      showToast('저장 공간이 부족해 이 화면을 닫으면 MR이 사라져요 — 다음엔 가벼운 파일로 다시 추가해 주세요', 'var(--danger)', 3200);
+      // IndexedDB에 못 넣은 항목은 이번 접속 동안만 목록에 두고 메타는 영구 저장하지 않는다
+      meta.sessionOnly = true;
+      showToast('저장 공간이 부족해 이번 접속 동안만 유지돼요 — 새로고침하면 사라져요', 'var(--danger)', 3200);
+    } else {
+      krMrSaveMeta();
     }
     if (opts.select !== false) {
       await krMrSelect(meta.id, { autoplay: !!opts.autoplay, silent: true });
@@ -6461,20 +6507,32 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     }
     if (added.length) {
       const last = added[added.length - 1];
-      showToast(added.length > 1
-        ? `🎵 MR 보관함에 ${added.length}개 추가 · '${last.name}' 선택`
-        : `🎵 MR 보관함에 '${last.name}' 추가 · 바로 재생`, 'var(--good)', 2400);
+      // 메모리 폴백 항목은 위에서 띄운 '이번 접속 동안만 유지' 안내를 덮어쓰지 않는다
+      if (!last.sessionOnly) {
+        showToast(added.length > 1
+          ? `🎵 MR 보관함에 ${added.length}개 추가 · '${last.name}' 선택`
+          : `🎵 MR 보관함에 '${last.name}' 추가 · 바로 재생`, 'var(--good)', 2400);
+      }
     }
     renderMrLibraryList();
     return added;
   }
 
+  let krMrSelectSeq = 0;   // 🎵 MR 선택 연타 가드 — 마지막 요청만 화면에 적용한다
   async function krMrSelect(id, opts) {
     opts = opts || {};
     const meta = mrLibrary.find(m => m.id === id);
     if (!meta) return false;
+    const seq = ++krMrSelectSeq;
     const rec = await krMrDbGet(id);
+    if (seq !== krMrSelectSeq) return false;
     if (!rec || !rec.blob) {
+      // 저장소에 blob 이 없는 유령 메타는 정리한다
+      const ghostIdx = mrLibrary.findIndex(m => m.id === id);
+      if (ghostIdx >= 0) mrLibrary.splice(ghostIdx, 1);
+      if (mrCurrentId === id) mrCurrentId = null;
+      krMrSaveMeta();
+      renderMrLibraryList();
       showToast(`'${meta.name}' 음원을 저장소에서 찾지 못했어요 — 다시 추가해 주세요`, 'var(--danger)', 2800);
       return false;
     }
@@ -6686,9 +6744,12 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   }
 
   // 🔁 레거시(kitarun_audio_db/songs) MR 음원 → MR 보관함으로 최초 1회 안전 이관 (원본은 유지, 플래그로 중복 방지)
+  //    (v12.25-f) 메모리 폴백·실패가 1건이라도 있으면 플래그를 세우지 않아 다음 접속에서 다시 시도한다
   async function krMrMigrateLegacyOnce() {
     try { if (localStorage.getItem(KR_MR_LEGACY_FLAG) === '1') return 0; } catch (e) {}
     let migrated = 0;
+    let failed = 0;
+    let dbReadOk = false;
     try {
       if (typeof indexedDB === 'undefined' || !indexedDB) {
         try { localStorage.setItem(KR_MR_LEGACY_FLAG, '1'); } catch (e) {}
@@ -6716,6 +6777,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
           req.onblocked = () => resolve(null);
         } catch (e) { resolve(null); }
       });
+      if (db) dbReadOk = true;
       if (db && db.objectStoreNames.contains(KR_LEGACY_STORE)) {
         const recs = await new Promise((resolve) => {
           try {
@@ -6740,13 +6802,21 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
             createdAt: Number(r.updatedAt) || Date.now()
           };
           const res = await krMrDbPut(meta, r.blob);
-          if (res && res.ok) { mrLibrary.push(meta); migrated += 1; }
+          if (res && res.ok && res.storage === 'idb') { mrLibrary.push(meta); migrated += 1; }
+          else {
+            // 메모리 폴백·실패 항목은 이관 성공으로 세지 않고 흔적도 남기지 않는다
+            failed += 1;
+            try { krMrMemStore.delete(String(meta.id)); } catch (e) {}
+          }
         }
         if (migrated > 0) krMrSaveMeta();
       }
       try { if (db) db.close(); } catch (e) {}
     } catch (e) {}
-    try { localStorage.setItem(KR_MR_LEGACY_FLAG, '1'); } catch (e) {}
+    // 실패·메모리 폴백이 하나도 없고 레거시 DB 를 실제로 열어 확인했을 때만 이관 완료로 표시
+    if (dbReadOk && failed === 0) {
+      try { localStorage.setItem(KR_MR_LEGACY_FLAG, '1'); } catch (e) {}
+    }
     return migrated;
   }
 
@@ -7029,11 +7099,21 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   // 🎵 가사 자동 스크롤은 MR 재생 상태에만 묶는다 — 재생 시작/정지 시 루프도 함께 시작/정지
   function krSyncMrPlayUi() {
     const pb = document.getElementById('mrPlayBtn');
-    if (pb && mrAudio.hasAttribute('src')) {
-      const on = !mrAudio.paused;
+    const hasSrc = !!(mrAudio && mrAudio.hasAttribute('src'));
+    const on = hasSrc && !mrAudio.paused;
+    if (pb && hasSrc) {
       pb.classList.toggle('playing', on);
       pb.textContent = on ? '⏸ 정지' : '▶ 재생';
     }
+    // 🎵 가사 오버레이 안 반주 버튼도 메인 MR 버튼과 같은 문구·상태로 맞춘다
+    const lmp = document.getElementById('lyricsMrPlayBtn');
+    if (lmp) {
+      lmp.disabled = !hasSrc;
+      lmp.textContent = on ? '⏸ 반주' : '🎵 반주';
+      lmp.classList.toggle('active', on);
+      lmp.title = hasSrc ? (on ? 'MR 반주 정지' : 'MR 반주 재생') : 'MR 보관함에서 반주를 먼저 골라 주세요';
+    }
+    try { if (typeof renderLyricsAutoScrollBtn === 'function') renderLyricsAutoScrollBtn(); } catch (e) {}
     updateKrNowSongBar();
     if (typeof renderMrLibraryList === 'function') renderMrLibraryList();
   }
@@ -7254,6 +7334,14 @@ Dm            G
     return text ? text.slice(0, 26) : '가사 없음';
   }
 
+  // 💾.txt 다운로드용 ObjectURL — 다시 그릴 때·다운로드 직후 해제한다 (누수 방지)
+  const krLyricsTxtUrls = [];
+  function krRevokeStaleLyricsTxtUrls() {
+    if (!krLyricsTxtUrls.length) return;
+    const old = krLyricsTxtUrls.splice(0, krLyricsTxtUrls.length);
+    setTimeout(() => { old.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} }); }, 1500);
+  }
+
   // 곡함 · 가사함이 공유하는 단일 행 UI (DOM API + textContent만 사용)
   function krBuildSongRow(item, opts) {
     opts = opts || {};
@@ -7314,7 +7402,16 @@ Dm            G
       dlLink.style.cssText = 'text-decoration:none; padding:4px 7px; font-size:11px; flex-shrink:0;';
       dlLink.textContent = '💾.txt';
       dlLink.download = `${String(item.title || '가사').replace(/[\\/:*?"<>|]/g, '_')}.txt`;
-      try { dlLink.href = URL.createObjectURL(new Blob([item.lyrics], { type: 'text/plain;charset=utf-8' })); } catch (e) {}
+      let txtUrl = '';
+      try {
+        txtUrl = URL.createObjectURL(new Blob([item.lyrics], { type: 'text/plain;charset=utf-8' }));
+        dlLink.href = txtUrl;
+        krLyricsTxtUrls.push(txtUrl);
+      } catch (e) {}
+      dlLink.addEventListener('click', () => {
+        if (!txtUrl) return;
+        setTimeout(() => { try { URL.revokeObjectURL(txtUrl); } catch (e) {} }, 1500);
+      });
       row.appendChild(dlLink);
     }
 
@@ -7335,6 +7432,7 @@ Dm            G
     const listEl = document.getElementById('lyricsBoxList');
     if (!listEl) return;
     listEl.textContent = '';
+    krRevokeStaleLyricsTxtUrls();
     const countEl = document.getElementById('lyricsBoxCount');
     if (countEl) countEl.textContent = `(${savedSongs.length}곡)`;
     const nowEl = document.getElementById('lyricsBoxNow');
@@ -7429,7 +7527,7 @@ Dm            G
     });
     document.getElementById('lyricsTextarea').value = lyricsText === DEFAULT_LYRICS ? '' : lyricsText;
     document.getElementById('lyricsChordPill').textContent = currentChord;
-    document.getElementById('lyricsPlayBtn').textContent = playing ? '⏸ 정지' : '▶ 시작';
+    document.getElementById('lyricsPlayBtn').textContent = playing ? '⏸ 정지' : '🎸 기타 시작';
     buildLyricsTimeline();
   }
 
@@ -7822,15 +7920,30 @@ Dm            G
     document.getElementById('lyricsChordBook').style.display = 'none';
   });
 
-  // 📜 자동스크롤 버튼 = MR 연동 가사 따라가기 On/Off (기본 ON · 혼자 도는 타이머 없음)
+  // 📜 가사 따라가기 버튼 = MR 연동 가사 따라가기 On/Off (기본 ON · 혼자 도는 타이머 없음)
+  function krLyricsHasMr() {
+    return !!(mrAudio && mrAudio.hasAttribute('src'));
+  }
   function renderLyricsAutoScrollBtn() {
     const btn = document.getElementById('lyricsScrollBtn');
     if (!btn) return;
-    btn.classList.toggle('active', !!lyricsAutoScrollEnabled);
-    btn.setAttribute('aria-pressed', lyricsAutoScrollEnabled ? 'true' : 'false');
-    btn.title = 'MR 반주를 재생할 때만 가사가 반주에 맞춰 따라 내려가요';
+    const ready = krLyricsHasMr();
+    const on = ready && !!lyricsAutoScrollEnabled;
+    btn.classList.toggle('active', on);
+    btn.classList.toggle('mr-off', !ready);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (btn.textContent !== '📜 가사 따라가기') btn.textContent = '📜 가사 따라가기';
+    btn.title = ready
+      ? 'MR 반주를 재생할 때만 가사가 반주에 맞춰 따라 내려가요'
+      : 'MR 반주를 재생하면 가사가 따라가요';
   }
   function toggleLyricsAutoScroll(forceOff = false) {
+    if (!krLyricsHasMr()) {
+      // MR이 없을 때는 먹통처럼 보이지 않게 짧은 안내만 보여 준다
+      showToast('MR 반주를 재생하면 가사가 따라가요', 'var(--good)', 2200);
+      renderLyricsAutoScrollBtn();
+      return;
+    }
     lyricsAutoScrollEnabled = forceOff ? false : !lyricsAutoScrollEnabled;
     renderLyricsAutoScrollBtn();
     if (!lyricsAutoScrollEnabled) stopLyricsSyncLoop(false);
@@ -8181,6 +8294,14 @@ Dm            G
     togglePlay();
   });
   document.getElementById('lyricsScrollBtn').addEventListener('click', () => toggleLyricsAutoScroll());
+  // 🎵 가사 오버레이 안 반주 버튼 — 새 재생 경로를 만들지 않고 메인 MR 버튼을 그대로 누른다
+  const lyricsMrPlayBtnEl = document.getElementById('lyricsMrPlayBtn');
+  if (lyricsMrPlayBtnEl) {
+    lyricsMrPlayBtnEl.addEventListener('click', () => {
+      const mainMrBtn = document.getElementById('mrPlayBtn');
+      if (mainMrBtn) mainMrBtn.click();
+    });
+  }
 
   // Saved Songs Library (chords + style + bpm + tone + lyrics)
   // 웹앱 첫 방문자용 기본 추천 샘플 곡 3종 (이미 저장된 곡이 있으면 덮어쓰지 않음)
