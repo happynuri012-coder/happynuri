@@ -2769,9 +2769,107 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 }
 .kr-song-reset-btn:active { background: rgba(245, 196, 81, 0.16); }
 .kr-song-reset-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+
+/* 🎹 쉬운 곡 만들기 ④ 키 · 5도권 코드 진행 */
+.kr-song-keysec {
+  padding: 9px 9px 8px; border-radius: 12px;
+  border: 1px solid rgba(245, 196, 81, 0.36); background: rgba(8, 20, 40, 0.62);
+}
+.kr-song-keyopts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.kr-song-keychip {
+  min-height: 34px; padding: 6px 2px; text-align: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.2px;
+}
+.kr-song-modeopts { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.kr-song-modebtn { width: 100%; text-align: center; }
+.kr-song-keymode-note { font-size: 10px; font-weight: 600; color: #8fa5c2; line-height: 1.4; word-break: keep-all; }
+.kr-song-fam { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.kr-song-fambadge {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 30px; padding: 3px 4px; border-radius: 8px;
+  border: 1px solid rgba(253, 230, 138, 0.72); background: rgba(245, 196, 81, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(245, 196, 81, 0.12);
+}
+.kr-song-famrole { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 800; color: #8fa5c2; }
+.kr-song-famchord { font-size: 12.5px; font-weight: 900; color: #ffe08a; }
+.kr-song-progopts { display: flex; flex-direction: column; gap: 4px; }
+.kr-song-progopt {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  width: 100%; padding: 7px 9px; text-align: left;
+}
+.kr-song-progname { font-size: 11.5px; font-weight: 800; word-break: keep-all; }
+.kr-song-progchords {
+  flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 800;
+  color: #ffe08a; white-space: nowrap;
+}
+.kr-song-progopt.is-on .kr-song-progchords { color: #101a2c; }
+.kr-song-keypreview {
+  padding: 7px 9px; border-radius: 9px;
+  border: 1px solid rgba(253, 230, 138, 0.5); background: rgba(245, 196, 81, 0.1);
+  color: #fff5d6; font-size: 12.5px; font-weight: 900; text-align: center;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.kr-song-wheel-btn {
+  align-self: center; min-height: 32px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid rgba(245, 196, 81, 0.55); background: rgba(7, 18, 36, 0.8);
+  color: #ffe08a; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+}
+.kr-song-wheel-btn:active { background: rgba(245, 196, 81, 0.16); }
+.kr-song-wheel-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-song-lyrics-tip {
+  padding: 6px 8px; border-radius: 8px;
+  border: 1px solid rgba(252, 211, 77, 0.55); background: rgba(252, 211, 77, 0.1);
+  color: #fcd34d; font-size: 11px; font-weight: 700; line-height: 1.4; word-break: keep-all;
+}
+.kr-song-lyrics-tip[hidden] { display: none; }
+
+/* 📥 쉬운 곡 만들기 ⑧ 피클 결과 키타런에 바로 넣기 */
+.kr-song-import {
+  padding: 10px 9px 9px; border-radius: 14px; gap: 6px;
+  border: 1px solid rgba(245, 196, 81, 0.55);
+  background: radial-gradient(circle at 50% 0%, rgba(245, 196, 81, 0.12) 0%, transparent 58%), linear-gradient(180deg, #102a4e 0%, #071426 100%);
+}
+.kr-song-import-sub {
+  display: flex; align-items: center; gap: 5px; margin-top: 2px;
+  font-size: 11px; font-weight: 800; color: #dbe6f5; word-break: keep-all;
+}
+.kr-song-subnum {
+  flex-shrink: 0; width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; border: 1px solid rgba(245, 196, 81, 0.55); background: rgba(245, 196, 81, 0.16);
+  color: #ffe08a; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 800; line-height: 1;
+}
+.kr-song-import-sub .kr-song-hint { font-weight: 600; }
+.kr-song-import .kr-song-label { flex-wrap: wrap; row-gap: 2px; }
+.kr-song-import .kr-song-label .kr-song-hint { flex-basis: 100%; margin-left: 0; padding-left: 22px; text-align: left; }
+.kr-song-import-file-btn {
+  width: 100%; min-height: 38px; border-radius: 10px;
+  border: 1px dashed rgba(245, 196, 81, 0.65); background: rgba(5, 13, 27, 0.7);
+  color: #ffe08a; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.kr-song-import-file-btn:active { background: rgba(245, 196, 81, 0.14); }
+.kr-song-import-file-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-song-import-filename {
+  font-size: 10.5px; font-weight: 600; color: #9fb4cf; text-align: center;
+  line-height: 1.4; overflow-wrap: anywhere;
+}
+.kr-song-import-filename.has-file { color: #6ee7b7; font-weight: 800; }
+.kr-song-import-apply-btn {
+  width: 100%; min-height: 50px; padding: 8px 10px; border-radius: 12px;
+  border: 1px solid #fde68a;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
+  color: #101a2c; font-family: inherit; font-size: 14.5px; font-weight: 900; line-height: 1.25;
+  cursor: pointer; word-break: keep-all;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+}
+.kr-song-import-apply-btn:active { transform: scale(0.985); }
+.kr-song-import-apply-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
 @media (max-width: 350px) {
   .kr-song-opt { padding: 6px 8px; font-size: 11.5px; }
   .kr-song-card { padding: 12px 10px 10px; }
+  .kr-song-keychip { padding: 6px 1px; font-size: 11px; }
+  .kr-song-progopt { padding: 6px 7px; }
+  .kr-song-progname { font-size: 10.5px; }
+  .kr-song-progchords { font-size: 9.5px; }
 }
 
 /* ===== 🔁 반복 / 1️⃣ 1회 재생 토글 (모든 연주 위치 공통 · 딥 네이비·골드) ===== */
@@ -3701,8 +3799,22 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         </div>
       </div>
 
+      <div class="kr-song-sec kr-song-keysec" data-sec="key" id="krSongKeySec">
+        <div class="kr-song-label"><span class="kr-song-num">4</span>키 · 5도권 코드 진행<span class="kr-song-hint">가족 코드 자동</span></div>
+        <div class="kr-song-sub-label">5도권 순서 12키</div>
+        <div class="kr-song-opts kr-song-keyopts" id="krSongKeyOpts" role="radiogroup" aria-label="5도권 순서 12키"></div>
+        <div class="kr-song-opts kr-song-modeopts" id="krSongModeOpts" role="radiogroup" aria-label="장조 또는 나란한 단조"></div>
+        <div class="kr-song-keymode-note" id="krSongKeyModeNote"></div>
+        <div class="kr-song-sub-label">가족 6코드</div>
+        <div class="kr-song-fam" id="krSongKeyFam" aria-label="선택한 키의 가족 6코드"></div>
+        <div class="kr-song-sub-label">자주 쓰는 코드 진행</div>
+        <div class="kr-song-opts kr-song-progopts" id="krSongProgOpts" role="radiogroup" aria-label="자주 쓰는 코드 진행"></div>
+        <div class="kr-song-keypreview" id="krSongKeyPreview" aria-live="polite"></div>
+        <button type="button" class="kr-song-wheel-btn" id="krSongCofWheelBtn">🧭 5도권 휠로 고르기</button>
+      </div>
+
       <div class="kr-song-sec" data-sec="vocal" id="krSongVocalSec">
-        <div class="kr-song-label"><span class="kr-song-num">4</span>보컬 · 목소리<span class="kr-song-hint" id="krSongVocalHint">곡 타입이 인스트루멘탈이면 자동으로 꺼져요</span></div>
+        <div class="kr-song-label"><span class="kr-song-num">5</span>보컬 · 목소리<span class="kr-song-hint" id="krSongVocalHint">곡 타입이 인스트루멘탈이면 자동으로 꺼져요</span></div>
         <div class="kr-song-vocal-subs">
           <div>
             <div class="kr-song-sub-label">편성</div>
@@ -3740,7 +3852,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </div>
 
       <div class="kr-song-sec" data-sec="length">
-        <div class="kr-song-label"><span class="kr-song-num">5</span>길이<span class="kr-song-hint">하나만 선택</span></div>
+        <div class="kr-song-label"><span class="kr-song-num">6</span>길이<span class="kr-song-hint">하나만 선택</span></div>
         <div class="kr-song-opts" id="krSongLengthOpts" role="radiogroup" aria-label="곡 길이">
           <button type="button" class="kr-song-opt" data-group="length" data-value="30s" role="radio" aria-checked="false">30초</button>
           <button type="button" class="kr-song-opt is-on" data-group="length" data-value="1m" role="radio" aria-checked="true">1분</button>
@@ -3750,11 +3862,12 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </div>
 
       <div class="kr-song-sec" data-sec="topic">
-        <div class="kr-song-label"><span class="kr-song-num">6</span>주제 · 가사<span class="kr-song-hint">선택 · 비워도 돼요</span></div>
+        <div class="kr-song-label"><span class="kr-song-num">7</span>주제 · 가사<span class="kr-song-hint">선택 · 비워도 돼요</span></div>
         <label class="kr-song-sub-label" for="krSongTopicInput">주제 한 줄</label>
         <input class="kr-song-input" id="krSongTopicInput" type="text" placeholder="예: 첫사랑의 봄날, 엄마의 60번째 생일, 고향 가는 길" autocomplete="off" enterkeyhint="next" maxlength="80">
         <label class="kr-song-sub-label" for="krSongLyricsInput" style="margin-top:4px;">가사 (아는 가사가 있으면 붙여넣기)</label>
         <textarea class="kr-song-textarea" id="krSongLyricsInput" rows="3" placeholder="비워 두면 가사는 주제에 맞춰 피클이 직접 지어 줘요"></textarea>
+        <div class="kr-song-lyrics-tip" id="krSongLyricsTip" hidden>주제만 적을 땐 위 '주제 한 줄'에 넣고 가사 칸은 비워 두세요!</div>
       </div>
 
       <div class="kr-song-result">
@@ -3769,6 +3882,20 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         </a>
         <div class="kr-song-status" id="krSongStatus" aria-live="polite"></div>
         <button type="button" class="kr-song-reset-btn" id="krSongResetBtn">초기화</button>
+      </div>
+
+      <div class="kr-song-sec kr-song-import" data-sec="import" id="krSongImportSec">
+        <div class="kr-song-label"><span class="kr-song-num">8</span>📥 피클에서 받은 결과 키타런에 바로 넣기<span class="kr-song-hint">MP3·가사만 있어도 OK</span></div>
+        <div class="kr-song-import-sub"><span class="kr-song-subnum">1</span>곡 제목 입력<span class="kr-song-hint">선택 · 비우면 주제 한 줄 또는 AI 자작곡</span></div>
+        <input class="kr-song-input" id="krSongImportTitle" type="text" placeholder="예: 어린 시절 그렸던 내가" autocomplete="off" maxlength="60">
+        <div class="kr-song-import-sub"><span class="kr-song-subnum">2</span>[코드] 가사 붙여넣기</div>
+        <textarea class="kr-song-textarea kr-song-import-lyrics" id="krSongImportLyrics" rows="4" placeholder="피클이 준 [코드] 가사를 그대로 붙여넣기&#10;예) [G]어린 시절 그렸던 [D]내가 [Em]보고 싶어 [C]같이 노래해"></textarea>
+        <div class="kr-song-import-sub"><span class="kr-song-subnum">3</span>완성 MP3 불러오기</div>
+        <input type="file" id="krSongImportAudio" accept="audio/*" style="display:none">
+        <button type="button" class="kr-song-import-file-btn" id="krSongImportAudioBtn">📂 완성 MP3 선택</button>
+        <div class="kr-song-import-filename" id="krSongImportAudioName">선택된 MP3 없음</div>
+        <button type="button" class="kr-song-import-apply-btn" id="krSongImportApplyBtn">🎸 키타런에 한 번에 적용</button>
+        <div class="kr-song-status" id="krSongImportStatus" aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -5281,7 +5408,20 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       v7: 'C7', imaj7: 'Fmaj7' }
   ];
   const MINOR_TO_MAJOR = { Am: 'C', Em: 'G', Dm: 'F', Bm: 'D', Cm: 'Eb', Gm: 'Bb' };
-  let cofSelectedIdx = 0;
+  // 🎹 키타런 현재 키 (쉬운 곡 만들기 ⑤도권 셀렉트·적용 시 갱신) — { name: 'G', mode: 'major' | 'minor' }
+  let kitarunCurrentKey = { name: 'C', mode: 'major' };
+  try {
+    const savedCurKey = JSON.parse(localStorage.getItem('kitarun_current_key') || 'null');
+    if (savedCurKey && COF_KEYS.some(k => k.name === savedCurKey.name) && (savedCurKey.mode === 'major' || savedCurKey.mode === 'minor')) {
+      kitarunCurrentKey = { name: savedCurKey.name, mode: savedCurKey.mode };
+    }
+  } catch {}
+  let cofSelectedIdx = Math.max(0, COF_KEYS.findIndex(k => k.name === kitarunCurrentKey.name));
+  if (kitarunCurrentKey.mode === 'minor' && COF_KEYS[cofSelectedIdx] && KEY_MAPS[COF_KEYS[cofSelectedIdx].rel]) {
+    modalSelectedKey = COF_KEYS[cofSelectedIdx].rel;
+  } else if (KEY_MAPS[kitarunCurrentKey.name]) {
+    modalSelectedKey = kitarunCurrentKey.name;
+  }
 
   function cofCapoTip(key) {
     // CHROMA(기존 이조 계산용 12음 반음 배열)로 목표 키까지의 반음 차 = 카포 프렛을 계산
@@ -5402,6 +5542,14 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     } else {
       previewChordSound(k.fam[0][1]);
     }
+    // 쉬운 곡 만들기 「🧭 5도권 휠로 고르기」에서 열었으면 선택한 키·장조/단조를 곡 만들기로 되돌림
+    if (krSongWheelSync) {
+      krSongState.key = k.name;
+      krSongState.keyMode = (ring === 'inner') ? 'minor' : 'major';
+      krSongWheelPicked = true;
+      krSongRenderKeyUI();
+      krSongSyncUI();
+    }
   }
 
   (function initCofWheel() {
@@ -5456,11 +5604,13 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   document.getElementById('keyModalClose').addEventListener('click', () => {
     editingPadSlot = null;
     document.getElementById('keyModal').classList.remove('open');
+    krSongAfterWheelClose();
   });
   document.getElementById('keyModal').addEventListener('click', (e) => {
     if (e.target.id === 'keyModal') {
       editingPadSlot = null;
       e.target.classList.remove('open');
+      krSongAfterWheelClose();
     }
   });
   document.getElementById('applyKeyPadBtn').addEventListener('click', () => {
@@ -5470,6 +5620,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     selectChord(activePadChords[0], false);
     document.getElementById('keyModal').classList.remove('open');
     showToast(`${modalSelectedKey} 키 패드 적용!`, 'var(--good)');
+    krSongAfterWheelClose();
   });
   document.getElementById('krCofApplyBtn').addEventListener('click', () => {
     const key = COF_KEYS[cofSelectedIdx];
@@ -5481,6 +5632,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     selectChord(activePadChords[0], false);
     document.getElementById('keyModal').classList.remove('open');
     showToast(`✅ ${key.name} 메이저 키 적용! 패드 8코드 채움`, 'var(--good)', 2200);
+    krSongAfterWheelClose();
   });
 
   function renderStrings() {
@@ -5987,8 +6139,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     document.getElementById('mrFileInput').click();
   });
 
-  document.getElementById('mrFileInput').addEventListener('change', (e) => {
-    const file = e.target.files && e.target.files[0];
+  // MR 반주 파일 로더 (공용) — 📂 MR 버튼과 🎵 쉬운 곡 만들기의 「피클 결과 MP3 불러오기」가 같은 메커니즘을 재사용
+  function krLoadMrFile(file) {
     if (!file) return;
     if (mrUrl) URL.revokeObjectURL(mrUrl);
     mrUrl = URL.createObjectURL(file);
@@ -6015,6 +6167,12 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       playBtn.classList.remove('playing');
       playBtn.textContent = '▶ 재생';
     });
+  }
+
+  document.getElementById('mrFileInput').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    krLoadMrFile(file);
   });
 
   document.getElementById('mrPlayBtn').addEventListener('click', () => {
@@ -9134,9 +9292,59 @@ Dm            G
   };
   const KR_SONG_DEFAULTS = {
     type: 'song', mood: 'warm', bpm: '92', vocal: 'female', lang: 'ko', tone: 'warm',
-    diction: true, length: '1m', topic: '', lyrics: ''
+    diction: true, length: '1m', topic: '', lyrics: '',
+    key: 'C', keyMode: 'major', prog: 'king'
   };
+  // 🎹 5도권 키·코드 진행 데이터 (기존 COF_KEYS 가족 6코드 재사용)
+  const KR_SONG_PROGRESSIONS = [
+    { id: 'king',   name: '왕도 감성',      roles: ['I', 'V', 'vi', 'IV'] },
+    { id: 'folk',   name: '7080 통기타',    roles: ['I', 'vi', 'IV', 'V'] },
+    { id: 'ballad', name: '아련한 발라드',  roles: ['vi', 'IV', 'I', 'V'] },
+    { id: 'jazz',   name: '카페 재즈/포크', roles: ['ii', 'V', 'I', 'vi'] }
+  ];
+  // 나란한 단조(Minor) 모드에서 장조 등급 → 실제 가족 코드 역할 매핑
+  const KR_SONG_MINOR_ROLE_MAP = { I: 'vi', ii: 'ii', iii: 'I', IV: 'ii', V: 'V', vi: 'IV' };
+  function krSongGetCof(keyName) {
+    return COF_KEYS.find(k => k.name === keyName) || COF_KEYS[0];
+  }
+  const KR_SONG_MINOR_FAM = [['i', 'vi'], ['III', 'I'], ['iv', 'ii'], ['v', 'iii'], ['VI', 'IV'], ['VII', 'V']];
+  function krSongFamEntries(cofKey, mode) {
+    const byRole = {};
+    cofKey.fam.forEach(([role, chord, disp]) => { byRole[role] = { chord, disp }; });
+    if (mode === 'minor') {
+      return KR_SONG_MINOR_FAM.map(([role, majorRole]) => [role, byRole[majorRole]]).filter(x => x[1]);
+    }
+    return cofKey.fam.map(([role, chord, disp]) => [role, { chord, disp }]);
+  }
+  function krSongProgEntries(keyName, mode, progId) {
+    const cofKey = krSongGetCof(keyName);
+    const prog = KR_SONG_PROGRESSIONS.find(p => p.id === progId) || KR_SONG_PROGRESSIONS[0];
+    const byRole = {};
+    cofKey.fam.forEach(([role, chord, disp]) => { byRole[role] = { chord, disp }; });
+    const out = [];
+    prog.roles.forEach(role => {
+      const famRole = mode === 'minor' ? (KR_SONG_MINOR_ROLE_MAP[role] || role) : role;
+      const e = byRole[famRole] || byRole[role];
+      if (e && CHORDS[e.chord]) out.push({ role, chord: e.chord, disp: e.disp });
+      else if (e) out.push({ role, chord: e.chord, disp: e.disp });
+    });
+    return out;
+  }
+  function krSongTransposeRoot(root, delta) {
+    const norm = FLAT_MAP[root] || root;
+    const idx = CHROMA.indexOf(norm);
+    if (idx < 0) return root;
+    const next = CHROMA[(idx + delta + 120) % 12];
+    return FLAT_MAP[next] || next;
+  }
+  function krSongCleanTitle(raw) {
+    return String(raw || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  }
+
   const krSongState = Object.assign({}, KR_SONG_DEFAULTS);
+  let krSongWheelSync = false;
+  let krSongWheelPicked = false;
+  let krSongImportFile = null;
   const krSongModal = document.getElementById('krSongMakerModal');
   const krSongEls = {
     close: document.getElementById('krSongClose'),
@@ -9145,6 +9353,7 @@ Dm            G
     dictionBtn: document.getElementById('krSongDictionBtn'),
     topicInput: document.getElementById('krSongTopicInput'),
     lyricsInput: document.getElementById('krSongLyricsInput'),
+    lyricsTip: document.getElementById('krSongLyricsTip'),
     summary: document.getElementById('krSongSummary'),
     prompt: document.getElementById('krSongPromptPreview'),
     lyricHint: document.getElementById('krSongLyricHint'),
@@ -9152,6 +9361,16 @@ Dm            G
     invite: document.getElementById('krSongPickleInvite'),
     status: document.getElementById('krSongStatus'),
     resetBtn: document.getElementById('krSongResetBtn')
+  };
+  const krSongImportEls = {
+    sec: document.getElementById('krSongImportSec'),
+    title: document.getElementById('krSongImportTitle'),
+    lyrics: document.getElementById('krSongImportLyrics'),
+    audio: document.getElementById('krSongImportAudio'),
+    audioBtn: document.getElementById('krSongImportAudioBtn'),
+    audioName: document.getElementById('krSongImportAudioName'),
+    applyBtn: document.getElementById('krSongImportApplyBtn'),
+    status: document.getElementById('krSongImportStatus')
   };
 
   function buildKrSongData() {
@@ -9167,6 +9386,18 @@ Dm            G
     const topic = String(st.topic || '').trim().replace(/\s+/g, ' ');
     const lyrics = String(st.lyrics || '').replace(/\r\n/g, '\n').trim();
 
+    // ---- 5도권 키 · 코드 진행 ----
+    const cofKey = krSongGetCof(st.key);
+    const keyMode = st.keyMode === 'minor' ? 'minor' : 'major';
+    const prog = KR_SONG_PROGRESSIONS.find(p => p.id === st.prog) || KR_SONG_PROGRESSIONS[0];
+    const progEntries = krSongProgEntries(st.key, keyMode, prog.id);
+    const progChords = progEntries.map(e => e.disp);
+    const progChordsTxt = progChords.join(' - ');
+    const keyEn = keyMode === 'minor' ? `${cofKey.rel.slice(0, -1)} minor` : `${cofKey.name} major`;
+    const keyTonic = keyMode === 'minor' ? cofKey.rel : cofKey.name;
+    const keyKo = keyMode === 'minor' ? `${cofKey.rel} 단조` : `${cofKey.name} 키`;
+    const keySummaryKo = `${keyKo} · ${prog.name} (${progChordsTxt})`;
+
     // ---- 한국어 1줄 요약 ----
     const parts = [t.ko, m.ko + ' 분위기', b.ko + ' BPM'];
     if (isInst) {
@@ -9176,6 +9407,7 @@ Dm            G
       if (st.diction) parts.push('또렷한 딕션 우선');
     }
     parts.push(l.ko);
+    parts.push(keySummaryKo);
     if (topic) parts.push('주제: ' + topic);
     const summary = parts.join(' · ');
 
@@ -9184,6 +9416,9 @@ Dm            G
     lines.push(`Create ${t.en}.`);
     lines.push(`Mood: ${m.en}.`);
     lines.push(`Tempo: ${b.en}.`);
+    lines.push(`Key: ${keyEn} (${keyTonic})`);
+    lines.push(`Chord progression: ${progChordsTxt}`);
+    lines.push('Guitar accompaniment: strum the chord progression above with a natural acoustic guitar feel.');
     lines.push(`Length: ${l.en}.`);
     if (isInst) {
       lines.push('Vocals: none — instrumental only, no singing, no vocal chops.');
@@ -9221,11 +9456,19 @@ Dm            G
     } else {
       lyricLine = lyrics || '(가사는 주제에 맞춰 피클이 직접 지어 줘)';
     }
+    const keyTitleKo = keyMode === 'minor'
+      ? `${cofKey.rel} 단조 (${cofKey.name} 메이저와 나란한 단조)`
+      : `${cofKey.name} 장조`;
+    const chordLyricAsk = `위 조건으로 노래 MP3를 만들어 주고, 키타런에 바로 넣을 수 있게 [코드]가 글자 앞에 붙은 한국어 가사(예: [${progChords[0] || keyTonic}]어린 시절 그렸던 [${progChords[1] || keyTonic}]내가)도 함께 텍스트로 적어 줘.`;
     const instruction = [
       '아래 조건과 가사로 노래 MP3를 만들어 줘.',
       '',
       '[한국어 요약]',
       summary,
+      '',
+      '[키 · 코드 진행]',
+      `키: ${keyTitleKo}`,
+      `코드 진행: ${progChordsTxt} · ${prog.name} (${prog.roles.join(' - ')})`,
       '',
       '[English prompt]',
       promptEn,
@@ -9234,7 +9477,9 @@ Dm            G
       topicLine,
       '',
       '[가사]',
-      lyricLine
+      lyricLine,
+      '',
+      chordLyricAsk
     ].join('\n');
 
     let lyricHint;
@@ -9257,6 +9502,107 @@ Dm            G
     if (krSongEls.prompt) krSongEls.prompt.value = d.promptEn;
     if (krSongEls.lyricHint) krSongEls.lyricHint.textContent = d.lyricHint;
   }
+  function krSongUpdateLyricsTip() {
+    if (!krSongEls.lyricsTip) return;
+    const raw = String(krSongState.lyrics || '').trim();
+    const show = raw.length > 0 && raw.length <= 20 && raw.indexOf('\n') === -1;
+    krSongEls.lyricsTip.hidden = !show;
+  }
+  function krSongRenderKeyUI() {
+    const cofKey = krSongGetCof(krSongState.key);
+    const mode = krSongState.keyMode === 'minor' ? 'minor' : 'major';
+    const famBox = document.getElementById('krSongKeyFam');
+    if (famBox) {
+      famBox.textContent = '';
+      krSongFamEntries(cofKey, mode).forEach(([role, entry]) => {
+        const badge = document.createElement('span');
+        badge.className = 'kr-song-fambadge';
+        const r = document.createElement('span');
+        r.className = 'kr-song-famrole';
+        r.textContent = role;
+        const c = document.createElement('span');
+        c.className = 'kr-song-famchord';
+        c.textContent = entry.disp;
+        badge.appendChild(r);
+        badge.appendChild(c);
+        famBox.appendChild(badge);
+      });
+    }
+    const progBox = document.getElementById('krSongProgOpts');
+    if (progBox) {
+      progBox.querySelectorAll('.kr-song-progopt').forEach((btn) => {
+        const entries = krSongProgEntries(krSongState.key, mode, btn.dataset.value);
+        const sub = btn.querySelector('.kr-song-progchords');
+        if (sub) sub.textContent = entries.map(e => e.disp).join(' - ');
+      });
+    }
+    const pv = document.getElementById('krSongKeyPreview');
+    if (pv) {
+      const prog = KR_SONG_PROGRESSIONS.find(p => p.id === krSongState.prog) || KR_SONG_PROGRESSIONS[0];
+      const chordsTxt = krSongProgEntries(krSongState.key, mode, prog.id).map(e => e.disp).join(' - ');
+      pv.textContent = mode === 'minor'
+        ? `${cofKey.rel} 단조 · ${chordsTxt}`
+        : `${cofKey.name} 키 · ${chordsTxt}`;
+    }
+    const note = document.getElementById('krSongKeyModeNote');
+    if (note) {
+      note.textContent = mode === 'minor'
+        ? `나란한 단조 ${cofKey.rel} — 가족 6코드는 ${cofKey.name} 메이저와 같은 음이에요`
+        : `${cofKey.name} 장조 — 조표 ${cofKey.sig}`;
+    }
+  }
+  (function initKrSongKeyChips() {
+    const keyBox = document.getElementById('krSongKeyOpts');
+    if (keyBox) {
+      COF_KEYS.forEach((k) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'kr-song-opt kr-song-keychip';
+        b.dataset.group = 'key';
+        b.dataset.value = k.name;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', 'false');
+        b.textContent = k.name;
+        b.title = `${k.name} 메이저 · 나란한 단조 ${k.rel}`;
+        keyBox.appendChild(b);
+      });
+    }
+    const modeBox = document.getElementById('krSongModeOpts');
+    if (modeBox) {
+      [['major', '장조 (Major)'], ['minor', '나란한 단조 (Minor)']].forEach(([val, label]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'kr-song-opt kr-song-modebtn';
+        b.dataset.group = 'keyMode';
+        b.dataset.value = val;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', 'false');
+        b.textContent = label;
+        modeBox.appendChild(b);
+      });
+    }
+    const progBox = document.getElementById('krSongProgOpts');
+    if (progBox) {
+      KR_SONG_PROGRESSIONS.forEach((p) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'kr-song-opt kr-song-progopt';
+        b.dataset.group = 'prog';
+        b.dataset.value = p.id;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', 'false');
+        const nm = document.createElement('span');
+        nm.className = 'kr-song-progname';
+        nm.textContent = `${p.name} (${p.roles.join(' - ')})`;
+        const ch = document.createElement('span');
+        ch.className = 'kr-song-progchords';
+        ch.textContent = '';
+        b.appendChild(nm);
+        b.appendChild(ch);
+        progBox.appendChild(b);
+      });
+    }
+  })();
   function krSongSyncUI() {
     if (!krSongModal) return;
     const isInst = krSongState.type === 'inst';
@@ -9277,11 +9623,14 @@ Dm            G
     if (krSongEls.vocalHint) {
       krSongEls.vocalHint.textContent = isInst ? '인스트루멘탈 선택됨 — 보컬 설정은 꺼져요' : '하나만 선택';
     }
+    krSongUpdateLyricsTip();
+    krSongRenderKeyUI();
     krSongRenderPreview();
   }
   function krSongOpenModal() {
     if (!krSongModal) return;
     if (typeof closeKrAiHub === 'function') closeKrAiHub();
+    krSongWheelSync = false;
     krSongSyncUI();
     krSongSetStatus('');
     krSongModal.classList.add('open');
@@ -9302,6 +9651,15 @@ Dm            G
     Object.assign(krSongState, KR_SONG_DEFAULTS);
     if (krSongEls.topicInput) krSongEls.topicInput.value = '';
     if (krSongEls.lyricsInput) krSongEls.lyricsInput.value = '';
+    if (krSongImportEls.title) krSongImportEls.title.value = '';
+    if (krSongImportEls.lyrics) krSongImportEls.lyrics.value = '';
+    if (krSongImportEls.audio) krSongImportEls.audio.value = '';
+    krSongImportFile = null;
+    if (krSongImportEls.audioName) {
+      krSongImportEls.audioName.textContent = '선택된 MP3 없음';
+      krSongImportEls.audioName.classList.remove('has-file');
+    }
+    if (krSongImportEls.status) krSongImportEls.status.textContent = '';
     krSongSyncUI();
     krSongSetStatus('처음 세팅으로 되돌렸어요', '#9fb4cf');
     showToast('🎵 쉬운 곡 만들기 초기화', 'var(--good)', 1800);
@@ -9341,6 +9699,175 @@ Dm            G
     }
   }
 
+  // 🧭 5도권 휠로 고르기 — 기존 #keyModal의 5도권 휠 탭을 열고, 고른 키를 곡 만들기로 되돌림
+  function krSongOpenWheel() {
+    const cofKey = krSongGetCof(krSongState.key);
+    const mode = krSongState.keyMode === 'minor' ? 'minor' : 'major';
+    const idx = COF_KEYS.findIndex(k => k.name === cofKey.name);
+    if (idx >= 0) cofSelectedIdx = idx;
+    const mapKey = mode === 'minor' ? cofKey.rel : cofKey.name;
+    if (KEY_MAPS[mapKey]) modalSelectedKey = mapKey;
+    else if (KEY_MAPS[cofKey.name]) modalSelectedKey = cofKey.name;
+    krSongWheelSync = true;
+    krSongWheelPicked = false;
+    krSongCloseModal(false);
+    openKeyModal('cof');
+  }
+  function krSongAfterWheelClose() {
+    if (!krSongWheelSync) return;
+    krSongWheelSync = false;
+    const picked = krSongWheelPicked;
+    krSongWheelPicked = false;
+    krSongSyncUI();
+    krSongOpenModal();
+    if (picked) {
+      const cofKey = krSongGetCof(krSongState.key);
+      const mode = krSongState.keyMode === 'minor' ? 'minor' : 'major';
+      const chordsTxt = krSongProgEntries(krSongState.key, mode, krSongState.prog).map(e => e.disp).join(' - ');
+      krSongSetStatus(`🧭 5도권 휠에서 고름 · ${mode === 'minor' ? cofKey.rel + ' 단조' : cofKey.name + ' 키'} (${chordsTxt})`, '#6ee7b7');
+    }
+  }
+
+  // 📥 피클 결과([코드] 가사 + MP3) → 키타런 연주 화면·내 코드 진행·가사함·MR·내 곡함에 한 번에 적용
+  function krSongApplyImport() {
+    const st = krSongState;
+    const cofKey = krSongGetCof(st.key);
+    const mode = st.keyMode === 'minor' ? 'minor' : 'major';
+    const prog = KR_SONG_PROGRESSIONS.find(p => p.id === st.prog) || KR_SONG_PROGRESSIONS[0];
+    const progEntries = krSongProgEntries(st.key, mode, prog.id);
+    const progChords = progEntries.map(e => e.chord).filter(c => !!CHORDS[c]);
+    const chordsDisp = progEntries.map(e => e.disp).join(' - ');
+    const titleRaw = krSongImportEls.title ? krSongImportEls.title.value : '';
+    const topicVal = String(st.topic || '').trim().replace(/\s+/g, ' ');
+    const title = krSongCleanTitle(titleRaw) || krSongCleanTitle(topicVal) || 'AI 자작곡';
+    const rawLyrics = krSongImportEls.lyrics ? krSongImportEls.lyrics.value.replace(/\r\n/g, '\n').trim() : '';
+    const file = krSongImportFile;
+
+    if (playing) togglePlay();
+    if (transposeSteps !== 0) applyTranspose(-transposeSteps);
+    switchMainPage('play');
+
+    // ① 키 — 키타런 현재 키 (5도권 휠 위치 + 키 모달 선택 + 저장)
+    kitarunCurrentKey = { name: cofKey.name, mode };
+    try { localStorage.setItem('kitarun_current_key', JSON.stringify(kitarunCurrentKey)); } catch {}
+    const cofIdx = COF_KEYS.findIndex(k => k.name === cofKey.name);
+    if (cofIdx >= 0) cofSelectedIdx = cofIdx;
+    const mapKey = mode === 'minor' ? cofKey.rel : cofKey.name;
+    if (KEY_MAPS[mapKey]) modalSelectedKey = mapKey;
+    else if (KEY_MAPS[cofKey.name]) modalSelectedKey = cofKey.name;
+
+    // ② 코드 패드 — 선택한 키의 가족 6코드 + 도미넌트7 + 8번째 코드
+    let pads = krSongFamEntries(cofKey, mode).map(e => e[1].chord);
+    let dom7 = cofKey.v7;
+    let tonicExt = cofKey.imaj7;
+    if (mode === 'minor') {
+      const relRoot = cofKey.rel.replace(/m$/, '');
+      const minorDom = krSongTransposeRoot(relRoot, 7) + '7';
+      if (CHORDS[minorDom]) dom7 = minorDom;
+      if (CHORDS[cofKey.rel + '7']) tonicExt = cofKey.rel + '7';
+    }
+    pads = pads.concat([dom7, tonicExt]).filter(c => !!CHORDS[c]).slice(0, 8);
+    if (pads.length) {
+      activePadChords = pads;
+      try { localStorage.setItem('kitarun_pad_chords', JSON.stringify(activePadChords)); } catch {}
+    }
+
+    // ③ 내 코드 진행 — 선택한 코드 진행 4코드
+    customChords = progChords.length ? progChords : pads.slice(0, 4);
+    selectedBarIdx = null;
+    barIdx = 0;
+    stepIdx = 0;
+    try { localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords)); } catch {}
+
+    // ④ BPM — 곡 만들기에서 고른 BPM 반영
+    const nextBpm = Math.round(Number(st.bpm));
+    if (Number.isFinite(nextBpm) && nextBpm >= 40 && nextBpm <= 200) {
+      bpm = nextBpm;
+      document.getElementById('bpmBtn').textContent = `${bpm}`;
+    }
+
+    currentSong = 'custom';
+    document.querySelectorAll('.song-chip').forEach(c => c.classList.toggle('active', c.dataset.song === 'custom'));
+    currentChord = getBarChord(customChords[0]);
+    document.getElementById('chordBadge').textContent = currentChord;
+    const lp = document.getElementById('lyricsChordPill');
+    if (lp) lp.textContent = currentChord;
+
+    // ⑤ [코드] 가사 — 가사 악보(2단) + 편집기 + 📚 가사함
+    const songTitleInput = document.getElementById('aiLyricsSongInput');
+    if (rawLyrics) {
+      lyricsText = rawLyrics;
+      try { localStorage.setItem('kitarun_lyrics', lyricsText); } catch {}
+      krMergeAppliedCodeLine = null;
+      if (songTitleInput) {
+        songTitleInput.value = title;
+        songTitleInput.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      saveToLyricsBox(title, lyricsText);
+    } else if (songTitleInput) {
+      songTitleInput.value = title;
+      songTitleInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    // ⑥ MP3 — 기존 MR 오디오 플레이어에 로드
+    let mrLoaded = false;
+    if (file) {
+      krLoadMrFile(file);
+      mrLoaded = true;
+    }
+
+    // ⑦ 💾 내 곡함 저장 (제목·키·코드·가사)
+    const keyLabel = mode === 'minor' ? `${cofKey.rel} 단조` : `${cofKey.name} 키`;
+    const entry = {
+      title,
+      chords: [...customChords],
+      style: currentStyle,
+      bpm,
+      tone: currentTone,
+      lyrics: rawLyrics || '',
+      key: keyLabel,
+      progression: chordsDisp,
+      updatedAt: Date.now()
+    };
+    const existIdx = savedSongs.findIndex(s => s && s.title === title);
+    if (existIdx >= 0) savedSongs[existIdx] = entry;
+    else savedSongs.unshift(entry);
+    try { localStorage.setItem('kitarun_saved_songs', JSON.stringify(savedSongs)); } catch {}
+
+    renderCustomProgBar();
+    renderFretboard();
+    renderChordGrid();
+    renderBeatSlots();
+    updateMenuSummary();
+    if (typeof renderLyricsView === 'function') renderLyricsView();
+    if (typeof setLyricsEdit === 'function') setLyricsEdit(false);
+    if (typeof renderNeckBoard === 'function') renderNeckBoard();
+    renderSavedSongsList();
+
+    const hintEl = document.getElementById('chordHint');
+    if (hintEl) hintEl.textContent = `🎹 ${keyLabel} · ${prog.name} (${chordsDisp})${mrLoaded ? ' · 🎵 MR 준비 완료' : ''} — 자동 + 시작을 눌러 연주해 보세요!`;
+
+    // ⑧ 모달을 닫고 연주 화면에서 바로 확인
+    krSongCloseModal(false);
+    showToast('키타런에 적용 완료! (키·코드·가사·음원·내 곡함)', 'var(--good)', 2800);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const badge = document.getElementById('chordBadge');
+    if (badge && typeof badge.animate === 'function') {
+      try { badge.animate([{ transform: 'scale(1.22)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'ease-out' }); } catch {}
+    }
+
+    // 가져오기 입력칸 비우기 (다음 곡 대비)
+    if (krSongImportEls.title) krSongImportEls.title.value = '';
+    if (krSongImportEls.lyrics) krSongImportEls.lyrics.value = '';
+    if (krSongImportEls.audio) krSongImportEls.audio.value = '';
+    krSongImportFile = null;
+    if (krSongImportEls.audioName) {
+      krSongImportEls.audioName.textContent = '선택된 MP3 없음';
+      krSongImportEls.audioName.classList.remove('has-file');
+    }
+    if (krSongImportEls.status) krSongImportEls.status.textContent = '';
+  }
+
   const krAiCardSong = document.getElementById('krAiCardSong');
   if (krAiCardSong) krAiCardSong.addEventListener('click', krSongOpenModal);
   if (krSongModal) {
@@ -9374,9 +9901,28 @@ Dm            G
     if (krSongEls.lyricsInput) {
       krSongEls.lyricsInput.addEventListener('input', () => {
         krSongState.lyrics = krSongEls.lyricsInput.value;
+        krSongUpdateLyricsTip();
         krSongRenderPreview();
       });
     }
+    // 📥 피클 결과 가져오기 — MP3 선택 버튼·파일명 표시·한 번에 적용
+    if (krSongImportEls.audioBtn && krSongImportEls.audio) {
+      krSongImportEls.audioBtn.addEventListener('click', () => {
+        krSongImportEls.audio.value = '';
+        krSongImportEls.audio.click();
+      });
+      krSongImportEls.audio.addEventListener('change', () => {
+        const f = krSongImportEls.audio.files && krSongImportEls.audio.files[0];
+        krSongImportFile = f || null;
+        if (krSongImportEls.audioName) {
+          krSongImportEls.audioName.textContent = f ? `🎵 ${f.name}` : '선택된 MP3 없음';
+          krSongImportEls.audioName.classList.toggle('has-file', !!f);
+        }
+      });
+    }
+    if (krSongImportEls.applyBtn) krSongImportEls.applyBtn.addEventListener('click', krSongApplyImport);
+    const krSongWheelBtn = document.getElementById('krSongCofWheelBtn');
+    if (krSongWheelBtn) krSongWheelBtn.addEventListener('click', krSongOpenWheel);
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && krSongModal.classList.contains('open')) krSongCloseModal(true);
     });
