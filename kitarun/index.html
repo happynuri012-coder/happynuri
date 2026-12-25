@@ -4507,7 +4507,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver" id="krFooterVer">v12.25-f</p>
+      <p class="kr-footer-ver" id="krFooterVer">v12.25-g</p>
     </footer>
   </div>
 </section>
@@ -10791,24 +10791,101 @@ Dm            G
     }
   }
 
+  // (v12.25-g) 가사 안 인라인 [코드] 태그만 줄 순서대로 추출 — lyricsSaveBtn 과 같은 규칙(parseChordTokens 재사용)
+  function krSongExtractInlineChords(raw) {
+    const out = [];
+    String(raw || '').split('\n').forEach((line) => {
+      const re = /\[([A-G][#b]?[a-zA-Z0-9]*)(?:@([a-z0-9_]+))?\]/g;
+      for (const m of line.matchAll(re)) {
+        out.push(...parseChordTokens(m[2] ? `${m[1]}@${m[2]}` : m[1]));
+      }
+    });
+    return out;
+  }
+  // (v12.25-g) 가사 [코드] 진행이 단일 키(장조 12키 + 나란한 단조)에 명확히 대응하면 그 키를 돌려준다.
+  //   - 점수: 스케일 안 코드 + 다이어토닉 성질 일치 = 2점, 스케일 안 뿌리음이지만 성질 다름(예: 세컨더리 도미넌트) = 1점, 스케일 밖 = 0점
+  //   - 동점: 첫 코드가 으뜸음(I)인 키 → 끝 코드가 으뜸음인 키 → 으뜸음 코드가 들어 있는 키 → 5도권 순서
+  //   - 명확성: 서로 다른 코드 2가지 이상 + 모든 코드 뿌리음이 그 스케일 안에 있어야만 키를 바꾼다
+  //   - 장조/나란한 단조: 단조의 하모닉 도미넌트7(예: Em 단조의 B7)이 있거나, 단조 으뜸음으로 시작해 단조 으뜸음으로 끝나거나,
+  //     단조 으뜸음(예: Em)으로 시작하는데 장조 으뜸음(예: G)이 전혀 없을 때만 단조
+  function krSongDetectKey(chordList) {
+    const chords = (chordList || []).map(getBarChord).filter(c => !!CHORDS[c]);
+    if (!chords.length) return null;
+    const MAJOR_STEPS = [0, 2, 4, 5, 7, 9, 11];
+    const DEG_QUAL = ['maj', 'min', 'min', 'maj', 'maj', 'min', 'dim']; // I ii iii IV V vi vii°
+    const parse = chords.map((name) => {
+      const m = /^([A-G][#b]?)(.*)$/.exec(name || '');
+      if (!m) return null;
+      const pc = CHROMA.indexOf(FLAT_MAP[m[1]] || m[1]);
+      if (pc < 0) return null;
+      const q = m[2] || '';
+      const qual = (q.startsWith('dim') || q.includes('b5') || q.includes('m7b5')) ? 'dim'
+        : (q.startsWith('m') && !q.startsWith('maj')) ? 'min' : 'maj';
+      return { pc, qual, has7: q.includes('7') };
+    });
+    if (parse.some(c => !c)) return null;
+    const rows = COF_KEYS.map((key, idx) => {
+      const tonic = CHROMA.indexOf(key.pc);
+      let score = 0, inScale = 0;
+      parse.forEach((c) => {
+        const deg = MAJOR_STEPS.indexOf((c.pc - tonic + 12) % 12);
+        if (deg < 0) return;
+        inScale += 1;
+        score += (c.qual === DEG_QUAL[deg]) ? 2 : 1;
+      });
+      return { key, idx, score, inScale, tonic };
+    });
+    const distinct = new Set(parse.map(c => c.pc + c.qual)).size;
+    const maxScore = Math.max(...rows.map(r => r.score));
+    let best = rows.filter(r => r.score === maxScore);
+    const firstC = parse[0], lastC = parse[parse.length - 1];
+    const pick = (list, fn) => { const f = list.filter(fn); return f.length ? f : list; };
+    best = pick(best, r => firstC.pc === r.tonic && firstC.qual === 'maj');
+    best = pick(best, r => lastC.pc === r.tonic && lastC.qual === 'maj');
+    best = pick(best, r => parse.some(c => c.pc === r.tonic && c.qual === 'maj'));
+    const win = best[0];
+    if (distinct < 2 || win.inScale !== parse.length) return null;
+    const key = win.key;
+    const relPc = (win.tonic + 9) % 12;      // 나란한 단조 으뜸음 (I → vi)
+    const minorDomPc = (relPc + 7) % 12;     // 단조의 V (하모닉 도미넌트, 예: Em 단조 → B)
+    const startsRel = firstC.pc === relPc && firstC.qual === 'min';
+    const endsRel = lastC.pc === relPc && lastC.qual === 'min';
+    const hasMinorDom7 = parse.some(c => c.pc === minorDomPc && c.qual === 'maj' && c.has7);
+    const hasMajorTonic = parse.some(c => c.pc === win.tonic && c.qual === 'maj');
+    const isMinor = hasMinorDom7 || (startsRel && endsRel) || (startsRel && !hasMajorTonic);
+    return { cofKey: key, cofIdx: win.idx, mode: isMinor ? 'minor' : 'major' };
+  }
+
   // 📥 피클 결과([코드] 가사 + MP3) → 연주 화면·내 코드 진행·🎸 코드 악보함(텍스트)에 적용.
   //    완성 MP3 를 선택한 경우에만 🎵 MR 보관함에 추가해 바로 재생한다. MP3 가 없으면 MR 보관함은 건드리지 않는다.
   async function krSongApplyImport() {
     const st = krSongState;
-    const cofKey = krSongGetCof(st.key);
-    const mode = st.keyMode === 'minor' ? 'minor' : 'major';
     const prog = KR_SONG_PROGRESSIONS.find(p => p.id === st.prog) || KR_SONG_PROGRESSIONS[0];
-    const progEntries = krSongProgEntries(st.key, mode, prog.id);
-    const progChords = progEntries.map(e => e.chord).filter(c => !!CHORDS[c]);
-    const chordsDisp = progEntries.map(e => e.disp).join(' - ');
     const titleRaw = krSongImportEls.title ? krSongImportEls.title.value : '';
     const topicVal = String(st.topic || '').trim().replace(/\s+/g, ' ');
     const title = krSongCleanTitle(titleRaw) || krSongCleanTitle(topicVal) || 'AI 자작곡';
     const rawLyrics = krSongImportEls.lyrics ? krSongImportEls.lyrics.value.replace(/\r\n/g, '\n').trim() : '';
     const file = krSongImportFile;
 
+    // (v12.25-g) 가사에 인라인 [코드] 가 있으면 1순위 — 가사 [코드]와 🎹 내 코드 진행을 100% 같은 코드로 맞춘다.
+    //             [코드] 가 없을 때만 모달 ④ 키 · 코드 진행 값을 쓴다.
+    const inlineChords = krSongExtractInlineChords(rawLyrics);
+    const hasInlineChords = inlineChords.length > 0;
+    const detectedKey = hasInlineChords ? krSongDetectKey(inlineChords) : null;
+    const cofKey = detectedKey ? detectedKey.cofKey : krSongGetCof(st.key);
+    const mode = detectedKey ? detectedKey.mode : (st.keyMode === 'minor' ? 'minor' : 'major');
+    const progEntries = krSongProgEntries(cofKey.name, mode, prog.id);
+    const progChords = progEntries.map(e => e.chord).filter(c => !!CHORDS[c]);
+    const chordsDisp = hasInlineChords
+      ? inlineChords.map(it => (getBarStyle(it) ? `${getBarChord(it)}@${getBarStyle(it)}` : getBarChord(it))).join(' - ')
+      : progEntries.map(e => e.disp).join(' - ');
+
     if (playing) togglePlay();
     if (transposeSteps !== 0) applyTranspose(-transposeSteps);
+    // 이조 누적을 항상 0(원키)으로 — 새 기준 키·코드에 맞춘 표시
+    transposeSteps = 0;
+    const transLabelEl = document.getElementById('transLabel');
+    if (transLabelEl) transLabelEl.textContent = formatTransposeLabel(transposeSteps);
     switchMainPage('play');
 
     // ① 키 — 키타런 현재 키 (5도권 휠 위치 + 키 모달 선택 + 저장)
@@ -10831,13 +10908,21 @@ Dm            G
       if (CHORDS[cofKey.rel + '7']) tonicExt = cofKey.rel + '7';
     }
     pads = pads.concat([dom7, tonicExt]).filter(c => !!CHORDS[c]).slice(0, 8);
+    // (v12.25-g) 가사 [코드] 가 있으면 실제 쓰인 코드가 패드 앞자리에 반드시 오도록 앞에 배치
+    if (hasInlineChords) {
+      const usedChords = [];
+      inlineChords.forEach(it => { const c = getBarChord(it); if (CHORDS[c] && !usedChords.includes(c)) usedChords.push(c); });
+      pads = usedChords.concat(pads.filter(c => !usedChords.includes(c))).slice(0, 8);
+    }
     if (pads.length) {
       activePadChords = pads;
       try { localStorage.setItem('kitarun_pad_chords', JSON.stringify(activePadChords)); } catch {}
     }
 
-    // ③ 내 코드 진행 — 선택한 코드 진행 4코드
-    customChords = progChords.length ? progChords : pads.slice(0, 4);
+    // ③ 내 코드 진행 — 가사 [코드] 가 있으면 그 코드 그대로, 없으면 선택한 코드 진행 4코드
+    customChords = hasInlineChords
+      ? inlineChords.map(it => (it && typeof it === 'object' ? Object.assign({}, it) : it))
+      : (progChords.length ? progChords : pads.slice(0, 4));
     selectedBarIdx = null;
     barIdx = 0;
     stepIdx = 0;
@@ -10870,6 +10955,7 @@ Dm            G
 
     // ⑥ 🎸 코드 악보함 저장 (제목·키·코드·패드·가사 — 텍스트만, 같은 제목이면 id 이어받음)
     const keyLabel = mode === 'minor' ? `${cofKey.rel} 단조` : `${cofKey.name} 키`;
+    const progLabel = hasInlineChords ? '가사 [코드] 진행' : prog.name;
     const entry = {
       title,
       chords: [...customChords],
@@ -10905,7 +10991,7 @@ Dm            G
     renderSavedSongsList();
 
     const hintEl = document.getElementById('chordHint');
-    if (hintEl) hintEl.textContent = `🎹 ${keyLabel} · ${prog.name} (${chordsDisp})${mrLoaded ? ' · 🎵 MR 준비 완료' : ''} — 자동 + 시작을 눌러 연주해 보세요!`;
+    if (hintEl) hintEl.textContent = `🎹 ${keyLabel} · ${progLabel} (${chordsDisp})${mrLoaded ? ' · 🎵 MR 준비 완료' : ''} — 자동 + 시작을 눌러 연주해 보세요!`;
 
     // ⑧ 모달을 닫고 연주 화면에서 바로 확인
     krSongCloseModal(false);
