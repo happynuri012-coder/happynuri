@@ -2652,6 +2652,128 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-aihub-chip-sub { font-size: 10px; font-weight: 600; color: #b9c9de; line-height: 1.35; }
 .kr-aihub-foot { font-size: 10.5px; line-height: 1.5; color: #93a7c2; text-align: center; }
 
+/* ===== 🎵 쉬운 곡 만들기 (#krSongMakerModal) — 딥 네이비·골드 · 390px 한 손 최적화 ===== */
+.kr-song-card { max-width: 420px; gap: 9px; padding: 14px 13px 12px; }
+.kr-song-card > * { flex-shrink: 0; }
+.kr-song-intro {
+  padding: 7px 9px; border-radius: 10px;
+  border: 1px solid rgba(245, 196, 81, 0.32); background: rgba(245, 196, 81, 0.08);
+  color: #dbe6f5; font-size: 11.5px; font-weight: 600; line-height: 1.45;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.kr-song-intro b { color: #ffe08a; font-weight: 800; }
+.kr-song-sec { display: flex; flex-direction: column; gap: 5px; transition: opacity 0.15s; }
+.kr-song-sec.is-disabled { opacity: 0.4; filter: grayscale(0.55); pointer-events: none; user-select: none; }
+.kr-song-label { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.2px; color: #f5c451; }
+.kr-song-num {
+  flex-shrink: 0; width: 17px; height: 17px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; background: rgba(245, 196, 81, 0.2); border: 1px solid rgba(245, 196, 81, 0.55);
+  color: #ffe08a; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800; line-height: 1;
+}
+.kr-song-hint { margin-left: auto; font-size: 10px; font-weight: 600; color: #8fa5c2; letter-spacing: 0; text-align: right; }
+.kr-song-opts { display: flex; flex-wrap: wrap; gap: 5px; }
+.kr-song-opt {
+  min-height: 34px; padding: 6px 10px; border-radius: 10px;
+  border: 1px solid rgba(245, 196, 81, 0.4);
+  background: rgba(10, 22, 44, 0.88); color: #dbe6f5;
+  font-family: inherit; font-size: 12px; font-weight: 700; line-height: 1.25;
+  cursor: pointer; word-break: keep-all;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.kr-song-opt:active { transform: scale(0.97); }
+.kr-song-opt.is-on {
+  border-color: #fde68a;
+  background: linear-gradient(135deg, #f5c451 0%, #d99a3d 100%);
+  color: #101a2c; font-weight: 900;
+  box-shadow: 0 2px 8px rgba(245, 196, 81, 0.28);
+}
+.kr-song-opt:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-song-vocal-subs { display: flex; flex-direction: column; gap: 8px; }
+.kr-song-sub-label { display: block; margin-bottom: 4px; font-size: 10.5px; font-weight: 800; color: #b9c9de; }
+.kr-song-diction-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.kr-song-toggle {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 34px; padding: 5px 11px 5px 7px; border-radius: 999px;
+  border: 1px solid rgba(245, 196, 81, 0.45); background: rgba(10, 22, 44, 0.88);
+  color: #bfd0e6; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+.kr-song-toggle-dot {
+  width: 20px; height: 20px; border-radius: 999px;
+  border: 1.5px solid rgba(245, 196, 81, 0.6); background: rgba(7, 18, 36, 0.9);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 900; line-height: 1; color: transparent;
+}
+.kr-song-toggle.is-on { border-color: #fde68a; background: rgba(245, 196, 81, 0.16); color: #ffe08a; }
+.kr-song-toggle.is-on .kr-song-toggle-dot { background: #f5c451; border-color: #fde68a; color: #101a2c; }
+.kr-song-toggle:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-song-toggle-note { font-size: 10.5px; font-weight: 600; color: #8fa5c2; line-height: 1.35; word-break: keep-all; }
+.kr-song-input, .kr-song-textarea {
+  width: 100%; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid rgba(245, 196, 81, 0.5); background: rgba(5, 13, 27, 0.88);
+  color: #e9eff8; font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.45;
+  word-break: keep-all;
+}
+.kr-song-input { min-height: 40px; }
+.kr-song-textarea { min-height: 68px; max-height: 24dvh; resize: vertical; }
+.kr-song-input::placeholder, .kr-song-textarea::placeholder { color: rgba(147, 167, 194, 0.72); font-weight: 600; }
+.kr-song-input:focus, .kr-song-textarea:focus { outline: 2px solid #fde68a; outline-offset: 1px; }
+.kr-song-result {
+  display: flex; flex-direction: column; gap: 7px;
+  padding: 10px 10px 9px; border-radius: 14px;
+  border: 1px solid rgba(245, 196, 81, 0.55);
+  background: radial-gradient(circle at 50% 0%, rgba(245, 196, 81, 0.14) 0%, transparent 60%), linear-gradient(180deg, #0d2342 0%, #071426 100%);
+}
+.kr-song-result-title { font-size: 12.5px; font-weight: 900; color: #ffe08a; letter-spacing: 0.3px; }
+.kr-song-summary {
+  padding: 7px 9px; border-radius: 9px; background: rgba(5, 13, 27, 0.72);
+  border: 1px solid rgba(245, 196, 81, 0.28);
+  color: #fff5d6; font-size: 12px; font-weight: 800; line-height: 1.45;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.kr-song-prompt {
+  width: 100%; min-height: 120px; max-height: 26dvh; resize: none;
+  padding: 8px 9px; border-radius: 10px;
+  border: 1px solid rgba(245, 196, 81, 0.42); background: rgba(5, 13, 27, 0.9); color: #dbe6f5;
+  font-family: 'JetBrains Mono', 'Pretendard Variable', Pretendard, monospace;
+  font-size: 10.5px; line-height: 1.55;
+  white-space: pre-wrap; word-break: break-word;
+}
+.kr-song-lyric-hint { font-size: 10.5px; font-weight: 600; line-height: 1.4; color: #9fb4cf; word-break: keep-all; }
+.kr-song-lyric-hint b { color: #ffe08a; font-weight: 800; }
+.kr-song-copy-btn {
+  width: 100%; min-height: 48px; padding: 8px 10px; border-radius: 12px;
+  border: 1px solid #fde68a;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
+  color: #101a2c; font-family: inherit; font-size: 14.5px; font-weight: 900; line-height: 1.25;
+  cursor: pointer; word-break: keep-all;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+}
+.kr-song-copy-btn:active { transform: scale(0.985); }
+.kr-song-copy-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-song-invite {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-height: 44px; padding: 8px 10px; border-radius: 12px;
+  border: 1px solid rgba(110, 231, 183, 0.55); background: rgba(16, 60, 52, 0.34);
+  color: #a7f3d0; font-size: 13px; font-weight: 900; line-height: 1.3; text-align: center;
+  text-decoration: none; word-break: keep-all;
+}
+.kr-song-invite:active { background: rgba(16, 60, 52, 0.6); }
+.kr-song-invite:focus-visible { outline: 2px solid #6ee7b7; outline-offset: 2px; }
+.kr-song-invite-main { color: #d1fae5; }
+.kr-song-invite-sub { font-size: 10.5px; font-weight: 600; color: #86c9b4; line-height: 1.35; }
+.kr-song-status { min-height: 15px; font-size: 11px; font-weight: 700; line-height: 1.4; color: #6ee7b7; text-align: center; }
+.kr-song-reset-btn {
+  align-self: center; min-height: 32px; padding: 4px 16px; border-radius: 999px;
+  border: 1px solid rgba(245, 196, 81, 0.35); background: rgba(7, 18, 36, 0.7);
+  color: #c9d6e8; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+}
+.kr-song-reset-btn:active { background: rgba(245, 196, 81, 0.16); }
+.kr-song-reset-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+@media (max-width: 350px) {
+  .kr-song-opt { padding: 6px 8px; font-size: 11.5px; }
+  .kr-song-card { padding: 12px 10px 10px; }
+}
+
 /* ===== 🔁 반복 / 1️⃣ 1회 재생 토글 (모든 연주 위치 공통 · 딥 네이비·골드) ===== */
 .repeat-toggle-btn,
 .repeat-toggle-btn.action-btn,
@@ -3054,7 +3176,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       <img src="../assets/kitarun-logo.png" alt="KITARUN">
       <span id="menuSummary" style="display:none;">자유 연주 · 통기타</span>
     </div>
-    <button type="button" class="kr-ai-hub-btn" id="krAiHubBtn" aria-haspopup="dialog" aria-controls="krAiHubModal" title="키타런 AI 도우미 — AI 악보 · 연주체크 · 분위기 추천">✨ AI</button>
+    <button type="button" class="kr-ai-hub-btn" id="krAiHubBtn" aria-haspopup="dialog" aria-controls="krAiHubModal" title="키타런 AI 도우미 — 쉬운 곡 만들기 · AI 악보 · 연주체크 · 분위기 추천">✨ AI</button>
     <div class="tone-group">
       <button class="pill-btn" id="lyricsOpenBtn" title="가사보기 (페이드 모드)">🎤 가사</button>
       <button class="pill-btn" id="keyModalBtn" title="장조/단조 원키와 파생코드">🎹 키</button>
@@ -3488,6 +3610,14 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         <button type="button" class="kr-aihub-close" id="krAiHubClose" aria-label="AI 도우미 닫기">✕</button>
       </div>
       <div class="kr-aihub-cards">
+        <button type="button" class="kr-aihub-item" id="krAiCardSong">
+          <span class="kr-aihub-item-icon" aria-hidden="true">🎵</span>
+          <span class="kr-aihub-item-body">
+            <span class="kr-aihub-item-title">🎵 쉬운 곡 만들기</span>
+            <span class="kr-aihub-item-desc">버튼만 톡톡 누르면 노래 프롬프트 완성 → 피클에 붙여넣고 곡으로 받아요</span>
+          </span>
+          <span class="kr-aihub-item-arrow" aria-hidden="true">›</span>
+        </button>
         <button type="button" class="kr-aihub-item" id="krAiCardLyrics">
           <span class="kr-aihub-item-icon" aria-hidden="true">📝</span>
           <span class="kr-aihub-item-body">
@@ -3522,6 +3652,124 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         </div>
       </div>
       <div class="kr-aihub-foot">키타런은 무료·로컬 방식만 사용해요. 유료 AI API 키 없이 바로 눌러 보세요.</div>
+    </div>
+  </div>
+
+  <!-- 🎵 쉬운 곡 만들기 전용 팝업 (#krSongMakerModal) — 버튼 톡톡 → 노래 프롬프트 자동 조립 → 피클에 붙여넣기 + 피클 초대 링크 -->
+  <div class="modal-backdrop kr-aihub-modal" id="krSongMakerModal" aria-hidden="true">
+    <div class="kr-aihub-card kr-song-card" role="dialog" aria-modal="true" aria-labelledby="krSongTitle">
+      <div class="kr-aihub-head">
+        <div>
+          <div class="kr-aihub-kicker">🎵 KITARUN 쉬운 곡 만들기</div>
+          <h3 class="kr-aihub-title" id="krSongTitle">🎵 쉬운 곡 만들기</h3>
+        </div>
+        <button type="button" class="kr-aihub-close" id="krSongClose" aria-label="쉬운 곡 만들기 닫기">✕</button>
+      </div>
+      <div class="kr-song-intro">버튼만 <b>톡톡</b> 누르면 노래 프롬프트가 바로 완성돼요. <b>피클에 붙여넣기</b>만 하면 노래 한 곡을 받을 수 있어요.</div>
+
+      <div class="kr-song-sec" data-sec="type">
+        <div class="kr-song-label"><span class="kr-song-num">1</span>곡 타입<span class="kr-song-hint">하나만 선택</span></div>
+        <div class="kr-song-opts" id="krSongTypeOpts" role="radiogroup" aria-label="곡 타입">
+          <button type="button" class="kr-song-opt is-on" data-group="type" data-value="song" role="radio" aria-checked="true">노래 · 가요</button>
+          <button type="button" class="kr-song-opt" data-group="type" data-value="folk" role="radio" aria-checked="false">통기타 · 포크</button>
+          <button type="button" class="kr-song-opt" data-group="type" data-value="inst" role="radio" aria-checked="false">인스트루멘탈 (반주만)</button>
+          <button type="button" class="kr-song-opt" data-group="type" data-value="ost" role="radio" aria-checked="false">OST · 영상</button>
+          <button type="button" class="kr-song-opt" data-group="type" data-value="gift" role="radio" aria-checked="false">기념일 · 선물송</button>
+        </div>
+      </div>
+
+      <div class="kr-song-sec" data-sec="mood">
+        <div class="kr-song-label"><span class="kr-song-num">2</span>분위기<span class="kr-song-hint">하나만 선택</span></div>
+        <div class="kr-song-opts" id="krSongMoodOpts" role="radiogroup" aria-label="분위기">
+          <button type="button" class="kr-song-opt is-on" data-group="mood" data-value="warm" role="radio" aria-checked="true">따뜻한</button>
+          <button type="button" class="kr-song-opt" data-group="mood" data-value="calm" role="radio" aria-checked="false">잔잔한</button>
+          <button type="button" class="kr-song-opt" data-group="mood" data-value="bright" role="radio" aria-checked="false">밝은</button>
+          <button type="button" class="kr-song-opt" data-group="mood" data-value="upbeat" role="radio" aria-checked="false">신나는</button>
+          <button type="button" class="kr-song-opt" data-group="mood" data-value="nostalgic" role="radio" aria-checked="false">아련한</button>
+          <button type="button" class="kr-song-opt" data-group="mood" data-value="dreamy" role="radio" aria-checked="false">몽환적인</button>
+          <button type="button" class="kr-song-opt" data-group="mood" data-value="intense" role="radio" aria-checked="false">강렬한</button>
+        </div>
+      </div>
+
+      <div class="kr-song-sec" data-sec="bpm">
+        <div class="kr-song-label"><span class="kr-song-num">3</span>속도 (BPM)<span class="kr-song-hint">하나만 선택</span></div>
+        <div class="kr-song-opts" id="krSongBpmOpts" role="radiogroup" aria-label="속도 BPM">
+          <button type="button" class="kr-song-opt" data-group="bpm" data-value="75" role="radio" aria-checked="false">느리게 75</button>
+          <button type="button" class="kr-song-opt is-on" data-group="bpm" data-value="92" role="radio" aria-checked="true">여유롭게 92</button>
+          <button type="button" class="kr-song-opt" data-group="bpm" data-value="110" role="radio" aria-checked="false">보통 110</button>
+          <button type="button" class="kr-song-opt" data-group="bpm" data-value="128" role="radio" aria-checked="false">신나게 128</button>
+        </div>
+      </div>
+
+      <div class="kr-song-sec" data-sec="vocal" id="krSongVocalSec">
+        <div class="kr-song-label"><span class="kr-song-num">4</span>보컬 · 목소리<span class="kr-song-hint" id="krSongVocalHint">곡 타입이 인스트루멘탈이면 자동으로 꺼져요</span></div>
+        <div class="kr-song-vocal-subs">
+          <div>
+            <div class="kr-song-sub-label">편성</div>
+            <div class="kr-song-opts" id="krSongVocalOpts" role="radiogroup" aria-label="보컬 편성">
+              <button type="button" class="kr-song-opt is-on" data-group="vocal" data-value="female" role="radio" aria-checked="true">여자 솔로</button>
+              <button type="button" class="kr-song-opt" data-group="vocal" data-value="male" role="radio" aria-checked="false">남자 솔로</button>
+              <button type="button" class="kr-song-opt" data-group="vocal" data-value="duet" role="radio" aria-checked="false">남녀 듀엣</button>
+            </div>
+          </div>
+          <div>
+            <div class="kr-song-sub-label">언어</div>
+            <div class="kr-song-opts" id="krSongLangOpts" role="radiogroup" aria-label="가사 언어">
+              <button type="button" class="kr-song-opt is-on" data-group="lang" data-value="ko" role="radio" aria-checked="true">한국어</button>
+              <button type="button" class="kr-song-opt" data-group="lang" data-value="en" role="radio" aria-checked="false">영어</button>
+              <button type="button" class="kr-song-opt" data-group="lang" data-value="ja" role="radio" aria-checked="false">일본어</button>
+              <button type="button" class="kr-song-opt" data-group="lang" data-value="zh" role="radio" aria-checked="false">중국어</button>
+            </div>
+          </div>
+          <div>
+            <div class="kr-song-sub-label">톤</div>
+            <div class="kr-song-opts" id="krSongToneOpts" role="radiogroup" aria-label="목소리 톤">
+              <button type="button" class="kr-song-opt is-on" data-group="tone" data-value="warm" role="radio" aria-checked="true">따뜻·담백</button>
+              <button type="button" class="kr-song-opt" data-group="tone" data-value="clear" role="radio" aria-checked="false">맑고 청량한</button>
+              <button type="button" class="kr-song-opt" data-group="tone" data-value="husky" role="radio" aria-checked="false">허스키·감성</button>
+              <button type="button" class="kr-song-opt" data-group="tone" data-value="soft" role="radio" aria-checked="false">부드럽고 나긋한</button>
+              <button type="button" class="kr-song-opt" data-group="tone" data-value="deep" role="radio" aria-checked="false">중후·묵직한</button>
+              <button type="button" class="kr-song-opt" data-group="tone" data-value="power" role="radio" aria-checked="false">파워풀·시원한</button>
+            </div>
+          </div>
+          <div class="kr-song-diction-row">
+            <button type="button" class="kr-song-toggle is-on" id="krSongDictionBtn" aria-pressed="true"><span class="kr-song-toggle-dot" aria-hidden="true">✓</span>또렷한 딕션 우선</button>
+            <span class="kr-song-toggle-note">가사 발음이 또렷하게 들리도록</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kr-song-sec" data-sec="length">
+        <div class="kr-song-label"><span class="kr-song-num">5</span>길이<span class="kr-song-hint">하나만 선택</span></div>
+        <div class="kr-song-opts" id="krSongLengthOpts" role="radiogroup" aria-label="곡 길이">
+          <button type="button" class="kr-song-opt" data-group="length" data-value="30s" role="radio" aria-checked="false">30초</button>
+          <button type="button" class="kr-song-opt is-on" data-group="length" data-value="1m" role="radio" aria-checked="true">1분</button>
+          <button type="button" class="kr-song-opt" data-group="length" data-value="2m" role="radio" aria-checked="false">2분</button>
+          <button type="button" class="kr-song-opt" data-group="length" data-value="3m" role="radio" aria-checked="false">3분 (풀곡)</button>
+        </div>
+      </div>
+
+      <div class="kr-song-sec" data-sec="topic">
+        <div class="kr-song-label"><span class="kr-song-num">6</span>주제 · 가사<span class="kr-song-hint">선택 · 비워도 돼요</span></div>
+        <label class="kr-song-sub-label" for="krSongTopicInput">주제 한 줄</label>
+        <input class="kr-song-input" id="krSongTopicInput" type="text" placeholder="예: 첫사랑의 봄날, 엄마의 60번째 생일, 고향 가는 길" autocomplete="off" enterkeyhint="next" maxlength="80">
+        <label class="kr-song-sub-label" for="krSongLyricsInput" style="margin-top:4px;">가사 (아는 가사가 있으면 붙여넣기)</label>
+        <textarea class="kr-song-textarea" id="krSongLyricsInput" rows="3" placeholder="비워 두면 가사는 주제에 맞춰 피클이 직접 지어 줘요"></textarea>
+      </div>
+
+      <div class="kr-song-result">
+        <div class="kr-song-result-title">★ 완성된 곡 세팅</div>
+        <div class="kr-song-summary" id="krSongSummary" aria-live="polite"></div>
+        <textarea class="kr-song-prompt" id="krSongPromptPreview" rows="7" readonly aria-label="영문 AI 프롬프트 미리보기"></textarea>
+        <div class="kr-song-lyric-hint" id="krSongLyricHint"></div>
+        <button type="button" class="kr-song-copy-btn" id="krSongCopyBtn">📋 피클에 보낼 지시문 복사</button>
+        <a class="kr-song-invite" id="krSongPickleInvite" href="https://pickle.com/i/CFBWVWBRFDYN" target="_blank" rel="noopener noreferrer">
+          <span class="kr-song-invite-main">🥒 피클이 없으신가요? 무료 시작하기</span>
+          <span class="kr-song-invite-sub">초대 링크로 가입·초기 설정 시 서로 혜택이 적립됩니다</span>
+        </a>
+        <div class="kr-song-status" id="krSongStatus" aria-live="polite"></div>
+        <button type="button" class="kr-song-reset-btn" id="krSongResetBtn">초기화</button>
+      </div>
     </div>
   </div>
 
@@ -8829,6 +9077,313 @@ Dm            G
         if (chip && chip.dataset.mood) applyKrAiMood(chip.dataset.mood);
       });
     }
+  }
+
+  // ============================================================
+  // 🎵 쉬운 곡 만들기 (#krSongMakerModal)
+  //   버튼(톡톡) 선택만으로 노래 프롬프트를 실시간 조립 →
+  //   "아래 조건과 가사로 노래 MP3를 만들어 줘" 지시문 복사 + 피클 초대 링크
+  //   ※ DOM은 textContent·속성 조작만 사용 (innerHTML 금지)
+  // ============================================================
+  const KR_SONG_TYPES = {
+    song: { ko: '노래 · 가요', en: 'a heartfelt pop song with a memorable, singable melody' },
+    folk: { ko: '통기타 · 포크', en: 'an acoustic guitar folk song built around warm strumming and gentle fingerpicking' },
+    inst: { ko: '인스트루멘탈 (반주만)', en: 'an instrumental track (no vocals) with a clear lead melody' },
+    ost: { ko: 'OST · 영상', en: 'a cinematic OST / soundtrack cue that follows the emotion of a film scene' },
+    gift: { ko: '기념일 · 선물송', en: 'a personal celebration gift song dedicated to someone special' }
+  };
+  const KR_SONG_MOODS = {
+    warm: { ko: '따뜻한', en: 'warm, cozy and heartfelt' },
+    calm: { ko: '잔잔한', en: 'calm, gentle and serene' },
+    bright: { ko: '밝은', en: 'bright, cheerful and uplifting' },
+    upbeat: { ko: '신나는', en: 'upbeat, energetic and fun' },
+    nostalgic: { ko: '아련한', en: 'nostalgic, wistful and bittersweet' },
+    dreamy: { ko: '몽환적인', en: 'dreamy, ethereal and atmospheric' },
+    intense: { ko: '강렬한', en: 'intense, powerful and dramatic' }
+  };
+  const KR_SONG_BPMS = {
+    '75': { ko: '느리게 75', en: 'slow tempo, 75 BPM' },
+    '92': { ko: '여유롭게 92', en: 'relaxed tempo, 92 BPM' },
+    '110': { ko: '보통 110', en: 'moderate tempo, 110 BPM' },
+    '128': { ko: '신나게 128', en: 'lively tempo, 128 BPM' }
+  };
+  const KR_SONG_VOCALS = {
+    female: { ko: '여자 솔로', en: 'female solo vocal' },
+    male: { ko: '남자 솔로', en: 'male solo vocal' },
+    duet: { ko: '남녀 듀엣', en: 'male and female duet vocals' }
+  };
+  const KR_SONG_LANGS = {
+    ko: { ko: '한국어', en: 'Korean' },
+    en: { ko: '영어', en: 'English' },
+    ja: { ko: '일본어', en: 'Japanese' },
+    zh: { ko: '중국어', en: 'Mandarin Chinese' }
+  };
+  const KR_SONG_TONES = {
+    warm: { ko: '따뜻·담백', en: 'warm, natural and sincere tone' },
+    clear: { ko: '맑고 청량한', en: 'clear, bright and refreshing tone' },
+    husky: { ko: '허스키·감성', en: 'husky, smoky and emotional tone' },
+    soft: { ko: '부드럽고 나긋한', en: 'soft, gentle and tender tone' },
+    deep: { ko: '중후·묵직한', en: 'deep, rich and resonant tone' },
+    power: { ko: '파워풀·시원한', en: 'powerful, open and soaring tone' }
+  };
+  const KR_SONG_LENGTHS = {
+    '30s': { ko: '30초', en: 'about 30 seconds long' },
+    '1m': { ko: '1분', en: 'about 1 minute long' },
+    '2m': { ko: '2분', en: 'about 2 minutes long' },
+    '3m': { ko: '3분 (풀곡)', en: 'a full song about 3 minutes long' }
+  };
+  const KR_SONG_DEFAULTS = {
+    type: 'song', mood: 'warm', bpm: '92', vocal: 'female', lang: 'ko', tone: 'warm',
+    diction: true, length: '1m', topic: '', lyrics: ''
+  };
+  const krSongState = Object.assign({}, KR_SONG_DEFAULTS);
+  const krSongModal = document.getElementById('krSongMakerModal');
+  const krSongEls = {
+    close: document.getElementById('krSongClose'),
+    vocalSec: document.getElementById('krSongVocalSec'),
+    vocalHint: document.getElementById('krSongVocalHint'),
+    dictionBtn: document.getElementById('krSongDictionBtn'),
+    topicInput: document.getElementById('krSongTopicInput'),
+    lyricsInput: document.getElementById('krSongLyricsInput'),
+    summary: document.getElementById('krSongSummary'),
+    prompt: document.getElementById('krSongPromptPreview'),
+    lyricHint: document.getElementById('krSongLyricHint'),
+    copyBtn: document.getElementById('krSongCopyBtn'),
+    invite: document.getElementById('krSongPickleInvite'),
+    status: document.getElementById('krSongStatus'),
+    resetBtn: document.getElementById('krSongResetBtn')
+  };
+
+  function buildKrSongData() {
+    const st = krSongState;
+    const isInst = st.type === 'inst';
+    const t = KR_SONG_TYPES[st.type] || KR_SONG_TYPES.song;
+    const m = KR_SONG_MOODS[st.mood] || KR_SONG_MOODS.warm;
+    const b = KR_SONG_BPMS[st.bpm] || KR_SONG_BPMS['92'];
+    const l = KR_SONG_LENGTHS[st.length] || KR_SONG_LENGTHS['1m'];
+    const v = KR_SONG_VOCALS[st.vocal] || KR_SONG_VOCALS.female;
+    const lg = KR_SONG_LANGS[st.lang] || KR_SONG_LANGS.ko;
+    const tn = KR_SONG_TONES[st.tone] || KR_SONG_TONES.warm;
+    const topic = String(st.topic || '').trim().replace(/\s+/g, ' ');
+    const lyrics = String(st.lyrics || '').replace(/\r\n/g, '\n').trim();
+
+    // ---- 한국어 1줄 요약 ----
+    const parts = [t.ko, m.ko + ' 분위기', b.ko + ' BPM'];
+    if (isInst) {
+      parts.push('보컬 없음 (반주만)');
+    } else {
+      parts.push(`${v.ko} · ${lg.ko} · ${tn.ko} 톤`);
+      if (st.diction) parts.push('또렷한 딕션 우선');
+    }
+    parts.push(l.ko);
+    if (topic) parts.push('주제: ' + topic);
+    const summary = parts.join(' · ');
+
+    // ---- English AI prompt ----
+    const lines = [];
+    lines.push(`Create ${t.en}.`);
+    lines.push(`Mood: ${m.en}.`);
+    lines.push(`Tempo: ${b.en}.`);
+    lines.push(`Length: ${l.en}.`);
+    if (isInst) {
+      lines.push('Vocals: none — instrumental only, no singing, no vocal chops.');
+      lines.push('Instrumentation: acoustic guitar, soft piano and light rhythm section with a lead melody that carries the emotion on its own.');
+    } else {
+      lines.push(`Vocals: ${v.en} singing in ${lg.en}, with a ${tn.en}.`);
+      lines.push(st.diction
+        ? `Diction: crisp, clearly articulated ${lg.en} pronunciation so every word of the lyrics is easy to understand; no slurred or swallowed syllables.`
+        : `Diction: natural, relaxed ${lg.en} pronunciation that fits the mood.`);
+    }
+    lines.push('Arrangement: clean modern studio mix with balanced vocals and instruments, gentle dynamics and a clear verse–chorus structure; no clipping or distortion.');
+    if (st.type === 'folk') lines.push('Featured instrument: steel-string acoustic guitar with warm strumming or gentle fingerpicking, light bass and soft percussion.');
+    if (st.type === 'ost') lines.push('Cinematic build: start soft, lift to an emotional climax and end on a lingering final chord — suitable as background music for a short video.');
+    if (st.type === 'gift') lines.push('Personal and warm, easy to sing along, like a song sung to someone on a special anniversary.');
+    if (isInst) lines.push('The melody should be memorable enough to stand alone without words and pleasant as background music.');
+    if (topic) lines.push(`Theme: ${topic}.`);
+    if (isInst) {
+      if (lyrics) lines.push('Do not sing any lyrics — the words in the instruction are only a mood reference for this instrumental.');
+    } else if (lyrics) {
+      lines.push(`Lyrics: sing the following lyrics exactly as written, in order:\n${lyrics}`);
+    } else {
+      lines.push(topic
+        ? `Lyrics: write original lyrics in ${lg.en} that fit the theme above, and sing them in the song.`
+        : `Lyrics: write original, heartfelt lyrics in ${lg.en} that fit the mood, and sing them in the song.`);
+    }
+    const promptEn = lines.join('\n');
+
+    // ---- 복사할 지시문 ----
+    const topicLine = topic || '(주제 없음 — 분위기에 맞춰 자유롭게 정해 줘)';
+    let lyricLine;
+    if (isInst) {
+      lyricLine = lyrics
+        ? `(인스트루멘탈 — 가사 없이 반주만. 참고 가사: ${lyrics})`
+        : '(인스트루멘탈 — 가사 없이 반주만)';
+    } else {
+      lyricLine = lyrics || '(가사는 주제에 맞춰 피클이 직접 지어 줘)';
+    }
+    const instruction = [
+      '아래 조건과 가사로 노래 MP3를 만들어 줘.',
+      '',
+      '[한국어 요약]',
+      summary,
+      '',
+      '[English prompt]',
+      promptEn,
+      '',
+      '[주제]',
+      topicLine,
+      '',
+      '[가사]',
+      lyricLine
+    ].join('\n');
+
+    let lyricHint;
+    if (isInst) lyricHint = '가사: 인스트루멘탈(반주만) — 가사 없이 연주곡으로 만들어요';
+    else if (lyrics) lyricHint = `가사: 붙여넣은 가사 ${lyrics.length}자를 그대로 사용해요`;
+    else lyricHint = '가사: 비어 있음 → 가사는 주제에 맞춰 피클이 직접 지어 줘';
+
+    return { summary, promptEn, instruction, lyricHint, isInst };
+  }
+
+  function krSongSetStatus(text, color) {
+    if (!krSongEls.status) return;
+    krSongEls.status.textContent = text || '';
+    krSongEls.status.style.color = color || '#6ee7b7';
+  }
+  function krSongRenderPreview() {
+    if (!krSongModal) return;
+    const d = buildKrSongData();
+    if (krSongEls.summary) krSongEls.summary.textContent = d.summary;
+    if (krSongEls.prompt) krSongEls.prompt.value = d.promptEn;
+    if (krSongEls.lyricHint) krSongEls.lyricHint.textContent = d.lyricHint;
+  }
+  function krSongSyncUI() {
+    if (!krSongModal) return;
+    const isInst = krSongState.type === 'inst';
+    krSongModal.querySelectorAll('.kr-song-opt').forEach((btn) => {
+      const g = btn.dataset.group;
+      const on = String(krSongState[g]) === btn.dataset.value;
+      btn.classList.toggle('is-on', on);
+      if (btn.getAttribute('role') === 'radio') btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    if (krSongEls.dictionBtn) {
+      krSongEls.dictionBtn.classList.toggle('is-on', !!krSongState.diction);
+      krSongEls.dictionBtn.setAttribute('aria-pressed', krSongState.diction ? 'true' : 'false');
+    }
+    if (krSongEls.vocalSec) {
+      krSongEls.vocalSec.classList.toggle('is-disabled', isInst);
+      krSongEls.vocalSec.setAttribute('aria-disabled', isInst ? 'true' : 'false');
+    }
+    if (krSongEls.vocalHint) {
+      krSongEls.vocalHint.textContent = isInst ? '인스트루멘탈 선택됨 — 보컬 설정은 꺼져요' : '하나만 선택';
+    }
+    krSongRenderPreview();
+  }
+  function krSongOpenModal() {
+    if (!krSongModal) return;
+    if (typeof closeKrAiHub === 'function') closeKrAiHub();
+    krSongSyncUI();
+    krSongSetStatus('');
+    krSongModal.classList.add('open');
+    krSongModal.setAttribute('aria-hidden', 'false');
+    const card = krSongModal.querySelector('.kr-song-card');
+    if (card) card.scrollTop = 0;
+  }
+  function krSongCloseModal(restoreFocus) {
+    if (!krSongModal || !krSongModal.classList.contains('open')) return;
+    krSongModal.classList.remove('open');
+    krSongModal.setAttribute('aria-hidden', 'true');
+    if (restoreFocus) {
+      const b = document.getElementById('krAiHubBtn');
+      if (b && typeof b.focus === 'function') { try { b.focus(); } catch (e) {} }
+    }
+  }
+  function krSongReset() {
+    Object.assign(krSongState, KR_SONG_DEFAULTS);
+    if (krSongEls.topicInput) krSongEls.topicInput.value = '';
+    if (krSongEls.lyricsInput) krSongEls.lyricsInput.value = '';
+    krSongSyncUI();
+    krSongSetStatus('처음 세팅으로 되돌렸어요', '#9fb4cf');
+    showToast('🎵 쉬운 곡 만들기 초기화', 'var(--good)', 1800);
+  }
+  function krSongCopyInstruction() {
+    if (!krSongModal) return;
+    const text = buildKrSongData().instruction;
+    const markCopied = () => {
+      krSongSetStatus('✅ 복사 완료! 피클에 붙여넣고 노래를 만들어 달라고 해요', '#6ee7b7');
+      showToast('📋 피클에 보낼 지시문 복사 완료!', 'var(--perfect)', 2200);
+    };
+    const fallback = () => {
+      let ta = document.getElementById('krSongCopyTmp');
+      if (!ta) {
+        ta = document.createElement('textarea');
+        ta.id = 'krSongCopyTmp';
+        ta.setAttribute('readonly', '');
+        ta.setAttribute('aria-hidden', 'true');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+      }
+      ta.value = text;
+      ta.focus();
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      if (ok) markCopied();
+      else {
+        krSongSetStatus('복사가 막혔어요 — 미리보기 프롬프트를 길게 눌러 복사해 주세요', '#fcd34d');
+        showToast('복사가 막혔어요 — 길게 눌러 복사해 주세요', 'var(--good)', 2400);
+      }
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(markCopied).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  const krAiCardSong = document.getElementById('krAiCardSong');
+  if (krAiCardSong) krAiCardSong.addEventListener('click', krSongOpenModal);
+  if (krSongModal) {
+    krSongModal.addEventListener('click', (e) => {
+      if (e.target === krSongModal) { krSongCloseModal(true); return; }
+      const opt = e.target.closest('.kr-song-opt');
+      if (opt && opt.dataset.group) {
+        const g = opt.dataset.group;
+        if (String(krSongState[g]) === opt.dataset.value) return;
+        krSongState[g] = opt.dataset.value;
+        krSongSetStatus('');
+        krSongSyncUI();
+        return;
+      }
+      if (e.target.closest('#krSongDictionBtn')) {
+        krSongState.diction = !krSongState.diction;
+        krSongSetStatus('');
+        krSongSyncUI();
+        return;
+      }
+      if (e.target.closest('#krSongCopyBtn')) { krSongCopyInstruction(); return; }
+      if (e.target.closest('#krSongResetBtn')) { krSongReset(); return; }
+    });
+    if (krSongEls.close) krSongEls.close.addEventListener('click', () => krSongCloseModal(true));
+    if (krSongEls.topicInput) {
+      krSongEls.topicInput.addEventListener('input', () => {
+        krSongState.topic = krSongEls.topicInput.value;
+        krSongRenderPreview();
+      });
+    }
+    if (krSongEls.lyricsInput) {
+      krSongEls.lyricsInput.addEventListener('input', () => {
+        krSongState.lyrics = krSongEls.lyricsInput.value;
+        krSongRenderPreview();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && krSongModal.classList.contains('open')) krSongCloseModal(true);
+    });
+    window.addEventListener('pagehide', () => {
+      if (krSongModal.classList.contains('open')) krSongCloseModal(false);
+    });
+    krSongSyncUI();
   }
 
   // ============================================================
