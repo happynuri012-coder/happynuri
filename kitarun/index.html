@@ -2176,6 +2176,7 @@ body {
   color: #8fa1ba;
 }
 .kr-footer-foot p { margin: 0; }
+.kr-footer-ver { font-size: 10px; color: #6b7c93; letter-spacing: 0.03em; }
 /* 📞 푸터 연락처 — 홈페이지 · 전화 · 이메일 원탭 링크 (딥 네이비·골드 · 2줄 구성) */
 .kr-footer-contact {
   display: flex;
@@ -4482,6 +4483,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         </div>
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
+      <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
+      <p class="kr-footer-ver" id="krFooterVer">v12.25-c</p>
     </footer>
   </div>
 </section>
@@ -6609,6 +6612,24 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     updateKrNowSongBar();
   }
 
+  // 🔓 음원 해제 — 이 곡에 연결된 MR 음원만 IndexedDB·메타에서 지우고, 곡(코드·가사)은 그대로 남긴다
+  function krDetachAudioFromSong(song) {
+    if (!song || !song.id) return;
+    const audioKey = song.audioId || song.id;
+    if (audioKey) krAudioDelete(audioKey);
+    song.hasAudio = false;
+    song.audioId = null;
+    song.audioName = '';
+    krSaveSavedSongs();
+    const wasCurrent = currentSongId === song.id;
+    if (wasCurrent || mrAudioOwnerId === song.id) {
+      krClearMrAudio();
+      mrNoAudioKind = 'songbook';
+    }
+    krRefreshSongViews();
+    showToast(`'${song.title}'의 연결된 음원을 해제했어요`, 'var(--good)', 2200);
+  }
+
   // 🗑️ 곡 삭제 — 곡함 · 가사함 · IndexedDB 음원 · MR 을 한 번에 정리
   function krDeleteSavedSong(song) {
     if (!song || !song.id) return;
@@ -6628,18 +6649,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     else showToast(`🗑️ '${song.title}' 삭제`, 'var(--good)', 1800);
   }
 
-  // 어느 곡에도 안 붙은 채 📂 MR로 직접 불러온 음원을 이 곡의 음원으로 저장한다
-  function krBindUnattachedMrToSong(song) {
-    if (!song) return false;
-    if (mrAudioOwnerId) return false;
-    if (!mrAudio.hasAttribute('src') || !mrCurrentBlob) return false;
-    const id = krEnsureSongId(song);
-    mrAudioOwnerId = id;
-    currentSongId = id;
-    mrNoAudioKind = '';
-    krAttachAudioToSong(song, mrCurrentBlob).then(() => { krRefreshSongViews(); });
-    return true;
-  }
+  // 🚫 (v12.25-c) 자동 음원 납치 제거 — 곡을 저장하기만 해도 어느 곡에도 안 붙은 MR이 그 곡에 붙던 krBindUnattachedMrToSong 삭제.
+  //    MR 음원이 곡에 연결되는 길은 ① 쉬운 곡 만들기 → 한 번에 적용(MP3 직접 선택) ② 선택한 곡에서 📂 MR 로 직접 올린 경우 두 가지뿐이다.
 
   document.getElementById('mrLoadBtn').addEventListener('click', () => {
     document.getElementById('mrFileInput').click();
@@ -6658,9 +6669,15 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       if (ownerSong) {
         mrAudioOwnerId = ownerSong.id;
         krAttachAudioToSong(ownerSong, file).then((res) => {
-          if (res && res.ok) krRefreshSongViews();
+          if (res && res.ok) {
+            krRefreshSongViews();
+            // 선택한 곡에 직접 올린 경우에만 연결 — 어느 곡에 붙었는지 토스트로 분명히 알린다
+            showToast(`🎵 '${ownerSong.title}'에 '${file.name || 'MR 음원'}' 음원을 연결했어요`, 'var(--good)', 2400);
+          }
         });
       }
+    } else {
+      showToast(`🎵 '${file.name || 'MR 음원'}' 음원을 불러왔어요 — 곡함·가사함에서 곡을 고르면 MR 없음으로 비워져요`, 'var(--good)', 2600);
     }
   }
 
@@ -7005,6 +7022,19 @@ Dm            G
     });
 
     row.appendChild(info);
+
+    if (item.hasAudio) {
+      // 🔓 음원 해제 — 🎵 배지 바로 옆의 소형 버튼 (곡·가사는 그대로, 연결된 음원만 해제)
+      const detachBtn = document.createElement('button');
+      detachBtn.type = 'button';
+      detachBtn.className = 'kr-song-detach-audio prog-ctrl-btn';
+      detachBtn.style.cssText = 'padding:4px 6px; font-size:10px; color:var(--perfect); border-color:rgba(212,168,83,0.45); flex-shrink:0; white-space:nowrap;';
+      detachBtn.textContent = '음원 해제';
+      detachBtn.title = '이 곡에 연결된 MR 음원만 해제';
+      detachBtn.setAttribute('aria-label', `${item.title || '곡'}에 연결된 음원 해제`);
+      detachBtn.addEventListener('click', (e) => { e.stopPropagation(); krDetachAudioFromSong(item); });
+      row.appendChild(detachBtn);
+    }
 
     if (opts.canDownload && krSongHasLyrics(item)) {
       const dlLink = document.createElement('a');
@@ -7659,8 +7689,7 @@ Dm            G
       const savedEntry = krUpsertSavedSong(entry);
       krSaveSavedSongs();
       savedToSongbook = true;
-      // 어느 곡에도 안 붙은 직접 불러온 MR은 이 곡에 저장 · 아니면 이 곡 음원으로 전환 (같은 곡이면 재생 유지)
-      krBindUnattachedMrToSong(savedEntry);
+      // (v12.25-c) 저장만으로 직접 불러온 MR을 자동 연결하지 않는다 — 저장된 음원이 있는 곡이면 그 음원, 없으면 MR을 비운다
       krSelectSong(savedEntry.id, { reason: 'songbook', silent: true, keepIfSame: true });
     }
     renderLyricsView();
@@ -8057,11 +8086,9 @@ Dm            G
     const savedEntry = krUpsertSavedSong(entry);
     krSaveSavedSongs();
     titleEl.value = '';
-    // 어느 곡에도 안 붙은 채 직접 불러온 MR은 이 곡의 음원으로 저장, 아니면 이 곡 음원으로 전환(같은 곡이면 재생 유지)
-    const bound = krBindUnattachedMrToSong(savedEntry);
+    // (v12.25-c) 저장만으로 직접 불러온 MR을 자동 연결하지 않는다 — 저장 후 곡 전환(같은 곡이면 저장된 음원 재생 유지)
     krSelectSong(savedEntry.id, { reason: 'songbook', silent: true, keepIfSame: true });
-    if (bound) showToast(`💾 ${title} 저장 · 🎵 MR 음원도 함께 저장했어요!`, 'var(--good)', 2400);
-    else showToast('💾 곡 저장 완료!', 'var(--good)');
+    showToast('💾 곡 저장 완료!', 'var(--good)');
   });
   function parseChordTokens(raw) {
     const items = [];
