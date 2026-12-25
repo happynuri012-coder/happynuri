@@ -3261,6 +3261,22 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   color: #c9d6e8;
 }
 .kr-push-note { margin: 0; text-align: center; font-size: 10.5px; line-height: 1.55; color: #8fa5c2; word-break: keep-all; }
+
+/* ===== 🎯 현재 곡 · 곡함 · 가사함 단일 목록 (Single Source of Truth) ===== */
+.kr-now-song {
+  display: flex; align-items: center; gap: 5px;
+  margin: 4px 0 0; padding: 4px 8px;
+  border-radius: 8px; border: 1px solid rgba(212, 168, 83, 0.35);
+  background: rgba(20, 12, 8, 0.72);
+  font-size: 11px; line-height: 1.3; color: var(--muted);
+  min-width: 0;
+}
+.kr-now-song .kr-now-label { flex-shrink: 0; font-weight: 800; color: var(--brass); }
+.kr-now-song .kr-now-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; color: var(--cream); }
+.kr-now-song .kr-now-mr { flex: 0 1 auto; min-width: 0; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.kr-now-song .kr-now-mr.has-audio { color: var(--perfect); font-weight: 700; }
+.kr-song-row.is-active { border-color: var(--brass) !important; background: rgba(92, 56, 24, 0.95) !important; box-shadow: 0 0 0 1px rgba(212,168,83,0.55) inset; }
+.kr-song-row .kr-song-picked { flex-shrink: 0; font-size: 10px; font-weight: 800; color: #1c120c; background: var(--brass); border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -3435,6 +3451,13 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
           <span id="transLabel" title="누르면 원키로 초기화" style="font-size:10.5px;font-weight:800;color:var(--perfect);min-width:38px;text-align:center;cursor:pointer;">원키</span>
           <button class="pill-btn" id="transUpBtn">키+</button>
         </div>
+      </div>
+
+      <div class="kr-now-song" id="krNowSongBar" aria-live="polite">
+        <span class="kr-now-icon" aria-hidden="true">🎵</span>
+        <span class="kr-now-label">현재 곡</span>
+        <span class="kr-now-title" id="krNowSongTitle">선택한 곡 없음</span>
+        <span class="kr-now-mr" id="krNowSongMr">MR 없음</span>
       </div>
 
       <div class="status-row">
@@ -3676,6 +3699,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         <span class="modal-title">💾 내 곡함 (코드·주법·BPM·가사)</span>
         <button class="pill-btn" id="songsModalClose">닫기</button>
       </div>
+      <div id="songsModalNow" style="font-size:11.5px; color:var(--muted); line-height:1.4; word-break:keep-all;">선택 중인 곡 없음</div>
       <button type="button" class="action-btn secondary" id="songsToSheetsBtn" style="width:100%; min-height:38px;">📚 추천 자료실 보기</button>
       <div style="display:flex; gap:6px;">
         <input id="songTitleInput" type="text" placeholder="곡 제목 입력 (예: 광화문 연가)" style="flex:1; min-height:36px; border-radius:8px; border:1px solid rgba(212,168,83,0.45); background:rgba(20,12,8,0.95); color:var(--cream); padding:0 10px; font-size:13px;">
@@ -4118,9 +4142,10 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     </div>
     <div id="lyricsBoxPanel" style="display:none; flex-direction:column; gap:8px; padding:12px; margin:6px 0; border-radius:12px; border:1px solid rgba(212,168,83,0.45); background:rgba(28,16,10,0.96); max-height:70dvh; overflow-y:auto;">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-        <span style="font-size:13px; font-weight:800; color:var(--brass);">📚 저장된 가사함</span>
+        <span style="font-size:13px; font-weight:800; color:var(--brass);">📚 가사함 · 💾 곡함 <span id="lyricsBoxCount" style="font-size:11px; font-weight:700; color:var(--muted);"></span></span>
         <button class="pill-btn" id="lyricsBoxCloseBtn" style="padding:3px 9px; font-size:11px;">닫기</button>
       </div>
+      <div id="lyricsBoxNow" style="font-size:11px; color:var(--muted); line-height:1.4;"></div>
       <div id="lyricsBoxList" style="display:flex; flex-direction:column; gap:6px;"></div>
     </div>
     <div class="lyrics-body" id="lyricsBody"></div>
@@ -5889,11 +5914,9 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       }
       const intervalMs = Math.round((60000 / bpm) / 2);
       timerId = setInterval(tick, intervalMs);
-      startLyricsSyncLoop();
     } else {
       clearInterval(timerId);
       oncePlaySeq = null;
-      stopLyricsSyncLoop(true);
       btn.textContent = '시작';
       const lpb = document.getElementById('lyricsPlayBtn');
       if (lpb) lpb.textContent = '▶ 시작';
@@ -6143,8 +6166,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   // 🎵 MR Backing Track Player (speed & A-B loop) + 곡별 음원 저장소
   //   - 곡마다 MR 음원 Blob을 IndexedDB(`kitarun_audio_db` / store `songs`)에 영구 저장하고,
   //     localStorage(`kitarun_saved_songs`)에는 hasAudio·audioId·audioName 메타만 남긴다.
-  //   - 다른 곡을 불러오는 모든 진입점은 krSwitchTrackForSong()을 거쳐
-  //     mrAudio.src가 항상 현재 선택된 곡의 음원과 일치하도록 한다.
+  //   - 곡을 고르는 모든 진입점(위/아래 곡함 · 가사함 · 추천 자료실 · 한 번에 적용 · 저장 · .txt 불러오기)은
+  //     단일 함수 krSelectSong() → 이 함수로 이어진다 (mrAudio.src가 항상 현재 선택 곡 음원과 일치).
   // ============================================================
   const KR_AUDIO_DB_NAME = 'kitarun_audio_db';
   const KR_AUDIO_DB_VERSION = 1;
@@ -6245,8 +6268,9 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   let loopA = null;
   let loopB = null;
 
-  // 현재 선택된 곡과 MR 음원의 연결 상태
-  let currentSongId = null;      // 💾 내 곡함에서 선택된 곡 id
+  // 현재 선택된 곡과 MR 음원의 연결 상태 — 단일 진실 공급원(Single Source of Truth)
+  let savedSongs = [];           // 모든 곡 레코드의 유일한 배열 (곡함 · 가사함 · 추천 자료실 · 한 번에 적용 공용)
+  let currentSongId = null;      // 지금 선택된 곡 id (위/아래 곡함 · 가사함 · 가사 본문 · 현재 곡 표시 · MR 이 전부 이 값을 본다)
   let mrAudioOwnerId = null;     // 지금 mrAudio에 들어 있는 음원이 속한 곡 id (null = 어느 곡에도 안 붙음)
   let mrCurrentBlob = null;      // 지금 mrAudio에 들어 있는 음원 Blob/File (저장 시 재사용)
   let mrCurrentName = '';        // 지금 mrAudio 파일명
@@ -6289,6 +6313,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     if (bBtn) { bBtn.disabled = !hasAudio; bBtn.textContent = 'B'; }
     const clr = document.getElementById('mrLoopClrBtn');
     if (clr) clr.style.display = 'none';
+    if (typeof updateKrNowSongBar === 'function') updateKrNowSongBar();
   }
 
   // mrAudio를 완전히 비운다 — 이전 곡 음원이 남아 다른 곡에서 재생되는 일을 막는다
@@ -6341,7 +6366,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     song.hasAudio = true;
     song.audioId = id;
     song.audioName = file.name || 'MR 음원';
-    try { localStorage.setItem('kitarun_saved_songs', JSON.stringify(savedSongs)); } catch (e) {}
+    krSaveSavedSongs();
     if (res.storage === 'memory') {
       showToast('저장 공간이 부족해 이 화면을 닫으면 음원이 사라져요 — 다음엔 가벼운 파일로 다시 저장해 주세요', 'var(--danger)', 3000);
     }
@@ -6384,7 +6409,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         if (res && res.ok) {
           mrAudioOwnerId = songId;
           krMountMrBlob(opts.file, opts.file.name || song.audioName || 'MR 음원', { autoplay: !!opts.autoplay });
-          renderSavedSongsList();
+          krRefreshSongViews();
           return true;
         }
       }
@@ -6423,6 +6448,186 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     return false;
   }
 
+  // 🎯 단일 진실 공급원 — 어디서든(위 곡함 · 아래 곡함 · 가사함 · 자료실 샘플 · 한 번에 적용 · 저장 · .txt 불러오기) 곡을 고르면
+  //    반드시 이 함수 하나로만 통과한다.
+  //    ① 이전 곡 소리·가사 자동스크롤·싱크 RAF·하이라이트·스크롤 위치를 전부 정지·초기화
+  //    ② currentSongId 하나만 갱신
+  //    ③ 코드 패드·주법·BPM·음색·키/패드·가사 본문·제목 입력칸을 한 번에 반영
+  //    ④ 위/아래 곡함·가사함·현재 곡 표시를 같은 목록·같은 선택 상태로 즉시 재렌더
+  //    ⑤ MR 음원을 이 곡 것으로 전환 (없으면 mrAudio 완전 비움 + 안내 토스트)
+  //   opts: { reason, file, autoplay, silent, keepIfSame, toast, toastMs }
+  async function krSelectSong(songId, opts) {
+    opts = opts || {};
+    const song = songId ? krFindSavedSong(songId) : null;
+    if (songId && !song) return false;
+    const reason = opts.reason || (song ? 'songbook' : 'new');
+    // 저장 직후 같은 곡의 같은 음원을 유지할지 (재시작 방지)
+    const keepSame = !!(opts.keepIfSame && song && currentSongId === song.id && mrAudioOwnerId === song.id && mrAudio.hasAttribute('src') && !opts.file);
+
+    // ① 이전 곡 소리 · 가사 자동 스크롤 · 하이라이트 완전 정지
+    if (!keepSame) {
+      try { mrAudio.pause(); } catch (e) {}
+      try { mrAudio.currentTime = 0; } catch (e) {}
+    }
+    krStopLyricsAutoScroll();
+
+    // ② 단일 선택 상태
+    currentSongId = song ? song.id : null;
+
+    // 연주(기타 자동 진행) 중이면 곡이 바뀌므로 정지
+    if (playing && !keepSame) togglePlay();
+
+    // ③ 곡 데이터를 연주·가사 UI에 한 번에 반영
+    if (song) krApplySongToUi(song);
+
+    // ④ 가사 화면 다시 그리기 + 스크롤/하이라이트 초기화
+    if (typeof renderLyricsView === 'function') renderLyricsView();
+    const lbody = document.getElementById('lyricsBody');
+    if (lbody) lbody.scrollTop = 0;
+    clearLyricsHighlight();
+    lyricsPlayStartedAt = 0;
+
+    // ⑤ 곡함 · 가사함 · 현재 곡 표시를 같은 상태로 즉시 갱신
+    krRefreshSongViews();
+
+    // ⑥ MR 음원 전환 (단일 mrAudio · 이 곡 저장 음원이 없으면 완전 비움)
+    //    (비동기 경합 방지 토큰은 krSwitchTrackForSong 내부에서 관리)
+    const hasAudio = await krSwitchTrackForSong(song, opts);
+    krRefreshSongViews();
+    if (keepSame && krLyricsMrPlaying()) {
+      const ov = document.getElementById('lyricsOverlay');
+      if (ov && ov.classList.contains('open') && !lyricsEditing) startLyricsSyncLoop();
+    }
+
+    if (!opts.silent && song) {
+      const msg = opts.toast || (reason === 'lyrics' ? `'${song.title}' 불러옴!` : `🎵 ${song.title}`);
+      showToast(msg, 'var(--good)', opts.toastMs || 2000);
+    }
+    return hasAudio;
+  }
+
+  function krFindSavedSong(songId) {
+    if (!songId) return null;
+    return (savedSongs || []).find(s => s && s.id === songId) || null;
+  }
+
+  function krSaveSavedSongs() {
+    try { localStorage.setItem('kitarun_saved_songs', JSON.stringify(savedSongs)); } catch (e) {}
+  }
+
+  // 곡 레코드 1개를 연주·가사 화면 전체에 반영 (오디오는 건드리지 않음)
+  function krApplySongToUi(song) {
+    if (!song) return;
+    // 코드 진행 (객체 항목은 복사해 원본 곡 레코드가 변이되지 않게)
+    let chords = Array.isArray(song.chords) ? song.chords.filter(c => !!CHORDS[getBarChord(c)]) : [];
+    if (chords.length === 0) chords = ['C'];
+    customChords = chords.map(c => (c && typeof c === 'object') ? Object.assign({}, c) : c);
+    try { localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords)); } catch (e) {}
+    selectedBarIdx = null;
+    barIdx = 0;
+    stepIdx = 0;
+
+    // 주법
+    if (song.style && STYLES[song.style]) {
+      currentStyle = song.style;
+      const sel = document.getElementById('styleSelect');
+      if (sel) sel.value = currentStyle;
+    }
+
+    // BPM
+    const nextBpm = Math.round(Number(song.bpm));
+    if (Number.isFinite(nextBpm) && nextBpm >= 40 && nextBpm <= 200) {
+      bpm = nextBpm;
+      document.getElementById('bpmBtn').textContent = `${bpm}`;
+    }
+
+    // 음색
+    if (song.tone && TONES[song.tone]) {
+      currentTone = song.tone;
+      try { localStorage.setItem('kitarun_tone', currentTone); } catch (e) {}
+      document.querySelectorAll('.pill-btn[data-tone]').forEach(b => {
+        b.classList.toggle('active', b.dataset.tone === currentTone);
+      });
+    }
+
+    // 코드 패드 — 이 곡에 저장된 패드가 있으면 그대로, 없으면 이 곡 코드가 패드에 먼저 보이게
+    const pad = Array.isArray(song.padChords) ? song.padChords.filter(c => !!CHORDS[c]) : [];
+    if (pad.length) {
+      activePadChords = pad.slice(0, 8);
+    } else {
+      const merged = [];
+      [...customChords.map(getBarChord), ...activePadChords].forEach(c => {
+        if (CHORDS[c] && !merged.includes(c)) merged.push(c);
+      });
+      activePadChords = merged.slice(0, 8);
+    }
+    try { localStorage.setItem('kitarun_pad_chords', JSON.stringify(activePadChords)); } catch (e) {}
+
+    // 가사 · 제목
+    lyricsText = (typeof song.lyrics === 'string') ? song.lyrics : '';
+    try { localStorage.setItem('kitarun_lyrics', lyricsText); } catch (e) {}
+    krMergeAppliedCodeLine = null;
+    const songbookTitleInput = document.getElementById('aiLyricsSongInput');
+    if (songbookTitleInput) {
+      songbookTitleInput.value = song.title || '';
+      songbookTitleInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    currentSong = 'custom';
+    document.querySelectorAll('.song-chip').forEach(c => c.classList.toggle('active', c.dataset.song === 'custom'));
+    currentChord = getBarChord(customChords[0]);
+    document.getElementById('chordBadge').textContent = currentChord;
+    const lp = document.getElementById('lyricsChordPill');
+    if (lp) lp.textContent = currentChord;
+    renderCustomProgBar();
+    renderFretboard();
+    renderChordGrid();
+    renderBeatSlots();
+    updateMenuSummary();
+    if (typeof renderNeckBoard === 'function') renderNeckBoard();
+  }
+
+  // 🎵 현재 곡 표시줄 — 곡 제목 · MR 파일명을 한 곳에서 갱신
+  function updateKrNowSongBar() {
+    const song = (typeof krFindSavedSong === 'function') ? krFindSavedSong(currentSongId) : null;
+    const titleEl = document.getElementById('krNowSongTitle');
+    const mrEl = document.getElementById('krNowSongMr');
+    const bar = document.getElementById('krNowSongBar');
+    if (titleEl) titleEl.textContent = song ? song.title : '선택한 곡 없음';
+    if (mrEl) {
+      const hasAudio = !!(mrAudio && mrAudio.hasAttribute('src'));
+      mrEl.textContent = hasAudio ? `🎵 ${mrCurrentName || 'MR 음원'}` : 'MR 없음';
+      mrEl.classList.toggle('has-audio', hasAudio);
+    }
+    if (bar) bar.classList.toggle('has-song', !!song);
+  }
+
+  // 곡함 목록 · 가사함 목록 · 현재 곡 표시를 항상 같은 상태로 함께 갱신
+  function krRefreshSongViews() {
+    if (typeof renderSavedSongsList === 'function') renderSavedSongsList();
+    if (typeof renderLyricsBox === 'function') renderLyricsBox();
+    updateKrNowSongBar();
+  }
+
+  // 🗑️ 곡 삭제 — 곡함 · 가사함 · IndexedDB 음원 · MR 을 한 번에 정리
+  function krDeleteSavedSong(song) {
+    if (!song || !song.id) return;
+    const idx = savedSongs.findIndex(s => s && s.id === song.id);
+    if (idx < 0) return;
+    savedSongs.splice(idx, 1);
+    krSaveSavedSongs();
+    const audioKey = song.audioId || song.id;
+    if (audioKey) krAudioDelete(audioKey);
+    const wasCurrent = currentSongId === song.id;
+    if (wasCurrent) {
+      krSelectSong(null, { reason: 'new', silent: true });
+    } else {
+      krRefreshSongViews();
+    }
+    if (song.hasAudio) showToast(`🗑️ '${song.title}' 삭제 · 저장된 음원도 함께 정리했어요`, 'var(--good)', 2200);
+    else showToast(`🗑️ '${song.title}' 삭제`, 'var(--good)', 1800);
+  }
+
   // 어느 곡에도 안 붙은 채 📂 MR로 직접 불러온 음원을 이 곡의 음원으로 저장한다
   function krBindUnattachedMrToSong(song) {
     if (!song) return false;
@@ -6432,7 +6637,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     mrAudioOwnerId = id;
     currentSongId = id;
     mrNoAudioKind = '';
-    krAttachAudioToSong(song, mrCurrentBlob).then(() => { renderSavedSongsList(); });
+    krAttachAudioToSong(song, mrCurrentBlob).then(() => { krRefreshSongViews(); });
     return true;
   }
 
@@ -6453,7 +6658,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       if (ownerSong) {
         mrAudioOwnerId = ownerSong.id;
         krAttachAudioToSong(ownerSong, file).then((res) => {
-          if (res && res.ok) renderSavedSongsList();
+          if (res && res.ok) krRefreshSongViews();
         });
       }
     }
@@ -6520,6 +6725,20 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     if (loopA !== null && loopB !== null && mrAudio.currentTime >= loopB) {
       mrAudio.currentTime = loopA;
     }
+  });
+  // 🎵 가사 자동 스크롤은 MR 재생 상태에만 묶는다 — 재생 시작/정지 시 루프도 함께 시작/정지
+  mrAudio.addEventListener('play', () => {
+    const ov = document.getElementById('lyricsOverlay');
+    if (ov && ov.classList.contains('open') && !lyricsEditing) startLyricsSyncLoop();
+    updateKrNowSongBar();
+  });
+  mrAudio.addEventListener('pause', () => {
+    stopLyricsSyncLoop(false);
+    updateKrNowSongBar();
+  });
+  mrAudio.addEventListener('ended', () => {
+    stopLyricsSyncLoop(false);
+    updateKrNowSongBar();
   });
 
   document.getElementById('mrVol').addEventListener('input', (e) => {
@@ -6693,17 +6912,19 @@ F             C
 Dm            G
 마음의 짐을 내려놓아요`;
 
-  let lyricsText = localStorage.getItem('kitarun_lyrics') || DEFAULT_LYRICS;
-  let savedLyricsList = [];
-  try { savedLyricsList = JSON.parse(localStorage.getItem('kitarun_saved_lyrics') || '[]'); } catch { savedLyricsList = []; }
+  let lyricsText = (() => {
+    const stored = localStorage.getItem('kitarun_lyrics');
+    return stored === null ? DEFAULT_LYRICS : stored;
+  })();
   let lyricsEditing = false;
-  let lyricsScrolling = false;
-  let lyricsScrollTimer = null;
+  let lyricsScrolling = false;          // (레거시) 수동 스크롤 상태 — 이제 MR 연동 스크롤만 사용한다
+  let lyricsScrollTimer = null;         // (레거시) 혼자 도는 setInterval — 항상 null 유지
+  let lyricsAutoScrollEnabled = true;  // 📜 MR 반응 자동 스크롤 On/Off
   // 🔗 AI 코드 합치기에서 적용한 [코드줄] 진행(JSON). 가사 textarea를 직접 고치면 해제된다.
   let krMergeAppliedCodeLine = null;
   let krMergeApplying = false;
 
-  // 🎵 가사 자동 스크롤 싱크 타임라인 (현재 줄 골드 하이라이트 + 싱크 -/+ 배율 0.5x~2.0x)
+  // 🎵 가사 자동 스크롤 싱크 타임라인 (MR 재생 중에만 현재 줄 골드 하이라이트 + 싱크 -/+ 배율 0.5x~2.0x)
   let lyricsSyncFactor = (() => {
     const v = parseFloat(localStorage.getItem('kitarun_lyrics_sync') || '1');
     return (Number.isFinite(v) && v >= 0.5 && v <= 2) ? Math.round(v * 10) / 10 : 1;
@@ -6714,83 +6935,120 @@ Dm            G
   let lyricsSyncRaf = null;
   let lyricsPlayStartedAt = 0;
 
-  function saveToLyricsBox(titleRaw, textVal) {
-    const cleanText = String(textVal || '').trim();
-    if (!cleanText || cleanText === DEFAULT_LYRICS) return;
-    let title = String(titleRaw || '').trim();
-    if (!title) {
-      const firstLine = cleanText.split('\n').map(l => l.replace(/\[[^\]]+\]/g, '').trim()).find(Boolean) || '이름없는 가사';
-      title = firstLine.slice(0, 16);
-    }
-    const idx = savedLyricsList.findIndex(it => it.title === title);
-    const entry = { title, text: cleanText, updatedAt: Date.now() };
-    if (idx >= 0) savedLyricsList.splice(idx, 1);
-    savedLyricsList.unshift(entry);
-    if (savedLyricsList.length > 40) savedLyricsList = savedLyricsList.slice(0, 40);
-    localStorage.setItem('kitarun_saved_lyrics', JSON.stringify(savedLyricsList));
-    const titleInput = document.getElementById('aiLyricsSongInput');
-    if (titleInput && !titleInput.value.trim()) titleInput.value = title;
+  // 📚 가사함 = 💾 곡함과 같은 savedSongs 하나만 본다 (별도 저장소 없음)
+  function krSongHasLyrics(song) {
+    return !!(song && typeof song.lyrics === 'string' && song.lyrics.trim());
+  }
+  function krSongLyricPreview(song) {
+    const text = String((song && song.lyrics) || '').replace(/\[[^\]]+\]/g, ' ').replace(/\s+/g, ' ').trim();
+    return text ? text.slice(0, 26) : '가사 없음';
   }
 
-  function renderLyricsBox() {
-    const listEl = document.getElementById('lyricsBoxList');
-    if (!listEl) return;
-    listEl.innerHTML = '';
-    if (!savedLyricsList.length) {
-      const empty = document.createElement('div');
-      empty.style.cssText = 'font-size:12px; color:var(--muted); padding:10px 4px; text-align:center;';
-      empty.textContent = '아직 저장된 가사가 없어요. 가사넣기에서 제목을 적고 저장해 보세요!';
-      listEl.appendChild(empty);
-      return;
+  // 곡함 · 가사함이 공유하는 단일 행 UI (DOM API + textContent만 사용)
+  function krBuildSongRow(item, opts) {
+    opts = opts || {};
+    const isActive = !!(item.id && item.id === currentSongId);
+    const row = document.createElement('div');
+    row.className = 'kr-song-row' + (isActive ? ' is-active' : '');
+    row.dataset.songId = item.id || '';
+    row.style.cssText = 'display:flex; align-items:center; gap:6px; padding:8px 10px; border-radius:10px; border:1px solid rgba(212,168,83,0.3); background:rgba(44,26,16,0.85);';
+
+    const info = document.createElement('button');
+    info.type = 'button';
+    info.className = 'kr-song-info';
+    info.setAttribute('aria-label', `${item.title || '제목 없는 곡'} 선택`);
+    info.style.cssText = 'flex:1; min-width:0; text-align:left; background:none; border:none; padding:0; cursor:pointer; color:inherit; display:flex; flex-direction:column; gap:2px;';
+
+    const titleRow = document.createElement('div');
+    titleRow.style.cssText = 'display:flex; align-items:center; gap:5px; min-width:0;';
+    const titleEl = document.createElement('span');
+    titleEl.className = 'kr-song-title';
+    titleEl.style.cssText = 'font-size:13.5px; font-weight:800; color:' + (isActive ? '#fde68a' : 'var(--cream)') + '; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;';
+    titleEl.textContent = (isActive ? '▶ ' : '') + (item.title || '제목 없는 곡');
+    titleRow.appendChild(titleEl);
+    if (isActive) {
+      const picked = document.createElement('span');
+      picked.className = 'kr-song-picked';
+      picked.textContent = '선택 중';
+      titleRow.appendChild(picked);
     }
-    savedLyricsList.forEach((item, idx) => {
-      const row = document.createElement('div');
-      row.style.cssText = 'display:flex; align-items:center; gap:6px; padding:8px 10px; border-radius:9px; border:1px solid rgba(212,168,83,0.28); background:rgba(44,26,16,0.85);';
+    info.appendChild(titleRow);
 
-      const loadBtn = document.createElement('button');
-      loadBtn.type = 'button';
-      loadBtn.style.cssText = 'flex:1; min-width:0; text-align:left; background:none; border:none; color:var(--cream); cursor:pointer; padding:0;';
-      const preview = item.text.replace(/\[[^\]]+\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 26);
-      loadBtn.innerHTML = `<div style="font-size:13px;font-weight:800;color:#fcd34d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.title}</div><div style="font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${preview}</div>`;
-      loadBtn.addEventListener('click', () => {
-        lyricsText = item.text;
-        localStorage.setItem('kitarun_lyrics', lyricsText);
-        krMergeAppliedCodeLine = null;
-        const titleInput = document.getElementById('aiLyricsSongInput');
-        if (titleInput) titleInput.value = item.title;
-        document.getElementById('lyricsBoxPanel').style.display = 'none';
-        renderLyricsView();
-        setLyricsEdit(false);
-        showToast(`'${item.title}' 불러옴!`, 'var(--good)');
-        // 같은 제목의 곡함 항목에 저장된 음원이 있으면 그 음원으로, 없으면 mrAudio를 완전히 비운다
-        const linkedSong = savedSongs.find(s => s && s.title === item.title) || null;
-        krSwitchTrackForSong(linkedSong, { reason: linkedSong ? 'songbook' : 'lyrics', silent: true });
-      });
+    const styleLabel = (STYLES[item.style] && STYLES[item.style].name) || item.style || '칼립소';
+    const meta = document.createElement('div');
+    meta.className = 'kr-song-meta';
+    meta.style.cssText = 'font-size:11px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;';
+    meta.textContent = `${(item.chords || []).length}마디 · ${styleLabel} · ${item.bpm || 92} BPM` + (item.key ? ` · ${item.key}` : '');
+    info.appendChild(meta);
 
+    const preview = document.createElement('div');
+    preview.className = 'kr-song-lyrics-preview';
+    preview.style.cssText = 'font-size:10.5px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;';
+    preview.textContent = krSongLyricPreview(item);
+    info.appendChild(preview);
+
+    if (item.hasAudio) {
+      const audioBadge = document.createElement('div');
+      audioBadge.className = 'saved-song-audio';
+      audioBadge.style.cssText = 'font-size:10.5px; color:var(--perfect); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;';
+      audioBadge.textContent = `🎵 ${item.audioName || '저장된 음원'}`;
+      info.appendChild(audioBadge);
+    }
+
+    info.addEventListener('click', () => {
+      const reason = opts.context === 'lyrics' ? 'lyrics' : 'songbook';
+      krSelectSong(item.id, { reason });
+      const modal = document.getElementById('songsModal');
+      if (modal) modal.classList.remove('open');
+      const bp = document.getElementById('lyricsBoxPanel');
+      if (bp) bp.style.display = 'none';
+    });
+
+    row.appendChild(info);
+
+    if (opts.canDownload && krSongHasLyrics(item)) {
       const dlLink = document.createElement('a');
       dlLink.className = 'prog-ctrl-btn';
       dlLink.style.cssText = 'text-decoration:none; padding:4px 7px; font-size:11px; flex-shrink:0;';
       dlLink.textContent = '💾.txt';
-      dlLink.download = `${item.title.replace(/[\\/:*?"<>|]/g, '_')}.txt`;
-      dlLink.href = URL.createObjectURL(new Blob([item.text], { type: 'text/plain;charset=utf-8' }));
-
-      const delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.className = 'prog-ctrl-btn';
-      delBtn.style.cssText = 'padding:4px 7px; font-size:11px; color:#ffb3b3; border-color:rgba(255,107,107,0.4); flex-shrink:0;';
-      delBtn.textContent = '✕';
-      delBtn.addEventListener('click', () => {
-        // 📚 가사함은 가사 텍스트만 보관하고 MR 음원과는 직접 연결되지 않는다.
-        //   삭제해도 mrAudio 재생 상태를 건드리지 않아 audio 연결이 꼬이지 않는다.
-        savedLyricsList.splice(idx, 1);
-        localStorage.setItem('kitarun_saved_lyrics', JSON.stringify(savedLyricsList));
-        renderLyricsBox();
-      });
-
-      row.appendChild(loadBtn);
+      dlLink.download = `${String(item.title || '가사').replace(/[\\/:*?"<>|]/g, '_')}.txt`;
+      try { dlLink.href = URL.createObjectURL(new Blob([item.lyrics], { type: 'text/plain;charset=utf-8' })); } catch (e) {}
       row.appendChild(dlLink);
-      row.appendChild(delBtn);
-      listEl.appendChild(row);
+    }
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'prog-ctrl-btn';
+    delBtn.style.cssText = 'padding:4px 7px; font-size:11px; color:#ffb3b3; border-color:rgba(255,107,107,0.4); flex-shrink:0;';
+    delBtn.textContent = opts.context === 'lyrics' ? '✕' : '삭제';
+    delBtn.title = '곡함·가사함에서 함께 삭제';
+    delBtn.addEventListener('click', (e) => { e.stopPropagation(); krDeleteSavedSong(item); });
+    row.appendChild(delBtn);
+
+    return row;
+  }
+
+  // 📚 가사함 — 곡함과 완전히 같은 savedSongs 목록 · 같은 선택 상태 · 같은 곡 수
+  function renderLyricsBox() {
+    const listEl = document.getElementById('lyricsBoxList');
+    if (!listEl) return;
+    listEl.textContent = '';
+    const countEl = document.getElementById('lyricsBoxCount');
+    if (countEl) countEl.textContent = `(${savedSongs.length}곡)`;
+    const nowEl = document.getElementById('lyricsBoxNow');
+    if (nowEl) {
+      const cur = krFindSavedSong(currentSongId);
+      nowEl.textContent = cur ? `▶ 현재 선택: ${cur.title}` : '선택 중인 곡 없음';
+    }
+    if (!savedSongs.length) {
+      const empty = document.createElement('div');
+      empty.style.cssText = 'font-size:12px; color:var(--muted); padding:10px 4px; text-align:center;';
+      empty.textContent = '아직 저장된 곡이 없어요. 가사넣기에서 제목을 적고 저장해 보세요!';
+      listEl.appendChild(empty);
+      return;
+    }
+    savedSongs.forEach((item) => {
+      listEl.appendChild(krBuildSongRow(item, { context: 'lyrics', canDownload: true }));
     });
   }
 
@@ -6798,7 +7056,9 @@ Dm            G
     const body = document.getElementById('lyricsBody');
     body.innerHTML = '';
     lyricsLineEls = [];
-    const lines = (lyricsText || DEFAULT_LYRICS).split('\n');
+    const srcText = String(lyricsText || '').trim();
+    const displayText = srcText || (currentSongId ? '가사가 없어요 — ✏️ 가사넣기로 추가해 보세요' : DEFAULT_LYRICS);
+    const lines = displayText.split('\n');
     const makeChordBtn = (chordName, styleKey) => {
       const tagBtn = document.createElement('button');
       tagBtn.type = 'button';
@@ -6907,20 +7167,17 @@ Dm            G
     return lines.length ? lines.length - 1 : -1;
   }
 
+  // 현재 줄 골드 하이라이트 (스크롤은 MR 연동 루프에서만 · scrollIntoView로 페이지를 끌지 않는다)
   function setLyricsActiveLine(idx) {
     const tl = lyricsTimeline;
-    if (!tl || idx === lyricsActiveLineIdx) return;
+    if (!tl) return;
+    if (idx === lyricsActiveLineIdx) return;
     const prev = tl.lines[lyricsActiveLineIdx];
     if (prev && prev.el) prev.el.classList.remove('lyric-now');
     lyricsActiveLineIdx = idx;
     const cur = tl.lines[idx];
     if (!cur || !cur.el) return;
     cur.el.classList.add('lyric-now');
-    if (tl.hasChords) {
-      // 현재 연주 중인 코드/마디가 속한 가사 줄을 화면 중앙으로 부드럽게 따라 이동
-      try { cur.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-      catch (e) { try { cur.el.scrollIntoView(); } catch (e2) {} }
-    }
   }
 
   function clearLyricsHighlight() {
@@ -6930,43 +7187,55 @@ Dm            G
     lyricsActiveLineIdx = -1;
   }
 
+  // 🎵 MR 재생 여부 (음원 있고 일시정지 아님·duration 확인) / 실제 시간 진행 여부(currentTime > 0)
+  function krLyricsMrPlaying() {
+    try {
+      return !!(mrAudio && mrAudio.hasAttribute('src') && !mrAudio.paused && !mrAudio.ended
+        && Number.isFinite(mrAudio.duration) && mrAudio.duration > 0);
+    } catch (e) { return false; }
+  }
+  function krLyricsMrActive() {
+    return krLyricsMrPlaying() && Number.isFinite(mrAudio.currentTime) && mrAudio.currentTime > 0;
+  }
+  function krLyricsHasLines() {
+    return !!(lyricsTimeline && lyricsTimeline.lines && lyricsTimeline.lines.length && lyricsTimeline.totalBars > 0);
+  }
+
+  // 가사 컨테이너(#lyricsBody) 안에서만 현재 줄을 부드럽게 중앙으로 따라간다
+  function krLyricsScrollToLine(cur) {
+    const body = document.getElementById('lyricsBody');
+    if (!body || !cur || !cur.el) return;
+    const maxScroll = Math.max(0, body.scrollHeight - body.clientHeight);
+    if (maxScroll <= 0) return;
+    const bodyRect = body.getBoundingClientRect();
+    const elRect = cur.el.getBoundingClientRect();
+    const elTopInBody = (elRect.top - bodyRect.top) + body.scrollTop;
+    const target = Math.max(0, Math.min(maxScroll, Math.round(elTopInBody - (body.clientHeight - elRect.height) / 2)));
+    const curTop = body.scrollTop;
+    const next = curTop + (target - curTop) * 0.18;
+    body.scrollTop = (Math.abs(target - next) < 0.5) ? target : next;
+  }
+
+  // MR이 실제로 재생 중일 때만 현재 currentSongId 의 가사를 mrAudio.currentTime 에 맞춰 이동
   function updateLyricsSync() {
-    if (!playing || lyricsEditing) return;
+    if (!krLyricsMrActive() || lyricsEditing) return;
     const overlay = document.getElementById('lyricsOverlay');
     if (!overlay || !overlay.classList.contains('open')) return;
+    if (!krLyricsHasLines()) return; // 가사가 비어 있으면 절대 스크롤하지 않음
     const tl = lyricsTimeline;
-    if (!tl || !tl.lines.length || tl.totalBars <= 0) return;
-    const body = document.getElementById('lyricsBody');
-    const pattern = getPattern();
-    const progLen = Math.max(1, getActiveChords().length);
-    if (tl.hasChords) {
-      // 연주 중인 코드/마디 인덱스 → 가사 줄 타임라인 비율 매핑 (어긋나도 progress 비율 폴백)
-      const barFrac = ((barIdx % progLen) + ((stepIdx + 0.5) / pattern.length)) / progLen;
-      const scaledBar = Math.min(tl.totalBars - 0.0001, Math.max(0, barFrac * tl.totalBars * lyricsSyncFactor));
-      setLyricsActiveLine(findLyricsTimelineIndex(tl, scaledBar));
-    } else {
-      // [코드]가 전혀 없는 일반 텍스트 가사: BPM·총 길이 기준 부드러운 등속 스크롤 (+ 싱크 배율)
-      const barMs = (pattern.length / 2) * (60000 / Math.max(40, bpm));
-      const totalMs = Math.max(1500, (tl.totalBars * barMs) / Math.max(0.1, lyricsSyncFactor));
-      const elapsed = performance.now() - lyricsPlayStartedAt;
-      const prog = Math.min(1, Math.max(0, elapsed / totalMs));
-      const maxScroll = Math.max(0, body.scrollHeight - body.clientHeight);
-      body.scrollTop = Math.round(prog * maxScroll);
-      const scaledBar = Math.min(tl.totalBars - 0.0001, prog * tl.totalBars);
-      setLyricsActiveLine(findLyricsTimelineIndex(tl, scaledBar));
-    }
+    const frac = Math.max(0, Math.min(1, mrAudio.currentTime / mrAudio.duration));
+    const scaledBar = Math.min(tl.totalBars - 0.0001, Math.max(0, frac * tl.totalBars * lyricsSyncFactor));
+    const idx = findLyricsTimelineIndex(tl, scaledBar);
+    setLyricsActiveLine(idx);
+    if (lyricsAutoScrollEnabled) krLyricsScrollToLine(tl.lines[idx]);
   }
 
   function startLyricsSyncLoop() {
-    clearLyricsHighlight();
-    lyricsPlayStartedAt = performance.now();
-    if (lyricsSyncRaf !== null) {
-      cancelAnimationFrame(lyricsSyncRaf);
-      lyricsSyncRaf = null;
-    }
+    if (lyricsSyncRaf !== null) return;
+    if (!krLyricsMrPlaying() || lyricsEditing) return;
     const loop = () => {
       const overlay = document.getElementById('lyricsOverlay');
-      if (!playing || lyricsEditing || !overlay || !overlay.classList.contains('open')) {
+      if (!krLyricsMrPlaying() || lyricsEditing || !overlay || !overlay.classList.contains('open')) {
         lyricsSyncRaf = null;
         return;
       }
@@ -6982,6 +7251,17 @@ Dm            G
       lyricsSyncRaf = null;
     }
     if (clear) clearLyricsHighlight();
+  }
+
+  // 가사 자동스크롤·싱크·하이라이트·수동 타이머를 전부 정지하고 초기화 (곡 전환 · 닫기 · 삭제 공용)
+  function krStopLyricsAutoScroll() {
+    stopLyricsSyncLoop(true);
+    if (lyricsScrollTimer !== null) {
+      clearInterval(lyricsScrollTimer);
+      lyricsScrollTimer = null;
+    }
+    lyricsScrolling = false;
+    lyricsPlayStartedAt = 0;
   }
 
   function renderLyricsSyncUI() {
@@ -7145,7 +7425,7 @@ Dm            G
     if (on) {
       stopLyricsSyncLoop(true);
       renderLyricsChordBar();
-    } else if (playing && document.getElementById('lyricsOverlay').classList.contains('open')) {
+    } else if (krLyricsMrPlaying() && document.getElementById('lyricsOverlay').classList.contains('open')) {
       startLyricsSyncLoop();
     }
   }
@@ -7240,30 +7520,32 @@ Dm            G
     document.getElementById('lyricsChordBook').style.display = 'none';
   });
 
-  function toggleLyricsAutoScroll(forceOff = false) {
-    if (forceOff || lyricsScrolling) {
-      lyricsScrolling = false;
-      clearInterval(lyricsScrollTimer);
-      document.getElementById('lyricsScrollBtn').classList.remove('active');
-      return;
-    }
-    lyricsScrolling = true;
-    document.getElementById('lyricsScrollBtn').classList.add('active');
-    const body = document.getElementById('lyricsBody');
-    lyricsScrollTimer = setInterval(() => {
-      body.scrollTop += 1;
-    }, 65);
+  // 📜 자동스크롤 버튼 = MR 연동 가사 따라가기 On/Off (기본 ON · 혼자 도는 타이머 없음)
+  function renderLyricsAutoScrollBtn() {
+    const btn = document.getElementById('lyricsScrollBtn');
+    if (!btn) return;
+    btn.classList.toggle('active', !!lyricsAutoScrollEnabled);
+    btn.setAttribute('aria-pressed', lyricsAutoScrollEnabled ? 'true' : 'false');
+    btn.title = 'MR 반주를 재생할 때만 가사가 반주에 맞춰 따라 내려가요';
   }
+  function toggleLyricsAutoScroll(forceOff = false) {
+    lyricsAutoScrollEnabled = forceOff ? false : !lyricsAutoScrollEnabled;
+    renderLyricsAutoScrollBtn();
+    if (!lyricsAutoScrollEnabled) stopLyricsSyncLoop(false);
+    else if (krLyricsMrPlaying()) startLyricsSyncLoop();
+  }
+  renderLyricsAutoScrollBtn();
 
   document.getElementById('lyricsOpenBtn').addEventListener('click', () => {
     renderLyricsView();
     setLyricsEdit(false);
     document.getElementById('lyricsOverlay').classList.add('open');
-    if (playing) startLyricsSyncLoop();
+    const lbody = document.getElementById('lyricsBody');
+    if (lbody) lbody.scrollTop = 0;
+    if (krLyricsMrPlaying()) startLyricsSyncLoop();
   });
   document.getElementById('lyricsCloseBtn').addEventListener('click', () => {
-    toggleLyricsAutoScroll(true);
-    stopLyricsSyncLoop(true);
+    krStopLyricsAutoScroll();
     document.getElementById('lyricsOverlay').classList.remove('open');
     if (typeof micOnLyricsClosed === 'function') micOnLyricsClosed();
   });
@@ -7360,28 +7642,26 @@ Dm            G
           songTitleInputEl.dispatchEvent(new Event('input', { bubbles: true }));
         }
       }
-      saveToLyricsBox(songTitle, lyricsText);
-      // 코드가 1개 이상 추출됐다면 💾 곡함에도 같은 제목으로 자동 저장(같은 제목이 이미 있으면 덮어쓰기 갱신)
-      if (extractedTokens.length > 0 || inlineChordCount > 0) {
-        const styleSelEl = document.getElementById('styleSelect');
-        const entryStyle = (styleSelEl && STYLES[styleSelEl.value]) ? styleSelEl.value : currentStyle;
-        const entry = {
-          title: songTitle,
-          chords: [...customChords],
-          style: entryStyle,
-          bpm,
-          tone: currentTone,
-          lyrics: lyricsText
-        };
-        const savedEntry = krUpsertSavedSong(entry);
-        localStorage.setItem('kitarun_saved_songs', JSON.stringify(savedSongs));
-        renderSavedSongsList();
-        savedToSongbook = true;
-        // 이 곡의 저장 음원으로 전환 (다른 곡 MR이 남지 않게 · 어느 곡에도 안 붙은 직접 불러온 MR은 이 곡에 저장)
-        if (!krBindUnattachedMrToSong(savedEntry)) {
-          krSwitchTrackForSong(savedEntry, { reason: 'songbook', silent: true, keepIfSame: true });
-        }
-      }
+      // 💾 곡함 = 📚 가사함 단일 저장소(savedSongs)에 같은 제목으로 저장·갱신
+      const styleSelEl = document.getElementById('styleSelect');
+      const entryStyle = (styleSelEl && STYLES[styleSelEl.value]) ? styleSelEl.value : currentStyle;
+      const songChords = (Array.isArray(customChords) && customChords.length) ? [...customChords] : ['C'];
+      const entry = {
+        title: songTitle,
+        chords: songChords,
+        style: entryStyle,
+        bpm,
+        tone: currentTone,
+        lyrics: lyricsText,
+        padChords: [...activePadChords],
+        updatedAt: Date.now()
+      };
+      const savedEntry = krUpsertSavedSong(entry);
+      krSaveSavedSongs();
+      savedToSongbook = true;
+      // 어느 곡에도 안 붙은 직접 불러온 MR은 이 곡에 저장 · 아니면 이 곡 음원으로 전환 (같은 곡이면 재생 유지)
+      krBindUnattachedMrToSong(savedEntry);
+      krSelectSong(savedEntry.id, { reason: 'songbook', silent: true, keepIfSame: true });
     }
     renderLyricsView();
     setLyricsEdit(false);
@@ -7570,7 +7850,20 @@ Dm            G
         const fname = f.name.replace(/\.[^.]+$/, '').trim();
         const ti = document.getElementById('aiLyricsSongInput');
         if (ti && fname) ti.value = fname;
-        saveToLyricsBox(fname, lyricsText);
+        // 📚 가사함 = 💾 곡함 단일 저장소(savedSongs)에 곡으로 저장하고 그 곡으로 선택
+        const entry = {
+          title: fname || (txt.split('\n').find(Boolean) || '이름없는 가사').slice(0, 20),
+          chords: (Array.isArray(customChords) && customChords.length) ? [...customChords] : ['C'],
+          style: currentStyle,
+          bpm,
+          tone: currentTone,
+          lyrics: lyricsText,
+          padChords: [...activePadChords],
+          updatedAt: Date.now()
+        };
+        const savedEntry = krUpsertSavedSong(entry);
+        krSaveSavedSongs();
+        krSelectSong(savedEntry.id, { reason: 'lyrics', silent: true });
         renderLyricsView();
         setLyricsEdit(false);
       }
@@ -7616,7 +7909,7 @@ Dm            G
       lyrics: '🎸 포크 슬로우고고 기본 (C Am F G · C Am Dm G)\n\n[C] 슬로우고고 리듬에 [Am] 발맞춰 걸으며\n[F] 옛날 포크 노래를 [G] 따라 불러요\n[C] 한 마디 두 마디 [Am] 코드를 바꾸며\n[Dm] 정다운 멜로디를 [G] 들려줘요'
     }
   ];
-  let savedSongs = [];
+  // (savedSongs 는 상단 상태 선언부에서 이미 선언 — 여기서 실제 저장소를 읽는다)
   try {
     const rawText = localStorage.getItem('kitarun_saved_songs');
     const raw = rawText ? JSON.parse(rawText) : null;
@@ -7625,7 +7918,7 @@ Dm            G
   // null이거나 비어 있을 때만 기본 샘플 3곡 자동 세팅 (기존 사용자 곡함은 보존)
   if (!Array.isArray(savedSongs) || savedSongs.length === 0) {
     savedSongs = DEFAULT_SAMPLE_SONGS.map(s => ({ ...s, chords: [...s.chords] }));
-    try { localStorage.setItem('kitarun_saved_songs', JSON.stringify(savedSongs)); } catch {}
+    krSaveSavedSongs();
   }
 
   // 곡 고유 id — 곡별 MR 음원을 IndexedDB에서 찾는 키 (기존 곡함에도 자동 부여)
@@ -7645,19 +7938,58 @@ Dm            G
       if (s.hasAudio && !s.audioId) { s.audioId = s.id; changed = true; }
       if (s.hasAudio && !s.audioName) { s.audioName = '저장된 음원'; changed = true; }
     });
-    if (changed) { try { localStorage.setItem('kitarun_saved_songs', JSON.stringify(savedSongs)); } catch (e) {} }
+    if (changed) krSaveSavedSongs();
+  }
+
+  // 🔗 레거시 가사함(kitarun_saved_lyrics) → 단일 곡함(savedSongs)으로 1회 병합·이전
+  //    (가사함은 이제 savedSongs 하나만 본다 — 옛 저장소는 옮긴 뒤 삭제)
+  function krMigrateLegacyLyricsBox() {
+    let legacy = [];
+    try { legacy = JSON.parse(localStorage.getItem('kitarun_saved_lyrics') || '[]'); } catch { legacy = []; }
+    if (!Array.isArray(legacy) || legacy.length === 0) {
+      try { localStorage.removeItem('kitarun_saved_lyrics'); } catch (e) {}
+      return 0;
+    }
+    let added = 0;
+    legacy.slice().reverse().forEach((it) => {
+      if (!it || typeof it !== 'object') return;
+      const title = String(it.title || '').trim();
+      const text = String(it.text || '').trim();
+      if (!title && !text) return;
+      const t = title || text.split('\n')[0].replace(/\[[^\]]+\]/g, '').trim().slice(0, 20) || '이름없는 가사';
+      const hit = savedSongs.find(s => s && s.title === t);
+      if (hit) {
+        if ((!hit.lyrics || !String(hit.lyrics).trim()) && text) { hit.lyrics = text; added++; }
+        if (!hit.updatedAt && it.updatedAt) hit.updatedAt = it.updatedAt;
+        return;
+      }
+      savedSongs.unshift({
+        id: krNewSongId(), title: t, chords: [], style: 'calypso', bpm: 92, tone: 'acoustic',
+        lyrics: text, updatedAt: it.updatedAt || Date.now(), fromLegacyLyrics: true
+      });
+      added++;
+    });
+    try { localStorage.removeItem('kitarun_saved_lyrics'); } catch (e) {}
+    if (added > 0) krSaveSavedSongs();
+    return added;
   }
   krNormalizeSavedSongs();
+  krMigrateLegacyLyricsBox();
 
-  // 💾 내 곡함 추가/갱신 — 같은 제목이면 기존 id·저장된 음원 메타(hasAudio/audioId/audioName)를 이어받는다
+  // 💾 내 곡함 추가/갱신 — 같은 제목이면 기존 id·저장된 음원 메타(hasAudio/audioId/audioName)·싱크 정보를 이어받는다
   function krUpsertSavedSong(entry) {
     if (!entry) return null;
-    const idx = savedSongs.findIndex(s => s && s.title === entry.title);
+    const title = String(entry.title || '').trim() || '제목 없는 곡';
+    const now = Date.now();
+    const idx = savedSongs.findIndex(s => s && s.title === title);
     if (idx >= 0) {
       const prev = savedSongs[idx];
-      const merged = Object.assign({}, entry);
-      merged.id = prev.id || entry.id || krNewSongId();
-      if (!merged.hasAudio && prev.hasAudio) {
+      const merged = Object.assign({}, prev, entry, {
+        id: prev.id || entry.id || krNewSongId(),
+        title,
+        updatedAt: entry.updatedAt || now
+      });
+      if (!entry.hasAudio && prev.hasAudio) {
         merged.hasAudio = true;
         merged.audioId = prev.audioId || prev.id || merged.id;
         merged.audioName = prev.audioName || '';
@@ -7665,14 +7997,24 @@ Dm            G
       savedSongs[idx] = merged;
       return merged;
     }
-    if (!entry.id) entry.id = krNewSongId();
-    savedSongs.unshift(entry);
-    return entry;
+    const next = Object.assign({ updatedAt: now }, entry, { title });
+    if (!next.id) next.id = krNewSongId();
+    savedSongs.unshift(next);
+    return next;
   }
 
+  // 💾 내 곡함 목록 — 위/아래 곡함 버튼이 모두 이 하나의 목록(같은 순서·같은 선택 상태·같은 곡 수)을 연다
   function renderSavedSongsList() {
     const box = document.getElementById('savedSongsList');
-    box.innerHTML = '';
+    if (!box) return;
+    box.textContent = '';
+    const nowEl = document.getElementById('songsModalNow');
+    if (nowEl) {
+      const cur = krFindSavedSong(currentSongId);
+      nowEl.textContent = cur
+        ? `▶ 현재 선택: ${cur.title}${cur.hasAudio ? ' · 🎵 ' + (cur.audioName || '저장 음원') : ' · MR 없음'} · 전체 ${savedSongs.length}곡`
+        : `선택 중인 곡 없음 · 전체 ${savedSongs.length}곡`;
+    }
     if (savedSongs.length === 0) {
       const empty = document.createElement('div');
       empty.style.cssText = 'font-size:12px; color:var(--muted); text-align:center; padding:16px 0;';
@@ -7680,101 +8022,19 @@ Dm            G
       box.appendChild(empty);
       return;
     }
-    savedSongs.forEach((item, idx) => {
-      const row = document.createElement('div');
-      row.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:10px; background:rgba(59,36,24,0.85); border:1px solid rgba(212,168,83,0.3);';
-      const info = document.createElement('div');
-      info.style.cssText = 'flex:1; min-width:0; cursor:pointer;';
-      const styleLabel = (STYLES[item.style] && STYLES[item.style].name) || item.style || '칼립소';
-      info.innerHTML = `<div style="font-size:14px; font-weight:700; color:var(--cream); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.title}</div>
-        <div style="font-size:11px; color:var(--muted);">${(item.chords || []).length}마디 · ${styleLabel} · ${item.bpm || 92} BPM</div>`;
-      if (item.hasAudio) {
-        const audioBadge = document.createElement('div');
-        audioBadge.className = 'saved-song-audio';
-        audioBadge.style.cssText = 'font-size:10.5px; color:var(--perfect); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;';
-        audioBadge.textContent = `🎵 ${item.audioName || '저장된 음원'}`;
-        info.appendChild(audioBadge);
-      }
-      info.addEventListener('click', () => {
-        if (playing) togglePlay();
-        customChords = Array.isArray(item.chords) && item.chords.length ? item.chords.filter(c => CHORDS[getBarChord(c)]) : ['C'];
-        if (customChords.length === 0) customChords = ['C'];
-        localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords));
-        if (item.style && STYLES[item.style]) {
-          currentStyle = item.style;
-          document.getElementById('styleSelect').value = currentStyle;
-        }
-        if (item.bpm) {
-          bpm = Number(item.bpm) || 92;
-          document.getElementById('bpmBtn').textContent = `${bpm}`;
-        }
-        if (item.tone && TONES[item.tone]) {
-          currentTone = item.tone;
-          localStorage.setItem('kitarun_tone', currentTone);
-          document.querySelectorAll('.pill-btn[data-tone]').forEach(b => {
-            b.classList.toggle('active', b.dataset.tone === currentTone);
-          });
-        }
-        if (typeof item.lyrics === 'string' && item.lyrics.trim()) {
-          lyricsText = item.lyrics;
-          localStorage.setItem('kitarun_lyrics', lyricsText);
-          krMergeAppliedCodeLine = null;
-          const songbookTitleInput = document.getElementById('aiLyricsSongInput');
-          if (songbookTitleInput) {
-            songbookTitleInput.value = item.title;
-            songbookTitleInput.dispatchEvent(new Event('input', { bubbles: true }));
-          }
-          if (typeof renderLyricsView === 'function') renderLyricsView();
-        }
-        currentSong = 'custom';
-        document.querySelectorAll('.song-chip').forEach(c => c.classList.toggle('active', c.dataset.song === 'custom'));
-        currentChord = getBarChord(customChords[0]);
-        document.getElementById('chordBadge').textContent = currentChord;
-        renderCustomProgBar();
-        renderFretboard();
-        renderChordGrid();
-        renderBeatSlots();
-        updateMenuSummary();
-        document.getElementById('songsModal').classList.remove('open');
-        showToast(`🎵 ${item.title}`, 'var(--good)');
-        // 이 곡의 저장 음원으로 정확히 전환 (없으면 mrAudio를 완전히 비움)
-        krSwitchTrackForSong(item, { reason: 'songbook' });
-      });
-
-      const delBtn = document.createElement('button');
-      delBtn.className = 'prog-ctrl-btn';
-      delBtn.textContent = '삭제';
-      delBtn.addEventListener('click', () => {
-        const removed = savedSongs[idx];
-        savedSongs.splice(idx, 1);
-        localStorage.setItem('kitarun_saved_songs', JSON.stringify(savedSongs));
-        if (removed) {
-          // IndexedDB의 해당 곡 음원도 함께 정리
-          const audioKey = removed.audioId || removed.id;
-          if (audioKey) krAudioDelete(audioKey);
-          // 지금 선택된 곡을 지웠으면 MR도 함께 비움 (다른 곡에 이전 음원이 남지 않게)
-          if (currentSongId && currentSongId === removed.id) {
-            krSwitchTrackForSong(null, { reason: 'new', silent: true });
-          }
-        }
-        renderSavedSongsList();
-        if (removed && removed.hasAudio) showToast(`🗑️ '${removed.title}' 삭제 · 저장된 음원도 함께 정리했어요`, 'var(--good)', 2200);
-      });
-
-      row.appendChild(info);
-      row.appendChild(delBtn);
-      box.appendChild(row);
+    savedSongs.forEach((item) => {
+      box.appendChild(krBuildSongRow(item, { context: 'songbook' }));
     });
   }
 
-  document.getElementById('savedSongsBtn').addEventListener('click', () => {
+  function krOpenSongbookModal() {
     renderSavedSongsList();
+    renderLyricsBox();
+    updateKrNowSongBar();
     document.getElementById('songsModal').classList.add('open');
-  });
-  document.getElementById('quickSongsBtn').addEventListener('click', () => {
-    renderSavedSongsList();
-    document.getElementById('songsModal').classList.add('open');
-  });
+  }
+  document.getElementById('savedSongsBtn').addEventListener('click', krOpenSongbookModal);
+  document.getElementById('quickSongsBtn').addEventListener('click', krOpenSongbookModal);
   document.getElementById('songsModalClose').addEventListener('click', () => {
     document.getElementById('songsModal').classList.remove('open');
   });
@@ -7790,19 +8050,18 @@ Dm            G
       style: currentStyle,
       bpm,
       tone: currentTone,
-      lyrics: lyricsText
+      lyrics: lyricsText,
+      padChords: [...activePadChords],
+      updatedAt: Date.now()
     };
     const savedEntry = krUpsertSavedSong(entry);
-    try { localStorage.setItem('kitarun_saved_songs', JSON.stringify(savedSongs)); } catch (e) {}
+    krSaveSavedSongs();
     titleEl.value = '';
-    renderSavedSongsList();
-    // 어느 곡에도 안 붙은 채 직접 불러온 MR은 이 곡의 음원으로 저장, 아니면 이 곡 음원으로 전환(없으면 비움)
-    if (krBindUnattachedMrToSong(savedEntry)) {
-      showToast(`💾 ${title} 저장 · 🎵 MR 음원도 함께 저장했어요!`, 'var(--good)', 2400);
-    } else {
-      krSwitchTrackForSong(savedEntry, { reason: 'songbook', silent: true, keepIfSame: true });
-      showToast('💾 곡 저장 완료!', 'var(--good)');
-    }
+    // 어느 곡에도 안 붙은 채 직접 불러온 MR은 이 곡의 음원으로 저장, 아니면 이 곡 음원으로 전환(같은 곡이면 재생 유지)
+    const bound = krBindUnattachedMrToSong(savedEntry);
+    krSelectSong(savedEntry.id, { reason: 'songbook', silent: true, keepIfSame: true });
+    if (bound) showToast(`💾 ${title} 저장 · 🎵 MR 음원도 함께 저장했어요!`, 'var(--good)', 2400);
+    else showToast('💾 곡 저장 완료!', 'var(--good)');
   });
   function parseChordTokens(raw) {
     const items = [];
@@ -9179,7 +9438,7 @@ Dm            G
     }
   }
 
-  function applySharedSheet(item) {
+  async function applySharedSheet(item) {
     const validChords = (item.chords || []).map(c => String(c).trim()).filter(c => !!CHORDS[c]);
     if (validChords.length === 0) {
       showToast('적용할 수 있는 코드가 없어요', 'var(--danger)');
@@ -9221,22 +9480,25 @@ Dm            G
     if (typeof renderLyricsView === 'function') renderLyricsView();
     if (typeof renderNeckBoard === 'function') renderNeckBoard();
 
-    // 내 곡함(💾)에도 저장 — 같은 제목이 있으면 최신 내용으로 갱신(기존 id·음원 메타 유지)
+    // 내 곡함(💾) = 가사함 단일 저장소 — 같은 제목이 있으면 최신 내용으로 갱신(기존 id·음원 메타 유지)
     const entry = {
       title: item.title,
       chords: [...customChords],
       style: currentStyle,
       bpm,
       tone: currentTone,
-      lyrics: lyricsText
+      lyrics: (typeof item.lyrics === 'string') ? item.lyrics : '',
+      key: item.key ? (/단조\s*$/.test(String(item.key)) ? String(item.key) : `${item.key} 키`) : undefined,
+      progression: (item.chords || []).join(' - '),
+      padChords: [...activePadChords],
+      updatedAt: Date.now()
     };
     const savedEntry = krUpsertSavedSong(entry);
-    localStorage.setItem('kitarun_saved_songs', JSON.stringify(savedSongs));
-    renderSavedSongsList();
+    krSaveSavedSongs();
 
-    // 📚 자료실 샘플은 자체 음원이 없다 → 이 곡으로 전환하고 이전 곡 MR을 완전히 비운다
+    // 📚 자료실 샘플은 자체 음원이 없다 → 단일 선택 함수로 전환: 같은 목록에 선택 표시 · 가사/코드 동시 갱신 · 이전 곡 MR 완전 비움
     //   (나중에 ▶ 재생을 누르면 "이 곡은 악보/코드 곡이에요" 안내가 뜨고, 다른 곡 MP3는 재생되지 않음)
-    krSwitchTrackForSong(savedEntry, { reason: 'shared', silent: true });
+    await krSelectSong(savedEntry.id, { reason: 'shared', silent: true });
 
     // 상단 연주 화면으로 이동 + 알림
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -9555,6 +9817,8 @@ Dm            G
     updateMenuSummary();
     if (typeof renderLyricsView === 'function') renderLyricsView();
     if (typeof renderNeckBoard === 'function') renderNeckBoard();
+    // 분위기 프리셋으로 코드가 바뀌었으니 이전 곡 선택·MR을 해제 (곡함과 어긋남 방지)
+    krSelectSong(null, { reason: 'new', silent: true });
     closeKrAiHub();
     showToast(`🎯 ${mood.label} 분위기 세팅 완료!`, 'var(--perfect)', 2400);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -9594,7 +9858,7 @@ Dm            G
         renderLyricsView();
         setLyricsEdit(false);
         document.getElementById('lyricsOverlay').classList.add('open');
-        if (playing) startLyricsSyncLoop();
+        if (krLyricsMrPlaying()) startLyricsSyncLoop();
         if (typeof micStart === 'function' && !micS.running && !micS.starting) micStart();
       });
     }
@@ -10046,8 +10310,8 @@ Dm            G
     }
     if (krSongImportEls.status) krSongImportEls.status.textContent = '';
     krSongSyncUI();
-    // 새 곡 작성 초기화 — 이전 곡 MR이 남지 않도록 helper로 비운다
-    krSwitchTrackForSong(null, { reason: 'new', silent: true });
+    // 새 곡 작성 초기화 — 이전 곡 선택·MR이 남지 않도록 단일 선택 함수로 비운다
+    krSelectSong(null, { reason: 'new', silent: true });
     krSongSetStatus('처음 세팅으로 되돌렸어요', '#9fb4cf');
     showToast('🎵 쉬운 곡 만들기 초기화', 'var(--good)', 1800);
   }
@@ -10180,23 +10444,18 @@ Dm            G
     const lp = document.getElementById('lyricsChordPill');
     if (lp) lp.textContent = currentChord;
 
-    // ⑤ [코드] 가사 — 가사 악보(2단) + 편집기 + 📚 가사함
+    // ⑤ [코드] 가사 — 가사 악보(2단) + 편집기 (가사함 = 곡함 단일 저장소)
+    //    가사가 비어 있으면 이전 곡 가사가 남지 않도록 빈 값으로 맞춘다
     const songTitleInput = document.getElementById('aiLyricsSongInput');
-    if (rawLyrics) {
-      lyricsText = rawLyrics;
-      try { localStorage.setItem('kitarun_lyrics', lyricsText); } catch {}
-      krMergeAppliedCodeLine = null;
-      if (songTitleInput) {
-        songTitleInput.value = title;
-        songTitleInput.dispatchEvent(new Event('input', { bubbles: true }));
-      }
-      saveToLyricsBox(title, lyricsText);
-    } else if (songTitleInput) {
+    lyricsText = rawLyrics || '';
+    try { localStorage.setItem('kitarun_lyrics', lyricsText); } catch {}
+    krMergeAppliedCodeLine = null;
+    if (songTitleInput) {
       songTitleInput.value = title;
       songTitleInput.dispatchEvent(new Event('input', { bubbles: true }));
     }
 
-    // ⑥ 💾 내 곡함 저장 (제목·키·코드·가사) — 같은 제목이면 id·저장된 음원 메타를 이어받는다
+    // ⑥ 💾 내 곡함(단일 저장소) 저장 (제목·키·코드·패드·가사) — 같은 제목이면 id·저장된 음원 메타를 이어받는다
     const keyLabel = mode === 'minor' ? `${cofKey.rel} 단조` : `${cofKey.name} 키`;
     const entry = {
       title,
@@ -10207,15 +10466,16 @@ Dm            G
       lyrics: rawLyrics || '',
       key: keyLabel,
       progression: chordsDisp,
+      padChords: [...activePadChords],
       updatedAt: Date.now()
     };
     const savedEntry = krUpsertSavedSong(entry);
-    try { localStorage.setItem('kitarun_saved_songs', JSON.stringify(savedSongs)); } catch {}
+    krSaveSavedSongs();
 
-    // ⑦ 🎵 MP3 — 이 곡 전용 음원으로 IndexedDB에 저장하고 MR 플레이어에 올린다
+    // ⑦ 🎵 MP3 — 이 곡 전용 음원으로 IndexedDB에 저장하고, 단일 선택 함수로 코드·패드·가사·곡함·가사함·MR을 한 번에 전환
     //   파일이 없으면 이전 곡 MR이 남지 않도록 이 곡에 저장된 음원만 올리거나 mrAudio를 완전히 비운다
     const mrLoaded = !!(file || (savedEntry && savedEntry.hasAudio));
-    krSwitchTrackForSong(savedEntry, { reason: 'apply', file: file || null, autoplay: true, silent: true });
+    krSelectSong(savedEntry.id, { reason: 'apply', file: file || null, autoplay: true, silent: true });
 
     renderCustomProgBar();
     renderFretboard();
