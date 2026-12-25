@@ -2857,11 +2857,95 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-tuner-ref-info.playing { color: #ffe08a; }
 .kr-tuner-foot { text-align: center; font-size: 9.5px; line-height: 1.5; color: #7e93ae; word-break: keep-all; }
 .kr-tuner-foot b { color: #c9d6e8; font-weight: 800; }
+
+/* 📢 공지사항 슬림 바 + 공지 모달 (#krNoticeBar / #krNoticeModal) — 딥 네이비(#071426/#0D2342) + 골드(#C9A449) */
+.kr-notice-bar {
+  display: flex; align-items: center; gap: 2px;
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 0 3px 0 9px;
+  background: linear-gradient(90deg, #071426 0%, #0d2342 55%, #071426 100%);
+  border-bottom: 1px solid rgba(201, 164, 73, 0.5);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.kr-notice-bar[hidden] { display: none; }
+.kr-notice-bar-open {
+  flex: 1; min-width: 0; min-height: 30px;
+  display: flex; align-items: center; gap: 5px;
+  padding: 0; border: 0; background: none; color: inherit;
+  font-family: inherit; text-align: left; cursor: pointer;
+}
+.kr-notice-bar-icon { flex-shrink: 0; font-size: 13px; line-height: 1; }
+.kr-notice-bar-tag { flex-shrink: 0; font-size: 11px; font-weight: 800; line-height: 1; color: #f5c451; white-space: nowrap; }
+.kr-notice-bar-title { flex: 1; min-width: 0; font-size: 11.5px; font-weight: 700; line-height: 1.2; color: #eef2f8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kr-notice-bar-more { flex-shrink: 0; padding-left: 2px; font-size: 10.5px; font-weight: 800; color: #f5c451; white-space: nowrap; }
+.kr-notice-bar-close {
+  flex-shrink: 0; width: 26px; height: 26px; margin-left: 1px; padding: 0;
+  border-radius: 999px; border: 1px solid rgba(201, 164, 73, 0.35);
+  background: rgba(7, 18, 36, 0.6); color: #9fb4cf;
+  font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1; cursor: pointer;
+}
+.kr-notice-bar-close:active { background: rgba(201, 164, 73, 0.24); color: #ffe08a; }
+
+.kr-notice-foot-btn {
+  display: flex; align-items: center; gap: 6px;
+  width: 100%; min-height: 40px; padding: 8px 12px;
+  border-radius: 12px; border: 1px solid rgba(201, 164, 73, 0.5);
+  background: linear-gradient(135deg, rgba(201, 164, 73, 0.16), rgba(13, 35, 66, 0.92));
+  color: #fde68a; font-family: inherit; font-size: 13px; font-weight: 800; text-align: left; cursor: pointer;
+}
+.kr-notice-foot-btn:active { background: rgba(201, 164, 73, 0.26); }
+.kr-notice-foot-dot {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+  background: linear-gradient(135deg, #f5c451 0%, #c9a449 100%); color: #071426;
+  font-size: 9.5px; font-weight: 900; line-height: 1;
+}
+.kr-notice-foot-dot[hidden] { display: none; }
+.kr-notice-foot-arrow { margin-left: auto; color: #c9a449; font-size: 15px; line-height: 1; }
+
+.kr-notice-card { max-width: 400px; gap: 10px; }
+.kr-notice-list { display: flex; flex-direction: column; gap: 9px; }
+.kr-notice-item {
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 11px 12px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 196, 81, 0.3);
+  background: linear-gradient(135deg, rgba(245, 196, 81, 0.08), rgba(10, 22, 44, 0.9));
+}
+.kr-notice-item:first-child { border-color: rgba(245, 196, 81, 0.68); }
+.kr-notice-meta { display: flex; align-items: center; gap: 6px; }
+.kr-notice-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 2px 8px; border-radius: 999px;
+  border: 1px solid rgba(201, 164, 73, 0.5); background: rgba(201, 164, 73, 0.14); color: #f5c451;
+  font-size: 10px; font-weight: 800; line-height: 1.4;
+}
+.kr-notice-badge.tag-new { background: linear-gradient(135deg, #e3c36a 0%, #c9a449 100%); border-color: #f0d48a; color: #071426; }
+.kr-notice-badge.tag-coming { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.68); color: #6ee7b7; }
+.kr-notice-badge.tag-info { background: rgba(147, 197, 253, 0.12); border-color: rgba(147, 197, 253, 0.55); color: #bfdbfe; }
+.kr-notice-date { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; color: #8fa5c2; letter-spacing: 0.2px; }
+.kr-notice-item-title { margin: 0; font-size: 14.5px; font-weight: 800; line-height: 1.4; color: #fff7e0; }
+.kr-notice-item-body { margin: 0; font-size: 12.5px; font-weight: 500; line-height: 1.68; color: #c9d6e8; word-break: keep-all; }
+.kr-notice-empty { padding: 18px 8px; text-align: center; font-size: 12.5px; color: #9fb4cf; }
+.kr-notice-note { margin: 0; text-align: center; font-size: 10.5px; line-height: 1.5; color: #7e93ae; }
 </style>
 </head>
 <body>
 <div class="app">
   <div id="audioWarn" class="audio-warn">이 기기 화면에서는 실시간 Web Audio 합성이 제한되어 무음으로 표시됩니다.</div>
+
+  <!-- 📢 공지사항 슬림 바 (notices.json 최신 공지 1줄 · × 닫으면 새 공지 id가 올 때까지 숨김) -->
+  <div class="kr-notice-bar" id="krNoticeBar" role="region" aria-label="키타런 공지사항" hidden>
+    <button type="button" class="kr-notice-bar-open" id="krNoticeBarOpen" aria-haspopup="dialog" aria-controls="krNoticeModal" title="공지사항 자세히 보기">
+      <span class="kr-notice-bar-icon" aria-hidden="true">📢</span>
+      <span class="kr-notice-bar-tag" id="krNoticeBarTag"></span>
+      <span class="kr-notice-bar-title" id="krNoticeBarTitle"></span>
+      <span class="kr-notice-bar-more" aria-hidden="true">보기 ›</span>
+    </button>
+    <button type="button" class="kr-notice-bar-close" id="krNoticeBarClose" aria-label="공지 바 닫기 (새 공지가 올라오면 다시 표시)" title="이 공지 닫기">×</button>
+  </div>
 
   <header class="topbar">
     <div class="brand">
@@ -3461,6 +3545,21 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     </div>
   </div>
 
+  <!-- 📢 공지사항 모달 (#krNoticeModal) — notices.json 최신순 카드 리스트 · textContent만 사용 -->
+  <div class="modal-backdrop kr-aihub-modal" id="krNoticeModal" aria-hidden="true">
+    <div class="kr-aihub-card kr-notice-card" role="dialog" aria-modal="true" aria-labelledby="krNoticeTitle">
+      <div class="kr-aihub-head">
+        <div>
+          <div class="kr-aihub-kicker">KITARUN NOTICE</div>
+          <h3 class="kr-aihub-title" id="krNoticeTitle">📢 키타런 공지사항</h3>
+        </div>
+        <button type="button" class="kr-aihub-close" id="krNoticeModalClose" aria-label="공지사항 닫기">✕</button>
+      </div>
+      <div class="kr-notice-list" id="krNoticeList"></div>
+      <p class="kr-notice-note">새 공지는 이곳에 차례로 올라옵니다.</p>
+    </div>
+  </div>
+
   <div class="lyrics-overlay" id="lyricsOverlay">
     <div class="lyrics-topbar">
       <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
@@ -3612,6 +3711,14 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       <h2>키타런 스마트 기타</h2>
       <p>설치 없이, 폰 브라우저 하나로 통기타를 연주하는 무료 웹앱</p>
     </div>
+
+    <!-- (0) 📢 공지사항 보기 버튼 — 공지 바를 닫아도 여기서 언제든 다시 열 수 있음 -->
+    <button type="button" class="kr-notice-foot-btn" id="krNoticeFootBtn" aria-haspopup="dialog" aria-controls="krNoticeModal" title="키타런 공지사항 열기">
+      <span aria-hidden="true">📢</span>
+      <span>공지사항 보기</span>
+      <span class="kr-notice-foot-dot" id="krNoticeFootDot" hidden aria-hidden="true">N</span>
+      <span class="kr-notice-foot-arrow" aria-hidden="true">›</span>
+    </button>
 
     <!-- (1) 개발자 인사말 카드 — 상단 타이틀·캐릭터만 기본 노출, 본문·서명은 접이식 -->
     <article class="kr-footer-card kr-greeting-card" id="krGreetingCard">
@@ -9468,6 +9575,138 @@ Dm            G
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && mrmakerModal.classList.contains('open')) closeMrMakerModal();
   });
+})();
+</script>
+<script>
+(() => {
+  // 📢 키타런 공지사항 바 + 모달 — 정적 notices.json 로드 (서버비 0원 · 외부 라이브러리 없음)
+  const bar = document.getElementById('krNoticeBar');
+  const modal = document.getElementById('krNoticeModal');
+  const listEl = document.getElementById('krNoticeList');
+  const openBtn = document.getElementById('krNoticeBarOpen');
+  const closeBarBtn = document.getElementById('krNoticeBarClose');
+  const barTag = document.getElementById('krNoticeBarTag');
+  const barTitle = document.getElementById('krNoticeBarTitle');
+  const footBtn = document.getElementById('krNoticeFootBtn');
+  const footDot = document.getElementById('krNoticeFootDot');
+  const modalClose = document.getElementById('krNoticeModalClose');
+  if (!bar || !modal || !listEl) return;
+
+  const DISMISS_KEY = 'kr_notice_dismissed';
+  const TAG_CLASS = { '신규': 'tag-new', '예고': 'tag-coming', '안내': 'tag-info' };
+  let notices = [];
+
+  function readDismissed() {
+    try { return localStorage.getItem(DISMISS_KEY) || ''; } catch (e) { return ''; }
+  }
+  function writeDismissed(id) {
+    try { localStorage.setItem(DISMISS_KEY, String(id)); } catch (e) {}
+  }
+  function isDismissed(id) {
+    return !!id && readDismissed() === String(id);
+  }
+  function formatDate(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ''));
+    return m ? (m[1] + '.' + m[2] + '.' + m[3]) : String(s || '');
+  }
+
+  // 상단 바: 최신 공지 1건만 1줄 표시. ×로 닫은 최신 id와 같으면 숨김(새 공지 id가 올라오면 다시 표시)
+  function renderBar() {
+    if (!notices.length) {
+      bar.hidden = true;
+      if (footDot) footDot.hidden = true;
+      return;
+    }
+    const latest = notices[0];
+    barTag.textContent = '[' + (latest.tag || '공지') + ']';
+    barTitle.textContent = latest.title || '';
+    const hide = isDismissed(latest.id);
+    bar.hidden = hide;
+    if (footDot) footDot.hidden = hide;
+  }
+
+  // 모달 목록: DOM textContent만 사용 (JSON 문자열을 innerHTML로 넣지 않음)
+  function renderList() {
+    listEl.textContent = '';
+    if (!notices.length) {
+      const empty = document.createElement('div');
+      empty.className = 'kr-notice-empty';
+      empty.textContent = '새로운 공지사항이 없습니다.';
+      listEl.appendChild(empty);
+      return;
+    }
+    notices.forEach((n) => {
+      const item = document.createElement('article');
+      item.className = 'kr-notice-item';
+
+      const meta = document.createElement('div');
+      meta.className = 'kr-notice-meta';
+      const badge = document.createElement('span');
+      badge.className = 'kr-notice-badge ' + (TAG_CLASS[n.tag] || 'tag-info');
+      badge.textContent = n.tag || '공지';
+      const date = document.createElement('span');
+      date.className = 'kr-notice-date';
+      date.textContent = formatDate(n.date);
+      meta.appendChild(badge);
+      meta.appendChild(date);
+
+      const title = document.createElement('h4');
+      title.className = 'kr-notice-item-title';
+      title.textContent = n.title || '';
+
+      const body = document.createElement('p');
+      body.className = 'kr-notice-item-body';
+      body.textContent = n.body || '';
+
+      item.appendChild(meta);
+      item.appendChild(title);
+      item.appendChild(body);
+      listEl.appendChild(item);
+    });
+  }
+
+  function openModal() {
+    renderList();
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    if (modalClose) modalClose.focus();
+  }
+  function closeModal() {
+    if (!modal.classList.contains('open')) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  if (openBtn) openBtn.addEventListener('click', openModal);
+  if (footBtn) footBtn.addEventListener('click', openModal);
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+  if (closeBarBtn) closeBarBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (notices.length) writeDismissed(notices[0].id);
+    renderBar();
+  });
+
+  // notices.json 로드 — 실패하면 조용히 바만 숨김 (콘솔 에러·레이아웃 영향 없음)
+  fetch('./notices.json?v=20261225')
+    .then((res) => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+    .then((data) => {
+      if (!Array.isArray(data)) return;
+      notices = data
+        .filter((n) => n && typeof n === 'object' && typeof n.title === 'string' && n.title)
+        .slice()
+        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      renderBar();
+      renderList();
+    })
+    .catch(() => {
+      notices = [];
+      bar.hidden = true;
+      if (footDot) footDot.hidden = true;
+    });
 })();
 </script>
 </body>
