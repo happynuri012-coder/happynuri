@@ -21,6 +21,11 @@
 <meta name="description" content="키타런 스마트 기타 — 설치 없이 폰 브라우저에서 바로 연주하는 무료 통기타 웹앱. 코드 패드, 31종 주법, 120운지, 5밴드 이퀄라이저로 7080 통기타를 연습하세요.">
 <meta name="google-adsense-account" content="ca-pub-3753501748210087">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3753501748210087" crossorigin="anonymous"></script>
+<!-- 🔔 OneSignal 웹 푸시 (무료 플랜 · Custom code · 루트 /OneSignalSDKWorker.js · scope '/') — appId는 공개 식별자 -->
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+</script>
 <link rel="icon" type="image/png" href="../assets/kitarun-emblem.png">
 <link rel="apple-touch-icon" href="../assets/kitarun-emblem.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -2930,6 +2935,31 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-notice-item-body { margin: 0; font-size: 12.5px; font-weight: 500; line-height: 1.68; color: #c9d6e8; word-break: keep-all; }
 .kr-notice-empty { padding: 18px 8px; text-align: center; font-size: 12.5px; color: #9fb4cf; }
 .kr-notice-note { margin: 0; text-align: center; font-size: 10.5px; line-height: 1.5; color: #7e93ae; }
+
+/* 🔔 웹 푸시 알림 구독 버튼 (#krPushWrap) — 딥 네이비 + 골드, 공지 모달 안에서만 권한 요청 */
+.kr-push-wrap { display: flex; flex-direction: column; gap: 6px; margin-top: 1px; }
+.kr-push-wrap[hidden] { display: none; }
+.kr-push-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; min-height: 44px; padding: 10px 12px;
+  border-radius: 12px; border: 1px solid rgba(245, 196, 81, 0.72);
+  background: linear-gradient(135deg, #f5c451 0%, #c9a449 100%);
+  color: #071426; font-family: inherit; font-size: 13.5px; font-weight: 900; line-height: 1.3; letter-spacing: -0.1px;
+  cursor: pointer;
+}
+.kr-push-btn:active { filter: brightness(0.94); }
+.kr-push-btn[disabled] { opacity: 0.72; cursor: default; }
+.kr-push-btn.is-on {
+  border-color: rgba(52, 211, 153, 0.78);
+  background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+  color: #062019;
+}
+.kr-push-btn.is-denied {
+  border-color: rgba(148, 163, 184, 0.55);
+  background: linear-gradient(135deg, #1b2b45 0%, #0d2342 100%);
+  color: #c9d6e8;
+}
+.kr-push-note { margin: 0; text-align: center; font-size: 10.5px; line-height: 1.55; color: #8fa5c2; word-break: keep-all; }
 </style>
 </head>
 <body>
@@ -3557,6 +3587,11 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </div>
       <div class="kr-notice-list" id="krNoticeList"></div>
       <p class="kr-notice-note">새 공지는 이곳에 차례로 올라옵니다.</p>
+      <!-- 🔔 웹 푸시 구독 버튼 (OneSignal v16 · 미지원/로드 실패 브라우저는 조용히 숨김) -->
+      <div class="kr-push-wrap" id="krPushWrap" hidden>
+        <button type="button" class="kr-push-btn" id="krPushBtn" aria-pressed="false" aria-describedby="krPushNote">🔔 새 공지·강의 푸시 알림 받기</button>
+        <p class="kr-push-note" id="krPushNote" aria-live="polite">새 공지와 강의 소식을 폰으로 바로 알려드려요. 언제든 끌 수 있어요.</p>
+      </div>
     </div>
   </div>
 
@@ -9707,6 +9742,100 @@ Dm            G
       bar.hidden = true;
       if (footDot) footDot.hidden = true;
     });
+})();
+</script>
+<script>
+(() => {
+  // 🔔 키타런 웹 푸시 알림 (OneSignal Web SDK v16 · 무료 플랜) — 공지 모달 안 버튼을 눌렀을 때만 권한 요청
+  const wrap = document.getElementById('krPushWrap');
+  const btn = document.getElementById('krPushBtn');
+  const note = document.getElementById('krPushNote');
+  if (!wrap || !btn || !note) return;
+  const APP_ID = '324c590d-5850-4165-a28d-dc1351b5e996'; // 공개 식별자 (비밀 키 아님)
+  const supported = ('serviceWorker' in navigator) && ('Notification' in window) && ('PushManager' in window) && (window.isSecureContext !== false);
+  if (!supported) { wrap.hidden = true; return; } // 미지원 브라우저는 조용히 숨김
+  const TXT = {
+    idle: '🔔 새 공지·강의 푸시 알림 받기',
+    loading: '⏳ 알림 설정 준비 중…',
+    on: '✅ 푸시 알림 켜짐',
+    denied: '🔕 알림이 차단되어 있어요',
+    noteIdle: '새 공지와 강의 소식을 폰으로 바로 알려드려요. 언제든 끌 수 있어요.',
+    noteOn: '이 기기에서 푸시 알림을 받고 있어요. 브라우저 사이트 설정에서 언제든 끌 수 있어요.',
+    noteDenied: '브라우저 주소창의 자물쇠(사이트 설정) → 알림을 ‘허용’으로 바꾼 뒤 다시 눌러주세요.',
+    noteOnTap: '이미 푸시 알림이 켜져 있어요. 새 공지가 올라오면 바로 알려드릴게요.',
+    noteErr: '알림을 켜지 못했어요. 잠시 후 다시 시도해 주세요.'
+  };
+  let OS = null;
+  let permission = 'default';
+  let subscribed = false;
+
+  function render() {
+    wrap.hidden = false;
+    btn.disabled = false;
+    btn.classList.remove('is-on', 'is-denied');
+    if (!OS) { btn.textContent = TXT.loading; btn.disabled = true; btn.setAttribute('aria-pressed', 'false'); note.textContent = TXT.noteIdle; return; }
+    if (permission === 'granted' && subscribed) {
+      btn.textContent = TXT.on; btn.classList.add('is-on'); btn.setAttribute('aria-pressed', 'true'); note.textContent = TXT.noteOn;
+    } else if (permission === 'denied') {
+      btn.textContent = TXT.denied; btn.classList.add('is-denied'); btn.setAttribute('aria-pressed', 'false'); note.textContent = TXT.noteDenied;
+    } else {
+      btn.textContent = TXT.idle; btn.setAttribute('aria-pressed', 'false'); note.textContent = TXT.noteIdle;
+    }
+  }
+
+  function sync() {
+    try {
+      permission = (window.Notification && Notification.permission) || 'default';
+      if (OS && OS.Notifications && OS.Notifications.permission === true) permission = 'granted';
+      subscribed = !!(OS && OS.User && OS.User.PushSubscription && OS.User.PushSubscription.optedIn);
+    } catch (e) {}
+    render();
+  }
+
+  btn.addEventListener('click', async () => {
+    if (!OS) return;
+    if (permission === 'granted' && subscribed) { note.textContent = TXT.noteOnTap; return; }
+    if (permission === 'denied') { note.textContent = TXT.noteDenied; return; }
+    btn.disabled = true;
+    try {
+      await OS.Notifications.requestPermission();
+      if (OS.Notifications.permission === true && OS.User && OS.User.PushSubscription && !OS.User.PushSubscription.optedIn) {
+        await OS.User.PushSubscription.optIn();
+      }
+      sync();
+    } catch (e) {
+      btn.disabled = false;
+      note.textContent = TXT.noteErr;
+      sync();
+    }
+  });
+
+  // SDK 로드/초기화 실패 시 조용히 숨김 (9초 안에 준비되지 않으면 숨김)
+  let booted = false;
+  const failTimer = setTimeout(() => { if (!booted) wrap.hidden = true; }, 9000);
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.OneSignalDeferred.push(async function (OneSignal) {
+    try {
+      await OneSignal.init({
+        appId: APP_ID,
+        allowLocalhostAsSecureOrigin: false,
+        serviceWorkerPath: '/OneSignalSDKWorker.js',
+        serviceWorkerParam: { scope: '/' },
+        notifyButton: { enable: false },
+        welcomeNotification: { disable: true }
+      });
+      booted = true; clearTimeout(failTimer);
+      OS = OneSignal;
+      try {
+        OneSignal.Notifications.addEventListener('change', sync);
+        OneSignal.User.PushSubscription.addEventListener('change', sync);
+      } catch (e) {}
+      sync();
+    } catch (e) {
+      booted = true; clearTimeout(failTimer);
+      wrap.hidden = true;
+    }
+  });
 })();
 </script>
 </body>
