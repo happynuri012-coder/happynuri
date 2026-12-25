@@ -2839,7 +2839,17 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-song-pref-box .kr-song-sub-label { margin-bottom: 0; color: #ffe08a; }
 .kr-song-pref-note { font-size: 10px; font-weight: 600; color: #9fb4cf; line-height: 1.42; word-break: keep-all; overflow-wrap: anywhere; }
 
-/* 📥 쉬운 곡 만들기 ⑧ 피클 결과 키타런에 바로 넣기 */
+/* 🎻 쉬운 곡 만들기 ⑥ 기승전결 · 악기 편성 · 보컬 감정선 · 전조 연출 (v12.25-k) */
+.kr-song-dynsec {
+  padding: 9px 9px 8px; border-radius: 12px;
+  border: 1px solid rgba(245, 196, 81, 0.36); background: rgba(8, 20, 40, 0.62);
+}
+.kr-song-subs { display: flex; flex-direction: column; gap: 8px; }
+.kr-song-subrow.is-disabled { opacity: 0.4; filter: grayscale(0.55); pointer-events: none; user-select: none; }
+.kr-song-subrow-head { display: flex; align-items: center; gap: 5px; margin-bottom: 4px; font-size: 10.5px; font-weight: 800; color: #b9c9de; }
+.kr-song-subrow-head .kr-song-hint { font-size: 9.5px; }
+
+/* 📥 쉬운 곡 만들기 ⑨ 피클 결과 키타런에 바로 넣기 */
 .kr-song-import {
   padding: 10px 9px 9px; border-radius: 14px; gap: 6px;
   border: 1px solid rgba(245, 196, 81, 0.55);
@@ -3913,8 +3923,51 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         </div>
       </div>
 
+      <div class="kr-song-sec kr-song-dynsec" data-sec="dynarr" id="krSongDynArrSec">
+        <div class="kr-song-label"><span class="kr-song-num">6</span>기승전결 · 악기 편성 · 전조<span class="kr-song-hint">버튼으로 곡을 알차게</span></div>
+        <div class="kr-song-subs">
+          <div class="kr-song-subrow" id="krSongDynamicsRow">
+            <div class="kr-song-subrow-head"><span>기승전결 (다이내믹)</span></div>
+            <div class="kr-song-opts" id="krSongDynamicsOpts" role="radiogroup" aria-label="기승전결 다이내믹">
+              <button type="button" class="kr-song-opt" data-group="dynamics" data-value="steady" role="radio" aria-checked="false">잔잔하게 끝까지</button>
+              <button type="button" class="kr-song-opt is-on" data-group="dynamics" data-value="explode" role="radio" aria-checked="true">절 담백 → 후렴 폭발</button>
+              <button type="button" class="kr-song-opt" data-group="dynamics" data-value="buildup" role="radio" aria-checked="false">점점 고조(빌드업)</button>
+              <button type="button" class="kr-song-opt" data-group="dynamics" data-value="acoustic_solo" role="radio" aria-checked="false">목소리+기타만</button>
+            </div>
+          </div>
+          <div class="kr-song-subrow" id="krSongArrangementRow">
+            <div class="kr-song-subrow-head"><span>악기 편성</span></div>
+            <div class="kr-song-opts" id="krSongArrangementOpts" role="radiogroup" aria-label="악기 편성">
+              <button type="button" class="kr-song-opt" data-group="arrangement" data-value="guitar_only" role="radio" aria-checked="false">통기타</button>
+              <button type="button" class="kr-song-opt is-on" data-group="arrangement" data-value="guitar_piano" role="radio" aria-checked="true">기타+피아노</button>
+              <button type="button" class="kr-song-opt" data-group="arrangement" data-value="full_band" role="radio" aria-checked="false">풀 밴드</button>
+              <button type="button" class="kr-song-opt" data-group="arrangement" data-value="strings_ballad" role="radio" aria-checked="false">스트링 발라드</button>
+              <button type="button" class="kr-song-opt" data-group="arrangement" data-value="citypop_synth" role="radio" aria-checked="false">시티팝 신스</button>
+            </div>
+          </div>
+          <div class="kr-song-subrow" id="krSongEmotionRow">
+            <div class="kr-song-subrow-head"><span>보컬 감정선</span><span class="kr-song-hint" id="krSongEmotionHint">보컬 곡에 적용</span></div>
+            <div class="kr-song-opts" id="krSongEmotionOpts" role="radiogroup" aria-label="보컬 감정선">
+              <button type="button" class="kr-song-opt" data-group="emotion" data-value="calm" role="radio" aria-checked="false">담담히 말하듯</button>
+              <button type="button" class="kr-song-opt is-on" data-group="emotion" data-value="breathy" role="radio" aria-checked="true">숨소리·애절하게</button>
+              <button type="button" class="kr-song-opt" data-group="emotion" data-value="soaring" role="radio" aria-checked="false">후렴 고음 시원하게</button>
+              <button type="button" class="kr-song-opt" data-group="emotion" data-value="gritty" role="radio" aria-checked="false">거칠고 힘 있게</button>
+            </div>
+          </div>
+          <div class="kr-song-subrow" id="krSongModulationRow">
+            <div class="kr-song-subrow-head"><span>전조 (키 업) 연출</span></div>
+            <div class="kr-song-opts" id="krSongModulationOpts" role="radiogroup" aria-label="전조 연출">
+              <button type="button" class="kr-song-opt is-on" data-group="modulation" data-value="none" role="radio" aria-checked="true">전조 없음</button>
+              <button type="button" class="kr-song-opt" data-group="modulation" data-value="final_plus1" role="radio" aria-checked="false">마지막 후렴 +1반음</button>
+              <button type="button" class="kr-song-opt" data-group="modulation" data-value="verse2_plus2" role="radio" aria-checked="false">2절부터 +2반음</button>
+              <button type="button" class="kr-song-opt" data-group="modulation" data-value="bridge_up" role="radio" aria-checked="false">브릿지 전조</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="kr-song-sec" data-sec="length">
-        <div class="kr-song-label"><span class="kr-song-num">6</span>길이<span class="kr-song-hint">하나만 선택</span></div>
+        <div class="kr-song-label"><span class="kr-song-num">7</span>길이<span class="kr-song-hint">하나만 선택</span></div>
         <div class="kr-song-opts" id="krSongLengthOpts" role="radiogroup" aria-label="곡 길이">
           <button type="button" class="kr-song-opt" data-group="length" data-value="30s" role="radio" aria-checked="false">30초</button>
           <button type="button" class="kr-song-opt is-on" data-group="length" data-value="1m" role="radio" aria-checked="true">1분</button>
@@ -3924,7 +3977,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </div>
 
       <div class="kr-song-sec" data-sec="topic">
-        <div class="kr-song-label"><span class="kr-song-num">7</span>주제 · 가사<span class="kr-song-hint">선택 · 비워도 돼요</span></div>
+        <div class="kr-song-label"><span class="kr-song-num">8</span>주제 · 가사<span class="kr-song-hint">선택 · 비워도 돼요</span></div>
         <label class="kr-song-sub-label" for="krSongTopicInput">주제 한 줄</label>
         <input class="kr-song-input" id="krSongTopicInput" type="text" placeholder="예: 첫사랑의 봄날, 엄마의 60번째 생일, 고향 가는 길" autocomplete="off" enterkeyhint="next" maxlength="80">
         <label class="kr-song-sub-label" for="krSongLyricsInput" style="margin-top:4px;">가사 (아는 가사가 있으면 붙여넣기)</label>
@@ -3952,7 +4005,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </div>
 
       <div class="kr-song-sec kr-song-import" data-sec="import" id="krSongImportSec">
-        <div class="kr-song-label"><span class="kr-song-num">8</span>📥 피클에서 받은 결과 키타런에 바로 넣기<span class="kr-song-hint">MP3·가사만 있어도 OK</span></div>
+        <div class="kr-song-label"><span class="kr-song-num">9</span>📥 피클에서 받은 결과 키타런에 바로 넣기<span class="kr-song-hint">MP3·가사만 있어도 OK</span></div>
         <div class="kr-song-import-sub"><span class="kr-song-subnum">1</span>곡 제목 입력<span class="kr-song-hint">선택 · 비우면 주제 한 줄 또는 AI 자작곡</span></div>
         <input class="kr-song-input" id="krSongImportTitle" type="text" placeholder="예: 어린 시절 그렸던 내가" autocomplete="off" maxlength="60">
         <div class="kr-song-import-sub"><span class="kr-song-subnum">2</span>[코드] 가사 붙여넣기</div>
@@ -4514,7 +4567,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver" id="krFooterVer">v12.25-j</p>
+      <p class="kr-footer-ver" id="krFooterVer">v12.25-k</p>
     </footer>
   </div>
 </section>
@@ -10405,10 +10458,37 @@ Dm            G
     '2m': { ko: '2분', en: 'about 2 minutes long' },
     '3m': { ko: '3분 (풀곡)', en: 'a full song about 3 minutes long' }
   };
+  // (v12.25-k) 기승전결 · 악기 편성 · 보컬 감정선 · 전조(키 업) 연출 — 4줄 선택지
+  const KR_SONG_DYNAMICS = {
+    steady: { ko: '잔잔하게 끝까지', en: 'Keep the energy gentle and even from start to finish — no dramatic build and no explosive final chorus.' },
+    explode: { ko: '절 담백 → 후렴 폭발', en: 'Keep verses intimate and stripped-back, then open up explosively into the chorus with fuller instruments and stronger drums.' },
+    buildup: { ko: '점점 고조(빌드업)', en: 'Build gradually — start sparse and quiet, then layer instruments, harmonies and intensity step by step until the final chorus hits its peak.' },
+    acoustic_solo: { ko: '목소리+기타만', en: 'Strip the whole song down to a voice and a single acoustic guitar — no drums, no bass, no extra instruments.', enInst: 'Strip the whole song down to a single acoustic guitar — no drums, no bass, no extra instruments.' }
+  };
+  const KR_SONG_ARRANGEMENTS = {
+    guitar_only: { ko: '통기타', en: 'acoustic guitar only, fingerpicked or strummed — no piano, no drums, no bass' },
+    guitar_piano: { ko: '기타+피아노', en: 'acoustic guitar and piano as the core, with soft bass and light, understated percussion entering in the chorus' },
+    full_band: { ko: '풀 밴드', en: 'full live band — acoustic and electric guitars, piano, bass and a full drum kit' },
+    strings_ballad: { ko: '스트링 발라드', en: 'lush cinematic orchestral strings layered over piano and gentle acoustic guitar' },
+    citypop_synth: { ko: '시티팝 신스', en: 'city-pop synth production — warm analog synth pads, electric piano, funky bass and tight groovy drums' }
+  };
+  const KR_SONG_EMOTIONS = {
+    calm: { ko: '담담히 말하듯', en: 'calm, conversational and storytelling, as if speaking gently to a close friend' },
+    breathy: { ko: '숨소리·애절하게', en: 'breathy, tender and aching — soft airy verses and a heartfelt, tearful chorus' },
+    soaring: { ko: '후렴 고음 시원하게', en: 'gentle in the verses, then a clear, powerful, soaring high register in the chorus' },
+    gritty: { ko: '거칠고 힘 있게', en: 'rough, gritty and raspy with raw, powerful emotion' }
+  };
+  const KR_SONG_MODULATIONS = {
+    none: { ko: '전조 없음', en: 'No key change — stay in the same key from start to finish.' },
+    final_plus1: { ko: '마지막 후렴 +1반음', en: 'Modulate UP by +1 semitone (half step) on the final chorus for an emotional climax.' },
+    verse2_plus2: { ko: '2절부터 +2반음', en: 'Modulate UP by +2 semitones (whole step) starting from Verse 2 and stay in the new key to the end.' },
+    bridge_up: { ko: '브릿지 전조', en: 'Shift the key up smoothly during the bridge, lifting into the final chorus in the higher key.' }
+  };
   const KR_SONG_DEFAULTS = {
     type: 'song', mood: 'warm', bpm: '92', vocal: 'female', lang: 'ko', tone: 'warm',
     diction: true, length: '1m', topic: '', lyrics: '', prefSong: '',
-    key: 'C', keyMode: 'major', prog: 'king', progCat: 'all'
+    key: 'C', keyMode: 'major', prog: 'king', progCat: 'all',
+    dynamics: 'explode', arrangement: 'guitar_piano', emotion: 'breathy', modulation: 'none'
   };
   // 🎹 5도권 키·코드 진행 데이터 (기존 COF_KEYS 가족 6코드 재사용)
   // (v12.25-j) 머니코드 24종 — 장르 카테고리 필터 칩. 모든 역할은 COF_KEYS 다이어토닉 I / ii / iii / IV / V / vi 만 사용
@@ -10540,6 +10620,16 @@ Dm            G
     const lyrics = String(st.lyrics || '').replace(/\r\n/g, '\n').trim();
     const prefSong = String(st.prefSong || '').trim().replace(/\s+/g, ' ').slice(0, 80);
 
+    // (v12.25-k) 기승전결 · 악기 편성 · 보컬 감정선 · 전조(키 업) 연출
+    const dynId = KR_SONG_DYNAMICS[st.dynamics] ? st.dynamics : 'explode';
+    const arrId = KR_SONG_ARRANGEMENTS[st.arrangement] ? st.arrangement : 'guitar_piano';
+    const emoId = KR_SONG_EMOTIONS[st.emotion] ? st.emotion : 'breathy';
+    const modId = KR_SONG_MODULATIONS[st.modulation] ? st.modulation : 'none';
+    const dyn = KR_SONG_DYNAMICS[dynId];
+    const arr = KR_SONG_ARRANGEMENTS[arrId];
+    const emo = KR_SONG_EMOTIONS[emoId];
+    const mod = KR_SONG_MODULATIONS[modId];
+
     // ---- 5도권 키 · 코드 진행 ----
     const cofKey = krSongGetCof(st.key);
     const keyMode = st.keyMode === 'minor' ? 'minor' : 'major';
@@ -10560,6 +10650,10 @@ Dm            G
       parts.push(`${v.ko} · ${lg.ko} · ${tn.ko} 톤`);
       if (st.diction) parts.push('또렷한 딕션 우선');
     }
+    parts.push(`기승전결 ${dyn.ko}`);
+    parts.push(`악기 ${arr.ko}`);
+    if (!isInst) parts.push(`보컬 감정 ${emo.ko}`);
+    parts.push(mod.ko === '전조 없음' ? '전조 없음' : `전조 ${mod.ko}`);
     parts.push(l.ko);
     parts.push(keySummaryKo);
     if (topic) parts.push('주제: ' + topic);
@@ -10573,23 +10667,31 @@ Dm            G
     lines.push(`Tempo: ${b.en}.`);
     lines.push(`Key: ${keyEn} (${keyTonic})`);
     lines.push(`Chord progression: ${progChordsTxt}`);
-    lines.push('Guitar accompaniment: strum the chord progression above with a natural acoustic guitar feel.');
+    lines.push(arrId === 'full_band' || arrId === 'citypop_synth'
+      ? 'Harmony: play the chord progression above with the band and instruments chosen below.'
+      : 'Guitar accompaniment: strum the chord progression above with a natural acoustic guitar feel.');
     if (prefSong) lines.push(`Style inspiration (do NOT copy melody, lyrics, or exact arrangement): analyze the general musical feel (genre, mood, approximate BPM, instrumentation, vocal delivery, arrangement density) of "${prefSong}" and create a completely original song capturing a similar vibe.`);
     lines.push(`Length: ${l.en}.`);
     if (isInst) {
       lines.push('Vocals: none — instrumental only, no singing, no vocal chops.');
-      lines.push('Instrumentation: acoustic guitar, soft piano and light rhythm section with a lead melody that carries the emotion on its own.');
     } else {
       lines.push(`Vocals: ${v.en} singing in ${lg.en}, with a ${tn.en}.`);
       lines.push(st.diction
         ? `Diction: crisp, clearly articulated ${lg.en} pronunciation so every word of the lyrics is easy to understand; no slurred or swallowed syllables.`
         : `Diction: natural, relaxed ${lg.en} pronunciation that fits the mood.`);
     }
-    lines.push('Arrangement: clean modern studio mix with balanced vocals and instruments, gentle dynamics and a clear verse–chorus structure; no clipping or distortion.');
-    if (st.type === 'folk') lines.push('Featured instrument: steel-string acoustic guitar with warm strumming or gentle fingerpicking, light bass and soft percussion.');
-    if (st.type === 'ost') lines.push('Cinematic build: start soft, lift to an emotional climax and end on a lingering final chord — suitable as background music for a short video.');
+    // (v12.25-k) AI가 다이내믹·편곡·감정·전조를 실제로 살려 작곡하도록 구체적 영어 문장 4줄 추가
+    lines.push(`Dynamics (build-up): ${isInst && dyn.enInst ? dyn.enInst : dyn.en}`);
+    lines.push(`Instrumentation: ${arr.en}.`);
+    if (!isInst) lines.push(`Vocal emotion: ${emo.en}.`);
+    lines.push(`Key modulation: ${mod.en}`);
+    lines.push('Mix: clean modern studio mix with balanced vocals and instruments, a clear verse–chorus structure and no clipping or distortion.');
+    if (st.type === 'folk') lines.push('Featured instrument: steel-string acoustic guitar with warm strumming or gentle fingerpicking.');
+    if (st.type === 'ost') lines.push(dynId === 'steady' || dynId === 'acoustic_solo'
+      ? 'Cinematic feel: understated and atmospheric throughout, ending on a lingering final chord — suitable as background music for a short video.'
+      : 'Cinematic build: start soft, lift to an emotional climax and end on a lingering final chord — suitable as background music for a short video.');
     if (st.type === 'gift') lines.push('Personal and warm, easy to sing along, like a song sung to someone on a special anniversary.');
-    if (isInst) lines.push('The melody should be memorable enough to stand alone without words and pleasant as background music.');
+    if (isInst) lines.push('Lead melody: a memorable lead melody that carries the emotion on its own, played with the instrumentation above, and pleasant as background music.');
     if (topic) lines.push(`Theme: ${topic}.`);
     if (isInst) {
       if (lyrics) lines.push('Do not sing any lyrics — the words in the instruction are only a mood reference for this instrumental.');
@@ -10807,6 +10909,14 @@ Dm            G
     if (krSongEls.vocalHint) {
       krSongEls.vocalHint.textContent = isInst ? '인스트루멘탈 선택됨 — 보컬 설정은 꺼져요' : '하나만 선택';
     }
+    // (v12.25-k) 보컬 감정선은 보컬 섹션과 같은 규칙으로 인스트루멘탈이면 꺼진다
+    const emoRow = document.getElementById('krSongEmotionRow');
+    if (emoRow) {
+      emoRow.classList.toggle('is-disabled', isInst);
+      emoRow.setAttribute('aria-disabled', isInst ? 'true' : 'false');
+    }
+    const emoHint = document.getElementById('krSongEmotionHint');
+    if (emoHint) emoHint.textContent = isInst ? '인스트루멘탈 선택됨 — 감정 설정은 꺼져요' : '보컬 곡에 적용';
     if (krSongEls.prefSongInput && krSongEls.prefSongInput.value !== (krSongState.prefSong || '')) {
       krSongEls.prefSongInput.value = krSongState.prefSong || '';
     }
@@ -11149,6 +11259,8 @@ Dm            G
       if (opt && opt.dataset.group) {
         const g = opt.dataset.group;
         if (String(krSongState[g]) === opt.dataset.value) return;
+        // (v12.25-k) 인스트루멘탈이면 보컬 감정선(및 보컬 설정)은 무시 — 꺼진 섹션과 일관
+        if (g === 'emotion' && krSongState.type === 'inst') return;
         krSongState[g] = opt.dataset.value;
         // (v12.25-j) 장르 카테고리를 바꿀 때 그 장르 안에 고른 진행이 없으면 그 장르 첫 머니코드로 자동 선택
         if (g === 'progCat') {
