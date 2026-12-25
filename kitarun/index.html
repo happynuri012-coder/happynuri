@@ -72,8 +72,8 @@ html, body {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
-/* 연주 화면(.app, 100dvh)은 그대로 두고, 바깥 페이지가 자연스럽게 스크롤되어
-   하단 인사말·상세 사용설명서·광고 섹션(#kitarunInfoFooter)까지 내려갈 수 있게 한다. */
+/* 연주 화면(.app)은 최소 100dvh를 유지하되, 컨트롤이 2줄로 꺾이거나 화면이 낮으면
+   높이가 자연스럽게 늘어나 하단 푸터(#kitarunInfoFooter)가 연주 영역을 덮지 않게 한다. */
 html {
   height: auto;
   min-height: 100%;
@@ -91,7 +91,7 @@ body {
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: 100dvh;
+  min-height: 100dvh;
   padding-bottom: env(safe-area-inset-bottom, 0px);
   background: radial-gradient(circle at 50% 72%, #3a2315 0%, #1c120c 72%);
 }
@@ -442,13 +442,11 @@ body {
 /* Right / Bottom: Strum Deck */
 .right-zone {
   flex: 1;
-  min-height: 0;
+  min-height: auto;
   display: flex;
   flex-direction: column;
   position: relative;
-  background:
-    radial-gradient(circle at 50% 52%, var(--soundhole) 0%, var(--soundhole) 25%, #5b3a22 25.5%, var(--brass) 27%, #4b2f1c 28%, transparent 29%),
-    linear-gradient(180deg, #b97d46 0%, #9b6332 50%, #7d4b23 100%);
+  background: linear-gradient(180deg, #b97d46 0%, #9b6332 50%, #7d4b23 100%);
 }
 
 /* Rhythm Game Guide Bar */
@@ -536,7 +534,7 @@ body {
   flex-direction: column;
   justify-content: space-evenly;
   padding: 6px 0;
-  overflow: hidden;
+  background: radial-gradient(circle at 50% 48%, var(--soundhole) 0%, var(--soundhole) 23%, #5b3a22 23.5%, var(--brass) 25%, #4b2f1c 26%, transparent 27%);
   touch-action: none;
   cursor: crosshair;
 }
@@ -4503,7 +4501,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver" id="krFooterVer">v12.25-d</p>
+      <p class="kr-footer-ver" id="krFooterVer">v12.25-e</p>
     </footer>
   </div>
 </section>
