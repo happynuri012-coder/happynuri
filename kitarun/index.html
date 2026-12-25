@@ -2794,15 +2794,20 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 }
 .kr-song-famrole { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 800; color: #8fa5c2; }
 .kr-song-famchord { font-size: 12.5px; font-weight: 900; color: #ffe08a; }
-.kr-song-progopts { display: flex; flex-direction: column; gap: 4px; }
+.kr-song-progcount { margin-left: 5px; font-size: 10px; font-weight: 700; color: #8fa5c2; }
+.kr-song-progcats { gap: 4px; }
+.kr-song-catopt { min-height: 30px; padding: 4px 10px; font-size: 11px; border-radius: 999px; }
+.kr-song-progopts { display: flex; flex-wrap: wrap; gap: 4px; }
 .kr-song-progopt {
-  display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  width: 100%; padding: 7px 9px; text-align: left;
+  flex: 1 1 calc(50% - 2px); min-width: 0;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+  padding: 6px 8px; text-align: left;
 }
-.kr-song-progname { font-size: 11.5px; font-weight: 800; word-break: keep-all; }
+.kr-song-progopt[hidden] { display: none; }
+.kr-song-progname { font-size: 11px; font-weight: 800; word-break: keep-all; line-height: 1.28; }
 .kr-song-progchords {
-  flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 800;
-  color: #ffe08a; white-space: nowrap;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800; line-height: 1.3;
+  color: #ffe08a; white-space: normal; overflow-wrap: anywhere;
 }
 .kr-song-progopt.is-on .kr-song-progchords { color: #101a2c; }
 .kr-song-keypreview {
@@ -2881,6 +2886,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   .kr-song-progopt { padding: 6px 7px; }
   .kr-song-progname { font-size: 10.5px; }
   .kr-song-progchords { font-size: 9.5px; }
+  .kr-song-catopt { padding: 4px 8px; font-size: 10.5px; }
 }
 
 /* ===== 🔁 반복 / 1️⃣ 1회 재생 토글 (모든 연주 위치 공통 · 딥 네이비·골드) ===== */
@@ -3862,7 +3868,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         <div class="kr-song-keymode-note" id="krSongKeyModeNote"></div>
         <div class="kr-song-sub-label">가족 6코드</div>
         <div class="kr-song-fam" id="krSongKeyFam" aria-label="선택한 키의 가족 6코드"></div>
-        <div class="kr-song-sub-label">자주 쓰는 코드 진행</div>
+        <div class="kr-song-sub-label">자주 쓰는 코드 진행<span class="kr-song-progcount" id="krSongProgCount">총 24종</span></div>
+        <div class="kr-song-opts kr-song-progcats" id="krSongProgCats" role="radiogroup" aria-label="코드 진행 장르 카테고리"></div>
         <div class="kr-song-opts kr-song-progopts" id="krSongProgOpts" role="radiogroup" aria-label="자주 쓰는 코드 진행"></div>
         <div class="kr-song-keypreview" id="krSongKeyPreview" aria-live="polite"></div>
         <button type="button" class="kr-song-wheel-btn" id="krSongCofWheelBtn">🧭 5도권 휠로 고르기</button>
@@ -4507,7 +4514,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver" id="krFooterVer">v12.25-i</p>
+      <p class="kr-footer-ver" id="krFooterVer">v12.25-j</p>
     </footer>
   </div>
 </section>
@@ -10401,14 +10408,50 @@ Dm            G
   const KR_SONG_DEFAULTS = {
     type: 'song', mood: 'warm', bpm: '92', vocal: 'female', lang: 'ko', tone: 'warm',
     diction: true, length: '1m', topic: '', lyrics: '', prefSong: '',
-    key: 'C', keyMode: 'major', prog: 'king'
+    key: 'C', keyMode: 'major', prog: 'king', progCat: 'all'
   };
   // 🎹 5도권 키·코드 진행 데이터 (기존 COF_KEYS 가족 6코드 재사용)
+  // (v12.25-j) 머니코드 24종 — 장르 카테고리 필터 칩. 모든 역할은 COF_KEYS 다이어토닉 I / ii / iii / IV / V / vi 만 사용
+  const KR_SONG_PROG_CATS = [
+    { id: 'all',    name: '전체' },
+    { id: 'ballad', name: '발라드' },
+    { id: 'pop',    name: '팝·K-POP' },
+    { id: 'rock',   name: '록·밴드' },
+    { id: 'trot',   name: '트로트·7080' },
+    { id: 'jazz',   name: '시티팝·재즈' },
+    { id: 'indie',  name: '인디·어쿠스틱' }
+  ];
   const KR_SONG_PROGRESSIONS = [
-    { id: 'king',   name: '왕도 감성',      roles: ['I', 'V', 'vi', 'IV'] },
-    { id: 'folk',   name: '7080 통기타',    roles: ['I', 'vi', 'IV', 'V'] },
-    { id: 'ballad', name: '아련한 발라드',  roles: ['vi', 'IV', 'I', 'V'] },
-    { id: 'jazz',   name: '카페 재즈/포크', roles: ['ii', 'V', 'I', 'vi'] }
+    // 발라드
+    { id: 'ballad',    cat: 'ballad', name: '아련한 발라드',     roles: ['vi', 'IV', 'I', 'V'] },
+    { id: 'ballad2',   cat: 'ballad', name: '감성 발라드 2',     roles: ['I', 'iii', 'IV', 'V'] },
+    { id: 'sad',       cat: 'ballad', name: '슬픈 이별곡',       roles: ['vi', 'ii', 'V', 'I'] },
+    { id: 'canon',     cat: 'ballad', name: '캐논 진행',         roles: ['I', 'V', 'vi', 'iii', 'IV', 'I', 'ii', 'V'] },
+    // 팝·K-POP
+    { id: 'king',      cat: 'pop',    name: '왕도 감성',         roles: ['I', 'V', 'vi', 'IV'] },
+    { id: 'royal',     cat: 'pop',    name: 'K-POP 왕도',        roles: ['IV', 'V', 'iii', 'vi'] },
+    { id: 'comfort',   cat: 'pop',    name: '위로의 팝',         roles: ['IV', 'I', 'V', 'vi'] },
+    { id: 'bright',    cat: 'pop',    name: '밝은 훅',           roles: ['I', 'IV', 'vi', 'V'] },
+    // 록·밴드
+    { id: 'rockball',  cat: 'rock',   name: '록발라드',          roles: ['vi', 'V', 'IV', 'V'] },
+    { id: 'powerrock', cat: 'rock',   name: '파워 록',           roles: ['I', 'IV', 'V', 'I'] },
+    { id: 'drive',     cat: 'rock',   name: '드라이브 팝록',     roles: ['I', 'IV', 'V', 'IV'] },
+    { id: 'epic',      cat: 'rock',   name: '에픽 밴드',         roles: ['IV', 'I', 'vi', 'V'] },
+    // 트로트·7080
+    { id: 'folk',      cat: 'trot',   name: '7080 통기타',       roles: ['I', 'vi', 'IV', 'V'] },
+    { id: 'trot',      cat: 'trot',   name: '정통 트로트',       roles: ['vi', 'ii', 'vi', 'V'] },
+    { id: 'ppong',     cat: 'trot',   name: '뽕짝 댄스',         roles: ['I', 'IV', 'I', 'V'] },
+    { id: 'night',     cat: 'trot',   name: '밤거리 포크',       roles: ['I', 'vi', 'ii', 'V'] },
+    // 시티팝·재즈
+    { id: 'jazz',      cat: 'jazz',   name: '카페 재즈/포크',    roles: ['ii', 'V', 'I', 'vi'] },
+    { id: 'citypop',   cat: 'jazz',   name: '시티팝 네온',       roles: ['IV', 'iii', 'ii', 'I'] },
+    { id: 'twofive',   cat: 'jazz',   name: '투파이브원',        roles: ['ii', 'V', 'I', 'I'] },
+    { id: 'groove',    cat: 'jazz',   name: '그루브 턴어라운드', roles: ['iii', 'vi', 'ii', 'V'] },
+    // 인디·어쿠스틱
+    { id: 'dawn',      cat: 'indie',  name: '새벽 산책',         roles: ['I', 'iii', 'vi', 'IV'] },
+    { id: 'monologue', cat: 'indie',  name: '담백한 독백',       roles: ['vi', 'iii', 'IV', 'I'] },
+    { id: 'calmend',   cat: 'indie',  name: '잔잔한 엔딩',       roles: ['IV', 'iii', 'ii', 'V'] },
+    { id: 'cozy',      cat: 'indie',  name: '포근한 후렴',       roles: ['I', 'ii', 'IV', 'V'] }
   ];
   // 나란한 단조(Minor) 모드에서 장조 등급 → 실제 가족 코드 역할 매핑
   const KR_SONG_MINOR_ROLE_MAP = { I: 'vi', ii: 'ii', iii: 'I', IV: 'ii', V: 'V', vi: 'IV' };
@@ -10572,8 +10615,8 @@ Dm            G
     const keyTitleKo = keyMode === 'minor'
       ? `${cofKey.rel} 단조 (${cofKey.name} 메이저와 나란한 단조)`
       : `${cofKey.name} 장조`;
-    // (v12.25-i) MP3 완성 후 실제 보컬 시작 초를 LRC 타임스탬프([mm:ss.x] [코드]가사)로 함께 받는다
-    const chordLyricAsk = `위 조건으로 노래 MP3를 만들어 주고, 키타런에 바로 넣을 수 있게 [코드]가 글자 앞에 붙은 한국어 가사(예: [${progChords[0] || keyTonic}]어린 시절 그렸던 [${progChords[1] || keyTonic}]내가)도 함께 텍스트로 적어 줘. MP3 완성 후 실제 보컬 시작 초를 [00:10.4] [코드]가사 형식(LRC 타임스탬프)으로 줄별로 함께 뽑아 줘 (전주 끝난 첫 보컬부터, 소수 첫째 자리까지).`;
+    // (v12.25-i) MP3 완성 후 실제 보컬 시작 초를 LRC 타임스탬프([mm:ss.x] [코드]가사)로 함께 받는다 — (v12.25-j) 보컬 있는 곡(!isInst)일 때만 붙인다
+    const chordLyricAsk = `위 조건으로 노래 MP3를 만들어 주고, 키타런에 바로 넣을 수 있게 [코드]가 글자 앞에 붙은 한국어 가사(예: [${progChords[0] || keyTonic}]어린 시절 그렸던 [${progChords[1] || keyTonic}]내가)도 함께 텍스트로 적어 줘.` + (isInst ? '' : ' MP3 완성 후 실제 보컬 시작 초를 [00:10.4] [코드]가사 형식(LRC 타임스탬프)으로 줄별로 함께 뽑아 줘 (전주 끝난 첫 보컬부터, 소수 첫째 자리까지).');
     const instruction = [
       '아래 조건과 가사로 노래 MP3를 만들어 줘.',
       '',
@@ -10649,11 +10692,19 @@ Dm            G
     }
     const progBox = document.getElementById('krSongProgOpts');
     if (progBox) {
+      const cat = krSongState.progCat || 'all';
+      let shownCnt = 0;
       progBox.querySelectorAll('.kr-song-progopt').forEach((btn) => {
         const entries = krSongProgEntries(krSongState.key, mode, btn.dataset.value);
         const sub = btn.querySelector('.kr-song-progchords');
         if (sub) sub.textContent = entries.map(e => e.disp).join(' - ');
+        const p = KR_SONG_PROGRESSIONS.find(x => x.id === btn.dataset.value);
+        const show = cat === 'all' || (p && p.cat === cat);
+        btn.hidden = !show;
+        if (show) shownCnt += 1;
       });
+      const cnt = document.getElementById('krSongProgCount');
+      if (cnt) cnt.textContent = cat === 'all' ? `총 ${KR_SONG_PROGRESSIONS.length}종` : `${shownCnt}종`;
     }
     const pv = document.getElementById('krSongKeyPreview');
     if (pv) {
@@ -10698,6 +10749,20 @@ Dm            G
         b.setAttribute('aria-checked', 'false');
         b.textContent = label;
         modeBox.appendChild(b);
+      });
+    }
+    const catBox = document.getElementById('krSongProgCats');
+    if (catBox) {
+      KR_SONG_PROG_CATS.forEach((c) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'kr-song-opt kr-song-catopt';
+        b.dataset.group = 'progCat';
+        b.dataset.value = c.id;
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', 'false');
+        b.textContent = c.name;
+        catBox.appendChild(b);
       });
     }
     const progBox = document.getElementById('krSongProgOpts');
@@ -11085,6 +11150,15 @@ Dm            G
         const g = opt.dataset.group;
         if (String(krSongState[g]) === opt.dataset.value) return;
         krSongState[g] = opt.dataset.value;
+        // (v12.25-j) 장르 카테고리를 바꿀 때 그 장르 안에 고른 진행이 없으면 그 장르 첫 머니코드로 자동 선택
+        if (g === 'progCat') {
+          const cat = opt.dataset.value;
+          const cur = KR_SONG_PROGRESSIONS.find(p => p.id === krSongState.prog);
+          if (cat !== 'all' && (!cur || cur.cat !== cat)) {
+            const first = KR_SONG_PROGRESSIONS.find(p => p.cat === cat);
+            if (first) krSongState.prog = first.id;
+          }
+        }
         krSongSetStatus('');
         krSongSyncUI();
         return;
