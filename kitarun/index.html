@@ -7963,8 +7963,8 @@ Dm            G
       const savedEntry = krUpsertSavedSong(entry);
       krSaveSavedSongs();
       savedToSongbook = true;
-      // (v12.25-c) 저장만으로 직접 불러온 MR을 자동 연결하지 않는다 — 저장된 음원이 있는 곡이면 그 음원, 없으면 MR을 비운다
-      krSelectSong(savedEntry.id, { reason: 'songbook', silent: true, keepIfSame: true });
+      // (v12.25-d) 🎸 코드 악보함 저장 — 🎵 MR 보관함·재생 중인 MR 은 절대 건드리지 않는다
+      krSelectSong(savedEntry.id, { reason: 'songbook', silent: true });
     }
     renderLyricsView();
     setLyricsEdit(false);
@@ -8353,8 +8353,8 @@ Dm            G
     const savedEntry = krUpsertSavedSong(entry);
     krSaveSavedSongs();
     titleEl.value = '';
-    // (v12.25-c) 저장만으로 직접 불러온 MR을 자동 연결하지 않는다 — 저장 후 곡 전환(같은 곡이면 저장된 음원 재생 유지)
-    krSelectSong(savedEntry.id, { reason: 'songbook', silent: true, keepIfSame: true });
+    // (v12.25-d) 🎸 코드 악보함 저장 — 🎵 MR 보관함·재생 중인 MR 은 절대 건드리지 않는다
+    krSelectSong(savedEntry.id, { reason: 'songbook', silent: true });
     showToast('💾 곡 저장 완료!', 'var(--good)');
   });
   function parseChordTokens(raw) {
