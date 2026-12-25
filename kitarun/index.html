@@ -2229,15 +2229,31 @@ body {
 @media (max-width: 340px) {
   .kr-footer-contact-link { padding: 8px 10px; font-size: 11px; }
 }
-/* 푸터 한 줄: 해피누리 · 대표 이지현 · happy-nuri.kr + 카카오톡 옐로 인라인 문의 버튼 */
+/* 푸터 한 줄: 해피누리 · 대표 이지현 · 공지사항 보기 + 카카오톡 옐로 인라인 문의 버튼 */
 .kr-footer-brandrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
+  max-width: 100%;
 }
-.kr-footer-brandrow p { margin: 0; }
+.kr-footer-brandrow p { margin: 0; white-space: nowrap; }
+/* 브랜드 줄 안에 들어간 공지 링크 — 줄 높이·좌우 여백을 맞춰 '이지현 · 공지사항 보기'로 이어 붙인다 */
+.kr-footer-brandrow .kr-notice-foot-btn {
+  margin-left: -3px;
+  min-height: 24px;
+  padding: 3px 3px;
+  color: #c7d3e4;
+  white-space: nowrap;
+}
+@media (max-width: 350px) {
+  .kr-footer-brandrow { gap: 4px; }
+  .kr-footer-brandrow p,
+  .kr-footer-brandrow .kr-notice-foot-btn { font-size: 10.5px; letter-spacing: -0.3px; }
+  .kr-footer-brandrow .kr-notice-foot-btn { margin-left: -1px; padding: 3px 1px; }
+  .kr-footer-brandrow .kr-kakao-inline { gap: 4px; padding: 3px 8px 3px 6px; letter-spacing: -0.3px; }
+}
 .kr-kakao-inline {
   display: inline-flex;
   align-items: center;
@@ -2946,7 +2962,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 }
 .kr-notice-bar-close:active { background: rgba(201, 164, 73, 0.24); color: #ffe08a; }
 
-/* 📢 푸터 공지 링크 — 작고 은은한 1줄 텍스트 링크 (저작권 아래 · 공지 모달 열기) */
+/* 📢 푸터 공지 링크 — 브랜드 줄 인라인 텍스트 링크 (공지 모달 열기) */
 .kr-notice-foot-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   min-height: 28px; padding: 4px 8px;
@@ -4027,7 +4043,12 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 
     <footer class="kr-footer-foot">
       <div class="kr-footer-brandrow">
-        <p>해피누리 · 대표 이지현 · happy-nuri.kr</p>
+        <p>해피누리 · 대표 이지현 ·</p>
+        <!-- 📢 공지사항 보기 — 브랜드 줄 인라인 링크 (공지 바를 닫아도 여기서 언제든 다시 열 수 있음) -->
+        <button type="button" class="kr-notice-foot-btn" id="krNoticeFootBtn" aria-haspopup="dialog" aria-controls="krNoticeModal" title="키타런 공지사항 열기">
+          <span>공지사항 보기</span>
+          <span class="kr-notice-foot-dot" id="krNoticeFootDot" hidden aria-hidden="true">N</span>
+        </button>
         <a class="kr-kakao-inline" href="https://open.kakao.com/o/sCEwhx2i" target="_blank" rel="noopener noreferrer" aria-label="키타런 카카오톡 1:1 오픈채팅 문의">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path fill="#191919" d="M12 3C6.477 3 2 6.596 2 11c0 2.75 1.83 5.17 4.62 6.64-.2.72-.72 2.6-.83 3.01-.13.5.19.49.4.36.16-.11 2.6-1.77 3.66-2.49.7.1 1.42.15 2.15.15 5.523 0 10-3.596 10-8s-4.477-8-10-8z"/>
@@ -4046,13 +4067,6 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
           <a class="kr-footer-contact-link kr-footer-contact-mail" href="mailto:happynuri012@gmail.com" aria-label="이메일 보내기 happynuri012@gmail.com"><span class="kr-footer-contact-ico" aria-hidden="true">✉️</span><span>happynuri012@gmail.com</span></a>
         </div>
       </nav>
-      <!-- (0) 📢 공지사항 보기 — 푸터 저작권 아래 작고 은은한 1줄 링크 (공지 바를 닫아도 여기서 언제든 다시 열 수 있음) -->
-      <button type="button" class="kr-notice-foot-btn" id="krNoticeFootBtn" aria-haspopup="dialog" aria-controls="krNoticeModal" title="키타런 공지사항 열기">
-        <span aria-hidden="true">📢</span>
-        <span>공지사항 보기</span>
-        <span class="kr-notice-foot-dot" id="krNoticeFootDot" hidden aria-hidden="true">N</span>
-        <span class="kr-notice-foot-arrow" aria-hidden="true">›</span>
-      </button>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
     </footer>
   </div>
