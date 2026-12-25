@@ -4507,7 +4507,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver" id="krFooterVer">v12.25-h</p>
+      <p class="kr-footer-ver" id="krFooterVer">v12.25-i</p>
     </footer>
   </div>
 </section>
@@ -10572,7 +10572,8 @@ Dm            G
     const keyTitleKo = keyMode === 'minor'
       ? `${cofKey.rel} 단조 (${cofKey.name} 메이저와 나란한 단조)`
       : `${cofKey.name} 장조`;
-    const chordLyricAsk = `위 조건으로 노래 MP3를 만들어 주고, 키타런에 바로 넣을 수 있게 [코드]가 글자 앞에 붙은 한국어 가사(예: [${progChords[0] || keyTonic}]어린 시절 그렸던 [${progChords[1] || keyTonic}]내가)도 함께 텍스트로 적어 줘.`;
+    // (v12.25-i) MP3 완성 후 실제 보컬 시작 초를 LRC 타임스탬프([mm:ss.x] [코드]가사)로 함께 받는다
+    const chordLyricAsk = `위 조건으로 노래 MP3를 만들어 주고, 키타런에 바로 넣을 수 있게 [코드]가 글자 앞에 붙은 한국어 가사(예: [${progChords[0] || keyTonic}]어린 시절 그렸던 [${progChords[1] || keyTonic}]내가)도 함께 텍스트로 적어 줘. MP3 완성 후 실제 보컬 시작 초를 [00:10.4] [코드]가사 형식(LRC 타임스탬프)으로 줄별로 함께 뽑아 줘 (전주 끝난 첫 보컬부터, 소수 첫째 자리까지).`;
     const instruction = [
       '아래 조건과 가사로 노래 MP3를 만들어 줘.',
       '',
