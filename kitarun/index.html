@@ -5277,7 +5277,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver" id="krFooterVer">v12.26</p>
+      <p class="kr-footer-ver" id="krFooterVer">v12.26.1</p>
     </footer>
   </div>
 </section>
@@ -8387,6 +8387,11 @@ Dm            G
       if (modal) modal.classList.remove('open');
       const bp = document.getElementById('lyricsBoxPanel');
       if (bp) bp.style.display = 'none';
+      // (v12.26.1) 🎵 곡·AI 탭에서 악보함에서 곡을 고르면 🎓 연습(코드 연습) 탭으로 자동 이동 + 맨 위로
+      if (opts.context !== 'lyrics' && currentPage === 'songai') {
+        switchMainPage('chord');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     });
 
     row.appendChild(info);
