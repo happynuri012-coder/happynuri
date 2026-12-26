@@ -74,8 +74,9 @@ html, body {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
-/* 연주 화면(.app)은 최소 100dvh를 유지하되, 컨트롤이 2줄로 꺾이거나 화면이 낮으면
-   높이가 자연스럽게 늘어나 하단 푸터(#kitarunInfoFooter)가 연주 영역을 덮지 않게 한다. */
+/* 연주 덱을 쓰는 연습·연주 탭(.app.page-chord/.page-stroke/.page-play)만 최소 100dvh를 유지하고,
+   곡·AI·마켓·설정처럼 내용이 짧은 탭은 내용 높이에 딱 맞춘다(BETA2.1).
+   컨트롤이 2줄로 꺾이거나 화면이 낮으면 높이가 자연스럽게 늘어나 하단 푸터(#kitarunInfoFooter)가 연주 영역을 덮지 않게 한다. */
 html {
   height: auto;
   min-height: 100%;
@@ -93,9 +94,16 @@ body {
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: 100dvh;
+  min-height: 0;
   padding-bottom: env(safe-area-inset-bottom, 0px);
   background: radial-gradient(circle at 50% 72%, #162440 0%, #0b1220 72%);
+}
+/* BETA2.1: 내용이 짧은 탭(🎵 곡·AI · ⚙️ 설정 등)이 화면 높이까지 늘어나 하단에 빈 공간을 남기지 않도록
+   기본은 내용 높이(min-height: 0)로 두고, 6줄 기타 덱이 화면을 채워야 하는 연습·연주 탭만 100dvh를 유지한다. */
+.app.page-chord,
+.app.page-stroke,
+.app.page-play {
+  min-height: 100dvh;
 }
 
 /* Top bar */
@@ -3435,7 +3443,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .play-quick-bar { flex-wrap: wrap; row-gap: 4px; }
 
 /* 7) 🎵 곡·AI 패널 */
-.songai-page { display: none; flex: 1; flex-direction: column; gap: 8px; padding: 10px 10px calc(16px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; background: linear-gradient(180deg, #0e1930 0%, #0b1220 100%); }
+.songai-page { display: none; flex: 1; flex-direction: column; gap: 8px; padding: 10px 10px calc(4px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; background: linear-gradient(180deg, #0e1930 0%, #0b1220 100%); }
 .app.page-songai .workspace, .app.page-songai .menu-drawer, .app.page-songai .market-page { display: none !important; }
 .app.page-songai .songai-page { display: flex !important; }
 .songai-status { display: flex; flex-direction: column; gap: 5px; padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(240, 196, 81, 0.55); background: radial-gradient(circle at 100% 0%, rgba(240, 196, 81, 0.18) 0%, transparent 58%), linear-gradient(135deg, #162440 0%, #111c33 100%); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
@@ -4866,7 +4874,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver kr-footer-ver--beta" id="krFooterVer">v12.25-l · BETA2</p>
+      <p class="kr-footer-ver kr-footer-ver--beta" id="krFooterVer">v12.25-l · BETA2.1</p>
     </footer>
   </div>
 </section>
