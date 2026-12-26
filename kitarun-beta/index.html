@@ -3555,6 +3555,17 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 /* 10) 연주 화면 점수 표시 한 줄 고정 (힌트가 길어져도 줄바꿈으로 찌그러지지 않게) */
 .score-box { flex-shrink: 0; }
 .score-sub { white-space: nowrap; }
+
+/* 11) 🔊 BETA2.3 — 연주 탭 MR·기타 볼륨 분리 (딥네이비+골드 · 0~100% · #d4af37) */
+.kr-vol-strip { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 36px; padding: 4px 10px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.45); background: linear-gradient(180deg, rgba(22, 36, 64, 0.96) 0%, rgba(13, 22, 40, 0.96) 100%); flex-shrink: 0; box-sizing: border-box; }
+.kr-vol-strip--gtr { min-height: 34px; padding: 3px 12px; border-radius: 0; border-left: none; border-right: none; border-top: 1px solid rgba(212, 175, 55, 0.50); border-bottom: 1px solid rgba(212, 175, 55, 0.30); background: linear-gradient(180deg, rgba(11, 18, 32, 0.95) 0%, rgba(17, 28, 51, 0.95) 100%); }
+.kr-vol-label { flex-shrink: 0; font-size: 11.5px; font-weight: 800; color: #ffe08a; white-space: nowrap; letter-spacing: -0.2px; }
+.kr-vol-range { flex: 1 1 auto; min-width: 0; width: 100%; height: 26px; margin: 0; accent-color: #d4af37; cursor: pointer; }
+.kr-vol-val { flex-shrink: 0; min-width: 40px; text-align: right; font-family: 'JetBrains Mono', 'Pretendard Variable', monospace; font-size: 12px; font-weight: 800; color: #f0c451; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kr-vol-strip.is-muted .kr-vol-val { color: #ff9b9b; }
+.kr-vol-strip.is-muted .kr-vol-range { accent-color: #c96060; }
+/* 연주 탭(.app.page-play) 전용 — 연습·곡·AI·마켓·설정 탭에서는 숨긴다 */
+.app:not(.page-play) .kr-vol-strip { display: none !important; }
 </style>
 </head>
 <body>
@@ -3740,7 +3751,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       <button class="mr-btn" id="mrLoopABtn" disabled title="구간 시작 A">A</button>
       <button class="mr-btn" id="mrLoopBBtn" disabled title="구간 끝 B">B</button>
       <button class="mr-btn" id="mrLoopClrBtn" style="display:none;" title="구간 반복 해제">✕</button>
-      <input type="range" class="mr-vol" id="mrVol" min="0" max="1" step="0.05" value="0.65" title="반주 음량">
+      <input type="range" class="mr-vol" id="mrVol" min="0" max="1" step="0.01" value="1" title="반주 음량 (연주 탭의 🎵 MR 볼륨과 같은 값)">
     </div>
     <div class="fx-grid">
       <div class="fx-item">
@@ -3798,7 +3809,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       <button type="button" class="kr-util-btn" id="tipsModalBtn" title="메뉴별 이용방법 & 꿀팁">📖 이용 안내</button>
       <button type="button" class="kr-util-btn" id="shareAppBtn" title="친구에게 키타런 웹앱 공유하기">📤 앱 공유</button>
     </div>
-    <button type="button" class="kr-soft-reset-btn" id="krSoftResetBtn" title="소리·화면 설정만 처음 상태로 되돌립니다 (곡·MR 보관함은 그대로)">🔄 소리·화면만 초기화 <small>BPM·음색·지판·EQ·반복·속도·키만 되돌림 · 🎸 코드 악보함·🎵 MR 보관함 유지</small></button>
+    <button type="button" class="kr-soft-reset-btn" id="krSoftResetBtn" title="소리·화면 설정만 처음 상태로 되돌립니다 (곡·MR 보관함은 그대로)">🔄 소리·화면만 초기화 <small>BPM·음색·지판·EQ·볼륨·반복·속도·키만 되돌림 · 🎸 코드 악보함·🎵 MR 보관함 유지</small></button>
     <div class="kr-soft-reset-status" id="krSoftResetStatus" aria-live="polite"></div>
   </section>
 
@@ -3820,6 +3831,13 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
           <span id="transLabel" title="누르면 원키로 초기화" style="font-size:10.5px;font-weight:800;color:var(--perfect);min-width:38px;text-align:center;cursor:pointer;">원키</span>
           <button class="pill-btn" id="transUpBtn">키+</button>
         </div>
+      </div>
+
+      <!-- 🔊 BETA2.3 — MR 볼륨 (상단 MR 바 바로 아래 · 0~100% · localStorage kr_mr_vol) -->
+      <div class="kr-vol-strip kr-vol-strip--mr" id="krMrVolStrip">
+        <label class="kr-vol-label" for="krMrVol">🎵 MR 볼륨</label>
+        <input type="range" class="kr-vol-range" id="krMrVol" min="0" max="100" step="1" value="100" title="MR 반주 볼륨 (0~100%)" aria-label="MR 반주 볼륨">
+        <output class="kr-vol-val" id="krMrVolVal" for="krMrVol">100%</output>
       </div>
 
       <div class="play-status-row" id="playStatusRow">
@@ -3944,6 +3962,13 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
           <button class="action-btn secondary repeat-toggle-btn" id="repeatToggleCtrl" type="button" aria-pressed="false" title="계속 반복 / 1회 재생 전환">🔁 반복</button>
           <button class="action-btn" id="playBtn" style="padding:4px 10px; font-size:11px;">시작</button>
         </div>
+      </div>
+
+      <!-- 🔊 BETA2.3 — 기타 볼륨 (기타줄 덱 바로 위 · 0~100% · localStorage kr_guitar_vol) -->
+      <div class="kr-vol-strip kr-vol-strip--gtr" id="krGtrVolStrip">
+        <label class="kr-vol-label" for="krGtrVol">🎸 기타 볼륨</label>
+        <input type="range" class="kr-vol-range" id="krGtrVol" min="0" max="100" step="1" value="100" title="기타 연주 소리 볼륨 (0~100%)" aria-label="기타 연주 소리 볼륨">
+        <output class="kr-vol-val" id="krGtrVolVal" for="krGtrVol">100%</output>
       </div>
 
       <div class="strum-area" id="strumArea">
@@ -5011,7 +5036,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver kr-footer-ver--beta" id="krFooterVer">v12.25-l · BETA2.2</p>
+      <p class="kr-footer-ver kr-footer-ver--beta" id="krFooterVer">v12.25-l · BETA2.3</p>
     </footer>
   </div>
 </section>
@@ -5402,6 +5427,22 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   let ctx = null;
   let mediaUnlocked = false;
   let masterBus = null;
+
+  // 🔊 BETA2.3 — MR·기타 볼륨 분리 (0~100 정수 · localStorage kr_mr_vol · kr_guitar_vol)
+  const KR_MR_VOL_KEY = 'kr_mr_vol';
+  const KR_GUITAR_VOL_KEY = 'kr_guitar_vol';
+  const KR_VOL_DEFAULT = 100;
+  function krReadVolPct(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === null || raw === '') return fallback;
+      const n = Number(raw);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.max(0, Math.min(100, Math.round(n)));
+    } catch (e) { return fallback; }
+  }
+  let krMrVolPct = krReadVolPct(KR_MR_VOL_KEY, KR_VOL_DEFAULT);
+  let krGuitarVolPct = krReadVolPct(KR_GUITAR_VOL_KEY, KR_VOL_DEFAULT);
   const EQ_PRESETS = [
     { id: 'flat',           name: '플랫 (원음)',       bands: [0, 0, 0, 0, 0] },
     { id: 'folk7080',       name: '7080 통기타',       bands: [3, 2, 1, 3, 2] },
@@ -5482,6 +5523,11 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     const wet = audio.createGain();
     wet.gain.value = (fxState.echo / 100) * 0.68;
 
+    // 🔊 BETA2.3 — 기타 마스터 볼륨(출력 게인) — EQ·에코(dry·wet) 뒤 audio.destination 앞에 한 번만 물린다.
+    //   micAppMuted 가 쓰는 input.gain 과 분리되어 있어 내 연주 녹음·메트로놈·튜너에 영향을 주지 않는다.
+    const out = audio.createGain();
+    out.gain.value = Math.max(0, Math.min(1, krGuitarVolPct / 100));
+
     input.connect(bass);
     bass.connect(treble);
     let prev = treble;
@@ -5490,16 +5536,17 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       prev = f;
     });
     prev.connect(dry);
-    dry.connect(audio.destination);
+    dry.connect(out);
 
     prev.connect(delay);
     delay.connect(echoLpf);
     echoLpf.connect(fb);
     fb.connect(delay);
     echoLpf.connect(wet);
-    wet.connect(audio.destination);
+    wet.connect(out);
+    out.connect(audio.destination);
 
-    masterBus = { input, bass, treble, eqFilters, wet };
+    masterBus = { input, bass, treble, eqFilters, wet, out };
   }
 
   function applyFxToBus() {
@@ -6857,7 +6904,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 
   const mrAudio = new Audio();
   mrAudio.loop = true;
-  mrAudio.volume = 0.65;
+  mrAudio.volume = Math.max(0, Math.min(1, krMrVolPct / 100));
   let mrUrl = null;
   let mrSpeeds = [0.75, 0.85, 1.0, 1.15];
   let mrSpeedIdx = 2;
@@ -7122,6 +7169,93 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     return true;
   }
 
+  // ⬇ BETA2.3 — MR 보관함 음원을 기기로 다운로드 (IndexedDB · sessionOnly Blob → <a download>)
+  //   · 확장자: 저장된 파일명의 오디오 확장자 우선, 없으면 Blob MIME 에서 추론
+  //   · 파일명은 OS 에 안전하게 정리, ObjectURL 은 다운로드 시작 뒤 잠시 후 해제
+  const KR_MR_AUDIO_MIME_EXT = {
+    'audio/mpeg': 'mp3', 'audio/mp3': 'mp3', 'audio/mpeg3': 'mp3',
+    'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/wave': 'wav', 'audio/vnd.wave': 'wav',
+    'audio/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/m4a': 'm4a', 'audio/aac': 'aac', 'audio/x-aac': 'aac',
+    'audio/ogg': 'ogg', 'audio/opus': 'opus', 'audio/webm': 'webm',
+    'audio/flac': 'flac', 'audio/x-flac': 'flac', 'audio/aiff': 'aiff', 'audio/x-aiff': 'aiff'
+  };
+  const KR_MR_AUDIO_EXTS = ['mp3', 'wav', 'm4a', 'aac', 'ogg', 'oga', 'opus', 'flac', 'webm', 'weba', 'aiff', 'aif', 'mp4'];
+  function krMrAudioExt(meta, blob) {
+    const fn = String((meta && meta.fileName) || '');
+    const m = fn.match(/\.([A-Za-z0-9]{1,5})$/);
+    const nameExt = m ? m[1].toLowerCase() : '';
+    const type = String((blob && blob.type) || (meta && meta.mime) || '').split(';')[0].trim().toLowerCase();
+    const mimeExt = KR_MR_AUDIO_MIME_EXT[type] || '';
+    if (nameExt && KR_MR_AUDIO_EXTS.includes(nameExt)) return nameExt;
+    if (mimeExt) return mimeExt;
+    return nameExt;
+  }
+  function krMrSanitizeBaseName(name) {
+    let s = String(name || '')
+      .replace(/[\u0000-\u001f\u007f]/g, ' ')
+      .replace(/[\\/:*?"<>|]/g, '_')
+      .replace(/\s+/g, ' ')
+      .trim();
+    s = s.replace(/^[.\s]+|[.\s]+$/g, '');
+    if (!s) s = 'MR 음원';
+    if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(s)) s = '_' + s;
+    if (s.length > 80) s = s.slice(0, 80).trim() || 'MR 음원';
+    return s;
+  }
+  function krMrDownloadFileName(meta, blob) {
+    const rawName = String((meta && (meta.name || meta.fileName)) || 'MR 음원').trim();
+    const ext = krMrAudioExt(meta, blob);
+    let base = rawName;
+    if (ext) {
+      const m = base.match(/\.([A-Za-z0-9]{1,5})$/);
+      if (m && m[1].toLowerCase() === ext) base = base.slice(0, base.length - m[0].length);
+    }
+    base = krMrSanitizeBaseName(base);
+    return ext ? base + '.' + ext : base;
+  }
+  let krMrLastDownloadName = '';
+  async function krMrDownload(id) {
+    const meta = mrLibrary.find(m => m.id === id);
+    if (!meta) {
+      showToast('⬇ 다운로드할 MR을 찾지 못했어요', 'var(--danger)', 2400);
+      return false;
+    }
+    let blob = null;
+    try {
+      const rec = await krMrDbGet(id);
+      if (rec && rec.blob && typeof rec.blob.size === 'number' && rec.blob.size > 0) blob = rec.blob;
+    } catch (e) { blob = null; }
+    // 저장소에 없어도 지금 올라가 있는 현재 MR Blob 이 있으면 그것으로 다운로드한다
+    if (!blob && id === mrCurrentId && mrCurrentBlob && typeof mrCurrentBlob.size === 'number' && mrCurrentBlob.size > 0) {
+      blob = mrCurrentBlob;
+    }
+    if (!blob) {
+      showToast(`⬇ '${meta.name || 'MR 음원'}' 음원 파일을 불러올 수 없어요 — 다시 추가해 주세요`, 'var(--danger)', 2800);
+      return false;
+    }
+    const fileName = krMrDownloadFileName(meta, blob);
+    let url = '';
+    try {
+      url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { try { a.remove(); } catch (e) {} }, 0);
+      setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+      krMrLastDownloadName = fileName;
+    } catch (e) {
+      if (url) { try { URL.revokeObjectURL(url); } catch (e2) {} }
+      showToast('⬇ 다운로드를 시작하지 못했어요 — 다시 시도해 주세요', 'var(--danger)', 2600);
+      return false;
+    }
+    showToast(`⬇ MR 다운로드 시작 · ${fileName}`, 'var(--good)', 2200);
+    return true;
+  }
+
   // 🎵 MR 보관함 목록 행 — DOM API + textContent 만 사용
   function krBuildMrRow(meta) {
     const isCurrent = !!(meta.id && meta.id === mrCurrentId);
@@ -7129,7 +7263,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     const row = document.createElement('div');
     row.className = 'kr-mr-row' + (isCurrent ? ' is-active' : '');
     row.dataset.mrId = meta.id || '';
-    row.style.cssText = 'display:flex; align-items:center; gap:6px; padding:8px 10px; border-radius:10px; border:1px solid rgba(212,166,58,0.3); background:rgba(22,36,64,0.85);';
+    row.style.cssText = 'display:flex; align-items:center; gap:4px; padding:8px 8px; border-radius:10px; border:1px solid rgba(212,166,58,0.3); background:rgba(22,36,64,0.85);';
 
     if (mrRenamingId === meta.id) {
       const input = document.createElement('input');
@@ -7202,7 +7336,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     const playBtn = document.createElement('button');
     playBtn.type = 'button';
     playBtn.className = 'prog-ctrl-btn kr-mr-play';
-    playBtn.style.cssText = 'padding:4px 7px; font-size:11px; flex-shrink:0; white-space:nowrap;' + (isCurrent ? ' color:var(--perfect); border-color:rgba(212,166,58,0.5);' : '');
+    playBtn.style.cssText = 'padding:4px 6px; font-size:11px; flex-shrink:0; white-space:nowrap;' + (isCurrent ? ' color:var(--perfect); border-color:rgba(212,166,58,0.5);' : '');
     playBtn.textContent = isPlaying ? '⏸ 정지' : '▶ 재생';
     playBtn.title = isPlaying ? '이 MR 정지' : '이 MR 재생';
     playBtn.addEventListener('click', async (e) => {
@@ -7216,10 +7350,20 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     });
     row.appendChild(playBtn);
 
+    const dlBtn = document.createElement('button');
+    dlBtn.type = 'button';
+    dlBtn.className = 'prog-ctrl-btn kr-mr-download';
+    dlBtn.style.cssText = 'padding:4px 6px; font-size:11px; flex-shrink:0; white-space:nowrap; color:#ffe08a; border-color:rgba(212,175,55,0.55);';
+    dlBtn.textContent = '⬇ 다운';
+    dlBtn.title = '이 MR을 기기로 다운로드 (MP3·WAV)';
+    dlBtn.setAttribute('aria-label', `${meta.name || 'MR'} 다운로드`);
+    dlBtn.addEventListener('click', (e) => { e.stopPropagation(); krMrDownload(meta.id); });
+    row.appendChild(dlBtn);
+
     const renameBtn = document.createElement('button');
     renameBtn.type = 'button';
     renameBtn.className = 'prog-ctrl-btn kr-mr-rename';
-    renameBtn.style.cssText = 'padding:4px 7px; font-size:11px; flex-shrink:0; white-space:nowrap;';
+    renameBtn.style.cssText = 'padding:4px 6px; font-size:11px; flex-shrink:0; white-space:nowrap;';
     renameBtn.textContent = '✏️';
     renameBtn.title = 'MR 이름 변경';
     renameBtn.setAttribute('aria-label', `${meta.name || 'MR'} 이름 변경`);
@@ -7235,7 +7379,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     const delBtn = document.createElement('button');
     delBtn.type = 'button';
     delBtn.className = 'prog-ctrl-btn kr-mr-delete';
-    delBtn.style.cssText = 'padding:4px 7px; font-size:11px; color:#ffb3b3; border-color:rgba(255,107,107,0.4); flex-shrink:0;';
+    delBtn.style.cssText = 'padding:4px 6px; font-size:11px; color:#ffb3b3; border-color:rgba(255,107,107,0.4); flex-shrink:0;';
     delBtn.textContent = '삭제';
     delBtn.title = 'MR 보관함에서 삭제';
     delBtn.addEventListener('click', (e) => { e.stopPropagation(); krMrDelete(meta.id); });
@@ -7673,9 +7817,51 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     if (ov && ov.classList.contains('open') && !lyricsEditing) updateLyricsSync();
   });
 
+  // 🔊 BETA2.3 — MR 볼륨(0~100%) · 기타 볼륨(0~100%) : 저장 + 즉시 반영 + UI 동기화
+  function krApplyMrVol() {
+    try { mrAudio.volume = Math.max(0, Math.min(1, krMrVolPct / 100)); } catch (e) {}
+    const leg = document.getElementById('mrVol');
+    if (leg) { const lv = String(krMrVolPct / 100); if (leg.value !== lv) leg.value = lv; }
+    const el = document.getElementById('krMrVol');
+    if (el && Number(el.value) !== krMrVolPct) el.value = String(krMrVolPct);
+    const out = document.getElementById('krMrVolVal');
+    if (out) out.textContent = krMrVolPct + '%';
+    const strip = document.getElementById('krMrVolStrip');
+    if (strip) strip.classList.toggle('is-muted', krMrVolPct === 0);
+  }
+  function krSetMrVol(pct, persist) {
+    krMrVolPct = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    if (persist !== false) { try { localStorage.setItem(KR_MR_VOL_KEY, String(krMrVolPct)); } catch (e) {} }
+    krApplyMrVol();
+  }
+  function krApplyGuitarVol() {
+    const v = Math.max(0, Math.min(1, krGuitarVolPct / 100));
+    if (masterBus && masterBus.out) { try { masterBus.out.gain.value = v; } catch (e) {} }
+    const el = document.getElementById('krGtrVol');
+    if (el && Number(el.value) !== krGuitarVolPct) el.value = String(krGuitarVolPct);
+    const out = document.getElementById('krGtrVolVal');
+    if (out) out.textContent = krGuitarVolPct + '%';
+    const strip = document.getElementById('krGtrVolStrip');
+    if (strip) strip.classList.toggle('is-muted', krGuitarVolPct === 0);
+  }
+  function krSetGuitarVol(pct, persist) {
+    krGuitarVolPct = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    if (persist !== false) { try { localStorage.setItem(KR_GUITAR_VOL_KEY, String(krGuitarVolPct)); } catch (e) {} }
+    krApplyGuitarVol();
+  }
+  const krMrVolEl = document.getElementById('krMrVol');
+  if (krMrVolEl) krMrVolEl.addEventListener('input', (e) => krSetMrVol(e.target.value));
+  const krGtrVolEl = document.getElementById('krGtrVol');
+  if (krGtrVolEl) krGtrVolEl.addEventListener('input', (e) => krSetGuitarVol(e.target.value));
+
+  // 설정 탭의 기존 반주 음량 슬라이더(#mrVol, 0~1)도 같은 값(kr_mr_vol)과 연동한다
   document.getElementById('mrVol').addEventListener('input', (e) => {
-    mrAudio.volume = Number(e.target.value);
+    krSetMrVol(Math.round(Number(e.target.value) * 100));
   });
+
+  // 초기 반영 — 저장된 볼륨을 mrAudio · 기타 마스터 게인 · 슬라이더 · % 표시에 한 번에 적용
+  krApplyMrVol();
+  krApplyGuitarVol();
 
   // Tap Tempo & MR+Guitar Sync Tools
   let tapTimes = [];
@@ -13016,7 +13202,7 @@ Dm            G
   applyKrMarketFilter('all');
 
   // ---- ⚙️ 🔄 소리·화면만 초기화 (곡·MR 보관함은 절대 지우지 않음) ----
-  const KR_SOFT_RESET_MSG = '소리·화면 설정만 처음 상태로 되돌릴까요?\n\n· BPM 92 · 통기타 음색 · 지판 ON\n· EQ·에코우·베이스·트레블 초기화\n· A-B 반복 구간 해제 · MR 속도 1.0x · 키(이조) 원키\n\n🎸 코드 악보함 · 🎵 MR 보관함 · 저장한 가사는 그대로 유지됩니다.';
+  const KR_SOFT_RESET_MSG = '소리·화면 설정만 처음 상태로 되돌릴까요?\n\n· BPM 92 · 통기타 음색 · 지판 ON\n· EQ·에코우·베이스·트레블 · MR·기타 볼륨 100% 초기화\n· A-B 반복 구간 해제 · MR 속도 1.0x · 키(이조) 원키\n\n🎸 코드 악보함 · 🎵 MR 보관함 · 저장한 가사는 그대로 유지됩니다.';
   function krSoftResetSoundUi() {
     if (typeof window.confirm === 'function' && !window.confirm(KR_SOFT_RESET_MSG)) return;
     if (playing) togglePlay();
@@ -13038,6 +13224,9 @@ Dm            G
     const fxB = document.getElementById('fxBass'); if (fxB) fxB.value = '2';
     const fxT = document.getElementById('fxTreble'); if (fxT) fxT.value = '2';
     syncEqUI();
+    // 🔊 BETA2.3 — MR·기타 볼륨도 기본 100%로 되돌린다 (저장값까지 100으로 정리)
+    krSetMrVol(KR_VOL_DEFAULT);
+    krSetGuitarVol(KR_VOL_DEFAULT);
     loopA = null; loopB = null;
     const hasAudio = !!(mrAudio && mrAudio.hasAttribute('src'));
     const aBtn = document.getElementById('mrLoopABtn'); if (aBtn) { aBtn.textContent = 'A'; aBtn.disabled = !hasAudio; }
