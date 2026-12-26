@@ -903,6 +903,9 @@ body {
   word-break: keep-all;
   text-align: center;
 }
+/* (v12.26.2) 저장된 가사가 없는 곡을 골랐을 때의 깔끔한 빈 안내 */
+.lyrics-body.is-empty { display: flex; align-items: center; justify-content: center; }
+.lyrics-body.is-empty .lyric-line { font-size: 15px; font-weight: 700; line-height: 1.6; color: #9fb4cf; text-align: center; white-space: pre-wrap; }
 .lyrics-editor {
   display: none;
   flex: 1;
@@ -3435,6 +3438,25 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-now-song .kr-now-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; color: var(--cream); }
 .kr-now-song .kr-now-mr { flex: 0 1 auto; min-width: 0; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
 .kr-now-song .kr-now-mr.has-audio { color: var(--perfect); font-weight: 700; }
+/* (v12.26.2) 🎓 연습 탭 현재 곡 요약 스트립 — 선택 곡의 제목·속도·주법·키·전체 코드 진행 (딥네이비+골드) */
+.kr-practice-now { display: none; flex-direction: column; gap: 3px; min-width: 0; padding: 5px 9px; border-radius: 10px; border: 1px solid rgba(240, 196, 81, 0.55); background: linear-gradient(135deg, rgba(240, 196, 81, 0.16) 0%, rgba(17, 28, 51, 0.96) 55%, rgba(13, 22, 40, 0.97) 100%); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28); }
+.app.page-chord .kr-practice-now { display: flex; }
+.kr-practice-now-top { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.kr-practice-now-label { flex-shrink: 0; font-size: 10px; font-weight: 900; color: #0b1220; background: linear-gradient(135deg, #f0c451, #d4a63a); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.kr-practice-now-title { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 900; color: #fff5d6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kr-practice-now-meta { flex: 0 1 auto; max-width: 62%; font-size: 10.5px; font-weight: 800; color: #f0c451; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kr-practice-now-chords { display: flex; align-items: baseline; gap: 5px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.kr-practice-now-chords::-webkit-scrollbar { display: none; }
+.kr-practice-now-chords-label { flex-shrink: 0; font-size: 9.5px; font-weight: 800; color: #9fb4cf; }
+.kr-practice-now-chords-val { font-family: 'JetBrains Mono', 'Pretendard Variable', monospace; font-size: 11.5px; font-weight: 800; color: #ffe08a; white-space: nowrap; }
+.kr-practice-now-empty { font-size: 10.5px; font-weight: 700; line-height: 1.4; color: #9fb4cf; word-break: keep-all; }
+.kr-practice-now.has-song .kr-practice-now-empty { display: none; }
+.kr-practice-now:not(.has-song) .kr-practice-now-top, .kr-practice-now:not(.has-song) .kr-practice-now-chords { display: none; }
+/* (v12.26.2) 🎤 가사 화면 현재 곡 헤더 — 어느 탭에서 곡을 골라도 이 가사가 어느 곡인지 즉시 표시 */
+.lyrics-now-song { display: flex; align-items: center; gap: 6px; flex-shrink: 0; min-width: 0; padding: 5px 10px; border-radius: 10px; border: 1px solid rgba(240, 196, 81, 0.5); background: linear-gradient(135deg, rgba(240, 196, 81, 0.16) 0%, rgba(17, 28, 51, 0.95) 60%); }
+.lyrics-now-label { flex-shrink: 0; font-size: 10px; font-weight: 900; color: #0b1220; background: linear-gradient(135deg, #f0c451, #d4a63a); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.lyrics-now-title { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 900; color: #fff5d6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lyrics-now-meta { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: #f0c451; white-space: nowrap; }
 .kr-song-row.is-active { border-color: var(--brass) !important; background: rgba(31, 52, 92, 0.95) !important; box-shadow: 0 0 0 1px rgba(212,166,58,0.55) inset; }
 .kr-song-row .kr-song-picked { flex-shrink: 0; font-size: 10px; font-weight: 800; color: #0b1220; background: var(--brass); border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
 .kr-mr-row.is-active { border-color: var(--brass) !important; background: rgba(31, 52, 92, 0.95) !important; box-shadow: 0 0 0 1px rgba(212,166,58,0.55) inset; }
@@ -4030,6 +4052,20 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         <span class="kr-keycapo-pill" id="krKeyCapoPill" title="현재 키 · 카포 위치 — 키를 바꾸거나 이조(키±)하면 자동으로 바뀌어요">C키 · 카포 0F</span>
       </div>
       <p class="kr-tip kr-tip--play" id="krTipKeyCapo">💡 카포는 쉬운 코드로 바꾸면서 내 목소리 높이에 맞출 때도 쓰는 도구예요.</p>
+
+      <!-- (v12.26.2) 🎓 연습 탭 현재 곡 요약 스트립 — 코드 악보함에서 고른 곡의 제목·속도·주법·키·전체 코드 진행 -->
+      <div class="kr-practice-now" id="krPracticeNow" aria-live="polite">
+        <div class="kr-practice-now-top">
+          <span class="kr-practice-now-label">🎵 현재 곡</span>
+          <span class="kr-practice-now-title" id="krPracticeNowTitle"></span>
+          <span class="kr-practice-now-meta" id="krPracticeNowMeta"></span>
+        </div>
+        <div class="kr-practice-now-chords">
+          <span class="kr-practice-now-chords-label">전체 코드</span>
+          <span class="kr-practice-now-chords-val" id="krPracticeNowChords"></span>
+        </div>
+        <div class="kr-practice-now-empty" id="krPracticeNowEmpty">선택된 곡 없음 — 악보함에서 곡을 고르면 제목·속도·주법·코드가 여기에 표시돼요</div>
+      </div>
 
       <div class="status-row">
         <div class="current-chord-box">
@@ -4923,6 +4959,12 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       <div id="lyricsBoxNow" style="font-size:11px; color:var(--muted); line-height:1.4;"></div>
       <div id="lyricsBoxList" style="display:flex; flex-direction:column; gap:6px;"></div>
     </div>
+    <!-- (v12.26.2) 🎤 가사 화면 현재 곡 헤더 — 어느 탭에서 곡을 골라도 이 가사가 어느 곡인지 즉시 표시 -->
+    <div class="lyrics-now-song" id="lyricsNowSong" aria-live="polite">
+      <span class="lyrics-now-label">🎵 현재 곡</span>
+      <span class="lyrics-now-title" id="lyricsNowSongTitle">선택한 곡 없음</span>
+      <span class="lyrics-now-meta" id="lyricsNowSongMeta"></span>
+    </div>
     <div class="lyrics-body" id="lyricsBody"></div>
     <div class="lyrics-editor" id="lyricsEditor">
       <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
@@ -5277,7 +5319,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver" id="krFooterVer">v12.26.1</p>
+      <p class="kr-footer-ver" id="krFooterVer">v12.26.2</p>
     </footer>
   </div>
 </section>
@@ -6968,7 +7010,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         currentChord = getBarChord(customChords[0]);
         document.getElementById('chordBadge').textContent = currentChord;
       }
-      document.getElementById('chordHint').textContent = `🎯 운지: ${formatFingeringText(currentChord)}`;
+      // (v12.26.2) 스트록 연습 등 다른 탭에서 곡을 골라 진행연습 모드만 켜 둘 때는 그 탭의 안내 문구를 건드리지 않는다
+      if (currentPage === 'chord') document.getElementById('chordHint').textContent = `🎯 운지: ${formatFingeringText(currentChord)}`;
     }
     renderFretboard();
     renderChordGrid();
@@ -7810,6 +7853,17 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     // ③ 곡 데이터를 연주·가사 UI에 한 번에 반영
     if (song) krApplySongToUi(song);
 
+    // ③-1 (v12.26.2) 곡을 고르면 코드 연습을 ➡️ 진행연습(seq) 모드로 자동 전환 —
+    //      #customProgBar(내 코드 진행 칩 1.C 2.G 3.Am …)가 🎓 연습 화면에 바로 보이게 한다.
+    //      이미 🎓 연습(코드 연습) 탭이면 코드 연습 모드(chord_drill)를 유지한다. (곡이 없거나 저장된 코드가 없으면 그대로)
+    if (song) {
+      const pickedChords = (Array.isArray(song.chords) ? song.chords : []).filter(c => !!CHORDS[getBarChord(c)]);
+      if (pickedChords.length >= 1) {
+        if (currentPage === 'chord') currentSong = 'chord_drill';
+        setChordDrillMode(true);
+      }
+    }
+
     // ④ 가사 화면 다시 그리기 + 스크롤/하이라이트 초기화
     if (typeof renderLyricsView === 'function') renderLyricsView();
     const lbody = document.getElementById('lyricsBody');
@@ -7926,8 +7980,69 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       mrEl.classList.toggle('has-audio', hasAudio);
     }
     if (bar) bar.classList.toggle('has-song', !!song);
+    if (typeof updateKrPracticeNow === 'function') updateKrPracticeNow();
+    if (typeof updateLyricsNowSongHeader === 'function') updateLyricsNowSongHeader();
     if (typeof updateSongAiStatus === 'function') updateSongAiStatus();
     if (typeof updateKrKeyCapoPill === 'function') updateKrKeyCapoPill();
+  }
+  // (v12.26.2) 선택 곡의 속도·주법·키 한 줄 요약 (연습 탭 스트립 · 가사 화면 헤더 공용)
+  function krSongMetaSummary(song) {
+    if (!song) return '';
+    const parts = [];
+    const bpmNum = Math.round(Number(song.bpm));
+    if (Number.isFinite(bpmNum) && bpmNum > 0) parts.push(`${bpmNum} BPM`);
+    const styleKey = song.style || '';
+    const styleName = (styleKey && STYLES[styleKey] && STYLES[styleKey].name) || styleKey;
+    if (styleName) parts.push(styleName);
+    const keyTxt = (typeof song.key === 'string') ? song.key.trim() : '';
+    if (keyTxt) parts.push(keyTxt);
+    return parts.join(' · ');
+  }
+  // (v12.26.2) 선택 곡의 전체 코드 진행 요약 (예: C → G → Am → F)
+  function krSongChordSeqText(song) {
+    const arr = (song && Array.isArray(song.chords)) ? song.chords.map(getBarChord).filter(c => !!CHORDS[c]) : [];
+    return arr.join(' → ');
+  }
+  // (v12.26.2) 🎓 연습 탭 “현재 곡” 요약 스트립 — 제목·속도(BPM)·주법·키·전체 코드 진행을 한 상태에서 그린다 (textContent만 사용)
+  const KR_PRACTICE_NOW_EMPTY_MSG = '선택된 곡 없음 — 악보함에서 곡을 고르면 제목·속도·주법·코드가 여기에 표시돼요';
+  function updateKrPracticeNow() {
+    const box = document.getElementById('krPracticeNow');
+    if (!box) return;
+    const song = (typeof krFindSavedSong === 'function') ? krFindSavedSong(currentSongId) : null;
+    const titleEl = document.getElementById('krPracticeNowTitle');
+    const metaEl = document.getElementById('krPracticeNowMeta');
+    const chordsEl = document.getElementById('krPracticeNowChords');
+    const emptyEl = document.getElementById('krPracticeNowEmpty');
+    if (!song) {
+      box.classList.remove('has-song');
+      if (titleEl) titleEl.textContent = '';
+      if (metaEl) metaEl.textContent = '';
+      if (chordsEl) chordsEl.textContent = '';
+      if (emptyEl) emptyEl.textContent = KR_PRACTICE_NOW_EMPTY_MSG;
+      return;
+    }
+    box.classList.add('has-song');
+    if (emptyEl) emptyEl.textContent = '';
+    if (titleEl) titleEl.textContent = song.title || '제목 없는 곡';
+    if (metaEl) metaEl.textContent = krSongMetaSummary(song);
+    if (chordsEl) chordsEl.textContent = krSongChordSeqText(song) || '저장된 코드 없음';
+  }
+  // (v12.26.2) 🎤 가사 화면 “현재 곡” 헤더 — 선택 곡 제목·속도·주법을 가사 본문 위에 표시
+  function updateLyricsNowSongHeader() {
+    const box = document.getElementById('lyricsNowSong');
+    if (!box) return;
+    const titleEl = document.getElementById('lyricsNowSongTitle');
+    const metaEl = document.getElementById('lyricsNowSongMeta');
+    const song = (typeof krFindSavedSong === 'function') ? krFindSavedSong(currentSongId) : null;
+    if (!song) {
+      box.classList.remove('has-song');
+      if (titleEl) titleEl.textContent = '선택한 곡 없음';
+      if (metaEl) metaEl.textContent = '';
+      return;
+    }
+    box.classList.add('has-song');
+    if (titleEl) titleEl.textContent = song.title || '제목 없는 곡';
+    if (metaEl) metaEl.textContent = krSongMetaSummary(song);
   }
   // 곡함 목록 · 가사함 목록 · 현재 곡 표시를 항상 같은 상태로 함께 갱신
   function krRefreshSongViews() {
@@ -8475,7 +8590,11 @@ Dm            G
     body.innerHTML = '';
     lyricsLineEls = [];
     const srcText = String(lyricsText || '').trim();
-    const displayText = srcText || (currentSongId ? '가사가 없어요 — ✏️ 가사넣기로 추가해 보세요' : DEFAULT_LYRICS);
+    const curSong = (typeof krFindSavedSong === 'function' && currentSongId) ? krFindSavedSong(currentSongId) : null;
+    // (v12.26.2) 가사가 없는 곡을 고르면 이전 곡 가사를 지우고 깔끔한 빈 안내만 보여 준다
+    const noLyrics = !srcText;
+    body.classList.toggle('is-empty', noLyrics && !!(curSong || currentSongId));
+    const displayText = srcText || ((curSong || currentSongId) ? '이 곡에는 저장된 가사가 없어요 — ✏️ 가사넣기로 추가해 보세요.' : DEFAULT_LYRICS);
     const lines = displayText.split('\n');
     const makeChordBtn = (chordName, styleKey) => {
       const tagBtn = document.createElement('button');
@@ -8550,6 +8669,8 @@ Dm            G
     document.getElementById('lyricsChordPill').textContent = currentChord;
     document.getElementById('lyricsPlayBtn').textContent = playing ? '⏸ 정지' : '🎸 기타 시작';
     buildLyricsTimeline();
+    // (v12.26.2) 가사 화면 헤더도 지금 선택한 곡으로 즉시 동기화
+    if (typeof updateLyricsNowSongHeader === 'function') updateLyricsNowSongHeader();
   }
 
   // 빈 줄·구간 표시·제목 장식 줄은 타임라인에서 제외
@@ -14375,6 +14496,7 @@ Dm            G
   // 초기 상태 동기화
   updateKrKeyCapoPill();
   updateSongAiStatus();
+  if (typeof updateKrNowSongBar === 'function') updateKrNowSongBar(); // (v12.26.2) 연습 탭 현재 곡 스트립·가사 화면 헤더 초기 상태
 })();
 </script>
 <script>
