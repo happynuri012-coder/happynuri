@@ -3440,7 +3440,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-now-song .kr-now-mr.has-audio { color: var(--perfect); font-weight: 700; }
 /* (v12.26.2) 🎓 연습 탭 현재 곡 요약 스트립 — 선택 곡의 제목·속도·주법·키·전체 코드 진행 (딥네이비+골드) */
 .kr-practice-now { display: none; flex-direction: column; gap: 3px; min-width: 0; padding: 5px 9px; border-radius: 10px; border: 1px solid rgba(240, 196, 81, 0.55); background: linear-gradient(135deg, rgba(240, 196, 81, 0.16) 0%, rgba(17, 28, 51, 0.96) 55%, rgba(13, 22, 40, 0.97) 100%); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28); }
-.app.page-chord .kr-practice-now { display: flex; }
+.app.page-chord .kr-practice-now,
+.app.page-stroke .kr-practice-now { display: flex; }
 .kr-practice-now-top { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .kr-practice-now-label { flex-shrink: 0; font-size: 10px; font-weight: 900; color: #0b1220; background: linear-gradient(135deg, #f0c451, #d4a63a); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
 .kr-practice-now-title { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 900; color: #fff5d6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -5319,7 +5320,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver" id="krFooterVer">v12.26.2</p>
+      <p class="kr-footer-ver" id="krFooterVer">v12.26.3</p>
     </footer>
   </div>
 </section>
@@ -6970,7 +6971,39 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       document.getElementById('chordHint').textContent = `🎯 운지: ${formatFingeringText(currentChord)}`;
       renderCustomProgBar();
     } else if (page === 'stroke') {
+      // (v12.26.3) 선택 곡(currentSongId)이 있으면 스트록 연습의 주법·BPM·시작 코드 배지를 그 곡에 맞춘다.
+      //   곡이 없으면 기존 스트록 연습 기본(C–G–Am–F · 현재 주법 유지) 그대로 두고, 스트록 안내 문구는 덮어쓰지 않는다.
       currentSong = 'stroke_drill';
+      const strokeSong = (typeof krFindSavedSong === 'function' && currentSongId) ? krFindSavedSong(currentSongId) : null;
+      if (strokeSong) {
+        if (strokeSong.style && STYLES[strokeSong.style]) {
+          currentStyle = strokeSong.style;
+          const sel = document.getElementById('styleSelect');
+          if (sel) sel.value = currentStyle;
+        }
+        const strokeBpm = Math.round(Number(strokeSong.bpm));
+        if (Number.isFinite(strokeBpm) && strokeBpm >= 40 && strokeBpm <= 200) {
+          bpm = strokeBpm;
+          const bpmBtn = document.getElementById('bpmBtn');
+          if (bpmBtn) bpmBtn.textContent = `${bpm}`;
+        }
+        const strokeChords = (Array.isArray(strokeSong.chords) ? strokeSong.chords : []).filter(c => !!CHORDS[getBarChord(c)]);
+        if (strokeChords.length) {
+          if (!customChords.length) {
+            customChords = strokeChords.map(c => (c && typeof c === 'object') ? Object.assign({}, c) : c);
+            try { localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords)); } catch (e) {}
+          }
+          currentSong = 'custom';
+          barIdx = 0;
+          stepIdx = 0;
+          currentChord = getBarChord(customChords[0]);
+          const badge = document.getElementById('chordBadge');
+          if (badge) badge.textContent = currentChord;
+          const lp = document.getElementById('lyricsChordPill');
+          if (lp) lp.textContent = currentChord;
+          renderFretboard();
+        }
+      }
       drillBar.classList.remove('show');
       document.getElementById('chordHint').textContent = '🥁 ▶ 시작 후 박자 슬롯(↓↑✕ 또는 B·1·2·3·4·P)에 맞춰 쳐보세요!';
       renderCustomProgBar();
@@ -6986,7 +7019,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       if (playing) togglePlay();
     }
     updateMenuSummary();
-    if (page === 'play') updateKrNowSongBar();
+    if (page === 'play' || page === 'stroke') updateKrNowSongBar();
     else if (page === 'songai') updateSongAiStatus();
   }
 
@@ -11037,7 +11070,8 @@ Dm            G
     }
     if (playing) togglePlay();
     if (transposeSteps !== 0) applyTranspose(-transposeSteps); // 원키 기준 자료이므로 이조 누적을 먼저 초기화
-    switchMainPage('play');
+    // (v12.26.3) 🥁 스트록 연습 중에 추천 자료실에서 곡을 고르면 스트록 연습 화면을 그대로 유지한다
+    if (currentPage !== 'stroke') switchMainPage('play');
     customChords = validChords;
     selectedBarIdx = null;
     barIdx = 0;
