@@ -3613,10 +3613,6 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-stage-row.is-section.is-active { border-color: #f5c451; background: rgba(245, 196, 81, 0.14); }
 .kr-stage-row.is-section .kr-stage-row-idx { border-color: rgba(245, 196, 81, 0.7); background: rgba(245, 196, 81, 0.22); }
 .kr-stage-row.is-section .kr-stage-row-text { color: #ffe08a; font-weight: 900; font-family: 'JetBrains Mono', 'Pretendard Variable', monospace; font-size: 12px; letter-spacing: 0.2px; }
-.kr-stage-row-note { width: 100%; min-height: 34px; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(147, 167, 194, 0.36); background: rgba(5, 13, 27, 0.86); color: #dbe6f5; font-family: inherit; font-size: 11.5px; font-weight: 600; line-height: 1.4; }
-.kr-stage-row-note::placeholder { color: rgba(143, 165, 194, 0.68); font-weight: 600; }
-.kr-stage-row-note:focus { outline: 2px solid #fde68a; outline-offset: 1px; }
-.kr-stage-row.is-active .kr-stage-row-note { border-color: rgba(245, 196, 81, 0.5); }
 .kr-stage-tagmeta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
 .kr-stage-tagcount { font-size: 10.5px; font-weight: 800; color: #ffe08a; white-space: nowrap; }
 .kr-stage-format-btn { margin-left: auto; min-height: 30px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.55); background: rgba(7, 18, 36, 0.85); color: #ffe08a; font-family: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
@@ -3624,15 +3620,6 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-stage-format-btn:active { background: rgba(245, 196, 81, 0.24); }
 .kr-stage-format-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
 .kr-stage-tagtip { font-size: 10.5px; font-weight: 600; line-height: 1.42; color: #9fb4cf; word-break: keep-all; overflow-wrap: anywhere; }
-.kr-stage-tagcats { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
-.kr-stage-tagcat { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.kr-stage-tagcat-head { display: flex; align-items: baseline; gap: 5px; font-size: 10.5px; font-weight: 800; color: #b9c9de; }
-.kr-stage-tagcat-count { font-size: 9.5px; font-weight: 700; color: #8fa5c2; }
-.kr-stage-taglist { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
-.kr-stage-tag-btn { min-height: 32px; padding: 5px 9px; border-radius: 9px; border: 1px solid rgba(212, 175, 55, 0.4); background: rgba(10, 22, 44, 0.88); color: #dbe6f5; font-family: inherit; font-size: 11px; font-weight: 700; line-height: 1.25; cursor: pointer; word-break: keep-all; }
-.kr-stage-tag-btn:active { transform: scale(0.97); }
-.kr-stage-tag-btn.is-on { border-color: #fde68a; background: linear-gradient(135deg, #f5c451 0%, #d99a3d 100%); color: #101a2c; font-weight: 900; box-shadow: 0 2px 8px rgba(245, 196, 81, 0.24); }
-.kr-stage-tag-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
 .kr-stage-box--trim { gap: 4px; }
 .kr-stage-trim { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; }
 .kr-stage-trim input[type="checkbox"] { flex-shrink: 0; width: 18px; height: 18px; margin: 1px 0 0; accent-color: #d4af37; cursor: pointer; }
@@ -3642,6 +3629,69 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-stage-preview[hidden] { display: none; }
 .kr-stage-preview:focus { outline: 2px solid #fde68a; outline-offset: 1px; }
 .kr-stage-output { height: 40dvh; min-height: 220px; max-height: 480px; }
+/* 13) ☑️ BETA2.5 — 줄별 연출은 체크박스 모달(#krStageTagModal)에서 (줄 탭 시 키보드 안 뜸) · 곡·AI 바로가기 · MR 안내 카드 */
+.kr-stage-row-trigger { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 40px; padding: 6px 9px; border-radius: 8px; border: 1px solid rgba(147, 167, 194, 0.36); background: rgba(5, 13, 27, 0.86); color: #dbe6f5; font-family: inherit; font-size: 11.5px; font-weight: 700; line-height: 1.4; text-align: left; cursor: pointer; word-break: keep-all; overflow-wrap: anywhere; }
+.kr-stage-row-trigger .kr-stage-row-trigger-text { flex: 1 1 auto; min-width: 0; }
+.kr-stage-row-trigger .kr-stage-row-trigger-arrow { flex-shrink: 0; color: #f5c451; font-size: 14px; font-weight: 800; line-height: 1; }
+.kr-stage-row-trigger.is-empty .kr-stage-row-trigger-text { color: rgba(143, 165, 194, 0.78); font-weight: 600; }
+.kr-stage-row-trigger.has-note { border-color: rgba(245, 196, 81, 0.58); background: rgba(245, 196, 81, 0.09); color: #fff5d6; }
+.kr-stage-row-trigger:active { transform: scale(0.99); background: rgba(245, 196, 81, 0.16); }
+.kr-stage-row-trigger:focus-visible { outline: 2px solid #fde68a; outline-offset: 1px; }
+.kr-stage-row.is-active .kr-stage-row-trigger { border-color: rgba(245, 196, 81, 0.55); }
+.kr-stage-btn--pick { border-color: rgba(245, 196, 81, 0.6); background: rgba(245, 196, 81, 0.12); }
+.kr-stage-tagtip b { color: #ffe08a; font-weight: 800; }
+.kr-stage-modal-backdrop { z-index: 80; background: rgba(4, 10, 22, 0.86); padding: 10px; }
+.kr-stage-modal-card { width: 100%; max-width: 420px; max-height: 88dvh; overflow: hidden; display: flex; flex-direction: column; border-radius: 18px; border: 1.5px solid rgba(245, 196, 81, 0.8); background: radial-gradient(circle at 50% 0%, rgba(245, 196, 81, 0.16) 0%, transparent 52%), linear-gradient(180deg, #12294e 0%, #0a1a33 55%, #071224 100%); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(253, 230, 138, 0.2); color: #eef2f8; font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; word-break: keep-all; overflow-wrap: break-word; outline: none; }
+.kr-stage-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 10px 13px 8px; border-bottom: 1px dashed rgba(212, 175, 55, 0.32); flex-shrink: 0; }
+.kr-stage-modal-sub { font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px; color: #f5c451; }
+.kr-stage-modal-title { margin: 2px 0 0; font-family: 'Do Hyeon', 'Pretendard Variable', 'Pretendard', sans-serif; font-weight: 400; font-size: 17px; line-height: 1.3; color: #fff7e0; word-break: keep-all; overflow-wrap: anywhere; }
+.kr-stage-modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 8px 13px 4px; display: flex; flex-direction: column; gap: 8px; }
+.kr-stage-modal-cats { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.kr-stage-modal-cat { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kr-stage-modal-cat-head { display: flex; align-items: baseline; gap: 5px; font-size: 11px; font-weight: 900; color: #f5c451; }
+.kr-stage-modal-cat-count { font-size: 9.5px; font-weight: 700; color: #8fa5c2; }
+.kr-stage-modal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.kr-stage-check { display: flex; align-items: center; gap: 7px; min-height: 38px; padding: 5px 9px; border-radius: 10px; border: 1px solid rgba(147, 167, 194, 0.36); background: rgba(5, 13, 27, 0.82); color: #dbe6f5; font-size: 11.5px; font-weight: 700; line-height: 1.25; cursor: pointer; word-break: keep-all; user-select: none; -webkit-tap-highlight-color: transparent; transition: border-color 0.12s, background 0.12s; }
+.kr-stage-check input[type="checkbox"] { flex-shrink: 0; width: 18px; height: 18px; margin: 0; accent-color: #d4af37; cursor: pointer; }
+.kr-stage-check-text { flex: 1 1 auto; min-width: 0; }
+.kr-stage-check.is-on { border-color: #fde68a; background: linear-gradient(135deg, rgba(245, 196, 81, 0.30), rgba(217, 154, 61, 0.16)); color: #fff7e0; box-shadow: 0 2px 8px rgba(245, 196, 81, 0.18); }
+.kr-stage-modal-note-wrap { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kr-stage-modal-note-label { font-size: 11px; font-weight: 800; color: #b9c9de; }
+.kr-stage-modal-note { width: 100%; min-height: 42px; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(245, 196, 81, 0.5); background: rgba(5, 13, 27, 0.88); color: #e9eff8; font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.4; }
+.kr-stage-modal-note::placeholder { color: rgba(147, 167, 194, 0.72); font-weight: 600; }
+.kr-stage-modal-note:focus { outline: 2px solid #fde68a; outline-offset: 1px; }
+.kr-stage-modal-hint { font-size: 10.5px; font-weight: 600; line-height: 1.45; color: #9fb4cf; word-break: keep-all; overflow-wrap: anywhere; }
+.kr-stage-modal-hint.is-warn { color: #fcd34d; }
+.kr-stage-modal-foot { flex-shrink: 0; display: grid; grid-template-columns: auto 1fr 1.25fr; gap: 6px; padding: 10px 13px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px dashed rgba(212, 175, 55, 0.32); background: rgba(6, 14, 28, 0.72); border-radius: 0 0 18px 18px; }
+.kr-stage-modal-btn { min-height: 44px; padding: 8px; border-radius: 11px; border: 1px solid rgba(212, 175, 55, 0.45); background: rgba(7, 18, 36, 0.85); color: #c9d6e8; font-family: inherit; font-size: 12.5px; font-weight: 800; line-height: 1.2; cursor: pointer; word-break: keep-all; }
+.kr-stage-modal-btn--clear { color: #ffe08a; white-space: nowrap; }
+.kr-stage-modal-btn--apply { border-color: #fde68a; background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%); color: #101a2c; font-weight: 900; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28); }
+.kr-stage-modal-btn:active { transform: scale(0.985); }
+.kr-stage-modal-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+/* 🎬 곡·AI 탭 — 2단계 가사 연출 바로가기 · MR Maker 안내 카드 */
+.kr-stage-shortcut { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 42px; padding: 8px 11px; border-radius: 14px; border: 1px solid rgba(245, 196, 81, 0.5); background: linear-gradient(135deg, rgba(245, 196, 81, 0.16), rgba(17, 28, 51, 0.96)); color: #fff5d6; font-family: inherit; text-align: left; cursor: pointer; word-break: keep-all; }
+.kr-stage-shortcut-ico { flex-shrink: 0; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; border: 1px solid rgba(245, 196, 81, 0.42); background: rgba(245, 196, 81, 0.14); font-size: 16px; line-height: 1; }
+.kr-stage-shortcut-body { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.kr-stage-shortcut-title { font-size: 12.5px; font-weight: 900; color: #fff5d6; line-height: 1.3; }
+.kr-stage-shortcut-body small { display: block; font-size: 10.5px; font-weight: 600; color: #b9c9de; line-height: 1.4; }
+.kr-stage-shortcut-arrow { flex-shrink: 0; font-size: 18px; font-weight: 800; color: #f5c451; line-height: 1; }
+.kr-stage-shortcut:active { background: linear-gradient(135deg, rgba(245, 196, 81, 0.28), rgba(22, 36, 64, 0.98)); }
+.kr-stage-shortcut:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-song-stage-jump { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; min-height: 36px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(245, 196, 81, 0.55); background: rgba(245, 196, 81, 0.10); color: #ffe08a; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; word-break: keep-all; }
+.kr-song-stage-jump:active { background: rgba(245, 196, 81, 0.24); }
+.kr-song-stage-jump:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-mrmaker-guide { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(212, 166, 58, 0.42); background: linear-gradient(135deg, rgba(240, 196, 81, 0.10) 0%, rgba(17, 28, 51, 0.95) 42%, rgba(13, 22, 40, 0.96) 100%); }
+.kr-mrmaker-guide-title { font-size: 13px; font-weight: 900; color: #fff5d6; line-height: 1.3; word-break: keep-all; }
+.kr-mrmaker-guide-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 4px; font-size: 10.5px; font-weight: 700; color: #dbe6f5; line-height: 1.35; min-width: 0; }
+.kr-mrmaker-guide-step { padding: 3px 7px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.4); background: rgba(7, 18, 36, 0.75); color: #ffe08a; word-break: keep-all; }
+.kr-mrmaker-guide-arrow { color: #8fa5c2; font-size: 10px; }
+.kr-mrmaker-guide-desc { font-size: 10.5px; line-height: 1.45; color: #b9c9de; font-weight: 500; word-break: keep-all; overflow-wrap: anywhere; }
+.kr-mrmaker-guide-desc b { color: #ffe08a; font-weight: 800; }
+.kr-mrmaker-guide-actions { display: flex; gap: 6px; }
+.kr-mrmaker-guide-btn { flex: 1 1 auto; min-height: 38px; padding: 6px 8px; border-radius: 10px; border: 1px solid rgba(245, 196, 81, 0.55); background: linear-gradient(135deg, #f5c451 0%, #d99a3d 100%); color: #101a2c; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer; word-break: keep-all; }
+.kr-mrmaker-guide-btn:active { transform: scale(0.985); }
+.kr-mrmaker-guide-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-mrmaker-guide-link { flex: 1 1 auto; min-height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.42); background: rgba(7, 18, 36, 0.8); color: #ffe08a; font-family: inherit; font-size: 12px; font-weight: 800; text-decoration: none; word-break: keep-all; }
 </style>
 </head>
 <body>
@@ -3722,6 +3772,16 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         <span class="songai-card-arrow" aria-hidden="true">›</span>
       </button>
 
+      <!-- 🎬 BETA2.5 — 2단계 가사 연출 편집기 바로가기 (곡·AI 탭) → #krSongMakerModal 열고 #krLyricsStageDetails로 스크롤 -->
+      <button type="button" class="kr-stage-shortcut" id="krSongStageShortcutBtn" aria-haspopup="dialog" aria-controls="krSongMakerModal" title="2단계 가사 연출 편집기 바로 열기 — 확정 가사를 줄마다 연출 붙여 음원용 최종 프롬프트 만들기">
+        <span class="kr-stage-shortcut-ico" aria-hidden="true">🎬</span>
+        <span class="kr-stage-shortcut-body">
+          <span class="kr-stage-shortcut-title">2단계 가사 연출</span>
+          <small>확정 가사를 붙여넣고 줄마다 연출을 골라 최종 음원 프롬프트 만들기</small>
+        </span>
+        <span class="kr-stage-shortcut-arrow" aria-hidden="true">›</span>
+      </button>
+
       <div class="songai-card">
         <div class="songai-card-row">
           <span class="songai-card-ico" aria-hidden="true">🎵</span>
@@ -3761,6 +3821,25 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         <span class="songai-card-arrow" aria-hidden="true">›</span>
       </button>
     </div>
+
+    <!-- 🎛️ BETA2.5 — 기존곡·생성곡 → 나만의 반주(MR) 만들기 안내 카드 (곡·AI 탭) -->
+    <div class="kr-mrmaker-guide" id="krSongAiMrMakerCard" aria-label="기존곡·생성곡으로 나만의 반주(MR) 만들기 안내">
+      <div class="kr-mrmaker-guide-title">🎛️ 기존곡·생성곡 → 나만의 반주(MR) 만들기</div>
+      <div class="kr-mrmaker-guide-steps" aria-label="진행 순서">
+        <span class="kr-mrmaker-guide-step">1. 곡 생성·보유</span>
+        <span class="kr-mrmaker-guide-arrow" aria-hidden="true">→</span>
+        <span class="kr-mrmaker-guide-step">2. PC용 MR Maker로 보컬 분리 + 코드·LRC 추출</span>
+        <span class="kr-mrmaker-guide-arrow" aria-hidden="true">→</span>
+        <span class="kr-mrmaker-guide-step">3. 🎵 MR 보관함에 추가</span>
+        <span class="kr-mrmaker-guide-arrow" aria-hidden="true">→</span>
+        <span class="kr-mrmaker-guide-step">4. 기타 치며 노래</span>
+      </div>
+      <div class="kr-mrmaker-guide-desc">AI로 만든 곡이나 갖고 있는 곡의 MP3를 PC용 <b>KITARUN MR Maker</b>에 넣으면 보컬을 뺀 반주와 코드·가사(LRC)를 한 번에 뽑아 키타런에서 바로 연주할 수 있어요. <b>2027년 1월 정식 오픈 예정</b> · 베이직 9,900원 / 프로 19,900원.</div>
+      <div class="kr-mrmaker-guide-actions">
+        <button type="button" class="kr-mrmaker-guide-btn" id="krSongAiMrMakerBtn" aria-haspopup="dialog" aria-controls="krMrMakerModal">🎛️ MR Maker 안내 보기</button>
+        <a class="kr-mrmaker-guide-link" href="https://happynuri.linkstory.co.kr/kitarun" target="_blank" rel="noopener noreferrer">📄 제품 소개 →</a>
+      </div>
+    </div>
   </section>
 
   <section class="market-page" id="marketPage">
@@ -3776,7 +3855,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     <div class="market-card" style="border-color: rgba(251, 191, 36, 0.55); background: linear-gradient(135deg, rgba(212,166,58,0.18), rgba(17,28,51,0.95));">
       <div class="market-card-head">
         <span class="market-card-title">🎛️ KITARUN MR Maker (PC용)</span>
-        <span class="market-badge">9,900원~ · 1월 오픈 예정</span>
+        <span class="market-badge">9,900원~ · 2027년 1월 오픈 예정</span>
       </div>
       <div class="market-card-desc">원곡 MP3에서 보컬·기타만 깔끔하게 빼고 6트랙 MR과 BPM·원키를 자동 추출하는 키타런 전용 PC 프로그램입니다. 베이직 9,900원 · 프로 19,900원 2단 구성입니다.</div>
       <a class="market-link-btn" href="https://happynuri.linkstory.co.kr/kitarun">📄 제품 소개 & 출시 안내 보기</a>
@@ -4287,6 +4366,9 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </div>
       <div class="kr-song-intro">버튼만 <b>톡톡</b> 누르면 노래 프롬프트가 바로 완성돼요. <b>피클에 붙여넣기</b>만 하면 노래 한 곡을 받을 수 있어요.</div>
 
+      <!-- 🎬 BETA2.5 — 모달 맨 위 2단계 연출 바로가기 칩 (열고 #krLyricsStageDetails로 스크롤) -->
+      <button type="button" class="kr-song-stage-jump" id="krSongStageJumpChip" aria-controls="krLyricsStageDetails" title="2단계 가사 연출 편집기로 바로 내려가기">🎬 2단계 연출 바로가기 ↓</button>
+
       <div class="kr-song-sec" data-sec="type">
         <div class="kr-song-label"><span class="kr-song-num">1</span>곡 타입<span class="kr-song-hint">하나만 선택</span></div>
         <div class="kr-song-opts" id="krSongTypeOpts" role="radiogroup" aria-label="곡 타입">
@@ -4560,13 +4642,13 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
           </div>
 
           <div class="kr-stage-box">
-            <div class="kr-stage-head"><span class="kr-stage-num">3</span>줄별 공통 태그</div>
+            <div class="kr-stage-head"><span class="kr-stage-num">3</span>줄별 연출 선택 · 5분류 25개</div>
             <div class="kr-stage-tagmeta">
               <span class="kr-stage-tagcount" id="krStageTagCount">공통 태그 5분류 · 25개</span>
               <button type="button" class="kr-stage-format-btn" id="krStageFormatBtn" aria-pressed="false" title="태그 출력 형식 바꾸기 (공통 ↔ 한글 병기)">포맷: 공통 (Suno·Udio·해피)</button>
             </div>
-            <div class="kr-stage-tagtip" id="krStageTagTip">줄 카드를 먼저 탭하면 금색 테두리로 선택돼요. 그다음 태그를 누르면 그 줄에 붙고, 다시 누르면 떨어져요. 빈칸(연출 없음)은 곡의 기본 설정을 그대로 따라요.</div>
-            <div class="kr-stage-tagcats" id="krStageTagCats" aria-label="공통 태그 5분류"></div>
+            <div class="kr-stage-tagtip" id="krStageTagTip">줄 카드의 <b>연출 칸을 탭</b>하면 연출 선택 창이 열려요. 5분류 25개 태그를 체크박스로 고르고 직접 메모도 넣을 수 있어요. (탭할 때 키보드가 올라오지 않아요 · 비우면 기본 설정 적용)</div>
+            <button type="button" class="kr-stage-btn kr-stage-btn--pick" id="krStageTagPickBtn" aria-haspopup="dialog" aria-controls="krStageTagModal">🎛️ 선택한 줄 연출 고르기</button>
           </div>
 
           <div class="kr-stage-box kr-stage-box--trim">
@@ -5166,10 +5248,36 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver kr-footer-ver--beta" id="krFooterVer">v12.25-l · BETA2.4</p>
+      <p class="kr-footer-ver kr-footer-ver--beta" id="krFooterVer">v12.25-l · BETA2.5</p>
     </footer>
   </div>
 </section>
+
+<!-- ☑️ BETA2.5 — 2단계 줄별 연출 선택 모달 (#krStageTagModal): 5분류 25개 체크박스 + 직접 메모 (열릴 때 키보드 안 뜸) -->
+<div class="modal-backdrop kr-stage-modal-backdrop" id="krStageTagModal" aria-hidden="true">
+  <div class="kr-stage-modal-card" role="dialog" aria-modal="true" aria-labelledby="krStageTagModalTitle" tabindex="-1">
+    <div class="kr-stage-modal-head">
+      <div>
+        <div class="kr-stage-modal-sub">🎬 2단계 가사 연출 · 공통 태그 5분류 25개</div>
+        <h3 class="kr-stage-modal-title" id="krStageTagModalTitle">연출 선택</h3>
+      </div>
+      <button type="button" class="kr-aihub-close" id="krStageTagModalClose" aria-label="연출 선택 닫기">✕</button>
+    </div>
+    <div class="kr-stage-modal-body" id="krStageTagModalBody">
+      <div class="kr-stage-modal-cats" id="krStageTagModalCats" aria-label="연출 태그 5분류 25개 체크박스"></div>
+      <div class="kr-stage-modal-note-wrap">
+        <label class="kr-stage-modal-note-label" for="krStageTagModalNote">✏️ 직접 메모 입력 (선택) — 이 칸을 탭할 때만 키보드가 열려요</label>
+        <input class="kr-stage-modal-note" id="krStageTagModalNote" type="text" maxlength="120" autocomplete="off" enterkeyhint="done" placeholder="예: 여기서 잠깐 숨 고르기, 후렴 앞에 속삭이듯">
+      </div>
+      <div class="kr-stage-modal-hint" id="krStageTagModalHint">체크한 태그와 메모를 이 줄에 붙이려면 [적용]을 누르세요.</div>
+    </div>
+    <div class="kr-stage-modal-foot">
+      <button type="button" class="kr-stage-modal-btn kr-stage-modal-btn--clear" id="krStageTagModalClear">선택 비우기</button>
+      <button type="button" class="kr-stage-modal-btn" id="krStageTagModalCancel">취소</button>
+      <button type="button" class="kr-stage-modal-btn kr-stage-modal-btn--apply" id="krStageTagModalApply">적용</button>
+    </div>
+  </div>
+</div>
 
 <!-- 🎛️ KITARUN MR 추출기(MR Maker) 구매 준비 중 안내 모달 -->
 <div class="modal-backdrop kr-mrmaker-modal" id="krMrMakerModal" aria-hidden="true">
@@ -11839,6 +11947,7 @@ Dm            G
   }
   function krSongCloseModal(restoreFocus) {
     if (!krSongModal || !krSongModal.classList.contains('open')) return;
+    if (typeof krStageCloseTagModal === 'function') krStageCloseTagModal();
     krSongModal.classList.remove('open');
     krSongModal.setAttribute('aria-hidden', 'true');
     if (restoreFocus) {
@@ -12199,7 +12308,11 @@ Dm            G
   ];
   const KR_STAGE_TAG_MAP = {};
   KR_STAGE_TAGS.forEach((c) => c.items.forEach((t) => { KR_STAGE_TAG_MAP[t.id] = t; }));
-  const KR_STAGE_SECTION_RE = /^[\[【]\s*(intro|verse|pre[\s-]?chorus|post[\s-]?chorus|chorus|bridge|outro|hook|interlude|instrumental|rap|인트로|벌스|프리코러스|후렴|코러스|브릿지|아웃트로|간주|1절|2절|3절|도입|마무리)\s*(\d+)?\s*[\]】]\s*:?$/i;
+  // BETA2.5 — 구간 머리글 인식 확장: [Verse 1]·[Verse 1: Calm]·[Verse 1 - 조용하게]·[Chorus x2]·[Final Chorus]·[Pre-Chorus]·[1절]·[후렴]·[간주] 등
+  // (일반 가사 줄 [Dm]가사·어린 시절 등은 절대 매칭되지 않도록 대괄호 안 구간 이름 + 선택적 꼬리만 허용)
+  const KR_STAGE_SECTION_RE = /^[\[【]\s*(?:(?:final|last|ending)\s+)?(?:intro|verse|pre[\s-]?chorus|post[\s-]?chorus|chorus|bridge|outro|hook|interlude|instrumental|rap|refrain|breakdown|guitar\s+solo|solo|scat|인트로|벌스|프리[\s-]?코러스|포스트[\s-]?코러스|후렴|코러스|브릿지|아웃트로|간주|1절|2절|3절|4절|도입|마무리)\s*(?:\d+)?\s*(?:(?:x|×)\s*\d+)?\s*(?:[:：\-–—].*|\([^()]{0,30}\))?\s*[\]】]\s*:?$/i;
+  const KR_STAGE_DRAFT_KEY = 'kr_stage2_draft_v1';
+  const KR_STAGE_ROW_PLACEHOLDER = '탭해서 연출 선택 (비우면 기본 설정)';
   const KR_STAGE_SPLIT_HINT = '붙여넣고 분리하면 줄마다 카드가 생겨요. [Verse 1]·[후렴] 같은 구간 머리글은 자동으로 구간 카드가 돼요.';
   const KR_STAGE_FMT_COMMON = '포맷: 공통 (Suno·Udio·해피)';
   const KR_STAGE_FMT_KO = '포맷: 한글 병기 (해피·국내 AI)';
@@ -12223,7 +12336,7 @@ Dm            G
     empty: document.getElementById('krStageEmpty'),
     tagCount: document.getElementById('krStageTagCount'),
     formatBtn: document.getElementById('krStageFormatBtn'),
-    tagCats: document.getElementById('krStageTagCats'),
+    tagPickBtn: document.getElementById('krStageTagPickBtn'),
     allowTrim: document.getElementById('krStageAllowTrim'),
     buildBtn: document.getElementById('krStageBuildCopyBtn'),
     output: document.getElementById('krStageOutputPreview'),
@@ -12248,8 +12361,15 @@ Dm            G
     if (tag.struct) return tag.en;
     return krStageState.format === 'ko' ? `(${tag.en} · ${tag.ko})` : `(${tag.en})`;
   }
+  function krStageNormalizeLine(raw) {
+    return String(raw == null ? '' : raw)
+      .replace(/[\u200B-\u200D\uFEFF\u2060]/g, '')
+      .replace(/[\u00A0\u3000]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
   function krStageIsSectionHeader(line) {
-    return KR_STAGE_SECTION_RE.test(String(line || '').trim());
+    return KR_STAGE_SECTION_RE.test(krStageNormalizeLine(line));
   }
   // 연출 메모 문자열 → { struct: ['[Chorus]'], cues: ['whispered, soft'], custom: '여기서 숨 크게' }
   function krStageParseNote(raw) {
@@ -12269,45 +12389,108 @@ Dm            G
     return { struct: p.struct, suffix: parts.length ? ' ' + parts.join(' ') : '' };
   }
 
+  // ☑️ BETA2.5 — 연출 선택 모달 (#krStageTagModal) 요소 · 상태 (줄 탭 → 키보드 없이 체크박스 모달)
+  const krStageTagModalEls = {
+    modal: document.getElementById('krStageTagModal'),
+    card: document.querySelector('#krStageTagModal .kr-stage-modal-card'),
+    title: document.getElementById('krStageTagModalTitle'),
+    body: document.getElementById('krStageTagModalBody'),
+    cats: document.getElementById('krStageTagModalCats'),
+    noteInput: document.getElementById('krStageTagModalNote'),
+    hint: document.getElementById('krStageTagModalHint'),
+    close: document.getElementById('krStageTagModalClose'),
+    clear: document.getElementById('krStageTagModalClear'),
+    cancel: document.getElementById('krStageTagModalCancel'),
+    apply: document.getElementById('krStageTagModalApply')
+  };
+  let krStageModalIdx = -1;
+  let krStageDraftTimer = null;
+
+  function krStageModalSetHint(text, warn) {
+    if (!krStageTagModalEls.hint) return;
+    krStageTagModalEls.hint.textContent = text || '';
+    krStageTagModalEls.hint.classList.toggle('is-warn', !!warn);
+  }
+
+  // 5분류 25개 체크박스 — index.html 정적 #krStageTagModal 안에 createElement 로만 그린다
   function krStageBuildTagUI() {
-    const box = krStageEls.tagCats;
+    const box = krStageTagModalEls.cats;
     if (!box) return;
     box.textContent = '';
     let total = 0;
     KR_STAGE_TAGS.forEach((cat) => {
       total += cat.items.length;
       const wrap = document.createElement('div');
-      wrap.className = 'kr-stage-tagcat';
+      wrap.className = 'kr-stage-modal-cat';
       wrap.dataset.cat = cat.cat;
       const head = document.createElement('div');
-      head.className = 'kr-stage-tagcat-head';
+      head.className = 'kr-stage-modal-cat-head';
       const nm = document.createElement('span');
-      nm.className = 'kr-stage-tagcat-name';
       nm.textContent = cat.catKo;
       const cnt = document.createElement('span');
-      cnt.className = 'kr-stage-tagcat-count';
+      cnt.className = 'kr-stage-modal-cat-count';
       cnt.textContent = `${cat.items.length}개`;
       head.appendChild(nm);
       head.appendChild(cnt);
       wrap.appendChild(head);
-      const list = document.createElement('div');
-      list.className = 'kr-stage-taglist';
+      const grid = document.createElement('div');
+      grid.className = 'kr-stage-modal-grid';
       cat.items.forEach((tag) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'kr-stage-tag-btn';
-        b.dataset.tag = tag.id;
-        b.dataset.cat = cat.cat;
-        b.setAttribute('aria-pressed', 'false');
-        b.textContent = tag.ko;
-        b.title = tag.struct ? `${tag.ko} → ${tag.en}` : `${tag.ko} → (${tag.en})`;
-        b.addEventListener('click', () => krStageToggleTag(tag.id));
-        list.appendChild(b);
+        const label = document.createElement('label');
+        label.className = 'kr-stage-check';
+        label.dataset.tag = tag.id;
+        label.dataset.cat = cat.cat;
+        label.title = tag.struct ? `${tag.ko} → ${tag.en}` : `${tag.ko} → (${tag.en})`;
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'kr-stage-check-box';
+        cb.id = 'krStageChk_' + tag.id;
+        cb.dataset.tag = tag.id;
+        cb.dataset.cat = cat.cat;
+        cb.value = tag.id;
+        const span = document.createElement('span');
+        span.className = 'kr-stage-check-text';
+        span.textContent = tag.ko;
+        label.appendChild(cb);
+        label.appendChild(span);
+        cb.addEventListener('change', () => {
+          label.classList.toggle('is-on', cb.checked);
+          krStageModalSetHint('체크한 태그와 메모를 이 줄에 붙이려면 [적용]을 누르세요.', false);
+        });
+        grid.appendChild(label);
       });
-      wrap.appendChild(list);
+      wrap.appendChild(grid);
       box.appendChild(wrap);
     });
     if (krStageEls.tagCount) krStageEls.tagCount.textContent = `공통 태그 ${KR_STAGE_TAGS.length}분류 · ${total}개`;
+  }
+
+  // 줄 연출 메모 → 사람이 읽는 요약 (태그 한글명 + 직접 메모)
+  function krStageNoteSummary(note) {
+    const p = krStageParseNote(note);
+    const parts = [];
+    p.struct.forEach((s) => {
+      let found = null;
+      KR_STAGE_TAGS.forEach((c) => c.items.forEach((t) => { if (t.struct && t.en === s) found = t; }));
+      parts.push(found ? found.ko : s);
+    });
+    p.cues.forEach((c) => {
+      const base = String(c).split(' · ')[0].trim();
+      let found = null;
+      KR_STAGE_TAGS.forEach((cat) => cat.items.forEach((t) => { if (!t.struct && t.en === base) found = t; }));
+      parts.push(found ? found.ko : c);
+    });
+    if (p.custom) parts.push(p.custom);
+    return parts.join(' · ');
+  }
+
+  function krStagePaintTrigger(trig, row) {
+    if (!trig || !row) return;
+    const summary = krStageNoteSummary(row.note);
+    const txt = trig.querySelector('.kr-stage-row-trigger-text');
+    if (txt) txt.textContent = summary || KR_STAGE_ROW_PLACEHOLDER;
+    trig.classList.toggle('has-note', !!summary);
+    trig.classList.toggle('is-empty', !summary);
   }
 
   function krStageRenderRows() {
@@ -12318,9 +12501,7 @@ Dm            G
       const card = document.createElement('div');
       card.className = 'kr-stage-row' + (row.isSection ? ' is-section' : '') + (i === krStageState.active ? ' is-active' : '');
       card.dataset.idx = String(i);
-      card.setAttribute('role', 'button');
-      card.tabIndex = 0;
-      card.setAttribute('aria-pressed', i === krStageState.active ? 'true' : 'false');
+      card.setAttribute('role', 'group');
       const top = document.createElement('div');
       top.className = 'kr-stage-row-top';
       const idx = document.createElement('span');
@@ -12332,25 +12513,31 @@ Dm            G
       top.appendChild(idx);
       top.appendChild(txt);
       card.appendChild(top);
-      const inp = document.createElement('input');
-      inp.type = 'text';
-      inp.className = 'kr-stage-row-note';
-      inp.value = row.note || '';
-      inp.placeholder = '연출 메모 직접 입력 (비우면 기본 설정 적용)';
-      inp.maxLength = 160;
-      inp.autocomplete = 'off';
-      inp.setAttribute('aria-label', `${row.isSection ? row.text : (i + 1) + '번 줄'} 연출 메모`);
-      inp.addEventListener('input', () => {
-        if (!krStageState.rows[i]) return;
-        krStageState.rows[i].note = inp.value;
-        krStageSetActive(i, true);
-        krStageRefreshOutput();
+      // BETA2.5 — 연출 칸은 readonly 버튼(탭해도 키보드가 뜨지 않는다) → 연출 선택 모달을 연다
+      const trig = document.createElement('button');
+      trig.type = 'button';
+      trig.className = 'kr-stage-row-trigger';
+      trig.dataset.idx = String(i);
+      trig.setAttribute('aria-haspopup', 'dialog');
+      trig.setAttribute('aria-controls', 'krStageTagModal');
+      trig.setAttribute('aria-label', `${row.isSection ? row.text : (i + 1) + '번 줄'} 연출 선택 열기`);
+      const tSpan = document.createElement('span');
+      tSpan.className = 'kr-stage-row-trigger-text';
+      const arrow = document.createElement('span');
+      arrow.className = 'kr-stage-row-trigger-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '›';
+      trig.appendChild(tSpan);
+      trig.appendChild(arrow);
+      krStagePaintTrigger(trig, row);
+      trig.addEventListener('click', (e) => {
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+        krStageOpenTagModal(i);
       });
-      inp.addEventListener('focus', () => krStageSetActive(i, true));
-      card.appendChild(inp);
-      card.addEventListener('click', (e) => { if (e.target !== inp) krStageSetActive(i); });
-      card.addEventListener('keydown', (e) => {
-        if (e.target !== inp && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); krStageSetActive(i); }
+      card.appendChild(trig);
+      card.addEventListener('click', (e) => {
+        if (e.target && e.target.closest && e.target.closest('.kr-stage-row-trigger')) return;
+        krStageSetActive(i);
       });
       box.appendChild(card);
     });
@@ -12364,50 +12551,101 @@ Dm            G
       krStageEls.rowsBox.querySelectorAll('.kr-stage-row').forEach((c) => {
         const on = Number(c.dataset.idx) === idx;
         c.classList.toggle('is-active', on);
-        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        c.setAttribute('aria-current', on ? 'true' : 'false');
       });
     }
-    krStageSyncTagButtons();
-    if (!silent) krStageSetStatus(`줄 선택됨 — 태그를 누르면 이 줄에 붙어요`, '#9fb4cf');
+    if (!silent) krStageSetStatus('줄 선택됨 — 연출 칸을 탭하면 연출 선택 창이 열려요', '#9fb4cf');
   }
 
-  function krStageSyncTagButtons() {
-    const box = krStageEls.tagCats;
-    if (!box) return;
-    const active = krStageState.active;
-    const note = active >= 0 && krStageState.rows[active] ? String(krStageState.rows[active].note || '') : '';
-    box.querySelectorAll('.kr-stage-tag-btn').forEach((b) => {
-      const tag = KR_STAGE_TAG_MAP[b.dataset.tag];
-      if (!tag) return;
-      const on = !!note && krStageTokens(tag).some((t) => note.indexOf(t) >= 0);
-      b.classList.toggle('is-on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
+  function krStageRowLabel(idx) {
+    const row = krStageState.rows[idx];
+    if (!row) return '';
+    return row.isSection ? row.text : `${idx + 1}번 줄: ${String(row.text).slice(0, 20)}${String(row.text).length > 20 ? '…' : ''}`;
   }
 
-  function krStageToggleTag(id) {
-    const tag = KR_STAGE_TAG_MAP[id];
-    if (!tag) return;
+  function krStageOpenTagModal(idx) {
+    const modal = krStageTagModalEls.modal;
     if (!krStageState.rows.length) {
       const msg = '✂️ 먼저 확정 가사를 붙여넣고 [마디·줄별 분리하기]를 눌러 주세요';
       krStageSetStatus(msg, '#fcd34d');
       showToast(msg, 'var(--good)', 2200);
       return;
     }
-    if (krStageState.active < 0 || !krStageState.rows[krStageState.active]) krStageSetActive(0, true);
-    const idx = krStageState.active;
+    if (idx == null || !krStageState.rows[idx]) idx = (krStageState.active >= 0 && krStageState.rows[krStageState.active]) ? krStageState.active : 0;
+    if (!modal) return;
+    krStageModalIdx = idx;
+    krStageSetActive(idx, true);
     const row = krStageState.rows[idx];
-    let note = String(row.note || '');
-    const variants = krStageTokens(tag);
-    const found = variants.find((t) => note.indexOf(t) >= 0);
-    if (found) note = note.replace(found, ' ');
-    else note = (note.trim() ? note.trim() + ' ' : '') + krStageToken(tag);
-    row.note = note.replace(/\s+/g, ' ').trim();
-    const card = krStageEls.rowsBox ? krStageEls.rowsBox.querySelector(`.kr-stage-row[data-idx="${idx}"]`) : null;
-    const inp = card ? card.querySelector('.kr-stage-row-note') : null;
-    if (inp) inp.value = row.note;
-    krStageSyncTagButtons();
+    const note = String(row.note || '');
+    if (krStageTagModalEls.title) krStageTagModalEls.title.textContent = `연출 선택 · ${krStageRowLabel(idx)}`;
+    KR_STAGE_TAGS.forEach((cat) => cat.items.forEach((tag) => {
+      const cb = document.getElementById('krStageChk_' + tag.id);
+      if (!cb) return;
+      const on = krStageTokens(tag).some((t) => note.indexOf(t) >= 0);
+      cb.checked = on;
+      const label = cb.closest('.kr-stage-check');
+      if (label) label.classList.toggle('is-on', on);
+    }));
+    const parsed = krStageParseNote(note);
+    if (krStageTagModalEls.noteInput) krStageTagModalEls.noteInput.value = parsed.custom || '';
+    krStageModalSetHint('체크한 태그와 메모를 이 줄에 붙이려면 [적용]을 누르세요. (직접 메모 칸을 탭할 때만 키보드가 열려요)', false);
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    if (krStageTagModalEls.body) krStageTagModalEls.body.scrollTop = 0;
+    // 열 때는 직접 메모 입력칸이 아니라 모달 자체에 포커스 → 모바일 키보드가 뜨지 않는다
+    const card = krStageTagModalEls.card;
+    if (card && typeof card.focus === 'function') {
+      try { card.focus({ preventScroll: true }); } catch (e) { try { card.focus(); } catch (e2) {} }
+    }
+  }
+
+  function krStageCloseTagModal() {
+    const modal = krStageTagModalEls.modal;
+    if (!modal || !modal.classList.contains('open')) return;
+    const ae = document.activeElement;
+    if (ae && modal.contains(ae) && typeof ae.blur === 'function') { try { ae.blur(); } catch (e) {} }
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    krStageModalIdx = -1;
+  }
+
+  function krStageModalBuildNote() {
+    const parts = [];
+    KR_STAGE_TAGS.forEach((cat) => cat.items.forEach((tag) => {
+      const cb = document.getElementById('krStageChk_' + tag.id);
+      if (cb && cb.checked) parts.push(krStageToken(tag));
+    }));
+    const custom = krStageTagModalEls.noteInput ? krStageTagModalEls.noteInput.value.replace(/\s+/g, ' ').trim() : '';
+    if (custom) parts.push(custom);
+    return parts.join(' ').trim();
+  }
+
+  function krStageModalClearSelection() {
+    KR_STAGE_TAGS.forEach((cat) => cat.items.forEach((tag) => {
+      const cb = document.getElementById('krStageChk_' + tag.id);
+      if (!cb) return;
+      cb.checked = false;
+      const label = cb.closest('.kr-stage-check');
+      if (label) label.classList.remove('is-on');
+    }));
+    if (krStageTagModalEls.noteInput) krStageTagModalEls.noteInput.value = '';
+    krStageModalSetHint('선택을 비웠어요 — [적용]을 누르면 이 줄의 연출이 지워져요.', true);
+  }
+
+  function krStageApplyTagModal() {
+    const idx = krStageModalIdx;
+    if (idx < 0 || !krStageState.rows[idx]) { krStageCloseTagModal(); return; }
+    const row = krStageState.rows[idx];
+    const wasSection = !!row.isSection;
+    row.note = krStageModalBuildNote();
+    krStageCloseTagModal();
+    krStageState.active = idx;
+    krStageRenderRows();
+    krStageSetActive(idx, true);
     krStageRefreshOutput();
+    krStageSaveDraft();
+    const lbl = wasSection ? row.text : `${idx + 1}번 줄`;
+    krStageSetStatus(row.note ? `✅ ${lbl} 연출을 적용했어요` : `↺ ${lbl} 연출을 비웠어요 (기본 설정 적용)`, '#6ee7b7');
   }
 
   function krStageApplyFormat(next) {
@@ -12422,25 +12660,114 @@ Dm            G
         if (row.note && row.note.indexOf(from) >= 0) row.note = row.note.split(from).join(to);
       });
     }));
-    if (krStageEls.rowsBox) {
-      krStageEls.rowsBox.querySelectorAll('.kr-stage-row').forEach((card) => {
-        const i = Number(card.dataset.idx);
-        const inp = card.querySelector('.kr-stage-row-note');
-        if (inp && krStageState.rows[i]) inp.value = krStageState.rows[i].note || '';
-      });
-    }
     if (krStageEls.formatBtn) {
       krStageEls.formatBtn.textContent = next === 'ko' ? KR_STAGE_FMT_KO : KR_STAGE_FMT_COMMON;
       krStageEls.formatBtn.setAttribute('aria-pressed', next === 'ko' ? 'true' : 'false');
       krStageEls.formatBtn.classList.toggle('is-ko', next === 'ko');
     }
-    krStageSyncTagButtons();
+    const prevActive = krStageState.active;
+    krStageRenderRows();
+    if (prevActive >= 0 && krStageState.rows[prevActive]) krStageSetActive(prevActive, true);
     krStageRefreshOutput();
+    krStageSaveDraft();
+  }
+
+  // 💾 BETA2.5 — 2단계 초안을 kr_stage2_draft_v1 단일 키에 저장/복원 (try/catch)
+  function krStageGetDraftPayload() {
+    return {
+      v: 1,
+      lyricsInput: krStageEls.lyricsInput ? krStageEls.lyricsInput.value : '',
+      rows: krStageState.rows.map((r) => ({ text: r.text, isSection: !!r.isSection, note: r.note || '' })),
+      allowTrim: krStageEls.allowTrim ? !!krStageEls.allowTrim.checked : true,
+      formatMode: krStageState.format,
+      built: !!krStageState.built
+    };
+  }
+  function krStageSaveDraft() {
+    try {
+      if (krStageDraftTimer) { clearTimeout(krStageDraftTimer); krStageDraftTimer = null; }
+      localStorage.setItem(KR_STAGE_DRAFT_KEY, JSON.stringify(krStageGetDraftPayload()));
+    } catch (e) {}
+  }
+  function krStageScheduleSaveDraft() {
+    try {
+      if (krStageDraftTimer) clearTimeout(krStageDraftTimer);
+      krStageDraftTimer = setTimeout(() => { krStageDraftTimer = null; krStageSaveDraft(); }, 200);
+    } catch (e) {}
+  }
+  function krStageClearDraft() {
+    try {
+      if (krStageDraftTimer) { clearTimeout(krStageDraftTimer); krStageDraftTimer = null; }
+      localStorage.removeItem(KR_STAGE_DRAFT_KEY);
+    } catch (e) {}
+  }
+  function krStageLoadDraft() {
+    try {
+      const raw = localStorage.getItem(KR_STAGE_DRAFT_KEY);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      if (!d || typeof d !== 'object') return null;
+      const rows = Array.isArray(d.rows) ? d.rows.filter((r) => r && typeof r.text === 'string').map((r) => {
+        const text = krStageNormalizeLine(r.text);
+        return { text, isSection: krStageIsSectionHeader(text), note: typeof r.note === 'string' ? r.note : '' };
+      }).filter((r) => r.text.length > 0) : [];
+      return {
+        lyricsInput: typeof d.lyricsInput === 'string' ? d.lyricsInput : '',
+        rows,
+        allowTrim: d.allowTrim !== false,
+        formatMode: d.formatMode === 'ko' ? 'ko' : 'common',
+        built: !!d.built
+      };
+    } catch (e) { return null; }
+  }
+  function krStageRestoreDraft(d) {
+    if (!d) return false;
+    if (krStageEls.lyricsInput) krStageEls.lyricsInput.value = d.lyricsInput || '';
+    krStageState.rows = d.rows || [];
+    krStageState.active = -1;
+    krStageState.format = d.formatMode === 'ko' ? 'ko' : 'common';
+    if (krStageEls.allowTrim) krStageEls.allowTrim.checked = d.allowTrim !== false;
+    if (krStageEls.formatBtn) {
+      const ko = krStageState.format === 'ko';
+      krStageEls.formatBtn.textContent = ko ? KR_STAGE_FMT_KO : KR_STAGE_FMT_COMMON;
+      krStageEls.formatBtn.setAttribute('aria-pressed', ko ? 'true' : 'false');
+      krStageEls.formatBtn.classList.toggle('is-ko', ko);
+    }
+    krStageState.built = !!d.built && krStageState.rows.length > 0;
+    krStageRenderRows();
+    if (krStageState.built) {
+      if (krStageEls.output) { krStageEls.output.value = buildKrStageFinalPrompt(); krStageEls.output.hidden = false; }
+    } else if (krStageEls.output) {
+      krStageEls.output.value = '';
+      krStageEls.output.hidden = true;
+    }
+    if (krStageState.rows.length) {
+      const secCount = krStageState.rows.filter((r) => r.isSection).length;
+      const htxt = `↺ 이전에 편집하던 2단계 초안을 불러왔어요 — ${krStageState.rows.length}줄${secCount ? ` · 구간 머리글 ${secCount}개` : ''}.`;
+      if (krStageEls.splitHint) krStageEls.splitHint.textContent = htxt;
+      krStageSetStatus(htxt, '#9fb4cf');
+    } else if (krStageEls.splitHint) {
+      krStageEls.splitHint.textContent = KR_STAGE_SPLIT_HINT;
+    }
+    return true;
+  }
+
+  // 🎬 곡·AI 탭 바로가기 / 모달 맨 위 칩 → 노래 모달을 열고 2단계 편집기로 부드럽게 스크롤
+  function krStageRevealInModal() {
+    if (typeof krSongOpenModal === 'function') krSongOpenModal();
+    const d = krStageEls.details;
+    if (!d) return;
+    d.open = true;
+    const scrollToStage = () => {
+      try { d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { d.scrollIntoView(); } catch (e2) {} }
+    };
+    setTimeout(scrollToStage, 80);
   }
 
   function krStageSplit() {
     const raw = krStageEls.lyricsInput ? krStageEls.lyricsInput.value : '';
-    const lines = String(raw || '').replace(/\r\n?/g, '\n').split('\n').map((l) => l.trim()).filter((l) => l.length > 0);
+    // BETA2.5 — 제로폭 문자·BOM·NBSP·전각 공백을 정리해 [Verse 1] 같은 구간 머리글을 놓치지 않는다
+    const lines = String(raw || '').replace(/\r\n?/g, '\n').split('\n').map((l) => krStageNormalizeLine(l)).filter((l) => l.length > 0);
     if (!lines.length) {
       krStageSetStatus('📝 붙여넣은 가사가 비어 있어요 — 가사를 붙여넣은 뒤 눌러 주세요', '#fcd34d');
       showToast('📝 가사를 붙여넣은 뒤 [마디·줄별 분리하기]를 눌러 주세요', 'var(--good)', 2000);
@@ -12462,27 +12789,30 @@ Dm            G
     if (krStageState.active >= next.length) krStageState.active = -1;
     if (prevActive >= 0 && next[prevActive] && old[prevActive] && old[prevActive].text !== next[prevActive].text) krStageState.active = -1;
     krStageRenderRows();
-    krStageSyncTagButtons();
     const secCount = next.filter((r) => r.isSection).length;
     const hisTxt = `✅ ${next.length}줄로 나눴어요${secCount ? ` · 구간 머리글 ${secCount}개` : ''} — 줄을 탭하고 태그를 눌러 보세요.`;
     if (krStageEls.splitHint) krStageEls.splitHint.textContent = hisTxt;
     krStageSetStatus(hisTxt, '#6ee7b7');
     krStageRefreshOutput();
+    krStageSaveDraft();
   }
 
   function krStageClear() {
+    // BETA2.5 — ↺ 비우기만 저장된 2단계 초안(kr_stage2_draft_v1)을 지운다
+    krStageCloseTagModal();
     if (krStageEls.lyricsInput) krStageEls.lyricsInput.value = '';
     krStageState.rows = [];
     krStageState.active = -1;
     krStageState.built = false;
     krStageRenderRows();
-    krStageSyncTagButtons();
     if (krStageEls.output) { krStageEls.output.value = ''; krStageEls.output.hidden = true; }
     if (krStageEls.splitHint) krStageEls.splitHint.textContent = KR_STAGE_SPLIT_HINT;
-    krStageSetStatus('↺ 2단계 입력을 비웠어요', '#9fb4cf');
+    krStageClearDraft();
+    krStageSetStatus('↺ 2단계 입력과 저장된 초안을 비웠어요', '#9fb4cf');
   }
 
   function krStageResetState() {
+    krStageCloseTagModal();
     if (krStageEls.lyricsInput) krStageEls.lyricsInput.value = '';
     if (krStageEls.step1Preview) { krStageEls.step1Preview.value = ''; krStageEls.step1Preview.hidden = true; }
     if (krStageEls.output) { krStageEls.output.value = ''; krStageEls.output.hidden = true; }
@@ -12501,7 +12831,7 @@ Dm            G
     if (krStageEls.step1Status) krStageEls.step1Status.textContent = '';
     if (krStageEls.status) krStageEls.status.textContent = '';
     krStageRenderRows();
-    krStageSyncTagButtons();
+    krStageSaveDraft();
   }
 
   function krStageCopyText(text, okCb, failCb) {
@@ -12718,6 +13048,7 @@ Dm            G
     const text = buildKrStageFinalPrompt();
     krStageState.built = true;
     if (krStageEls.output) { krStageEls.output.hidden = false; krStageEls.output.value = text; }
+    krStageSaveDraft();
     const rowCnt = krStageState.rows.length;
     const tagCnt = krStageState.rows.reduce((n, r) => {
       const p = krStageParseNote(r.note);
@@ -12746,12 +13077,36 @@ Dm            G
     if (krStageEls.allowTrim) krStageEls.allowTrim.addEventListener('change', () => {
       krStageSetStatus(krStageEls.allowTrim.checked ? '가사 조정 허용으로 바꿨어요' : '가사를 적힌 그대로만 노래하도록 바꿨어요', '#9fb4cf');
       krStageRefreshOutput();
+      krStageSaveDraft();
     });
     if (krStageEls.formatBtn) krStageEls.formatBtn.addEventListener('click', () => {
       krStageApplyFormat(krStageState.format === 'ko' ? 'common' : 'ko');
     });
-    krStageRenderRows();
-    krStageSyncTagButtons();
+    if (krStageEls.lyricsInput) krStageEls.lyricsInput.addEventListener('input', krStageScheduleSaveDraft);
+    if (krStageEls.tagPickBtn) krStageEls.tagPickBtn.addEventListener('click', () => krStageOpenTagModal());
+    // 🎬 P1-1 바로가기 2곳 — 곡·AI 탭 숏컷 + 노래 모달 맨 위 칩
+    const stageShortcutBtn = document.getElementById('krSongStageShortcutBtn');
+    if (stageShortcutBtn) stageShortcutBtn.addEventListener('click', krStageRevealInModal);
+    const stageJumpChip = document.getElementById('krSongStageJumpChip');
+    if (stageJumpChip) stageJumpChip.addEventListener('click', krStageRevealInModal);
+    // ☑️ 연출 선택 모달 이벤트
+    if (krStageTagModalEls.apply) krStageTagModalEls.apply.addEventListener('click', krStageApplyTagModal);
+    if (krStageTagModalEls.cancel) krStageTagModalEls.cancel.addEventListener('click', krStageCloseTagModal);
+    if (krStageTagModalEls.close) krStageTagModalEls.close.addEventListener('click', krStageCloseTagModal);
+    if (krStageTagModalEls.clear) krStageTagModalEls.clear.addEventListener('click', krStageModalClearSelection);
+    if (krStageTagModalEls.modal) {
+      krStageTagModalEls.modal.addEventListener('click', (e) => {
+        if (e.target === krStageTagModalEls.modal) krStageCloseTagModal();
+      });
+    }
+    if (krStageTagModalEls.noteInput) {
+      krStageTagModalEls.noteInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); krStageApplyTagModal(); }
+      });
+    }
+    // 💾 P1-3 — 새로고침해도 이어서 편집하도록 저장된 2단계 초안 자동 복원
+    const restored = krStageRestoreDraft(krStageLoadDraft());
+    if (!restored) krStageRenderRows();
   })();
 
   const krAiCardSong = document.getElementById('krAiCardSong');
@@ -12829,7 +13184,14 @@ Dm            G
     const krSongWheelBtn = document.getElementById('krSongCofWheelBtn');
     if (krSongWheelBtn) krSongWheelBtn.addEventListener('click', krSongOpenWheel);
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && krSongModal.classList.contains('open')) krSongCloseModal(true);
+      if (e.key !== 'Escape') return;
+      // BETA2.5 — 연출 선택 모달이 열려 있으면 그것만 먼저 닫는다 (노래 모달은 유지)
+      if (krStageTagModalEls.modal && krStageTagModalEls.modal.classList.contains('open')) {
+        e.preventDefault();
+        krStageCloseTagModal();
+        return;
+      }
+      if (krSongModal.classList.contains('open')) krSongCloseModal(true);
     });
     window.addEventListener('pagehide', () => {
       if (krSongModal.classList.contains('open')) krSongCloseModal(false);
@@ -13985,11 +14347,14 @@ Dm            G
 (() => {
   // 🎛️ KITARUN MR 추출기(MR Maker) 구매 배너 → '준비 중' 안내 모달
   const buyBtn = document.getElementById('krMrMakerBuyBtn');
+  const songaiBtn = document.getElementById('krSongAiMrMakerBtn');
   const mrmakerModal = document.getElementById('krMrMakerModal');
   if (!buyBtn || !mrmakerModal) return;
   const closeBtn = document.getElementById('krMrMakerModalClose');
+  let mrmakerOpener = buyBtn;
 
-  function openMrMakerModal() {
+  function openMrMakerModal(opener) {
+    mrmakerOpener = (opener && opener.focus) ? opener : buyBtn;
     mrmakerModal.classList.add('open');
     mrmakerModal.setAttribute('aria-hidden', 'false');
     if (closeBtn) closeBtn.focus();
@@ -13998,10 +14363,13 @@ Dm            G
     if (!mrmakerModal.classList.contains('open')) return;
     mrmakerModal.classList.remove('open');
     mrmakerModal.setAttribute('aria-hidden', 'true');
-    buyBtn.focus();
+    if (mrmakerOpener && typeof mrmakerOpener.focus === 'function') {
+      try { mrmakerOpener.focus(); } catch (e) {}
+    }
   }
 
-  buyBtn.addEventListener('click', openMrMakerModal);
+  buyBtn.addEventListener('click', () => openMrMakerModal(buyBtn));
+  if (songaiBtn) songaiBtn.addEventListener('click', () => openMrMakerModal(songaiBtn));
   if (closeBtn) closeBtn.addEventListener('click', closeMrMakerModal);
   mrmakerModal.addEventListener('click', (e) => {
     if (e.target === mrmakerModal) closeMrMakerModal();
