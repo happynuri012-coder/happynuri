@@ -2861,6 +2861,69 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-song-subrow-head { display: flex; align-items: center; gap: 5px; margin-bottom: 4px; font-size: 10.5px; font-weight: 800; color: #b9c9de; }
 .kr-song-subrow-head .kr-song-hint { font-size: 9.5px; }
 
+/* 🎛️ 쉬운 곡 만들기 — 프로 세부 설정 (선택 · 접힘 기본, BETA2.2) */
+.kr-song-pro {
+  border-radius: 12px;
+  border: 1px solid rgba(245, 196, 81, 0.36); background: rgba(8, 20, 40, 0.62);
+  min-width: 0;
+}
+.kr-song-pro > summary {
+  list-style: none;
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  min-height: 42px; padding: 9px 10px; border-radius: 12px;
+  cursor: pointer; user-select: none;
+  font-size: 12.5px; font-weight: 900; letter-spacing: 0.2px; color: #ffe08a;
+  word-break: keep-all;
+}
+.kr-song-pro > summary::-webkit-details-marker { display: none; }
+.kr-song-pro > summary:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-song-pro-title { min-width: 0; }
+.kr-song-pro-state {
+  margin-left: auto; flex-shrink: 0; font-size: 10.5px; font-weight: 700; letter-spacing: 0; color: #9fb4cf;
+}
+.kr-song-pro-arrow { flex-shrink: 0; font-size: 10px; color: #f5c451; transition: transform 0.15s; }
+.kr-song-pro[open] > summary .kr-song-pro-arrow { transform: rotate(180deg); }
+.kr-song-pro-body {
+  display: flex; flex-direction: column; gap: 9px;
+  padding: 8px 10px 11px; border-top: 1px dashed rgba(245, 196, 81, 0.28);
+  min-width: 0;
+}
+.kr-song-pro-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.kr-song-pro-lead {
+  flex: 1 1 150px; min-width: 0;
+  font-size: 10.5px; font-weight: 600; line-height: 1.42; color: #9fb4cf; word-break: keep-all;
+}
+.kr-song-pro-lead b { color: #ffe08a; font-weight: 800; }
+.kr-song-pro-reset {
+  flex-shrink: 0; min-height: 30px; padding: 3px 11px; border-radius: 999px;
+  border: 1px solid rgba(245, 196, 81, 0.45); background: rgba(7, 18, 36, 0.8);
+  color: #ffe08a; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
+}
+.kr-song-pro-reset:active { background: rgba(245, 196, 81, 0.16); }
+.kr-song-pro-reset:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-song-pro-inst {
+  padding: 6px 8px; border-radius: 8px;
+  border: 1px solid rgba(147, 167, 194, 0.45); background: rgba(10, 22, 44, 0.7);
+  color: #c9d6e8; font-size: 10.5px; font-weight: 700; line-height: 1.42; word-break: keep-all;
+}
+.kr-song-pro-inst[hidden] { display: none; }
+.kr-song-pro-tip {
+  padding: 7px 9px; border-radius: 8px;
+  border: 1px solid rgba(252, 211, 77, 0.6); background: rgba(252, 211, 77, 0.12);
+  color: #fcd34d; font-size: 11px; font-weight: 700; line-height: 1.45; word-break: keep-all;
+}
+.kr-song-pro-tip[hidden] { display: none; }
+.kr-song-pro-groups { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.kr-song-pro-row { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kr-song-pro-row.is-disabled { opacity: 0.4; filter: grayscale(0.55); pointer-events: none; user-select: none; }
+.kr-song-pro-row-head {
+  display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap;
+  font-size: 10.5px; font-weight: 800; color: #b9c9de; word-break: keep-all;
+}
+.kr-song-pro-key { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; color: #8fa5c2; }
+.kr-song-pro-row .kr-song-opt { min-height: 32px; padding: 5px 9px; font-size: 11.5px; }
+.kr-song-pro-row .kr-song-opt:disabled { cursor: default; }
+
 /* 📥 쉬운 곡 만들기 ⑨ 피클 결과 키타런에 바로 넣기 */
 .kr-song-import {
   padding: 10px 9px 9px; border-radius: 14px; gap: 6px;
@@ -4253,6 +4316,80 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         </div>
       </div>
 
+      <!-- 🎛️ 프로 세부 설정 (선택 · 접힘 기본, BETA2.2) — 손대지 않으면 모두 기본(자동) → 기존 프롬프트 그대로 -->
+      <details class="kr-song-pro" id="krSongProDetails">
+        <summary id="krSongProSummary">
+          <span class="kr-song-pro-title">🎛️ 프로 세부 설정 (선택 · 펼치기)</span>
+          <span class="kr-song-pro-state" id="krSongProCount">기본</span>
+          <span class="kr-song-pro-arrow" aria-hidden="true">▼</span>
+        </summary>
+        <div class="kr-song-pro-body" id="krSongProBody">
+          <div class="kr-song-pro-head">
+            <span class="kr-song-pro-lead">전문가용 디테일 — 손대지 않으면 <b>기본(자동)</b>으로 두어 지금과 똑같은 곡이 만들어져요.</span>
+            <button type="button" class="kr-song-pro-reset" id="krSongProReset" title="프로 세부 설정 6가지만 기본(자동)으로 되돌려요">↺ 세부 초기화</button>
+          </div>
+          <div class="kr-song-pro-inst" id="krSongProInstNote" hidden>🎤 인스트루멘탈 선택됨 — 보컬 질감 · 창법 · 후렴 폭발력은 프롬프트에서 건너뛰어요.</div>
+          <div class="kr-song-pro-tip" id="krSongProTip" role="status" aria-live="polite" hidden></div>
+          <div class="kr-song-pro-groups">
+            <div class="kr-song-pro-row" data-pro-row="density">
+              <div class="kr-song-pro-row-head"><span>호흡 · 가사 밀도</span><span class="kr-song-pro-key">density</span></div>
+              <div class="kr-song-opts" role="radiogroup" aria-label="호흡 · 가사 밀도">
+                <button type="button" class="kr-song-opt is-on" data-group="density" data-value="auto" role="radio" aria-checked="true">기본(자동)</button>
+                <button type="button" class="kr-song-opt" data-group="density" data-value="spacious" role="radio" aria-checked="false">여유 · 여백 많음 (12~16줄)</button>
+                <button type="button" class="kr-song-opt" data-group="density" data-value="balanced" role="radio" aria-checked="false">보통 (18~20줄)</button>
+                <button type="button" class="kr-song-opt" data-group="density" data-value="dense" role="radio" aria-checked="false">풍성 · 꽉 참 (24줄+)</button>
+              </div>
+            </div>
+            <div class="kr-song-pro-row" data-pro-row="groove">
+              <div class="kr-song-pro-row-head"><span>박자 · 그루브</span><span class="kr-song-pro-key">groove</span></div>
+              <div class="kr-song-opts" role="radiogroup" aria-label="박자 · 그루브">
+                <button type="button" class="kr-song-opt is-on" data-group="groove" data-value="auto" role="radio" aria-checked="true">기본(자동)</button>
+                <button type="button" class="kr-song-opt" data-group="groove" data-value="straight4" role="radio" aria-checked="false">4/4 정박</button>
+                <button type="button" class="kr-song-opt" data-group="groove" data-value="slow68" role="radio" aria-checked="false">6/8 슬로우락</button>
+                <button type="button" class="kr-song-opt" data-group="groove" data-value="ballad16" role="radio" aria-checked="false">16비트 발라드</button>
+                <button type="button" class="kr-song-opt" data-group="groove" data-value="shuffle" role="radio" aria-checked="false">셔플 · 스윙</button>
+              </div>
+            </div>
+            <div class="kr-song-pro-row" data-pro-row="interlude">
+              <div class="kr-song-pro-row-head"><span>전주 · 간주 길이</span><span class="kr-song-pro-key">interlude</span></div>
+              <div class="kr-song-opts" role="radiogroup" aria-label="전주 · 간주 길이">
+                <button type="button" class="kr-song-opt is-on" data-group="interlude" data-value="auto" role="radio" aria-checked="true">기본(자동)</button>
+                <button type="button" class="kr-song-opt" data-group="interlude" data-value="short" role="radio" aria-checked="false">짧게 (4~8초)</button>
+                <button type="button" class="kr-song-opt" data-group="interlude" data-value="medium" role="radio" aria-checked="false">보통 (10~15초)</button>
+                <button type="button" class="kr-song-opt" data-group="interlude" data-value="long_solo" role="radio" aria-checked="false">길게 · 기타 솔로</button>
+              </div>
+            </div>
+            <div class="kr-song-pro-row" data-pro-row="breath" data-pro-vocal="true">
+              <div class="kr-song-pro-row-head"><span>보컬 질감 · 숨소리</span><span class="kr-song-pro-key">breath</span></div>
+              <div class="kr-song-opts" role="radiogroup" aria-label="보컬 질감 · 숨소리">
+                <button type="button" class="kr-song-opt is-on" data-group="breath" data-value="auto" role="radio" aria-checked="true">기본(자동)</button>
+                <button type="button" class="kr-song-opt" data-group="breath" data-value="clean" role="radio" aria-checked="false">깔끔 · 담백 (발음 우선)</button>
+                <button type="button" class="kr-song-opt" data-group="breath" data-value="natural_breath" role="radio" aria-checked="false">자연 호흡 · 숨소리</button>
+                <button type="button" class="kr-song-opt" data-group="breath" data-value="husky" role="radio" aria-checked="false">허스키 · 애절함</button>
+              </div>
+            </div>
+            <div class="kr-song-pro-row" data-pro-row="delivery" data-pro-vocal="true">
+              <div class="kr-song-pro-row-head"><span>보컬 창법</span><span class="kr-song-pro-key">delivery</span></div>
+              <div class="kr-song-opts" role="radiogroup" aria-label="보컬 창법">
+                <button type="button" class="kr-song-opt is-on" data-group="delivery" data-value="auto" role="radio" aria-checked="true">기본(자동)</button>
+                <button type="button" class="kr-song-opt" data-group="delivery" data-value="plain" role="radio" aria-checked="false">담백 · 직선</button>
+                <button type="button" class="kr-song-opt" data-group="delivery" data-value="falsetto" role="radio" aria-checked="false">부드러운 가성 섞기</button>
+                <button type="button" class="kr-song-opt" data-group="delivery" data-value="vibrato" role="radio" aria-checked="false">풍성한 바이브레이션</button>
+              </div>
+            </div>
+            <div class="kr-song-pro-row" data-pro-row="chorus_power" data-pro-vocal="true">
+              <div class="kr-song-pro-row-head"><span>후렴 폭발력</span><span class="kr-song-pro-key">chorus_power</span></div>
+              <div class="kr-song-opts" role="radiogroup" aria-label="후렴 폭발력">
+                <button type="button" class="kr-song-opt is-on" data-group="chorus_power" data-value="auto" role="radio" aria-checked="true">기본(자동)</button>
+                <button type="button" class="kr-song-opt" data-group="chorus_power" data-value="calm_rise" role="radio" aria-checked="false">차분한 고조</button>
+                <button type="button" class="kr-song-opt" data-group="chorus_power" data-value="soaring" role="radio" aria-checked="false">시원한 고음</button>
+                <button type="button" class="kr-song-opt" data-group="chorus_power" data-value="anthem" role="radio" aria-checked="false">떼창 · 하모니</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
       <div class="kr-song-sec" data-sec="length">
         <div class="kr-song-label"><span class="kr-song-num">7</span>길이<span class="kr-song-hint">하나만 선택</span></div>
         <div class="kr-song-opts" id="krSongLengthOpts" role="radiogroup" aria-label="곡 길이">
@@ -4874,7 +5011,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver kr-footer-ver--beta" id="krFooterVer">v12.25-l · BETA2.1</p>
+      <p class="kr-footer-ver kr-footer-ver--beta" id="krFooterVer">v12.25-l · BETA2.2</p>
     </footer>
   </div>
 </section>
@@ -10826,11 +10963,66 @@ Dm            G
     verse2_plus2: { ko: '2절부터 +2반음', en: 'Modulate UP by +2 semitones (whole step) starting from Verse 2 and stay in the new key to the end.' },
     bridge_up: { ko: '브릿지 전조', en: 'Shift the key up smoothly during the bridge, lifting into the final chorus in the higher key.' }
   };
+  // (BETA2.2) 🎛️ 프로 세부 설정 — 6개 그룹 모두 auto(기본)면 프롬프트가 기존과 100% 동일하다.
+  //   보컬 3종(breath · delivery · chorus_power)은 인스트루멘탈이면 건너뛴다.
+  const KR_SONG_PRO_FAST_BPM = 90;
+  const KR_SONG_PRO_VOCAL_GROUPS = ['breath', 'delivery', 'chorus_power'];
+  const KR_SONG_PRO = {
+    density: {
+      spacious: {
+        ko: '여유 · 여백 많음 (12~16줄)',
+        sum: '가사 밀도 여유(12~16줄)',
+        en: (c) => `Lyrics density: spacious — keep the lyrics concise, about 12–16 short lines, with generous pauses and breathing room between phrases; let the melody breathe instead of filling every beat with words.${c.hasLyrics ? ' (The provided lyrics stay exactly as written — pace them comfortably instead of rushing.)' : ''}`
+      },
+      balanced: {
+        ko: '보통 (18~20줄)',
+        sum: '가사 밀도 보통(18~20줄)',
+        en: (c) => `Lyrics density: balanced — about 18–20 lines with natural, comfortable phrasing.${c.hasLyrics ? ' (The provided lyrics stay exactly as written.)' : ''}`
+      },
+      dense: {
+        ko: '풍성 · 꽉 참 (24줄+)',
+        sum: '가사 밀도 풍성(24줄+)',
+        en: (c) => `Lyrics density: dense and full — 24 or more lines of rich, layered storytelling, while keeping every syllable clearly singable.${c.hasLyrics ? ' (The provided lyrics stay exactly as written.)' : ''}`
+      }
+    },
+    groove: {
+      straight4: { ko: '4/4 정박', sum: '박자 4/4 정박', en: () => 'Groove: straight 4/4 on-the-beat feel, steady and driving.' },
+      slow68: { ko: '6/8 슬로우락', sum: '박자 6/8 슬로우락', en: () => 'Groove: slow 6/8 slow-rock ballad feel — a gentle, lilting long–short sway in every bar.' },
+      ballad16: { ko: '16비트 발라드', sum: '박자 16비트 발라드', en: () => 'Groove: 16th-note ballad groove with a smooth, flowing 16th-note pulse.' },
+      shuffle: { ko: '셔플 · 스윙', sum: '박자 셔플·스윙', en: () => 'Groove: shuffle / swing groove with a relaxed, laid-back swing feel.' }
+    },
+    interlude: {
+      short: { ko: '짧게 (4~8초)', sum: '간주 짧게(4~8초)', en: () => 'Instrumental interlude: keep the intro and instrumental breaks short — about 4–8 seconds each.' },
+      medium: { ko: '보통 (10~15초)', sum: '간주 보통(10~15초)', en: () => 'Instrumental interlude: a medium-length intro and instrumental break — about 10–15 seconds.' },
+      long_solo: { ko: '길게 · 기타 솔로', sum: '간주 길게·기타 솔로', en: () => 'Instrumental interlude: a longer intro and instrumental break featuring a featured guitar solo (about 16–20 seconds or more) that carries the emotion.' }
+    },
+    breath: {
+      clean: { ko: '깔끔 · 담백 (발음 우선)', sum: '보컬 질감 깔끔·담백', en: () => 'Vocal texture: clean and clear, understated and natural — no noticeable breath noise; prioritize crisp pronunciation.' },
+      natural_breath: { ko: '자연 호흡 · 숨소리', sum: '보컬 질감 자연 호흡·숨소리', en: (c) => `Vocal texture: natural, subtle breath sounds between phrases, while keeping clear, intelligible ${c.langEn} diction — soft, human and warm, never a muddy whisper.` },
+      husky: { ko: '허스키 · 애절함', sum: '보컬 질감 허스키·애절함', en: () => 'Vocal texture: husky, smoky and aching, with a tender rasp.' }
+    },
+    delivery: {
+      plain: { ko: '담백 · 직선', sum: '창법 담백·직선', en: () => 'Vocal delivery: plain, straightforward and steady — honest and unadorned.' },
+      falsetto: { ko: '부드러운 가성 섞기', sum: '창법 부드러운 가성 섞기', en: () => 'Vocal delivery: softly blended falsetto on the higher notes, light and tender.' },
+      vibrato: { ko: '풍성한 바이브레이션', sum: '창법 풍성한 바이브레이션', en: () => 'Vocal delivery: rich, natural vibrato with a warm, full tone.' }
+    },
+    chorus_power: {
+      calm_rise: { ko: '차분한 고조', sum: '후렴 차분한 고조', en: () => 'Chorus intensity (on top of the vocal emotion above): a calm, restrained lift — the chorus swells gently and emotionally rather than bursting out.' },
+      soaring: {
+        ko: '시원한 고음', sum: '후렴 시원한 고음',
+        en: (c) => c.emoId === 'soaring'
+          ? 'Chorus intensity: reinforce the soaring high chorus already described in Vocal emotion — keep the verses gentle so the high chorus lands with maximum lift.'
+          : 'Chorus intensity (on top of the vocal emotion above): open up into clear, soaring high notes in the chorus for a big emotional lift.'
+      },
+      anthem: { ko: '떼창 · 하모니', sum: '후렴 떼창·하모니', en: () => 'Chorus intensity (on top of the vocal emotion above): an anthemic chorus — layered group sing-along ("whoa-oh") harmonies and a wide, stomping final chorus.' }
+    }
+  };
   const KR_SONG_DEFAULTS = {
     type: 'song', mood: 'warm', bpm: '92', vocal: 'female', lang: 'ko', tone: 'warm',
     diction: true, length: '1m', topic: '', lyrics: '', prefSong: '',
     key: 'C', keyMode: 'major', prog: 'king', progCat: 'all',
-    dynamics: 'explode', arrangement: 'guitar_piano', emotion: 'breathy', modulation: 'none'
+    dynamics: 'explode', arrangement: 'guitar_piano', emotion: 'breathy', modulation: 'none',
+    density: 'auto', groove: 'auto', interlude: 'auto', breath: 'auto', delivery: 'auto', chorus_power: 'auto'
   };
   // 🎹 5도권 키·코드 진행 데이터 (기존 COF_KEYS 가족 6코드 재사용)
   // (v12.25-j) 머니코드 24종 — 장르 카테고리 필터 칩. 모든 역할은 COF_KEYS 다이어토닉 I / ii / iii / IV / V / vi 만 사용
@@ -10972,6 +11164,17 @@ Dm            G
     const emo = KR_SONG_EMOTIONS[emoId];
     const mod = KR_SONG_MODULATIONS[modId];
 
+    // (BETA2.2) 🎛️ 프로 세부 설정 — auto(또는 미선택)는 아무것도 추가하지 않는다(기존 프롬프트 100% 유지)
+    const pro = {};
+    Object.keys(KR_SONG_PRO).forEach((g) => {
+      const v = st[g];
+      pro[g] = (v && v !== 'auto' && KR_SONG_PRO[g][v]) ? v : 'auto';
+    });
+    if (isInst) KR_SONG_PRO_VOCAL_GROUPS.forEach((g) => { pro[g] = 'auto'; });
+    const bpmNum = Math.round(Number(st.bpm)) || 0;
+    const proFastSpacious = pro.density === 'spacious' && bpmNum >= KR_SONG_PRO_FAST_BPM;
+    const proCtx = { bpm: bpmNum, isInst, emoId, langEn: lg.en, hasLyrics: !!lyrics };
+
     // ---- 5도권 키 · 코드 진행 ----
     const cofKey = krSongGetCof(st.key);
     const keyMode = st.keyMode === 'minor' ? 'minor' : 'major';
@@ -10996,6 +11199,8 @@ Dm            G
     parts.push(`악기 ${arr.ko}`);
     if (!isInst) parts.push(`보컬 감정 ${emo.ko}`);
     parts.push(mod.ko === '전조 없음' ? '전조 없음' : `전조 ${mod.ko}`);
+    Object.keys(pro).forEach((g) => { if (pro[g] !== 'auto') parts.push(KR_SONG_PRO[g][pro[g]].sum); });
+    if (proFastSpacious) parts.push(`빠른 템포(${bpmNum} BPM) 대비 여유 호흡 — 가사 12~16줄로 정리`);
     parts.push(l.ko);
     parts.push(keySummaryKo);
     if (topic) parts.push('주제: ' + topic);
@@ -11027,6 +11232,10 @@ Dm            G
     lines.push(`Instrumentation: ${arr.en}.`);
     if (!isInst) lines.push(`Vocal emotion: ${emo.en}.`);
     lines.push(`Key modulation: ${mod.en}`);
+    // (BETA2.2) 🎛️ 프로 세부 설정 — 고른 항목만 추가(모두 auto 면 0줄 추가 → 기존 프롬프트와 동일)
+    ['density', 'groove', 'interlude'].forEach((g) => { if (pro[g] !== 'auto') lines.push(KR_SONG_PRO[g][pro[g]].en(proCtx)); });
+    if (proFastSpacious) lines.push(`Tempo–pacing note: at ${bpmNum} BPM, prioritize generous phrase spacing and keep the lyrics concise (12–16 short lines) with plenty of breathing room rather than cramming syllables into the beat.`);
+    KR_SONG_PRO_VOCAL_GROUPS.forEach((g) => { if (!isInst && pro[g] !== 'auto') lines.push(KR_SONG_PRO[g][pro[g]].en(proCtx)); });
     lines.push('Mix: clean modern studio mix with balanced vocals and instruments, a clear verse–chorus structure and no clipping or distortion.');
     if (st.type === 'folk') lines.push('Featured instrument: steel-string acoustic guitar with warm strumming or gentle fingerpicking.');
     if (st.type === 'ost') lines.push(dynId === 'steady' || dynId === 'acoustic_solo'
@@ -11231,6 +11440,40 @@ Dm            G
       });
     }
   })();
+  // (BETA2.2) 🎛️ 프로 세부 설정 UI — 인스트루멘탈이면 보컬 3그룹 흐리게 + 안내, 여유 호흡 + 빠른 템포면 앰버 팁, 선택 개수 표시
+  function krSongUpdateProUI() {
+    if (!krSongModal) return;
+    const isInst = krSongState.type === 'inst';
+    krSongModal.querySelectorAll('#krSongProBody .kr-song-pro-row').forEach((row) => {
+      const g = row.dataset.proRow;
+      const dis = isInst && KR_SONG_PRO_VOCAL_GROUPS.indexOf(g) >= 0;
+      row.classList.toggle('is-disabled', dis);
+      row.setAttribute('aria-disabled', dis ? 'true' : 'false');
+      row.querySelectorAll('.kr-song-opt').forEach((btn) => { btn.disabled = dis; });
+    });
+    const instNote = document.getElementById('krSongProInstNote');
+    if (instNote) instNote.hidden = !isInst;
+    let picked = 0;
+    Object.keys(KR_SONG_PRO).forEach((g) => {
+      if (isInst && KR_SONG_PRO_VOCAL_GROUPS.indexOf(g) >= 0) return; // 인스트루멘탈이면 건너뛰는 보컬 3종은 개수에서 제외
+      const v = krSongState[g];
+      if (v && v !== 'auto' && KR_SONG_PRO[g][v]) picked += 1;
+    });
+    const cnt = document.getElementById('krSongProCount');
+    if (cnt) cnt.textContent = picked ? `${picked}개 선택` : '기본';
+    const bpmNum = Math.round(Number(krSongState.bpm)) || 0;
+    const tip = document.getElementById('krSongProTip');
+    if (tip) {
+      const show = krSongState.density === 'spacious' && bpmNum >= KR_SONG_PRO_FAST_BPM;
+      tip.hidden = !show;
+      tip.textContent = show ? `💡 빠른 템포(${bpmNum} BPM)에 여유 호흡을 고르셨어요 — 가사는 12~16줄로 줄이고 여백 우선으로 정리해 드려요.` : '';
+    }
+  }
+  function krSongProReset() {
+    Object.keys(KR_SONG_PRO).forEach((g) => { krSongState[g] = 'auto'; });
+    krSongSetStatus('🎛️ 프로 세부 설정을 기본(자동)으로 되돌렸어요', '#9fb4cf');
+    krSongSyncUI();
+  }
   function krSongSyncUI() {
     if (!krSongModal) return;
     const isInst = krSongState.type === 'inst';
@@ -11264,6 +11507,7 @@ Dm            G
     }
     krSongUpdateLyricsTip();
     krSongRenderKeyUI();
+    krSongUpdateProUI();
     krSongRenderPreview();
   }
   function krSongOpenModal() {
@@ -11626,6 +11870,7 @@ Dm            G
       }
       if (e.target.closest('#krSongCopyBtn')) { krSongCopyInstruction(); return; }
       if (e.target.closest('#krSongResetBtn')) { krSongReset(); return; }
+      if (e.target.closest('#krSongProReset')) { krSongProReset(); return; }
     });
     if (krSongEls.close) krSongEls.close.addEventListener('click', () => krSongCloseModal(true));
     if (krSongEls.topicInput) {
