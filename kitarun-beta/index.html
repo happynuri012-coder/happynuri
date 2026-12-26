@@ -3566,6 +3566,82 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-vol-strip.is-muted .kr-vol-range { accent-color: #c96060; }
 /* 연주 탭(.app.page-play) 전용 — 연습·곡·AI·마켓·설정 탭에서는 숨긴다 */
 .app:not(.page-play) .kr-vol-strip { display: none !important; }
+
+/* 12) 🎬 BETA2.4 — 2단계 가사 연출 편집기 (선택 · 접힘 기본 · 딥네이비+골드 #d4af37) */
+.kr-song-stage { border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.46); background: rgba(8, 20, 40, 0.62); min-width: 0; }
+.kr-song-stage > summary { list-style: none; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 46px; padding: 9px 10px; border-radius: 12px; cursor: pointer; user-select: none; font-size: 12.5px; font-weight: 900; letter-spacing: 0.2px; color: #ffe08a; word-break: keep-all; }
+.kr-song-stage > summary::-webkit-details-marker { display: none; }
+.kr-song-stage > summary:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-song-stage-title { min-width: 0; flex: 1 1 180px; }
+.kr-song-stage-chip { flex-shrink: 0; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(245, 196, 81, 0.55); background: rgba(245, 196, 81, 0.14); color: #ffe08a; font-size: 10px; font-weight: 800; line-height: 1.4; }
+.kr-song-stage > summary .kr-song-pro-arrow { flex-shrink: 0; }
+.kr-song-stage[open] > summary .kr-song-pro-arrow { transform: rotate(180deg); }
+.kr-song-stage-body { display: flex; flex-direction: column; gap: 10px; padding: 9px 10px 12px; border-top: 1px dashed rgba(212, 175, 55, 0.3); min-width: 0; }
+.kr-stage-lead { font-size: 10.5px; font-weight: 600; line-height: 1.5; color: #9fb4cf; word-break: keep-all; overflow-wrap: anywhere; }
+.kr-stage-lead b { color: #ffe08a; font-weight: 800; }
+.kr-stage-box { display: flex; flex-direction: column; gap: 6px; padding: 9px; border-radius: 11px; border: 1px solid rgba(212, 175, 55, 0.34); background: rgba(10, 24, 46, 0.72); min-width: 0; }
+.kr-stage-head { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 900; color: #f5c451; word-break: keep-all; }
+.kr-stage-num { flex-shrink: 0; width: 17px; height: 17px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: rgba(245, 196, 81, 0.2); border: 1px solid rgba(245, 196, 81, 0.55); color: #ffe08a; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800; line-height: 1; }
+.kr-stage-desc { font-size: 10.5px; font-weight: 600; line-height: 1.45; color: #9fb4cf; word-break: keep-all; overflow-wrap: anywhere; }
+.kr-stage-btn { width: 100%; min-height: 42px; padding: 7px 10px; border-radius: 10px; border: 1px solid rgba(245, 196, 81, 0.5); background: rgba(10, 22, 44, 0.9); color: #ffe08a; font-family: inherit; font-size: 12.5px; font-weight: 800; line-height: 1.25; cursor: pointer; word-break: keep-all; }
+.kr-stage-btn:active { transform: scale(0.985); background: rgba(245, 196, 81, 0.16); }
+.kr-stage-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-stage-btn--gold { border-color: #fde68a; background: linear-gradient(135deg, #f5c451 0%, #d99a3d 100%); color: #101a2c; font-weight: 900; box-shadow: 0 2px 10px rgba(245, 196, 81, 0.22); }
+.kr-stage-btn--gold:active { background: linear-gradient(135deg, #f5c451 0%, #d99a3d 100%); }
+.kr-stage-btn--ghost { flex: 0 0 auto; width: auto; min-height: 40px; padding: 7px 13px; border-color: rgba(212, 175, 55, 0.38); background: rgba(7, 18, 36, 0.8); color: #c9d6e8; }
+.kr-stage-btn--final { min-height: 50px; border-color: #fde68a; background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%); color: #101a2c; font-size: 14px; font-weight: 900; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28); }
+.kr-stage-btn--final:active { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%); }
+.kr-stage-btnrow { display: flex; gap: 5px; align-items: stretch; min-width: 0; }
+.kr-stage-btnrow .kr-stage-btn--gold { flex: 1 1 auto; min-width: 0; }
+.kr-stage-textarea { width: 100%; min-height: 96px; max-height: 26dvh; resize: vertical; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(245, 196, 81, 0.5); background: rgba(5, 13, 27, 0.88); color: #e9eff8; font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.5; word-break: keep-all; }
+.kr-stage-textarea::placeholder { color: rgba(147, 167, 194, 0.72); font-weight: 600; }
+.kr-stage-textarea:focus { outline: 2px solid #fde68a; outline-offset: 1px; }
+.kr-stage-hint { font-size: 10.5px; font-weight: 600; line-height: 1.42; color: #9fb4cf; word-break: keep-all; overflow-wrap: anywhere; }
+.kr-stage-status { min-height: 15px; font-size: 11px; font-weight: 700; line-height: 1.4; color: #6ee7b7; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+.kr-stage-rows { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.kr-stage-rows:empty { display: none; }
+.kr-stage-empty { padding: 10px 8px; border-radius: 9px; border: 1px dashed rgba(212, 175, 55, 0.4); background: rgba(5, 13, 27, 0.55); color: #9fb4cf; font-size: 11px; font-weight: 600; line-height: 1.45; text-align: center; word-break: keep-all; }
+.kr-stage-empty[hidden] { display: none; }
+.kr-stage-empty b { color: #ffe08a; }
+.kr-stage-row { display: flex; flex-direction: column; gap: 4px; padding: 7px 8px; border-radius: 9px; border: 1px solid rgba(147, 167, 194, 0.32); background: rgba(5, 13, 27, 0.72); cursor: pointer; min-width: 0; transition: border-color 0.12s, box-shadow 0.12s, background 0.12s; }
+.kr-stage-row:focus-visible { outline: 2px solid #fde68a; outline-offset: 1px; }
+.kr-stage-row.is-active { border-color: #f5c451; background: rgba(245, 196, 81, 0.10); box-shadow: 0 0 0 1px rgba(245, 196, 81, 0.55), 0 0 12px rgba(245, 196, 81, 0.18); }
+.kr-stage-row-top { display: flex; align-items: flex-start; gap: 6px; min-width: 0; }
+.kr-stage-row-idx { flex-shrink: 0; min-width: 20px; padding: 1px 5px; border-radius: 999px; border: 1px solid rgba(245, 196, 81, 0.45); background: rgba(245, 196, 81, 0.12); color: #ffe08a; font-family: 'JetBrains Mono', 'Pretendard Variable', monospace; font-size: 9.5px; font-weight: 800; line-height: 1.5; text-align: center; }
+.kr-stage-row-text { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 700; line-height: 1.42; color: #e9eff8; word-break: keep-all; overflow-wrap: anywhere; }
+.kr-stage-row.is-section { border-color: rgba(245, 196, 81, 0.42); background: rgba(20, 36, 64, 0.86); }
+.kr-stage-row.is-section.is-active { border-color: #f5c451; background: rgba(245, 196, 81, 0.14); }
+.kr-stage-row.is-section .kr-stage-row-idx { border-color: rgba(245, 196, 81, 0.7); background: rgba(245, 196, 81, 0.22); }
+.kr-stage-row.is-section .kr-stage-row-text { color: #ffe08a; font-weight: 900; font-family: 'JetBrains Mono', 'Pretendard Variable', monospace; font-size: 12px; letter-spacing: 0.2px; }
+.kr-stage-row-note { width: 100%; min-height: 34px; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(147, 167, 194, 0.36); background: rgba(5, 13, 27, 0.86); color: #dbe6f5; font-family: inherit; font-size: 11.5px; font-weight: 600; line-height: 1.4; }
+.kr-stage-row-note::placeholder { color: rgba(143, 165, 194, 0.68); font-weight: 600; }
+.kr-stage-row-note:focus { outline: 2px solid #fde68a; outline-offset: 1px; }
+.kr-stage-row.is-active .kr-stage-row-note { border-color: rgba(245, 196, 81, 0.5); }
+.kr-stage-tagmeta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.kr-stage-tagcount { font-size: 10.5px; font-weight: 800; color: #ffe08a; white-space: nowrap; }
+.kr-stage-format-btn { margin-left: auto; min-height: 30px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.55); background: rgba(7, 18, 36, 0.85); color: #ffe08a; font-family: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.kr-stage-format-btn.is-ko { border-color: #fde68a; background: rgba(245, 196, 81, 0.18); }
+.kr-stage-format-btn:active { background: rgba(245, 196, 81, 0.24); }
+.kr-stage-format-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-stage-tagtip { font-size: 10.5px; font-weight: 600; line-height: 1.42; color: #9fb4cf; word-break: keep-all; overflow-wrap: anywhere; }
+.kr-stage-tagcats { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.kr-stage-tagcat { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kr-stage-tagcat-head { display: flex; align-items: baseline; gap: 5px; font-size: 10.5px; font-weight: 800; color: #b9c9de; }
+.kr-stage-tagcat-count { font-size: 9.5px; font-weight: 700; color: #8fa5c2; }
+.kr-stage-taglist { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.kr-stage-tag-btn { min-height: 32px; padding: 5px 9px; border-radius: 9px; border: 1px solid rgba(212, 175, 55, 0.4); background: rgba(10, 22, 44, 0.88); color: #dbe6f5; font-family: inherit; font-size: 11px; font-weight: 700; line-height: 1.25; cursor: pointer; word-break: keep-all; }
+.kr-stage-tag-btn:active { transform: scale(0.97); }
+.kr-stage-tag-btn.is-on { border-color: #fde68a; background: linear-gradient(135deg, #f5c451 0%, #d99a3d 100%); color: #101a2c; font-weight: 900; box-shadow: 0 2px 8px rgba(245, 196, 81, 0.24); }
+.kr-stage-tag-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+.kr-stage-box--trim { gap: 4px; }
+.kr-stage-trim { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; }
+.kr-stage-trim input[type="checkbox"] { flex-shrink: 0; width: 18px; height: 18px; margin: 1px 0 0; accent-color: #d4af37; cursor: pointer; }
+.kr-stage-trim-text { font-size: 12px; font-weight: 800; line-height: 1.4; color: #fff5d6; word-break: keep-all; }
+.kr-stage-trim-help { padding-left: 25px; font-size: 10.5px; font-weight: 600; line-height: 1.42; color: #9fb4cf; word-break: keep-all; overflow-wrap: anywhere; }
+.kr-stage-preview { width: 100%; padding: 8px 9px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.42); background: rgba(5, 13, 27, 0.9); color: #dbe6f5; font-family: 'JetBrains Mono', 'Pretendard Variable', Pretendard, monospace; font-size: 10.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; resize: none; min-height: 96px; max-height: 26dvh; }
+.kr-stage-preview[hidden] { display: none; }
+.kr-stage-preview:focus { outline: 2px solid #fde68a; outline-offset: 1px; }
+.kr-stage-output { height: 40dvh; min-height: 220px; max-height: 480px; }
 </style>
 </head>
 <body>
@@ -4453,6 +4529,60 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         <button type="button" class="kr-song-reset-btn" id="krSongResetBtn">초기화</button>
       </div>
 
+      <!-- 🎬 2단계 가사 연출 편집기 (선택 · 접힘 기본, BETA2.4) — 1단계 가사 전용 프롬프트 · 2단계 줄별 연출 태그 · 최종 프롬프트 조립 -->
+      <details class="kr-song-stage" id="krLyricsStageDetails">
+        <summary id="krLyricsStageSummary">
+          <span class="kr-song-stage-title">🎬 2단계 가사 연출 편집기 (Suno·Udio·해피 공통)</span>
+          <span class="kr-song-stage-chip">선택</span>
+          <span class="kr-song-pro-arrow" aria-hidden="true">▼</span>
+        </summary>
+        <div class="kr-song-stage-body" id="krStageBody">
+          <div class="kr-stage-lead">노래를 만들기 전에 <b>1단계</b>에서 가사만 무료 AI로 깔끔하게 뽑고, <b>2단계</b>에서 확정 가사를 줄마다 연출을 붙여 <b>음원용 최종 프롬프트</b> 하나로 조립해요. (손대지 않으면 위 기본 방식 그대로예요)</div>
+
+          <div class="kr-stage-box">
+            <div class="kr-stage-head"><span class="kr-stage-num">1</span>1단계 · 가사 전용 프롬프트</div>
+            <div class="kr-stage-desc">지금 고른 키·코드 진행·BPM·분위기·보컬·주제·편성을 담아 가사만 뽑는 프롬프트를 만들어요. 챗GPT·클로드·제미나이 같은 무료 AI에 붙여넣고 가사만 완성하세요.</div>
+            <button type="button" class="kr-stage-btn kr-stage-btn--gold" id="krCopyLyricOnlyPromptBtn">📝 1단계 가사 프롬프트 복사</button>
+            <div class="kr-stage-status" id="krStageStep1Status" aria-live="polite"></div>
+            <textarea class="kr-stage-preview" id="krStageStep1Preview" rows="5" readonly aria-label="1단계 가사 전용 프롬프트 미리보기" hidden></textarea>
+          </div>
+
+          <div class="kr-stage-box">
+            <div class="kr-stage-head"><span class="kr-stage-num">2</span>2단계 · 확정 가사 붙여넣기 → 줄별 분리</div>
+            <textarea class="kr-stage-textarea" id="krStageLyricsInput" rows="5" placeholder="[Verse 1]&#10;가사 한 줄&#10;가사 한 줄&#10;[Chorus]&#10;가사 한 줄" aria-label="확정 가사 붙여넣기"></textarea>
+            <div class="kr-stage-btnrow">
+              <button type="button" class="kr-stage-btn kr-stage-btn--gold" id="krStageSplitBtn">✂️ 마디·줄별 분리하기</button>
+              <button type="button" class="kr-stage-btn kr-stage-btn--ghost" id="krStageClearBtn">↺ 비우기</button>
+            </div>
+            <div class="kr-stage-hint" id="krStageSplitHint">붙여넣고 분리하면 줄마다 카드가 생겨요. [Verse 1]·[후렴] 같은 구간 머리글은 자동으로 구간 카드가 돼요.</div>
+            <div class="kr-stage-rows" id="krStageRows" aria-label="가사 줄별 연출 카드"></div>
+            <div class="kr-stage-empty" id="krStageEmpty">아직 나눈 가사 줄이 없어요 — 확정 가사를 붙여넣고 <b>✂️ 마디·줄별 분리하기</b>를 눌러 주세요.</div>
+          </div>
+
+          <div class="kr-stage-box">
+            <div class="kr-stage-head"><span class="kr-stage-num">3</span>줄별 공통 태그</div>
+            <div class="kr-stage-tagmeta">
+              <span class="kr-stage-tagcount" id="krStageTagCount">공통 태그 5분류 · 25개</span>
+              <button type="button" class="kr-stage-format-btn" id="krStageFormatBtn" aria-pressed="false" title="태그 출력 형식 바꾸기 (공통 ↔ 한글 병기)">포맷: 공통 (Suno·Udio·해피)</button>
+            </div>
+            <div class="kr-stage-tagtip" id="krStageTagTip">줄 카드를 먼저 탭하면 금색 테두리로 선택돼요. 그다음 태그를 누르면 그 줄에 붙고, 다시 누르면 떨어져요. 빈칸(연출 없음)은 곡의 기본 설정을 그대로 따라요.</div>
+            <div class="kr-stage-tagcats" id="krStageTagCats" aria-label="공통 태그 5분류"></div>
+          </div>
+
+          <div class="kr-stage-box kr-stage-box--trim">
+            <label class="kr-stage-trim" for="krStageAllowTrim">
+              <input type="checkbox" id="krStageAllowTrim" checked>
+              <span class="kr-stage-trim-text">박자·속도에 맞게 가사 호흡·글자 수 미세 조정 허용</span>
+            </label>
+            <div class="kr-stage-trim-help" id="krStageTrimHelp">핵심 의미와 명대사는 유지하고, 숨찬 줄의 어미·쉼표·글자 수만 다듬도록 지시합니다.</div>
+          </div>
+
+          <button type="button" class="kr-stage-btn kr-stage-btn--final" id="krStageBuildCopyBtn">📋 최종 음원 프롬프트 복사 (해피·Suno·Udio)</button>
+          <textarea class="kr-stage-preview kr-stage-output" id="krStageOutputPreview" rows="9" readonly aria-label="2단계 최종 음원 프롬프트 미리보기" placeholder="📋 최종 음원 프롬프트 복사 를 누르면 여기에 조립돼요" hidden></textarea>
+          <div class="kr-stage-status" id="krStageStatus" aria-live="polite"></div>
+        </div>
+      </details>
+
       <div class="kr-song-sec kr-song-import" data-sec="import" id="krSongImportSec">
         <div class="kr-song-label"><span class="kr-song-num">9</span>📥 피클에서 받은 결과 키타런에 바로 넣기<span class="kr-song-hint">MP3·가사만 있어도 OK</span></div>
         <div class="kr-song-import-sub"><span class="kr-song-subnum">1</span>곡 제목 입력<span class="kr-song-hint">선택 · 비우면 주제 한 줄 또는 AI 자작곡</span></div>
@@ -5036,7 +5166,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver kr-footer-ver--beta" id="krFooterVer">v12.25-l · BETA2.3</p>
+      <p class="kr-footer-ver kr-footer-ver--beta" id="krFooterVer">v12.25-l · BETA2.4</p>
     </footer>
   </div>
 </section>
@@ -11488,7 +11618,7 @@ Dm            G
     else if (lyrics) lyricHint = `가사: 붙여넣은 가사 ${lyrics.length}자를 그대로 사용해요`;
     else lyricHint = '가사: 비어 있음 → 가사는 주제에 맞춰 피클이 직접 지어 줘';
 
-    return { summary, promptEn, instruction, lyricHint, isInst };
+    return { summary, promptEn, instruction, lyricHint, isInst, enLines: lines, keyTitleKo, progChordsTxt, progName: prog.name, progRoles: prog.roles.slice() };
   }
 
   function krSongSetStatus(text, color) {
@@ -11729,6 +11859,7 @@ Dm            G
       krSongImportEls.audioName.classList.remove('has-file');
     }
     if (krSongImportEls.status) krSongImportEls.status.textContent = '';
+    krStageResetState();
     krSongSyncUI();
     // 새 곡 작성 초기화 — 이전 코드 악보 선택만 비운다 (🎵 MR 보관함·재생 중인 MR 은 그대로)
     krSelectSong(null, { reason: 'new', silent: true });
@@ -12022,6 +12153,606 @@ Dm            G
     }
     if (krSongImportEls.status) krSongImportEls.status.textContent = '';
   }
+
+  // ============================================================
+  // 🎬 BETA2.4 — 2단계 가사 연출 편집기 (#krLyricsStageDetails)
+  //   1단계: 가사 전용 프롬프트 복사 (무료 AI에서 가사만 뽑기)
+  //   2단계: 확정 가사 줄별 분리 → 공통 태그(5분류·25개)·연출 메모 → 최종 음원 프롬프트 조립·복사
+  //   ※ 새 DOM 은 createElement·textContent·setAttribute·addEventListener 만 사용
+  // ============================================================
+  const KR_STAGE_TAGS = [
+    { cat: 'structure', catKo: '구조', items: [
+      { id: 'intro', ko: '인트로', en: '[Intro]', struct: true },
+      { id: 'verse', ko: '벌스', en: '[Verse]', struct: true },
+      { id: 'prechorus', ko: '프리코러스', en: '[Pre-Chorus]', struct: true },
+      { id: 'chorus', ko: '후렴', en: '[Chorus]', struct: true },
+      { id: 'bridge', ko: '브릿지', en: '[Bridge]', struct: true },
+      { id: 'outro', ko: '아웃트로', en: '[Outro]', struct: true }
+    ]},
+    { cat: 'vocal', catKo: '보컬·창법', items: [
+      { id: 'whisper', ko: '속삭이듯', en: 'whispered, soft' },
+      { id: 'airy', ko: '숨소리 섞어', en: 'airy, breathy vocals' },
+      { id: 'clean', ko: '담백하게', en: 'clean, warm vocals' },
+      { id: 'power', ko: '힘차게', en: 'powerful, full voice' },
+      { id: 'belt', ko: '고음 폭발', en: 'soaring high belt' },
+      { id: 'vibrato', ko: '애절한 바이브레이션', en: 'emotional vibrato' }
+    ]},
+    { cat: 'breath', catKo: '호흡·쉼', items: [
+      { id: 'pause', ko: '짧은 쉼', en: 'short pause' },
+      { id: 'sustain', ko: '길게 끌기', en: 'sustained note' },
+      { id: 'halfrest', ko: '반 박자 쉬고', en: 'half-beat rest' },
+      { id: 'instbreath', ko: '숨 돌리는 간주', en: 'brief instrumental breath' }
+    ]},
+    { cat: 'inst', catKo: '악기·편곡', items: [
+      { id: 'guitar', ko: '기타만', en: 'acoustic guitar only' },
+      { id: 'piano', ko: '피아노 추가', en: 'add soft piano' },
+      { id: 'drums', ko: '드럼 진입', en: 'drums enter' },
+      { id: 'fullband', ko: '풀 밴드', en: 'full band climax' },
+      { id: 'stop', ko: '악기 멈춤', en: 'sudden stop, break' }
+    ]},
+    { cat: 'mod', catKo: '전조·엔딩', items: [
+      { id: 'up1', ko: '+1반음 업', en: 'key change +1 semitone' },
+      { id: 'up2', ko: '+2반음 업', en: 'key change +2 semitones' },
+      { id: 'fade', ko: '페이드아웃', en: 'gentle fade out' },
+      { id: 'hit', ko: '정박 엔딩', en: 'clean final hit' }
+    ]}
+  ];
+  const KR_STAGE_TAG_MAP = {};
+  KR_STAGE_TAGS.forEach((c) => c.items.forEach((t) => { KR_STAGE_TAG_MAP[t.id] = t; }));
+  const KR_STAGE_SECTION_RE = /^[\[【]\s*(intro|verse|pre[\s-]?chorus|post[\s-]?chorus|chorus|bridge|outro|hook|interlude|instrumental|rap|인트로|벌스|프리코러스|후렴|코러스|브릿지|아웃트로|간주|1절|2절|3절|도입|마무리)\s*(\d+)?\s*[\]】]\s*:?$/i;
+  const KR_STAGE_SPLIT_HINT = '붙여넣고 분리하면 줄마다 카드가 생겨요. [Verse 1]·[후렴] 같은 구간 머리글은 자동으로 구간 카드가 돼요.';
+  const KR_STAGE_FMT_COMMON = '포맷: 공통 (Suno·Udio·해피)';
+  const KR_STAGE_FMT_KO = '포맷: 한글 병기 (해피·국내 AI)';
+  // #krStageAllowTrim ON/OFF 별 가사 조정 문장 (체크박스 상태를 그대로 반영)
+  const KR_STAGE_TRIM_ON_KO = '가사 조정: 허용 — 박자·속도에 맞게 숨찬 줄의 어미·쉼표·글자 수만 미세 조정해도 좋아. 핵심 의미와 명대사(후렴 훅 포함)는 반드시 그대로 유지하고, 가사를 새로 쓰거나 줄을 더하지 마.';
+  const KR_STAGE_TRIM_ON_EN = 'Lyric adjustment: ALLOWED — lightly trim or adjust syllables, line endings, and short pauses/rests only where a line feels breathless at this tempo, while preserving the core meaning and every key line intact. Do not rewrite the lyrics or add new lines.';
+  const KR_STAGE_TRIM_OFF_KO = '가사 조정: 불허 — 아래 가사를 한 글자도 바꾸지 말고 적힌 그대로 노래해 줘.';
+  const KR_STAGE_TRIM_OFF_EN = 'Lyric adjustment: NOT allowed — sing the lyrics below verbatim, exactly as written, without changing, adding, or removing any word or syllable.';
+
+  const krStageState = { rows: [], active: -1, format: 'common', built: false };
+  const krStageEls = {
+    details: document.getElementById('krLyricsStageDetails'),
+    step1Btn: document.getElementById('krCopyLyricOnlyPromptBtn'),
+    step1Status: document.getElementById('krStageStep1Status'),
+    step1Preview: document.getElementById('krStageStep1Preview'),
+    lyricsInput: document.getElementById('krStageLyricsInput'),
+    splitBtn: document.getElementById('krStageSplitBtn'),
+    clearBtn: document.getElementById('krStageClearBtn'),
+    splitHint: document.getElementById('krStageSplitHint'),
+    rowsBox: document.getElementById('krStageRows'),
+    empty: document.getElementById('krStageEmpty'),
+    tagCount: document.getElementById('krStageTagCount'),
+    formatBtn: document.getElementById('krStageFormatBtn'),
+    tagCats: document.getElementById('krStageTagCats'),
+    allowTrim: document.getElementById('krStageAllowTrim'),
+    buildBtn: document.getElementById('krStageBuildCopyBtn'),
+    output: document.getElementById('krStageOutputPreview'),
+    status: document.getElementById('krStageStatus')
+  };
+
+  function krStageSetStatus(text, color) {
+    if (!krStageEls.status) return;
+    krStageEls.status.textContent = text || '';
+    krStageEls.status.style.color = color || '#6ee7b7';
+  }
+  function krStageSetStep1Status(text, color) {
+    if (!krStageEls.step1Status) return;
+    krStageEls.step1Status.textContent = text || '';
+    krStageEls.step1Status.style.color = color || '#6ee7b7';
+  }
+  function krStageTokens(tag) {
+    if (tag.struct) return [tag.en];
+    return [`(${tag.en})`, `(${tag.en} · ${tag.ko})`];
+  }
+  function krStageToken(tag) {
+    if (tag.struct) return tag.en;
+    return krStageState.format === 'ko' ? `(${tag.en} · ${tag.ko})` : `(${tag.en})`;
+  }
+  function krStageIsSectionHeader(line) {
+    return KR_STAGE_SECTION_RE.test(String(line || '').trim());
+  }
+  // 연출 메모 문자열 → { struct: ['[Chorus]'], cues: ['whispered, soft'], custom: '여기서 숨 크게' }
+  function krStageParseNote(raw) {
+    let rest = String(raw || '').trim();
+    const struct = [];
+    const cues = [];
+    rest = rest.replace(/\[([^\[\]]+)\]/g, (m, inner) => { if (String(inner).trim()) struct.push('[' + String(inner).trim() + ']'); return ' '; });
+    rest = rest.replace(/\(([^()]*)\)/g, (m, inner) => { const t = String(inner).trim(); if (t) cues.push(t); return ' '; });
+    const custom = rest.replace(/\s+/g, ' ').trim();
+    return { struct, cues, custom };
+  }
+  function krStageNoteSuffix(note) {
+    const p = krStageParseNote(note);
+    const parts = [];
+    if (p.cues.length) parts.push('(' + p.cues.join(', ') + ')');
+    if (p.custom) parts.push('(' + p.custom + ')');
+    return { struct: p.struct, suffix: parts.length ? ' ' + parts.join(' ') : '' };
+  }
+
+  function krStageBuildTagUI() {
+    const box = krStageEls.tagCats;
+    if (!box) return;
+    box.textContent = '';
+    let total = 0;
+    KR_STAGE_TAGS.forEach((cat) => {
+      total += cat.items.length;
+      const wrap = document.createElement('div');
+      wrap.className = 'kr-stage-tagcat';
+      wrap.dataset.cat = cat.cat;
+      const head = document.createElement('div');
+      head.className = 'kr-stage-tagcat-head';
+      const nm = document.createElement('span');
+      nm.className = 'kr-stage-tagcat-name';
+      nm.textContent = cat.catKo;
+      const cnt = document.createElement('span');
+      cnt.className = 'kr-stage-tagcat-count';
+      cnt.textContent = `${cat.items.length}개`;
+      head.appendChild(nm);
+      head.appendChild(cnt);
+      wrap.appendChild(head);
+      const list = document.createElement('div');
+      list.className = 'kr-stage-taglist';
+      cat.items.forEach((tag) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'kr-stage-tag-btn';
+        b.dataset.tag = tag.id;
+        b.dataset.cat = cat.cat;
+        b.setAttribute('aria-pressed', 'false');
+        b.textContent = tag.ko;
+        b.title = tag.struct ? `${tag.ko} → ${tag.en}` : `${tag.ko} → (${tag.en})`;
+        b.addEventListener('click', () => krStageToggleTag(tag.id));
+        list.appendChild(b);
+      });
+      wrap.appendChild(list);
+      box.appendChild(wrap);
+    });
+    if (krStageEls.tagCount) krStageEls.tagCount.textContent = `공통 태그 ${KR_STAGE_TAGS.length}분류 · ${total}개`;
+  }
+
+  function krStageRenderRows() {
+    const box = krStageEls.rowsBox;
+    if (!box) return;
+    box.textContent = '';
+    krStageState.rows.forEach((row, i) => {
+      const card = document.createElement('div');
+      card.className = 'kr-stage-row' + (row.isSection ? ' is-section' : '') + (i === krStageState.active ? ' is-active' : '');
+      card.dataset.idx = String(i);
+      card.setAttribute('role', 'button');
+      card.tabIndex = 0;
+      card.setAttribute('aria-pressed', i === krStageState.active ? 'true' : 'false');
+      const top = document.createElement('div');
+      top.className = 'kr-stage-row-top';
+      const idx = document.createElement('span');
+      idx.className = 'kr-stage-row-idx';
+      idx.textContent = row.isSection ? '구간' : String(i + 1);
+      const txt = document.createElement('span');
+      txt.className = 'kr-stage-row-text';
+      txt.textContent = row.text;
+      top.appendChild(idx);
+      top.appendChild(txt);
+      card.appendChild(top);
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'kr-stage-row-note';
+      inp.value = row.note || '';
+      inp.placeholder = '연출 메모 직접 입력 (비우면 기본 설정 적용)';
+      inp.maxLength = 160;
+      inp.autocomplete = 'off';
+      inp.setAttribute('aria-label', `${row.isSection ? row.text : (i + 1) + '번 줄'} 연출 메모`);
+      inp.addEventListener('input', () => {
+        if (!krStageState.rows[i]) return;
+        krStageState.rows[i].note = inp.value;
+        krStageSetActive(i, true);
+        krStageRefreshOutput();
+      });
+      inp.addEventListener('focus', () => krStageSetActive(i, true));
+      card.appendChild(inp);
+      card.addEventListener('click', (e) => { if (e.target !== inp) krStageSetActive(i); });
+      card.addEventListener('keydown', (e) => {
+        if (e.target !== inp && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); krStageSetActive(i); }
+      });
+      box.appendChild(card);
+    });
+    if (krStageEls.empty) krStageEls.empty.hidden = krStageState.rows.length > 0;
+  }
+
+  function krStageSetActive(idx, silent) {
+    if (!krStageState.rows[idx]) return;
+    if (krStageState.active !== idx) krStageState.active = idx;
+    if (krStageEls.rowsBox) {
+      krStageEls.rowsBox.querySelectorAll('.kr-stage-row').forEach((c) => {
+        const on = Number(c.dataset.idx) === idx;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    krStageSyncTagButtons();
+    if (!silent) krStageSetStatus(`줄 선택됨 — 태그를 누르면 이 줄에 붙어요`, '#9fb4cf');
+  }
+
+  function krStageSyncTagButtons() {
+    const box = krStageEls.tagCats;
+    if (!box) return;
+    const active = krStageState.active;
+    const note = active >= 0 && krStageState.rows[active] ? String(krStageState.rows[active].note || '') : '';
+    box.querySelectorAll('.kr-stage-tag-btn').forEach((b) => {
+      const tag = KR_STAGE_TAG_MAP[b.dataset.tag];
+      if (!tag) return;
+      const on = !!note && krStageTokens(tag).some((t) => note.indexOf(t) >= 0);
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function krStageToggleTag(id) {
+    const tag = KR_STAGE_TAG_MAP[id];
+    if (!tag) return;
+    if (!krStageState.rows.length) {
+      const msg = '✂️ 먼저 확정 가사를 붙여넣고 [마디·줄별 분리하기]를 눌러 주세요';
+      krStageSetStatus(msg, '#fcd34d');
+      showToast(msg, 'var(--good)', 2200);
+      return;
+    }
+    if (krStageState.active < 0 || !krStageState.rows[krStageState.active]) krStageSetActive(0, true);
+    const idx = krStageState.active;
+    const row = krStageState.rows[idx];
+    let note = String(row.note || '');
+    const variants = krStageTokens(tag);
+    const found = variants.find((t) => note.indexOf(t) >= 0);
+    if (found) note = note.replace(found, ' ');
+    else note = (note.trim() ? note.trim() + ' ' : '') + krStageToken(tag);
+    row.note = note.replace(/\s+/g, ' ').trim();
+    const card = krStageEls.rowsBox ? krStageEls.rowsBox.querySelector(`.kr-stage-row[data-idx="${idx}"]`) : null;
+    const inp = card ? card.querySelector('.kr-stage-row-note') : null;
+    if (inp) inp.value = row.note;
+    krStageSyncTagButtons();
+    krStageRefreshOutput();
+  }
+
+  function krStageApplyFormat(next) {
+    const prev = krStageState.format;
+    if (next === prev) return;
+    krStageState.format = next;
+    KR_STAGE_TAGS.forEach((c) => c.items.forEach((tag) => {
+      if (tag.struct) return;
+      const from = prev === 'ko' ? `(${tag.en} · ${tag.ko})` : `(${tag.en})`;
+      const to = next === 'ko' ? `(${tag.en} · ${tag.ko})` : `(${tag.en})`;
+      krStageState.rows.forEach((row) => {
+        if (row.note && row.note.indexOf(from) >= 0) row.note = row.note.split(from).join(to);
+      });
+    }));
+    if (krStageEls.rowsBox) {
+      krStageEls.rowsBox.querySelectorAll('.kr-stage-row').forEach((card) => {
+        const i = Number(card.dataset.idx);
+        const inp = card.querySelector('.kr-stage-row-note');
+        if (inp && krStageState.rows[i]) inp.value = krStageState.rows[i].note || '';
+      });
+    }
+    if (krStageEls.formatBtn) {
+      krStageEls.formatBtn.textContent = next === 'ko' ? KR_STAGE_FMT_KO : KR_STAGE_FMT_COMMON;
+      krStageEls.formatBtn.setAttribute('aria-pressed', next === 'ko' ? 'true' : 'false');
+      krStageEls.formatBtn.classList.toggle('is-ko', next === 'ko');
+    }
+    krStageSyncTagButtons();
+    krStageRefreshOutput();
+  }
+
+  function krStageSplit() {
+    const raw = krStageEls.lyricsInput ? krStageEls.lyricsInput.value : '';
+    const lines = String(raw || '').replace(/\r\n?/g, '\n').split('\n').map((l) => l.trim()).filter((l) => l.length > 0);
+    if (!lines.length) {
+      krStageSetStatus('📝 붙여넣은 가사가 비어 있어요 — 가사를 붙여넣은 뒤 눌러 주세요', '#fcd34d');
+      showToast('📝 가사를 붙여넣은 뒤 [마디·줄별 분리하기]를 눌러 주세요', 'var(--good)', 2000);
+      return;
+    }
+    const old = krStageState.rows.map((r) => ({ text: r.text, note: r.note || '' }));
+    const prevActive = krStageState.active;
+    const used = new Set();
+    const next = lines.map((text, i) => {
+      let note = '';
+      if (old[i] && old[i].text === text) { note = old[i].note; used.add(i); }
+      else {
+        const j = old.findIndex((o, k) => !used.has(k) && o.text === text && o.note);
+        if (j >= 0) { note = old[j].note; used.add(j); }
+      }
+      return { text, isSection: krStageIsSectionHeader(text), note };
+    });
+    krStageState.rows = next;
+    if (krStageState.active >= next.length) krStageState.active = -1;
+    if (prevActive >= 0 && next[prevActive] && old[prevActive] && old[prevActive].text !== next[prevActive].text) krStageState.active = -1;
+    krStageRenderRows();
+    krStageSyncTagButtons();
+    const secCount = next.filter((r) => r.isSection).length;
+    const hisTxt = `✅ ${next.length}줄로 나눴어요${secCount ? ` · 구간 머리글 ${secCount}개` : ''} — 줄을 탭하고 태그를 눌러 보세요.`;
+    if (krStageEls.splitHint) krStageEls.splitHint.textContent = hisTxt;
+    krStageSetStatus(hisTxt, '#6ee7b7');
+    krStageRefreshOutput();
+  }
+
+  function krStageClear() {
+    if (krStageEls.lyricsInput) krStageEls.lyricsInput.value = '';
+    krStageState.rows = [];
+    krStageState.active = -1;
+    krStageState.built = false;
+    krStageRenderRows();
+    krStageSyncTagButtons();
+    if (krStageEls.output) { krStageEls.output.value = ''; krStageEls.output.hidden = true; }
+    if (krStageEls.splitHint) krStageEls.splitHint.textContent = KR_STAGE_SPLIT_HINT;
+    krStageSetStatus('↺ 2단계 입력을 비웠어요', '#9fb4cf');
+  }
+
+  function krStageResetState() {
+    if (krStageEls.lyricsInput) krStageEls.lyricsInput.value = '';
+    if (krStageEls.step1Preview) { krStageEls.step1Preview.value = ''; krStageEls.step1Preview.hidden = true; }
+    if (krStageEls.output) { krStageEls.output.value = ''; krStageEls.output.hidden = true; }
+    if (krStageEls.allowTrim) krStageEls.allowTrim.checked = true;
+    if (krStageEls.details) krStageEls.details.open = false;
+    krStageState.rows = [];
+    krStageState.active = -1;
+    krStageState.built = false;
+    krStageState.format = 'common';
+    if (krStageEls.formatBtn) {
+      krStageEls.formatBtn.textContent = KR_STAGE_FMT_COMMON;
+      krStageEls.formatBtn.setAttribute('aria-pressed', 'false');
+      krStageEls.formatBtn.classList.remove('is-ko');
+    }
+    if (krStageEls.splitHint) krStageEls.splitHint.textContent = KR_STAGE_SPLIT_HINT;
+    if (krStageEls.step1Status) krStageEls.step1Status.textContent = '';
+    if (krStageEls.status) krStageEls.status.textContent = '';
+    krStageRenderRows();
+    krStageSyncTagButtons();
+  }
+
+  function krStageCopyText(text, okCb, failCb) {
+    const fallback = () => {
+      let ta = document.getElementById('krStageCopyTmp');
+      if (!ta) {
+        ta = document.createElement('textarea');
+        ta.id = 'krStageCopyTmp';
+        ta.setAttribute('readonly', '');
+        ta.setAttribute('aria-hidden', 'true');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+      }
+      ta.value = text;
+      ta.focus();
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      if (ok) okCb(); else failCb();
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(okCb).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  // 1단계 — 가사만 뽑는 프롬프트 (지금 고른 곡 설정 반영 · BPM/길이/호흡 밀도에 맞춘 줄·음절 수)
+  function krStageLengthPlan() {
+    const st = krSongState;
+    const bpmNum = Math.round(Number(st.bpm)) || 92;
+    const isInst = st.type === 'inst';
+    const len = KR_SONG_LENGTHS[st.length] ? st.length : '1m';
+    const byLen = {
+      '30s': { lines: [4, 8], sections: '[Verse 1] → [Chorus] (짧은 스케치 · [Intro]·[Outro]는 생략해도 좋아요)' },
+      '1m': { lines: [8, 14], sections: '[Verse 1] → [Chorus] (필요하면 [Intro] 또는 [Outro] 한 구간 추가)' },
+      '2m': { lines: [16, 24], sections: '[Intro] → [Verse 1] → [Pre-Chorus] → [Chorus] → [Verse 2] → [Chorus] → [Outro]' },
+      '3m': { lines: [24, 36], sections: '[Intro] → [Verse 1] → [Pre-Chorus] → [Chorus] → [Verse 2] → [Pre-Chorus] → [Chorus] → [Bridge] → [Chorus] → [Outro]' }
+    };
+    const plan = byLen[len];
+    let linesTxt = `${plan.lines[0]}~${plan.lines[1]}줄`;
+    let linesNote = '';
+    if (st.density === 'spacious') { linesTxt = '12~16줄'; linesNote = ' (프로 세부 설정: 여유 · 여백 많음)'; }
+    else if (st.density === 'balanced') { linesTxt = '18~20줄'; linesNote = ' (프로 세부 설정: 보통)'; }
+    else if (st.density === 'dense') { linesTxt = '24줄 이상'; linesNote = ' (프로 세부 설정: 풍성 · 꽉 참)'; }
+    let syll;
+    if (bpmNum <= 75) syll = '한 줄 10~15음절 — 느린 템포라 길게 끌어도 여유로워요';
+    else if (bpmNum <= 95) syll = '한 줄 9~13음절 — 여유 있는 템포, 한 호흡에 편하게 부를 길이';
+    else if (bpmNum <= 115) syll = '한 줄 8~12음절 — 보통 템포, 숨이 차지 않게 짧게 끊어 주세요';
+    else syll = '한 줄 6~10음절 — 빠른 템포, 짧고 탄력 있게 쓰고 숨찬 줄 끝에는 쉼표(,)를 넣어 주세요';
+    return { bpmNum, isInst, len, linesTxt, linesNote, syll, sections: plan.sections, lenKo: KR_SONG_LENGTHS[len].ko };
+  }
+
+  function buildKrStageLyricPrompt() {
+    const st = krSongState;
+    const plan = krStageLengthPlan();
+    const cofKey = krSongGetCof(st.key);
+    const keyMode = st.keyMode === 'minor' ? 'minor' : 'major';
+    const prog = KR_SONG_PROGRESSIONS.find(p => p.id === st.prog) || KR_SONG_PROGRESSIONS[0];
+    const chordsTxt = krSongProgEntries(st.key, keyMode, prog.id).map(e => e.disp).join(' - ');
+    const keyKo = keyMode === 'minor' ? `${cofKey.rel} 단조` : `${cofKey.name} 장조`;
+    const topic = String(st.topic || '').trim().replace(/\s+/g, ' ');
+    const prefSong = String(st.prefSong || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+    const out = [];
+    out.push('너는 한국 대중가요 전문 작사가야. 아래 곡 설정에 꼭 맞는 노래 가사를 새로 지어 줘. (음원 생성·멜로디·코드 설명은 하지 말고 가사 텍스트만 출력해)');
+    out.push('');
+    out.push('[곡 설정]');
+    out.push(`- 곡 타입: ${(KR_SONG_TYPES[st.type] || KR_SONG_TYPES.song).ko}`);
+    out.push(`- 분위기: ${(KR_SONG_MOODS[st.mood] || KR_SONG_MOODS.warm).ko}`);
+    out.push(`- 템포: ${plan.bpmNum} BPM (${(KR_SONG_BPMS[st.bpm] || KR_SONG_BPMS['92']).ko})`);
+    out.push(`- 키 · 코드 진행: ${keyKo} · ${prog.name} (${chordsTxt})`);
+    if (!plan.isInst) out.push(`- 보컬: ${(KR_SONG_VOCALS[st.vocal] || KR_SONG_VOCALS.female).ko} · ${(KR_SONG_LANGS[st.lang] || KR_SONG_LANGS.ko).ko} · ${(KR_SONG_TONES[st.tone] || KR_SONG_TONES.warm).ko} 톤${st.diction ? ' · 또렷한 딕션 우선' : ''}`);
+    out.push(`- 기승전결: ${(KR_SONG_DYNAMICS[st.dynamics] || KR_SONG_DYNAMICS.explode).ko}`);
+    out.push(`- 악기 편성: ${(KR_SONG_ARRANGEMENTS[st.arrangement] || KR_SONG_ARRANGEMENTS.guitar_piano).ko}`);
+    if (!plan.isInst) out.push(`- 보컬 감정선: ${(KR_SONG_EMOTIONS[st.emotion] || KR_SONG_EMOTIONS.breathy).ko}`);
+    out.push(`- 전조: ${(KR_SONG_MODULATIONS[st.modulation] || KR_SONG_MODULATIONS.none).ko}`);
+    out.push(`- 곡 길이: ${plan.lenKo}`);
+    const proPicked = [];
+    ['density', 'groove', 'interlude', 'breath', 'delivery', 'chorus_power'].forEach((g) => {
+      const v = st[g];
+      if (v && v !== 'auto' && KR_SONG_PRO[g][v]) {
+        if (plan.isInst && KR_SONG_PRO_VOCAL_GROUPS.indexOf(g) >= 0) return;
+        proPicked.push(`${g}: ${KR_SONG_PRO[g][v].ko}`);
+      }
+    });
+    if (proPicked.length) out.push(`- 프로 세부 설정: ${proPicked.join(' · ')}`);
+    out.push(`- 주제: ${topic || '(정해 주지 않았어요 — 곡 분위기에 어울리는 주제를 하나 골라 써 줘)'}`);
+    if (prefSong) out.push(`- 참고 스타일 곡: ${prefSong} (멜로디·가사·특정 악구는 절대 복제하지 말고, 분위기·호흡·표현의 결만 참고)`);
+    out.push('');
+    out.push('[가사 조건]');
+    out.push('1. 구간 표시는 반드시 영어 대괄호 한 줄로 써 줘: [Intro], [Verse 1], [Pre-Chorus], [Chorus], [Verse 2], [Bridge], [Outro]');
+    out.push(`2. 구간 구성: ${plan.sections}`);
+    out.push(`3. 전체 가사 분량: ${plan.linesTxt}${plan.linesNote} (구간 표시 줄은 빼고)`);
+    out.push(`4. 한 줄 길이: ${plan.syll} (BPM ${plan.bpmNum} 기준). 숨이 차지 않도록 한 호흡에 부를 수 있는 길이로!`);
+    out.push('5. 한 구간은 4~8줄. 후렴([Chorus])은 기억하기 쉬운 훅을 만들어 같은 가사로 반복해 줘.');
+    out.push('6. 줄바꿈으로 호흡을 끊고, 숨 쉴 자리에는 쉼표(,)를 넣어 줘.');
+    out.push('7. 주제에 맞는 구체적인 장면·이미지를 쓰고, 진부한 표현은 피해 줘.');
+    out.push('8. 설명·제목·해설을 붙이지 말고, 아래 형식 그대로 가사만 출력해 줘.');
+    out.push('');
+    out.push('[출력 형식]');
+    out.push('[Verse 1]');
+    out.push('첫 줄 가사');
+    out.push('둘째 줄 가사');
+    out.push('...');
+    out.push('');
+    out.push('[Chorus]');
+    out.push('후렴 첫 줄');
+    out.push('후렴 둘째 줄');
+    out.push('...');
+    return out.join('\n');
+  }
+
+  function krStageCopyLyricOnlyPrompt() {
+    if (krSongState.type === 'inst') {
+      const msg = '🎸 인스트루멘탈은 가사가 없어요 — 곡 타입을 노래·포크 등으로 바꾼 뒤 눌러 주세요';
+      krStageSetStep1Status(msg, '#fcd34d');
+      showToast(msg, 'var(--good)', 2400);
+      return;
+    }
+    const text = buildKrStageLyricPrompt();
+    if (krStageEls.step1Preview) {
+      krStageEls.step1Preview.value = text;
+      krStageEls.step1Preview.hidden = false;
+    }
+    const ok = () => {
+      const msg = '✅ 1단계 가사 프롬프트 복사 완료! 무료 AI에 붙여넣고 가사만 받으세요';
+      krStageSetStep1Status(msg, '#6ee7b7');
+      showToast('📝 1단계 가사 프롬프트 복사 완료!', 'var(--perfect)', 2200);
+    };
+    const fail = () => {
+      const msg = '복사가 막혔어요 — 아래 미리보기를 길게 눌러 복사해 주세요';
+      krStageSetStep1Status(msg, '#fcd34d');
+      showToast(msg, 'var(--good)', 2400);
+    };
+    krStageCopyText(text, ok, fail);
+  }
+
+  function krStageLyricsBlock() {
+    const out = [];
+    krStageState.rows.forEach((row) => {
+      const { struct, suffix } = krStageNoteSuffix(row.note);
+      struct.forEach((s) => out.push(s));
+      out.push(row.text + suffix);
+    });
+    return out.join('\n');
+  }
+
+  // 2단계 — 최종 음원 프롬프트 조립 (곡 설정 + 가사 조정 권한 + 구간·줄별 연출 가사 + LRC 요청)
+  function buildKrStageFinalPrompt() {
+    const d = buildKrSongData();
+    const st = krSongState;
+    const isInst = d.isInst;
+    const allowTrim = krStageEls.allowTrim ? !!krStageEls.allowTrim.checked : true;
+    const out = [];
+    out.push('[2단계 가사 연출 — 최종 음원 프롬프트]');
+    out.push('아래 곡 설정과 가사 연출대로 노래를 만들어 줘.');
+    out.push('');
+    out.push('[한국어 요약]');
+    out.push(d.summary);
+    out.push('');
+    out.push('[키 · 코드 진행]');
+    out.push(`키: ${d.keyTitleKo}`);
+    out.push(`코드 진행: ${d.progChordsTxt} · ${d.progName} (${d.progRoles.join(' - ')})`);
+    out.push('');
+    const prefSong = String(st.prefSong || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+    if (prefSong) {
+      out.push('[참고 스타일 곡]: ' + prefSong);
+      out.push('지시: 위 참고 곡의 멜로디·가사·특정 악구는 절대 복제하지 말고, 일반적인 음악적 특징(장르, 분위기, 템포/BPM대, 주요 악기 구성, 보컬 톤/기교 정도, 편곡 밀도)만 분석해 그 결을 살린 완전한 새 오리지널 곡으로 제작해 줘.');
+      out.push('');
+    }
+    out.push('[English prompt]');
+    const enLines = (d.enLines || []).filter((ln) => !/^Lyrics:/.test(ln));
+    out.push(enLines.join('\n'));
+    out.push('');
+    if (isInst) {
+      out.push('[가사 연출]');
+      out.push('인스트루멘탈 — 가사 없이 연주만 만들어 줘. (보컬 없음)');
+      out.push('');
+      out.push('[요청]');
+      out.push('위 설정대로 인스트루멘탈 MP3를 만들어 줘.');
+      return out.join('\n');
+    }
+    out.push('[가사 조정 권한]');
+    out.push(allowTrim ? `${KR_STAGE_TRIM_ON_KO}\n${KR_STAGE_TRIM_ON_EN}` : `${KR_STAGE_TRIM_OFF_KO}\n${KR_STAGE_TRIM_OFF_EN}`);
+    out.push('');
+    out.push('[가사 — 구간·줄별 연출]');
+    out.push(krStageLyricsBlock());
+    out.push('');
+    out.push('[요청]');
+    out.push('위 설정과 가사 연출대로 노래 MP3를 만들어 줘.');
+    out.push('MP3 완성 후 실제 보컬 시작 초를 [00:10.4] 가사 형식(LRC 타임스탬프)으로 줄별로 함께 뽑아 줘 (전주 끝난 첫 보컬부터, 소수 첫째 자리까지).');
+    return out.join('\n');
+  }
+
+  function krStageRefreshOutput() {
+    if (!krStageState.built || !krStageEls.output) return;
+    krStageEls.output.hidden = false;
+    krStageEls.output.value = buildKrStageFinalPrompt();
+  }
+
+  function krStageBuildAndCopy() {
+    if (!krStageState.rows.length) {
+      const raw = krStageEls.lyricsInput ? krStageEls.lyricsInput.value : '';
+      if (String(raw || '').trim()) {
+        krStageSplit();
+        if (!krStageState.rows.length) return;
+      } else {
+        const msg = '📝 확정 가사를 붙여넣고 [✂️ 마디·줄별 분리하기]를 누른 뒤 최종 프롬프트를 만들어 주세요';
+        krStageSetStatus(msg, '#fcd34d');
+        showToast(msg, 'var(--good)', 2400);
+        return;
+      }
+    }
+    const text = buildKrStageFinalPrompt();
+    krStageState.built = true;
+    if (krStageEls.output) { krStageEls.output.hidden = false; krStageEls.output.value = text; }
+    const rowCnt = krStageState.rows.length;
+    const tagCnt = krStageState.rows.reduce((n, r) => {
+      const p = krStageParseNote(r.note);
+      return n + p.struct.length + p.cues.length + (p.custom ? 1 : 0);
+    }, 0);
+    const trimTxt = (krStageEls.allowTrim && krStageEls.allowTrim.checked) ? '가사 조정 허용' : '가사 그대로(조정 불허)';
+    const ok = () => {
+      const msg = `✅ 최종 프롬프트 복사 완료 · ${rowCnt}줄 · 연출 ${tagCnt}개 · ${trimTxt}`;
+      krStageSetStatus(msg, '#6ee7b7');
+      showToast('📋 최종 음원 프롬프트 복사 완료!', 'var(--perfect)', 2200);
+    };
+    const fail = () => {
+      const msg = '복사가 막혔어요 — 아래 미리보기를 길게 눌러 복사해 주세요';
+      krStageSetStatus(msg, '#fcd34d');
+      showToast(msg, 'var(--good)', 2400);
+    };
+    krStageCopyText(text, ok, fail);
+  }
+
+  (function initKrStageEditor() {
+    krStageBuildTagUI();
+    if (krStageEls.step1Btn) krStageEls.step1Btn.addEventListener('click', krStageCopyLyricOnlyPrompt);
+    if (krStageEls.splitBtn) krStageEls.splitBtn.addEventListener('click', krStageSplit);
+    if (krStageEls.clearBtn) krStageEls.clearBtn.addEventListener('click', krStageClear);
+    if (krStageEls.buildBtn) krStageEls.buildBtn.addEventListener('click', krStageBuildAndCopy);
+    if (krStageEls.allowTrim) krStageEls.allowTrim.addEventListener('change', () => {
+      krStageSetStatus(krStageEls.allowTrim.checked ? '가사 조정 허용으로 바꿨어요' : '가사를 적힌 그대로만 노래하도록 바꿨어요', '#9fb4cf');
+      krStageRefreshOutput();
+    });
+    if (krStageEls.formatBtn) krStageEls.formatBtn.addEventListener('click', () => {
+      krStageApplyFormat(krStageState.format === 'ko' ? 'common' : 'ko');
+    });
+    krStageRenderRows();
+    krStageSyncTagButtons();
+  })();
 
   const krAiCardSong = document.getElementById('krAiCardSong');
   if (krAiCardSong) krAiCardSong.addEventListener('click', krSongOpenModal);
