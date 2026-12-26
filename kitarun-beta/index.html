@@ -48,19 +48,19 @@
   deep soundhole & spruce wood-grain strum deck below, tactile brass frets and vibrating bronze strings.
 */
 :root {
-  --wood-dark: #1c120c;
-  --rosewood: #2a1911;
-  --rosewood-light: #3b2418;
+  --wood-dark: #0b1220;
+  --rosewood: #111c33;
+  --rosewood-light: #162440;
   --spruce: #c88d55;
   --spruce-deep: #9e6736;
   --soundhole: #0d0806;
-  --brass: #d4a853;
-  --brass-dim: #7e612a;
-  --cream: #f7efe2;
-  --muted: #c2b09a;
-  --accent: #ff9f43;
+  --brass: #d4a63a;
+  --brass-dim: #5c4a1f;
+  --cream: #f7f2e6;
+  --muted: #b9c6da;
+  --accent: #f0c451;
   --good: #4cd98a;
-  --perfect: #ffd166;
+  --perfect: #f0c451;
   --danger: #ff6b6b;
 }
 
@@ -95,7 +95,7 @@ body {
   width: 100%;
   min-height: 100dvh;
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: radial-gradient(circle at 50% 72%, #3a2315 0%, #1c120c 72%);
+  background: radial-gradient(circle at 50% 72%, #162440 0%, #0b1220 72%);
 }
 
 /* Top bar */
@@ -105,8 +105,8 @@ body {
   justify-content: space-between;
   gap: 6px;
   padding: 8px 10px 7px;
-  background: rgba(13, 8, 6, 0.72);
-  border-bottom: 1px solid rgba(212, 168, 83, 0.22);
+  background: rgba(7, 13, 24, 0.72);
+  border-bottom: 1px solid rgba(212, 166, 58, 0.22);
   flex-shrink: 0;
 }
 .brand {
@@ -141,8 +141,8 @@ body {
   white-space: nowrap;
 }
 .pill-btn {
-  border: 1px solid rgba(212, 168, 83, 0.35);
-  background: rgba(42, 25, 17, 0.85);
+  border: 1px solid rgba(212, 166, 58, 0.35);
+  background: rgba(17, 28, 51, 0.85);
   color: var(--muted);
   border-radius: 999px;
   padding: 5px 10px;
@@ -156,7 +156,7 @@ body {
 .pill-btn:active { transform: scale(0.95); }
 .pill-btn.active {
   background: var(--brass);
-  color: #1c120c;
+  color: #0b1220;
   border-color: var(--brass);
 }
 
@@ -168,7 +168,7 @@ body {
   padding: 8px 12px;
   overflow-x: auto;
   scrollbar-width: none;
-  background: rgba(20, 12, 8, 0.65);
+  background: rgba(11, 18, 32, 0.65);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   flex-shrink: 0;
 }
@@ -176,7 +176,7 @@ body {
 .song-chip {
   flex-shrink: 0;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(59, 36, 24, 0.7);
+  background: rgba(22, 36, 64, 0.7);
   color: var(--cream);
   border-radius: 10px;
   padding: 7px 12px;
@@ -186,8 +186,8 @@ body {
   min-height: 38px;
 }
 .song-chip.active {
-  background: linear-gradient(135deg, #e09f3e, #c87d28);
-  color: #1c120c;
+  background: linear-gradient(135deg, #e8b84a, #b98c2c);
+  color: #0b1220;
   border-color: #ffd166;
 }
 
@@ -217,7 +217,7 @@ body {
 .left-zone {
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, var(--rosewood) 0%, #21130d 100%);
+  background: linear-gradient(180deg, var(--rosewood) 0%, #0d1729 100%);
   border-bottom: 2px solid var(--brass-dim);
   padding: 6px 10px;
   gap: 5px;
@@ -240,7 +240,7 @@ body {
   font-size: 26px;
   font-weight: 800;
   color: var(--perfect);
-  background: rgba(13, 8, 6, 0.75);
+  background: rgba(7, 13, 24, 0.75);
   border: 1.5px solid var(--brass);
   border-radius: 10px;
   padding: 4px 12px;
@@ -270,8 +270,8 @@ body {
 .fretboard {
   position: relative;
   height: 66px;
-  background: linear-gradient(180deg, #321d13 0%, #24140d 100%);
-  border: 1px solid rgba(212, 168, 83, 0.35);
+  background: linear-gradient(180deg, #182b4c 0%, #111d35 100%);
+  border: 1px solid rgba(212, 166, 58, 0.35);
   border-radius: 10px;
   padding: 6px 30px 6px 24px;
   display: flex;
@@ -332,7 +332,7 @@ body {
   background: var(--accent);
   border: 2px solid #fff3d6;
   transform: translate(-50%, 0);
-  box-shadow: 0 0 8px rgba(255, 159, 67, 0.8);
+  box-shadow: 0 0 8px rgba(240, 196, 81, 0.8);
 }
 
 /* Chord Pads */
@@ -344,8 +344,8 @@ body {
 .chord-pad {
   min-height: 34px;
   border-radius: 8px;
-  border: 1.5px solid rgba(212, 168, 83, 0.32);
-  background: linear-gradient(180deg, #432a1d 0%, #2b1a11 100%);
+  border: 1.5px solid rgba(212, 166, 58, 0.32);
+  background: linear-gradient(180deg, #1c2f52 0%, #131f38 100%);
   color: var(--cream);
   font-family: 'JetBrains Mono', 'Pretendard Variable', 'Pretendard', monospace;
   font-size: 13px;
@@ -366,12 +366,12 @@ body {
 }
 .chord-pad:active { transform: scale(0.95); }
 .chord-pad.selected {
-  background: linear-gradient(180deg, #e7a944 0%, #b8771e 100%);
-  color: #1c120c;
+  background: linear-gradient(180deg, #f0c451 0%, #c0932e 100%);
+  color: #0b1220;
   border-color: #ffe39f;
-  box-shadow: 0 0 12px rgba(231, 169, 68, 0.45);
+  box-shadow: 0 0 12px rgba(240, 196, 81, 0.45);
 }
-.chord-pad.selected small { color: #2b1a11; }
+.chord-pad.selected small { color: #131f38; }
 .chord-pad.next-target {
   border-color: var(--good);
   box-shadow: 0 0 10px rgba(76, 217, 138, 0.4);
@@ -383,8 +383,8 @@ body {
   flex-direction: column;
   gap: 5px;
   padding: 6px 8px;
-  background: rgba(13, 8, 6, 0.72);
-  border: 1px solid rgba(212, 168, 83, 0.3);
+  background: rgba(7, 13, 24, 0.72);
+  border: 1px solid rgba(212, 166, 58, 0.3);
   border-radius: 10px;
 }
 .custom-prog-bar.show {
@@ -411,7 +411,7 @@ body {
   padding: 3px 9px;
   border-radius: 7px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(59, 36, 24, 0.9);
+  background: rgba(22, 36, 64, 0.9);
   color: var(--cream);
   font-family: 'JetBrains Mono', monospace;
   font-size: 12px;
@@ -420,7 +420,7 @@ body {
 }
 .prog-chip.now-bar {
   background: var(--perfect);
-  color: #1c120c;
+  color: #0b1220;
   border-color: #fff;
 }
 .prog-ctrl-btn {
@@ -428,8 +428,8 @@ body {
   min-height: 30px;
   padding: 3px 8px;
   border-radius: 7px;
-  border: 1px solid rgba(212, 168, 83, 0.4);
-  background: rgba(42, 25, 17, 0.95);
+  border: 1px solid rgba(212, 166, 58, 0.4);
+  background: rgba(17, 28, 51, 0.95);
   color: var(--muted);
   font-size: 11px;
   font-weight: 700;
@@ -437,7 +437,7 @@ body {
 }
 .prog-ctrl-btn.active {
   background: var(--accent);
-  color: #1c120c;
+  color: #0b1220;
   border-color: var(--accent);
 }
 
@@ -457,8 +457,8 @@ body {
   flex-direction: column;
   gap: 5px;
   padding: 6px 10px;
-  background: rgba(13, 8, 6, 0.78);
-  border-bottom: 1px solid rgba(212, 168, 83, 0.25);
+  background: rgba(7, 13, 24, 0.78);
+  border-bottom: 1px solid rgba(212, 166, 58, 0.25);
   z-index: 3;
 }
 .beat-slots {
@@ -483,7 +483,7 @@ body {
 }
 .beat-slot.now {
   background: var(--perfect);
-  color: #1c120c;
+  color: #0b1220;
   border-color: #fff;
   transform: scale(1.06);
 }
@@ -518,13 +518,13 @@ body {
   font-size: 12px;
   cursor: pointer;
   background: var(--brass);
-  color: #1c120c;
+  color: #0b1220;
   white-space: nowrap;
 }
 .action-btn.secondary {
-  background: rgba(42, 25, 17, 0.9);
+  background: rgba(17, 28, 51, 0.9);
   color: var(--cream);
-  border: 1px solid rgba(212, 168, 83, 0.45);
+  border: 1px solid rgba(212, 166, 58, 0.45);
 }
 
 /* 6 Strings Interactive Zone */
@@ -567,7 +567,7 @@ body {
   font-size: 11px;
   font-weight: 700;
   color: rgba(255, 244, 224, 0.85);
-  background: rgba(13, 8, 6, 0.55);
+  background: rgba(7, 13, 24, 0.55);
   padding: 2px 6px;
   border-radius: 6px;
   pointer-events: none;
@@ -607,8 +607,8 @@ body {
   justify-content: space-between;
   gap: 8px;
   padding: 8px 12px;
-  background: rgba(13, 8, 6, 0.85);
-  border-top: 1px solid rgba(212, 168, 83, 0.22);
+  background: rgba(7, 13, 24, 0.85);
+  border-top: 1px solid rgba(212, 166, 58, 0.22);
   flex-shrink: 0;
 }
 .mute-btn {
@@ -627,8 +627,8 @@ body {
   flex: 1.3;
   min-height: 44px;
   border-radius: 10px;
-  border: 1.5px solid rgba(212, 168, 83, 0.65);
-  background: rgba(59, 36, 24, 0.9);
+  border: 1.5px solid rgba(212, 166, 58, 0.65);
+  background: rgba(22, 36, 64, 0.9);
   color: var(--perfect);
   font-size: 14px;
   font-weight: 700;
@@ -642,16 +642,16 @@ body {
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  background: rgba(16, 10, 7, 0.85);
-  border-bottom: 1px solid rgba(212, 168, 83, 0.16);
+  background: rgba(11, 18, 32, 0.85);
+  border-bottom: 1px solid rgba(212, 166, 58, 0.16);
   flex-shrink: 0;
 }
 .mr-btn {
   min-height: 34px;
   padding: 4px 10px;
   border-radius: 8px;
-  border: 1px solid rgba(212, 168, 83, 0.4);
-  background: rgba(59, 36, 24, 0.85);
+  border: 1px solid rgba(212, 166, 58, 0.4);
+  background: rgba(22, 36, 64, 0.85);
   color: var(--cream);
   font-size: 12px;
   font-weight: 700;
@@ -684,8 +684,8 @@ body {
   min-height: 34px;
   padding: 4px 6px;
   border-radius: 8px;
-  border: 1px solid rgba(212, 168, 83, 0.45);
-  background: rgba(42, 25, 17, 0.95);
+  border: 1px solid rgba(212, 166, 58, 0.45);
+  background: rgba(17, 28, 51, 0.95);
   color: var(--cream);
   font-size: 11px;
   font-weight: 700;
@@ -703,8 +703,8 @@ body {
   flex-direction: column;
   gap: 8px;
   padding: 8px 12px 10px;
-  background: rgba(16, 10, 7, 0.96);
-  border-bottom: 1.5px solid rgba(212, 168, 83, 0.35);
+  background: rgba(11, 18, 32, 0.96);
+  border-bottom: 1.5px solid rgba(212, 166, 58, 0.35);
   flex-shrink: 0;
 }
 .menu-drawer.open {
@@ -732,8 +732,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  background: rgba(42, 25, 17, 0.7);
-  border: 1px solid rgba(212, 168, 83, 0.25);
+  background: rgba(17, 28, 51, 0.7);
+  border: 1px solid rgba(212, 166, 58, 0.25);
   border-radius: 8px;
   padding: 5px 8px;
 }
@@ -757,8 +757,8 @@ body {
 /* 5-Band Equalizer */
 .eq-panel {
   width: 100%;
-  background: rgba(42, 25, 17, 0.72);
-  border: 1px solid rgba(212, 168, 83, 0.28);
+  background: rgba(17, 28, 51, 0.72);
+  border: 1px solid rgba(212, 166, 58, 0.28);
   border-radius: 10px;
   padding: 8px 10px;
   display: flex;
@@ -785,8 +785,8 @@ body {
   font-size: 10px;
   font-weight: 700;
   color: var(--cream);
-  background: rgba(212, 168, 83, 0.18);
-  border: 1px solid rgba(212, 168, 83, 0.35);
+  background: rgba(212, 166, 58, 0.18);
+  border: 1px solid rgba(212, 166, 58, 0.35);
   border-radius: 999px;
   padding: 2px 7px;
 }
@@ -796,8 +796,8 @@ body {
   gap: 5px;
 }
 .eq-preset-btn {
-  border: 1px solid rgba(212, 168, 83, 0.25);
-  background: rgba(26, 15, 9, 0.75);
+  border: 1px solid rgba(212, 166, 58, 0.25);
+  background: rgba(17, 28, 51, 0.75);
   color: rgba(255, 248, 231, 0.85);
   border-radius: 999px;
   padding: 4px 9px;
@@ -808,7 +808,7 @@ body {
 }
 .eq-preset-btn.active {
   background: var(--brass);
-  color: #1c1008;
+  color: #0b1220;
   border-color: var(--brass);
 }
 .eq-bands {
@@ -848,7 +848,7 @@ body {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(10, 6, 4, 0.88);
+  background: rgba(6, 11, 21, 0.88);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   z-index: 40;
@@ -878,7 +878,7 @@ body {
   font-size: 15px;
   font-weight: 800;
   color: var(--perfect);
-  background: rgba(42, 25, 17, 0.9);
+  background: rgba(17, 28, 51, 0.9);
   border: 1px solid var(--brass);
   border-radius: 8px;
   padding: 4px 10px;
@@ -911,8 +911,8 @@ body {
   flex: 1;
   width: 100%;
   border-radius: 10px;
-  border: 1px solid rgba(212, 168, 83, 0.45);
-  background: rgba(24, 14, 9, 0.95);
+  border: 1px solid rgba(212, 166, 58, 0.45);
+  background: rgba(13, 23, 43, 0.95);
   color: var(--cream);
   font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
   font-size: 15px;
@@ -944,8 +944,8 @@ body {
   flex-shrink: 0;
   padding: 8px 10px 9px;
   border-radius: 12px;
-  border: 1px solid rgba(212, 168, 83, 0.55);
-  background: linear-gradient(160deg, rgba(42, 25, 17, 0.97) 0%, rgba(20, 12, 8, 0.97) 100%);
+  border: 1px solid rgba(212, 166, 58, 0.55);
+  background: linear-gradient(160deg, rgba(17, 28, 51, 0.97) 0%, rgba(11, 18, 32, 0.97) 100%);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 226, 160, 0.08);
   color: var(--cream);
   word-break: keep-all;
@@ -968,8 +968,8 @@ body {
   font-size: 11.5px;
   font-weight: 800;
   color: var(--perfect);
-  background: rgba(212, 168, 83, 0.16);
-  border: 1px solid rgba(212, 168, 83, 0.45);
+  background: rgba(212, 166, 58, 0.16);
+  border: 1px solid rgba(212, 166, 58, 0.45);
   border-radius: 7px;
   padding: 2px 7px;
   white-space: nowrap;
@@ -977,8 +977,8 @@ body {
 .mic-x-btn {
   width: 24px; height: 24px;
   border-radius: 7px;
-  border: 1px solid rgba(212, 168, 83, 0.35);
-  background: rgba(20, 12, 8, 0.7);
+  border: 1px solid rgba(212, 166, 58, 0.35);
+  background: rgba(11, 18, 32, 0.7);
   color: var(--muted);
   font-size: 11px; font-weight: 800;
   cursor: pointer;
@@ -993,8 +993,8 @@ body {
   display: flex; flex-direction: column; align-items: center; gap: 1px;
   padding: 4px 2px;
   border-radius: 8px;
-  background: rgba(13, 8, 6, 0.55);
-  border: 1px solid rgba(212, 168, 83, 0.18);
+  background: rgba(7, 13, 24, 0.55);
+  border: 1px solid rgba(212, 166, 58, 0.18);
   min-width: 0;
 }
 .mic-stat-label { font-size: 9px; font-weight: 700; color: var(--muted); white-space: nowrap; letter-spacing: -0.2px; }
@@ -1010,7 +1010,7 @@ body {
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
-  border: 1px solid rgba(212, 168, 83, 0.18);
+  border: 1px solid rgba(212, 166, 58, 0.18);
 }
 .mic-meter-fill {
   height: 100%;
@@ -1035,12 +1035,12 @@ body {
   min-height: 34px;
   white-space: nowrap;
 }
-.mic-mute-btn { flex: 1; border: 1px solid rgba(212, 168, 83, 0.45); background: rgba(20, 12, 8, 0.75); color: var(--muted); }
+.mic-mute-btn { flex: 1; border: 1px solid rgba(212, 166, 58, 0.45); background: rgba(11, 18, 32, 0.75); color: var(--muted); }
 .mic-mute-btn.active { border-color: var(--danger); color: #ffb3b3; background: rgba(255, 107, 107, 0.12); }
 .mic-mute-btn:disabled { opacity: 0.45; cursor: default; }
-.mic-stop-btn { flex: 1.25; border: 1px solid var(--brass); background: linear-gradient(135deg, #d4a853, #b98832); color: #1c120c; }
+.mic-stop-btn { flex: 1.25; border: 1px solid var(--brass); background: linear-gradient(135deg, #d4a63a, #a67f22); color: #0b1220; }
 .mic-stop-btn:disabled { opacity: 0.45; cursor: default; }
-.mic-report { display: none; flex-direction: column; gap: 5px; padding-top: 6px; border-top: 1px dashed rgba(212, 168, 83, 0.3); }
+.mic-report { display: none; flex-direction: column; gap: 5px; padding-top: 6px; border-top: 1px dashed rgba(212, 166, 58, 0.3); }
 .mic-report.show { display: flex; }
 .mic-report-title { font-size: 11.5px; font-weight: 800; color: #fcd34d; }
 .mic-report-scores { font-size: 11px; color: var(--muted); line-height: 1.5; }
@@ -1099,8 +1099,8 @@ body {
   justify-content: space-between;
   gap: 6px;
   flex-shrink: 0;
-  background: rgba(24, 13, 8, 0.92);
-  border: 1px solid rgba(212, 168, 83, 0.45);
+  background: rgba(11, 18, 32, 0.92);
+  border: 1px solid rgba(212, 166, 58, 0.45);
   border-radius: 10px;
   padding: 6px 10px;
   overflow-x: auto;
@@ -1116,7 +1116,7 @@ body {
   font-size: 16px;
   font-weight: 800;
   color: var(--perfect);
-  background: rgba(48, 28, 17, 0.95);
+  background: rgba(22, 36, 64, 0.95);
   border: 1.5px solid var(--brass);
   border-radius: 8px;
   padding: 4px 10px;
@@ -1133,8 +1133,8 @@ body {
   min-height: 32px;
   padding: 4px 9px;
   border-radius: 7px;
-  border: 1px solid rgba(212, 168, 83, 0.38);
-  background: rgba(48, 28, 17, 0.92);
+  border: 1px solid rgba(212, 166, 58, 0.38);
+  background: rgba(22, 36, 64, 0.92);
   color: var(--cream);
   font-size: 12px;
   font-weight: 700;
@@ -1143,7 +1143,7 @@ body {
 }
 .neck-btn.primary {
   background: var(--brass);
-  color: #1c120c;
+  color: #0b1220;
   border-color: var(--brass);
 }
 .neck-btn.playing {
@@ -1227,9 +1227,9 @@ body {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ffe69a, #d4a853);
+  background: radial-gradient(circle at 35% 35%, #ffe69a, #d4a63a);
   border: 2px solid #2a180d;
-  color: #1c120c;
+  color: #0b1220;
   font-size: 10px;
   font-weight: 800;
   display: flex;
@@ -1248,8 +1248,8 @@ body {
 .app.page-stroke .phone-guitar-btn {
   display: inline-flex;
   align-items: center;
-  background: linear-gradient(135deg, #f0c264, #d4a853) !important;
-  color: #1c120c !important;
+  background: linear-gradient(135deg, #f0c264, #d4a63a) !important;
+  color: #0b1220 !important;
   border-color: #ffe39a !important;
   font-weight: 800 !important;
 }
@@ -1265,8 +1265,8 @@ body {
   min-width: 28px;
   height: 22px;
   border-radius: 6px;
-  border: 1px solid rgba(212, 168, 83, 0.28);
-  background: rgba(34, 19, 11, 0.85);
+  border: 1px solid rgba(212, 166, 58, 0.28);
+  background: rgba(22, 36, 64, 0.85);
   color: var(--muted);
   font-family: 'JetBrains Mono', monospace;
   font-size: 12px;
@@ -1277,7 +1277,7 @@ body {
 }
 .neck-beat-chip.now {
   background: var(--perfect);
-  color: #1c120c;
+  color: #0b1220;
   border-color: var(--perfect);
   transform: scale(1.08);
 }
@@ -1286,16 +1286,16 @@ body {
   grid-template-columns: repeat(4, 1fr);
   gap: 5px;
   padding: 6px 10px;
-  background: rgba(18, 10, 6, 0.94);
-  border-bottom: 1px solid rgba(212, 168, 83, 0.25);
+  background: rgba(13, 23, 43, 0.94);
+  border-bottom: 1px solid rgba(212, 166, 58, 0.25);
   flex-shrink: 0;
 }
 .main-tab-btn {
   min-height: 34px;
   padding: 4px 4px;
   border-radius: 8px;
-  border: 1px solid rgba(212, 168, 83, 0.28);
-  background: rgba(42, 24, 15, 0.85);
+  border: 1px solid rgba(212, 166, 58, 0.28);
+  background: rgba(22, 36, 64, 0.85);
   color: var(--muted);
   font-size: 11.5px;
   font-weight: 700;
@@ -1307,8 +1307,8 @@ body {
   grid-template-columns: 1fr 1fr;
   gap: 6px;
   padding: 6px 10px;
-  background: rgba(28, 16, 10, 0.95);
-  border-bottom: 1px solid rgba(212, 168, 83, 0.22);
+  background: rgba(17, 28, 51, 0.95);
+  border-bottom: 1px solid rgba(212, 166, 58, 0.22);
   flex-shrink: 0;
 }
 .app.page-chord .practice-subtabs,
@@ -1319,21 +1319,21 @@ body {
   min-height: 32px;
   padding: 4px 8px;
   border-radius: 8px;
-  border: 1px solid rgba(212, 168, 83, 0.3);
-  background: rgba(48, 28, 18, 0.85);
+  border: 1px solid rgba(212, 166, 58, 0.3);
+  background: rgba(22, 36, 64, 0.85);
   color: var(--muted);
   font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
 }
 .practice-sub-btn.active {
-  background: rgba(212, 168, 83, 0.25);
+  background: rgba(212, 166, 58, 0.25);
   color: #fcd34d;
   border-color: var(--brass);
 }
 .main-tab-btn.active {
   background: var(--brass);
-  color: #1c120c;
+  color: #0b1220;
   border-color: var(--brass);
 }
 .chord-drill-bar {
@@ -1343,8 +1343,8 @@ body {
   gap: 6px;
   padding: 6px 8px;
   border-radius: 9px;
-  background: rgba(38, 22, 14, 0.92);
-  border: 1px solid rgba(212, 168, 83, 0.35);
+  background: rgba(17, 28, 51, 0.92);
+  border: 1px solid rgba(212, 166, 58, 0.35);
 }
 .chord-drill-bar.show {
   display: flex;
@@ -1361,8 +1361,8 @@ body {
   gap: 5px;
   padding: 4px 6px;
   border-radius: 9px;
-  background: rgba(34, 20, 12, 0.9);
-  border: 1px solid rgba(212, 168, 83, 0.28);
+  background: rgba(17, 28, 51, 0.9);
+  border: 1px solid rgba(212, 166, 58, 0.28);
   flex-shrink: 0;
   flex-wrap: nowrap;
   overflow-x: auto;
@@ -1411,7 +1411,7 @@ body {
   gap: 10px;
   padding: 12px 12px calc(18px + env(safe-area-inset-bottom));
   overflow-y: auto;
-  background: linear-gradient(180deg, rgba(22, 13, 8, 0.98), rgba(14, 8, 5, 0.99));
+  background: linear-gradient(180deg, rgba(11, 18, 32, 0.98), rgba(9, 15, 27, 0.99));
 }
 .app.page-market .workspace,
 .app.page-market .menu-drawer {
@@ -1426,8 +1426,8 @@ body {
   gap: 6px;
   padding: 12px;
   border-radius: 12px;
-  border: 1px solid rgba(212, 168, 83, 0.35);
-  background: rgba(38, 22, 14, 0.9);
+  border: 1px solid rgba(212, 166, 58, 0.35);
+  background: rgba(17, 28, 51, 0.9);
 }
 .market-card-head {
   display: flex;
@@ -1445,9 +1445,9 @@ body {
   font-weight: 800;
   padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(212, 168, 83, 0.2);
+  background: rgba(212, 166, 58, 0.2);
   color: #fcd34d;
-  border: 1px solid rgba(212, 168, 83, 0.45);
+  border: 1px solid rgba(212, 166, 58, 0.45);
   white-space: nowrap;
 }
 .market-card-desc {
@@ -1463,16 +1463,16 @@ body {
   padding: 0 12px;
   border-radius: 9px;
   background: var(--brass);
-  color: #1c120c;
+  color: #0b1220;
   font-size: 12px;
   font-weight: 800;
   text-decoration: none;
   margin-top: 2px;
 }
 .market-link-btn.soon {
-  background: rgba(212, 168, 83, 0.14);
+  background: rgba(212, 166, 58, 0.14);
   color: rgba(255, 248, 231, 0.65);
-  border: 1px dashed rgba(212, 168, 83, 0.35);
+  border: 1px dashed rgba(212, 166, 58, 0.35);
 }
 
 /* Key & Derived Chord Modal */
@@ -1480,7 +1480,7 @@ body {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(8, 5, 4, 0.78);
+  background: rgba(4, 8, 16, 0.78);
   z-index: 30;
   align-items: center;
   justify-content: center;
@@ -1493,7 +1493,7 @@ body {
   width: 100%;
   max-width: 440px;
   max-height: 84dvh;
-  background: linear-gradient(180deg, #2a1911 0%, #1a0f0a 100%);
+  background: linear-gradient(180deg, #111c33 0%, #0d1729 100%);
   border: 1.5px solid var(--brass);
   border-radius: 14px;
   padding: 12px 14px;
@@ -1529,8 +1529,8 @@ body {
   min-height: 32px;
   padding: 4px 10px;
   border-radius: 8px;
-  border: 1px solid rgba(212, 168, 83, 0.35);
-  background: rgba(42, 25, 17, 0.9);
+  border: 1px solid rgba(212, 166, 58, 0.35);
+  background: rgba(17, 28, 51, 0.9);
   color: var(--cream);
   font-family: 'JetBrains Mono', monospace;
   font-size: 13px;
@@ -1539,7 +1539,7 @@ body {
 }
 .key-pill.active {
   background: var(--brass);
-  color: #1c120c;
+  color: #0b1220;
   border-color: var(--brass);
 }
 .derived-grid {
@@ -1552,7 +1552,7 @@ body {
   padding: 4px 3px;
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(59, 36, 24, 0.85);
+  background: rgba(22, 36, 64, 0.85);
   color: var(--cream);
   font-family: 'JetBrains Mono', monospace;
   font-size: 12px;
@@ -1568,7 +1568,7 @@ body {
   font-size: 9px;
   color: var(--muted);
 }
-.derived-btn:active { transform: scale(0.95); background: var(--accent); color: #1c120c; }
+.derived-btn:active { transform: scale(0.95); background: var(--accent); color: #0b1220; }
 
 /* 🧭 5도권 휠 (Circle of Fifths) — 딥 네이비(#071426 / #0D2342) + 골드(#C9A449) */
 #keyModal .modal-card { max-height: calc(100dvh - 24px); gap: 8px; }
@@ -1704,7 +1704,7 @@ body {
   background: rgba(7, 20, 38, 0.9);
 }
 .kr-cof-prog-tag { font-size: 12px; font-weight: 800; color: #C9A449; white-space: nowrap; }
-.kr-cof-prog-chords { font-family: 'JetBrains Mono', monospace; font-size: 14.5px; font-weight: 800; color: #f7efe2; text-align: right; }
+.kr-cof-prog-chords { font-family: 'JetBrains Mono', monospace; font-size: 14.5px; font-weight: 800; color: #f7f2e6; text-align: right; }
 .kr-cof-capo {
   font-size: 13px;
   font-weight: 700;
@@ -2361,7 +2361,7 @@ body {
 .kr-sheet-chords { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
 .kr-sheet-chord {
   display: inline-block; padding: 1px 6px; border-radius: 6px;
-  border: 1px solid rgba(212, 168, 83, 0.5); background: rgba(212, 168, 83, 0.14); color: #ffd166;
+  border: 1px solid rgba(212, 166, 58, 0.5); background: rgba(212, 166, 58, 0.14); color: #ffd166;
   font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 800; line-height: 1.35;
 }
 .kr-sheet-arrow { color: #7f93ad; font-size: 9.5px; font-weight: 800; }
@@ -2931,7 +2931,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .repeat-toggle-btn:active { transform: scale(0.95); }
 .repeat-toggle-btn.once {
   background: linear-gradient(135deg, #f5c451 0%, #f0a52e 100%);
-  color: #1c120c;
+  color: #0b1220;
   border-color: #fde68a;
   box-shadow: 0 0 0 1px rgba(253, 230, 138, 0.35), 0 2px 8px rgba(245, 196, 81, 0.35);
 }
@@ -3357,8 +3357,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-now-song {
   display: flex; align-items: center; gap: 5px;
   margin: 4px 0 0; padding: 4px 8px;
-  border-radius: 8px; border: 1px solid rgba(212, 168, 83, 0.35);
-  background: rgba(20, 12, 8, 0.72);
+  border-radius: 8px; border: 1px solid rgba(212, 166, 58, 0.35);
+  background: rgba(11, 18, 32, 0.72);
   font-size: 11px; line-height: 1.3; color: var(--muted);
   min-width: 0;
 }
@@ -3366,10 +3366,124 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-now-song .kr-now-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; color: var(--cream); }
 .kr-now-song .kr-now-mr { flex: 0 1 auto; min-width: 0; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
 .kr-now-song .kr-now-mr.has-audio { color: var(--perfect); font-weight: 700; }
-.kr-song-row.is-active { border-color: var(--brass) !important; background: rgba(92, 56, 24, 0.95) !important; box-shadow: 0 0 0 1px rgba(212,168,83,0.55) inset; }
-.kr-song-row .kr-song-picked { flex-shrink: 0; font-size: 10px; font-weight: 800; color: #1c120c; background: var(--brass); border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
-.kr-mr-row.is-active { border-color: var(--brass) !important; background: rgba(92, 56, 24, 0.95) !important; box-shadow: 0 0 0 1px rgba(212,168,83,0.55) inset; }
-.kr-mr-row .kr-mr-picked { flex-shrink: 0; font-size: 10px; font-weight: 800; color: #1c120c; background: var(--brass); border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
+.kr-song-row.is-active { border-color: var(--brass) !important; background: rgba(31, 52, 92, 0.95) !important; box-shadow: 0 0 0 1px rgba(212,166,58,0.55) inset; }
+.kr-song-row .kr-song-picked { flex-shrink: 0; font-size: 10px; font-weight: 800; color: #0b1220; background: var(--brass); border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
+.kr-mr-row.is-active { border-color: var(--brass) !important; background: rgba(31, 52, 92, 0.95) !important; box-shadow: 0 0 0 1px rgba(212,166,58,0.55) inset; }
+.kr-mr-row .kr-mr-picked { flex-shrink: 0; font-size: 10px; font-weight: 800; color: #0b1220; background: var(--brass); border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
+
+/* ============================================================
+   🧪 BETA2 — 5탭(연습·곡·AI·연주·마켓·설정) · 딥네이비+골드 크롬 · 연습 도우미 · 곡·AI 패널
+   · .strum-area(기타줄·사운드홀)만 나무결 유지 / 나머지 상단 UI는 딥네이비(#0b1220·#111c33·#162440)+골드(#f0c451·#d4a63a)
+   ============================================================ */
+
+/* 1) 슬림 상단바 (로고 + 🎹 키) */
+.topbar { padding: 5px 10px; background: linear-gradient(180deg, #101b32 0%, #0b1426 100%); border-bottom: 1px solid rgba(212, 166, 58, 0.30); }
+.brand img { height: 30px; }
+.topbar .tone-group .pill-btn { min-height: 30px; padding: 3px 11px; font-size: 12px; font-weight: 800; border-color: rgba(240, 196, 81, 0.6); color: #ffe08a; background: rgba(22, 36, 64, 0.92); }
+
+/* 2) 5탭 바 — 390px·360px 모두 1줄 고정 (연습 · 곡·AI · 연주 · 마켓 · 설정) */
+.main-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 5px 7px; background: #0a1425; border-bottom: 1px solid rgba(212, 166, 58, 0.28); }
+.main-tab-btn { min-width: 0; min-height: 36px; padding: 4px 1px; border-radius: 9px; border: 1px solid rgba(212, 166, 58, 0.30); background: linear-gradient(180deg, #1b2e52 0%, #131f38 100%); color: #c8d4e6; font-size: 11.5px; font-weight: 800; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.main-tab-btn.active { background: linear-gradient(135deg, #f0c451 0%, #d4a63a 100%); color: #0b1220; border-color: #ffe08a; box-shadow: 0 2px 10px rgba(240, 196, 81, 0.30); }
+@media (max-width: 374px) {
+  .main-tabs { gap: 3px; padding: 5px 5px; }
+  .main-tab-btn { font-size: 10.5px; letter-spacing: -0.5px; min-height: 34px; }
+}
+
+/* 3) 연습 서브 컨트롤 4칩 1줄 (코드 연습 · 스트록 연습 · 5도권 · 튜너) */
+.practice-subtabs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 5px 7px; background: #0a1425; border-bottom: 1px solid rgba(212, 166, 58, 0.20); }
+.practice-sub-btn { min-width: 0; min-height: 32px; padding: 3px 2px; border-radius: 8px; border: 1px solid rgba(212, 166, 58, 0.30); background: linear-gradient(180deg, #182a4c 0%, #111d35 100%); color: #b9c6da; font-family: inherit; font-size: 11.5px; font-weight: 800; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.practice-sub-btn.active { background: linear-gradient(135deg, #f0c451 0%, #d4a63a 100%); color: #0b1220; border-color: #ffe08a; }
+.practice-sub-btn.practice-cof-btn, .practice-sub-btn.practice-tuner-btn { color: #ffe08a; border-color: rgba(240, 196, 81, 0.55); }
+@media (max-width: 374px) { .practice-sub-btn { font-size: 10.5px; letter-spacing: -0.4px; } }
+
+/* 4) 연습 탭 도우미 (빠른 실행 · 추천 첫 연습 · 장르별 머니코드) — 연습 탭에서만 표시 */
+.practice-extras { display: none; flex-direction: column; gap: 5px; padding: 6px 8px; background: #0a1425; border-bottom: 1px solid rgba(212, 166, 58, 0.22); }
+.app.page-chord .practice-extras, .app.page-stroke .practice-extras { display: flex; }
+.practice-quick-row { display: flex; gap: 5px; }
+.practice-quick-btn { flex: 1 1 0; min-width: 0; min-height: 33px; padding: 3px 6px; border-radius: 9px; border: 1px solid rgba(212, 166, 58, 0.42); background: linear-gradient(180deg, #1a2c50 0%, #121f3a 100%); color: #f7f2e6; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.practice-quick-btn:active { transform: scale(0.97); background: #d4a63a; color: #0b1220; }
+.kr-first-practice-btn { width: 100%; min-height: 34px; padding: 4px 8px; border-radius: 10px; border: 1px solid #ffe08a; background: linear-gradient(135deg, #f0c451 0%, #d4a63a 100%); color: #0b1220; font-family: inherit; font-size: 12.5px; font-weight: 900; letter-spacing: -0.2px; cursor: pointer; box-shadow: 0 2px 10px rgba(240, 196, 81, 0.24); }
+.kr-first-practice-btn:active { transform: scale(0.985); filter: brightness(0.95); }
+.kr-money-chord { border-radius: 10px; border: 1px solid rgba(212, 166, 58, 0.34); background: linear-gradient(180deg, rgba(22, 36, 64, 0.92), rgba(17, 28, 51, 0.92)); overflow: hidden; }
+.kr-money-chord > summary { display: flex; align-items: center; justify-content: space-between; gap: 6px; list-style: none; padding: 7px 10px; cursor: pointer; font-size: 12px; font-weight: 800; color: #ffe08a; }
+.kr-money-chord > summary::-webkit-details-marker { display: none; }
+.kr-money-chord > summary::after { content: '▾'; flex-shrink: 0; font-size: 11px; color: #f0c451; transition: transform .15s; }
+.kr-money-chord[open] > summary::after { transform: rotate(180deg); }
+.kr-money-chord-count { margin-left: auto; font-size: 10px; font-weight: 800; color: #0b1220; background: #d4a63a; border-radius: 999px; padding: 1px 7px; }
+.kr-money-chord-body { display: flex; flex-direction: column; gap: 6px; padding: 0 8px 8px; }
+.kr-money-cats { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px; }
+.kr-money-cats::-webkit-scrollbar { display: none; }
+.kr-money-cat { flex-shrink: 0; min-height: 28px; padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(212, 166, 58, 0.35); background: rgba(11, 18, 32, 0.85); color: #b9c6da; font-family: inherit; font-size: 11px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.kr-money-cat.active { background: linear-gradient(135deg, #f0c451, #d4a63a); color: #0b1220; border-color: #ffe08a; }
+.kr-money-list { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; max-height: 150px; overflow-y: auto; padding-right: 2px; }
+.kr-money-item { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-height: 40px; padding: 5px 8px; border-radius: 9px; border: 1px solid rgba(212, 166, 58, 0.28); background: rgba(11, 18, 32, 0.72); color: #f7f2e6; font-family: inherit; text-align: left; cursor: pointer; min-width: 0; }
+.kr-money-item:active { background: rgba(212, 166, 58, 0.28); }
+.kr-money-item.active { border-color: #f0c451; background: rgba(240, 196, 81, 0.16); }
+.kr-money-item-name { font-size: 11.5px; font-weight: 800; color: #fff5d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.kr-money-item-chords { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #f0c451; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+/* 5) 연습 탭: MR 퀵바·현재 곡 바 숨김 + 코드 연습에서도 재생 컨트롤(자동·자동음·BPM·반복·시작) 표시 */
+.app.page-chord .play-quick-bar, .app.page-stroke .play-quick-bar { display: none !important; }
+.app.page-chord .play-status-row, .app.page-stroke .play-status-row { display: none !important; }
+.app.page-chord .rhythm-bar { display: flex !important; }
+
+/* 6) 연주 화면: 현재 곡 바 + 현재 키·카포 필 / MR 퀵바 줄바꿈 허용 */
+.play-status-row { display: flex; align-items: center; gap: 5px; margin-top: 4px; }
+.play-status-row .kr-now-song { flex: 1 1 auto; margin: 0; min-width: 0; }
+.kr-keycapo-pill { flex-shrink: 0; display: inline-flex; align-items: center; min-height: 26px; padding: 2px 9px; border-radius: 999px; border: 1px solid #ffe08a; background: linear-gradient(135deg, #f0c451 0%, #d4a63a 100%); color: #0b1220; font-size: 10.5px; font-weight: 900; letter-spacing: -0.2px; white-space: nowrap; }
+.play-quick-bar { flex-wrap: wrap; row-gap: 4px; }
+
+/* 7) 🎵 곡·AI 패널 */
+.songai-page { display: none; flex: 1; flex-direction: column; gap: 8px; padding: 10px 10px calc(16px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; background: linear-gradient(180deg, #0e1930 0%, #0b1220 100%); }
+.app.page-songai .workspace, .app.page-songai .menu-drawer, .app.page-songai .market-page { display: none !important; }
+.app.page-songai .songai-page { display: flex !important; }
+.songai-status { display: flex; flex-direction: column; gap: 5px; padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(240, 196, 81, 0.55); background: radial-gradient(circle at 100% 0%, rgba(240, 196, 81, 0.18) 0%, transparent 58%), linear-gradient(135deg, #162440 0%, #111c33 100%); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+.songai-status-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.songai-badge { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(240, 196, 81, 0.55); background: rgba(240, 196, 81, 0.14); color: #ffe08a; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+.songai-badge.is-mr { border-color: rgba(76, 217, 138, 0.65); background: rgba(76, 217, 138, 0.14); color: #7ef0b0; }
+.songai-go-play { min-height: 32px; padding: 3px 12px; border-radius: 999px; border: 1px solid #ffe08a; background: linear-gradient(135deg, #f0c451 0%, #d4a63a 100%); color: #0b1220; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(240, 196, 81, 0.28); }
+.songai-go-play:active { transform: scale(0.97); }
+.songai-title { font-size: 14px; font-weight: 900; color: #fff5d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.songai-mr-line { font-size: 11px; color: #b9c6da; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.songai-grid { display: flex; flex-direction: column; gap: 8px; }
+.songai-card { display: flex; flex-direction: column; gap: 7px; width: 100%; padding: 11px 12px; border-radius: 14px; border: 1px solid rgba(212, 166, 58, 0.42); background: linear-gradient(135deg, rgba(240, 196, 81, 0.10) 0%, rgba(17, 28, 51, 0.95) 42%, rgba(13, 22, 40, 0.96) 100%); color: #f7f2e6; text-align: left; font-family: inherit; }
+.songai-card-row { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.songai-card-ico { flex-shrink: 0; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 11px; border: 1px solid rgba(240, 196, 81, 0.42); background: rgba(240, 196, 81, 0.14); font-size: 18px; line-height: 1; }
+.songai-card-body { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.songai-card-title { font-size: 13.5px; font-weight: 900; color: #fff5d6; line-height: 1.3; }
+.songai-card-desc { font-size: 11px; line-height: 1.4; color: #b9c6da; font-weight: 500; }
+.songai-card-arrow { flex-shrink: 0; font-size: 20px; line-height: 1; font-weight: 800; color: #f0c451; }
+.songai-card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.songai-card-actions--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.songai-action { min-height: 34px; padding: 3px 4px; border-radius: 9px; border: 1px solid rgba(212, 166, 58, 0.42); background: rgba(11, 18, 32, 0.72); color: #f7f2e6; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.songai-action:active { background: rgba(212, 166, 58, 0.28); }
+@media (max-width: 374px) { .songai-action { font-size: 10.5px; padding: 3px 2px; } }
+/* 카드 전체가 버튼인 경우 (#krAiHubBtn · #lyricsOpenBtn) — 기존 pill·글로우 스타일 덮어쓰기 */
+.songai-page .songai-card.songai-card-btn, .songai-page .kr-ai-hub-btn.songai-card-btn { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 9px; width: 100%; height: auto; min-height: 0; padding: 11px 12px; border-radius: 14px; border: 1px solid rgba(212, 166, 58, 0.42); background: linear-gradient(135deg, rgba(240, 196, 81, 0.10) 0%, rgba(17, 28, 51, 0.95) 42%, rgba(13, 22, 40, 0.96) 100%); color: #f7f2e6; font-family: inherit; font-size: inherit; font-weight: inherit; line-height: normal; letter-spacing: normal; text-align: left; animation: none; box-shadow: none; }
+.songai-page .songai-card.songai-card-btn:active, .songai-page .kr-ai-hub-btn.songai-card-btn:active { background: linear-gradient(135deg, rgba(240, 196, 81, 0.22) 0%, rgba(22, 36, 64, 0.98) 45%, rgba(13, 22, 40, 0.98) 100%); transform: none; }
+
+/* 8) ⚙️ 설정 탭 — 도움말·초기화 버튼 */
+.settings-util-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding-top: 8px; border-top: 1px dashed rgba(212, 166, 58, 0.28); margin-top: 2px; }
+.kr-util-btn { min-height: 40px; padding: 4px 6px; border-radius: 10px; border: 1px solid rgba(212, 166, 58, 0.42); background: linear-gradient(180deg, #1a2c50 0%, #121f3a 100%); color: #f7f2e6; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.kr-util-btn:active { transform: scale(0.97); background: #d4a63a; color: #0b1220; }
+.kr-soft-reset-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; min-height: 46px; padding: 6px 10px; border-radius: 11px; border: 1px solid rgba(240, 196, 81, 0.58); background: linear-gradient(135deg, rgba(240, 196, 81, 0.20) 0%, rgba(17, 28, 51, 0.95) 70%); color: #ffe08a; font-family: inherit; font-size: 12.5px; font-weight: 900; cursor: pointer; }
+.kr-soft-reset-btn small { font-size: 10px; font-weight: 600; color: #9fb0c8; }
+.kr-soft-reset-btn:active { transform: scale(0.985); }
+.kr-soft-reset-status { min-height: 14px; font-size: 10.5px; font-weight: 700; color: #7ef0b0; text-align: center; }
+
+/* 9) 🛒 마켓 카테고리 필터 칩 */
+.market-filter { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px; flex-shrink: 0; }
+.market-filter::-webkit-scrollbar { display: none; }
+.market-chip { flex-shrink: 0; min-height: 32px; padding: 3px 11px; border-radius: 999px; border: 1px solid rgba(212, 166, 58, 0.35); background: rgba(17, 28, 51, 0.9); color: #b9c6da; font-family: inherit; font-size: 11.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.market-chip.active { background: linear-gradient(135deg, #f0c451, #d4a63a); color: #0b1220; border-color: #ffe08a; }
+.market-empty { padding: 16px 10px; border-radius: 12px; border: 1px dashed rgba(212, 166, 58, 0.4); background: rgba(17, 28, 51, 0.7); color: #c8d4e6; font-size: 12px; line-height: 1.5; text-align: center; }
+.market-empty[hidden] { display: none; }
+#marketPage .is-kr-hidden { display: none !important; }
+
+/* 10) 연주 화면 점수 표시 한 줄 고정 (힌트가 길어져도 줄바꿈으로 찌그러지지 않게) */
+.score-box { flex-shrink: 0; }
+.score-sub { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -3392,33 +3506,116 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       <img src="../assets/kitarun-logo.png" alt="KITARUN">
       <span id="menuSummary" style="display:none;">자유 연주 · 통기타</span>
     </div>
-    <button type="button" class="kr-ai-hub-btn" id="krAiHubBtn" aria-haspopup="dialog" aria-controls="krAiHubModal" title="키타런 AI 도우미 — 쉬운 곡 만들기 · AI 악보 · 연주체크 · 분위기 추천">✨ AI</button>
     <div class="tone-group">
-      <button class="pill-btn" id="lyricsOpenBtn" title="가사보기 (페이드 모드)">🎤 가사</button>
       <button class="pill-btn" id="keyModalBtn" title="장조/단조 원키와 파생코드">🎹 키</button>
-      <button class="pill-btn" id="tipsModalBtn" title="메뉴별 이용방법 & 꿀팁">📖 안내</button>
-      <button class="pill-btn" id="shareAppBtn" title="친구에게 키타런 웹앱 공유하기">📤</button>
-      <button class="pill-btn" id="audioResetBtn" title="이어폰 연결 후 소리가 안 나면 눌러주세요">🎧</button>
     </div>
   </header>
 
   <nav class="main-tabs" id="mainPageTabs">
-    <button class="main-tab-btn active" data-page="play">🎸 연주</button>
-    <button class="main-tab-btn" data-page="practice">🎓 연습</button>
-    <button class="main-tab-btn" data-page="sound">⚙️ 설정</button>
+    <button class="main-tab-btn active" data-page="practice">🎓 연습</button>
+    <button class="main-tab-btn" data-page="songai">🎵 곡·AI</button>
+    <button class="main-tab-btn" data-page="play">🎸 연주</button>
     <button class="main-tab-btn" data-page="market">🛒 마켓</button>
+    <button class="main-tab-btn" data-page="sound">⚙️ 설정</button>
   </nav>
+
+  <!-- 🎓 연습 탭 전용 서브 컨트롤 — 1줄 4칩 (코드 연습 · 스트록 연습 · 5도권 · 튜너) -->
   <div class="practice-subtabs" id="practiceSubtabs">
     <button class="practice-sub-btn active" data-subpage="chord">🎯 코드 연습</button>
     <button class="practice-sub-btn" data-subpage="stroke">🥁 스트록 연습</button>
-    <div class="practice-cof-row">
-      <button type="button" class="practice-cof-btn" id="practiceCofBtn" title="5도권 휠에서 키와 가족 6코드 찾기">🧭 5도권</button>
-      <button type="button" class="practice-cof-btn practice-tuner-btn" id="practiceTunerBtn" title="실시간 마이크 통기타 튜너 · 기준음 듣기" aria-haspopup="dialog" aria-controls="krTunerModal">🎯 튜너</button>
-    </div>
+    <button type="button" class="practice-sub-btn practice-cof-btn" id="practiceCofBtn" title="5도권 휠에서 키와 가족 6코드 찾기">🧭 5도권</button>
+    <button type="button" class="practice-sub-btn practice-cof-btn practice-tuner-btn" id="practiceTunerBtn" title="실시간 마이크 통기타 튜너 · 기준음 듣기" aria-haspopup="dialog" aria-controls="krTunerModal">🎙 튜너</button>
   </div>
 
+  <!-- 🎓 연습 탭 도우미 — 빠른 실행 · ▶ 추천 첫 연습 · 🎼 장르별 머니코드 연습기 (연습 탭에서만 표시) -->
+  <div class="practice-extras" id="practiceExtras">
+    <div class="practice-quick-row">
+      <button type="button" class="practice-quick-btn" id="practiceSongbookBtn" title="🎸 코드 악보함 열기 — 곡을 고르면 코드·가사가 연습 화면에 바로 올라와요">🎸 코드 악보함</button>
+      <button type="button" class="practice-quick-btn" id="practiceLyricsBtn" title="가사 보기 (페이드 모드) · LRC 편집">🎤 가사</button>
+    </div>
+    <button type="button" class="kr-first-practice-btn" id="krFirstPracticeBtn" title="초심자 첫 연습 — C–G–Am–F 진행을 72 BPM 진행연습으로 바로 시작">▶ 추천 첫 연습 (C–G–Am–F · 72 BPM)</button>
+    <details class="kr-money-chord" id="krMoneyChord">
+      <summary><span>🎼 장르별 머니코드 연습기</span><span class="kr-money-chord-count" id="krMoneyChordCount">24종</span></summary>
+      <div class="kr-money-chord-body">
+        <div class="kr-money-cats" id="krMoneyChordCats" aria-label="장르 선택"></div>
+        <div class="kr-money-list" id="krMoneyChordList" aria-label="머니코드 진행 목록"></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 🎵 곡·AI 탭 — 내 곡 상태 · AI 쉬운 곡 만들기 · MR 보관함 · 코드 악보함 · 가사·LRC -->
+  <section class="songai-page" id="songAiPage" aria-label="곡 만들기와 보관함">
+    <div class="songai-status" id="songAiStatus">
+      <div class="songai-status-top">
+        <span class="songai-badge" id="songAiBadge">코드만 있음</span>
+        <button type="button" class="songai-go-play" id="songAiGoPlayBtn" title="지금 곡 그대로 🎸 연주 탭으로 이동">이 곡 바로 연주 →</button>
+      </div>
+      <div class="songai-title" id="songAiTitle">선택한 곡 없음</div>
+      <div class="songai-mr-line" id="songAiMrLine">반주 파일은 🎵 MR 보관함에서 고를 수 있어요</div>
+    </div>
+
+    <div class="songai-grid">
+      <button type="button" class="kr-ai-hub-btn songai-card songai-card-btn" id="krAiHubBtn" aria-haspopup="dialog" aria-controls="krAiHubModal" title="키타런 AI 도우미 — 쉬운 곡 만들기 · AI 악보 · 연주체크 · 분위기 추천">
+        <span class="songai-card-ico" aria-hidden="true">✨</span>
+        <span class="songai-card-body">
+          <span class="songai-card-title">AI 쉬운 곡 만들기</span>
+          <span class="songai-card-desc">버튼만 톡톡 → 노래 프롬프트 완성 → 피클에 붙여넣고 곡 받기</span>
+        </span>
+        <span class="songai-card-arrow" aria-hidden="true">›</span>
+      </button>
+
+      <div class="songai-card">
+        <div class="songai-card-row">
+          <span class="songai-card-ico" aria-hidden="true">🎵</span>
+          <div class="songai-card-body">
+            <div class="songai-card-title">MR 보관함</div>
+            <div class="songai-card-desc" id="songAiMrName">반주 파일 없음</div>
+          </div>
+        </div>
+        <div class="songai-card-actions">
+          <button type="button" class="songai-action" id="songAiMrOpenBtn" title="🎵 MR 보관함 열기">🎵 MR함 열기</button>
+          <button type="button" class="songai-action" id="songAiMrLoadBtn" title="내 기기에서 MR 반주 파일(MP3·WAV) 불러오기">📂 MR 파일 불러오기</button>
+        </div>
+      </div>
+
+      <div class="songai-card">
+        <div class="songai-card-row">
+          <span class="songai-card-ico" aria-hidden="true">🎸</span>
+          <div class="songai-card-body">
+            <div class="songai-card-title">코드 악보함</div>
+            <div class="songai-card-desc">코드·주법·BPM·가사 저장곡 — 골라서 바로 연습</div>
+          </div>
+        </div>
+        <div class="songai-card-actions songai-card-actions--4">
+          <button type="button" class="songai-action" id="songAiSongbookBtn" title="🎸 코드 악보함 열기">🎸 악보함 열기</button>
+          <button type="button" class="songai-action" id="songAiPasteBtn" title="코드 진행 복사·붙여넣기">📋 복붙</button>
+          <button type="button" class="songai-action" id="songAiEditBtn" title="코드 패드를 누르면 내 코드 진행에 담기 ON/OFF">🔓 담기</button>
+          <button type="button" class="songai-action" id="songAiClearBtn" title="내 코드 진행 비우기">비우기</button>
+        </div>
+      </div>
+
+      <button type="button" class="pill-btn songai-card songai-card-btn" id="lyricsOpenBtn" title="가사보기 (페이드 모드)">
+        <span class="songai-card-ico" aria-hidden="true">🎤</span>
+        <span class="songai-card-body">
+          <span class="songai-card-title">가사 · LRC</span>
+          <span class="songai-card-desc">가사 보기 · [mm:ss.x] LRC 타임스탬프 편집</span>
+        </span>
+        <span class="songai-card-arrow" aria-hidden="true">›</span>
+      </button>
+    </div>
+  </section>
+
   <section class="market-page" id="marketPage">
-    <div class="market-card" style="border-color: rgba(251, 191, 36, 0.55); background: linear-gradient(135deg, rgba(212,168,83,0.18), rgba(34,20,12,0.95));">
+    <div class="market-filter" id="marketFilter" role="group" aria-label="마켓 카테고리">
+      <button type="button" class="market-chip active" data-krcat="all" aria-pressed="true">전체</button>
+      <button type="button" class="market-chip" data-krcat="tuner" aria-pressed="false">튜너</button>
+      <button type="button" class="market-chip" data-krcat="capo" aria-pressed="false">카포</button>
+      <button type="button" class="market-chip" data-krcat="pick" aria-pressed="false">피크</button>
+      <button type="button" class="market-chip" data-krcat="gear" aria-pressed="false">기타·악세서리</button>
+    </div>
+    <div class="market-empty" id="marketEmpty" hidden></div>
+
+    <div class="market-card" style="border-color: rgba(251, 191, 36, 0.55); background: linear-gradient(135deg, rgba(212,166,58,0.18), rgba(17,28,51,0.95));">
       <div class="market-card-head">
         <span class="market-card-title">🎛️ KITARUN MR Maker (PC용)</span>
         <span class="market-badge">9,900원~ · 1월 오픈 예정</span>
@@ -3427,7 +3624,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       <a class="market-link-btn" href="https://happynuri.linkstory.co.kr/kitarun">📄 제품 소개 & 출시 안내 보기</a>
     </div>
 
-    <div class="market-card">
+    <div class="market-card" data-krcat="gear">
       <div class="market-card-head">
         <span class="market-card-title">🌍 외국곡 정식 악보 · 타브 (Sheet Music Plus)</span>
         <span class="market-badge">글로벌 악보</span>
@@ -3443,11 +3640,11 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </div>
       <div class="market-card-desc">통기타 연습에 꼭 필요한 핵심 소품과 입문 장비를 엄선했습니다.</div>
       <div style="display:flex; flex-direction:column; gap:6px; margin-top:4px;">
-        <a class="market-link-btn" href="https://bitl.bz/MfFvax">🧷 스프링 통기타 카포 (21,440원 · 보리보리)</a>
-        <a class="market-link-btn" href="https://bitl.bz/CigjzQ">🧵 마틴 브론즈 통기타줄 세트 (12,150원 · 롯데홈쇼핑)</a>
-        <a class="market-link-btn" href="https://bitl.bz/DLqM0O">🪧 휴대용 A형 기타 스탠드 (11,800원 · 보리보리)</a>
-        <a class="market-link-btn" href="https://bitl.bz/cIxZn7">📘 동영상 강좌 포함 통기타 입문 교본 (14,400원 · 보리보리)</a>
-        <a class="market-link-btn" href="https://bitl.bz/hd572q">🎸 입문·연습용 나푸아 통기타 (44,000원 · Hmall)</a>
+        <a class="market-link-btn" data-krcat-item data-krcat="capo" href="https://bitl.bz/MfFvax">🧷 스프링 통기타 카포 (21,440원 · 보리보리)</a>
+        <a class="market-link-btn" data-krcat-item data-krcat="gear" href="https://bitl.bz/CigjzQ">🧵 마틴 브론즈 통기타줄 세트 (12,150원 · 롯데홈쇼핑)</a>
+        <a class="market-link-btn" data-krcat-item data-krcat="gear" href="https://bitl.bz/DLqM0O">🪧 휴대용 A형 기타 스탠드 (11,800원 · 보리보리)</a>
+        <a class="market-link-btn" data-krcat-item data-krcat="gear" href="https://bitl.bz/cIxZn7">📘 동영상 강좌 포함 통기타 입문 교본 (14,400원 · 보리보리)</a>
+        <a class="market-link-btn" data-krcat-item data-krcat="gear" href="https://bitl.bz/hd572q">🎸 입문·연습용 나푸아 통기타 (44,000원 · Hmall)</a>
       </div>
     </div>
 
@@ -3525,6 +3722,13 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         </div>
       </div>
     </div>
+    <div class="settings-util-row">
+      <button type="button" class="kr-util-btn" id="audioResetBtn" title="이어폰 연결 후 소리가 안 나면 눌러주세요">🎧 소리 리셋</button>
+      <button type="button" class="kr-util-btn" id="tipsModalBtn" title="메뉴별 이용방법 & 꿀팁">📖 이용 안내</button>
+      <button type="button" class="kr-util-btn" id="shareAppBtn" title="친구에게 키타런 웹앱 공유하기">📤 앱 공유</button>
+    </div>
+    <button type="button" class="kr-soft-reset-btn" id="krSoftResetBtn" title="소리·화면 설정만 처음 상태로 되돌립니다 (곡·MR 보관함은 그대로)">🔄 소리·화면만 초기화 <small>BPM·음색·지판·EQ·반복·속도·키만 되돌림 · 🎸 코드 악보함·🎵 MR 보관함 유지</small></button>
+    <div class="kr-soft-reset-status" id="krSoftResetStatus" aria-live="polite"></div>
   </section>
 
   <main class="workspace">
@@ -3540,17 +3744,21 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
           <button class="mr-btn" id="syncBeatBtn" style="display:none;" title="노래 1박에 맞춰 누르면 박자 싱크가 딱 맞아요">⚡1박</button>
         </div>
         <div class="quick-trans-group">
+          <button class="pill-btn" id="playLyricsBtn" title="가사보기 (페이드 모드)">🎤 가사</button>
           <button class="pill-btn" id="transDownBtn">키-</button>
           <span id="transLabel" title="누르면 원키로 초기화" style="font-size:10.5px;font-weight:800;color:var(--perfect);min-width:38px;text-align:center;cursor:pointer;">원키</span>
           <button class="pill-btn" id="transUpBtn">키+</button>
         </div>
       </div>
 
-      <div class="kr-now-song" id="krNowSongBar" aria-live="polite">
-        <span class="kr-now-icon" aria-hidden="true">🎵</span>
-        <span class="kr-now-label">현재 곡</span>
-        <span class="kr-now-title" id="krNowSongTitle">선택한 곡 없음</span>
-        <span class="kr-now-mr" id="krNowSongMr">MR 없음</span>
+      <div class="play-status-row" id="playStatusRow">
+        <div class="kr-now-song" id="krNowSongBar" aria-live="polite">
+          <span class="kr-now-icon" aria-hidden="true">🎵</span>
+          <span class="kr-now-label">현재 곡</span>
+          <span class="kr-now-title" id="krNowSongTitle">선택한 곡 없음</span>
+          <span class="kr-now-mr" id="krNowSongMr">MR 없음</span>
+        </div>
+        <span class="kr-keycapo-pill" id="krKeyCapoPill" title="현재 키 · 카포 위치 — 키를 바꾸거나 이조(키±)하면 자동으로 바뀌어요">C키 · 카포 0F</span>
       </div>
 
       <div class="status-row">
@@ -3690,40 +3898,40 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </div>
       <div style="display:flex; flex-direction:column; gap:8px; font-size:12px; line-height:1.5; color:var(--cream);">
         <div class="key-section-label" style="margin-top:2px;">📂 대표 카테고리별 이용방법</div>
-        <div style="padding:8px 10px; border-radius:9px; border:1px solid rgba(212,168,83,0.35); background:rgba(44,26,16,0.8);">
+        <div style="padding:8px 10px; border-radius:9px; border:1px solid rgba(212, 166, 58,0.35); background:rgba(22, 36, 64,0.8);">
           <div style="font-weight:800; color:#fcd34d; margin-bottom:2px;">🎸 연주</div>
           <b>📂 MR</b>로 반주 파일을 불러와 <b>🔗 동시</b>·<b>⚡1박</b>으로 박자를 맞추고, <b>키-/키+</b>로 전조(카포 프렛 자동 환산)를 조절합니다. <b>내 코드 진행</b>의 번호 칩을 누르면 마디별 주법을 바꿀 수 있고, <b>📐 가로넥</b>을 누르면 폰을 진짜 기타처럼 가로로 잡고 칠 수 있어요.
         </div>
-        <div style="padding:8px 10px; border-radius:9px; border:1px solid rgba(212,168,83,0.35); background:rgba(44,26,16,0.8);">
+        <div style="padding:8px 10px; border-radius:9px; border:1px solid rgba(212, 166, 58,0.35); background:rgba(22, 36, 64,0.8);">
           <div style="font-weight:800; color:#fcd34d; margin-bottom:2px;">🎓 연습 (🎯 코드 · 🥁 스트록)</div>
           <b>🎯 코드 연습</b>에서는 기본 <b>한코드 반복</b>으로 운지표를 익힌 뒤 <b>진행연습</b>으로 넘어가고, <b>🥁 스트록 연습</b>에서는 업·다운 화살표와 핑거 번호를 보며 리듬(가로넥 지원)을 연습할 수 있어요.
         </div>
-        <div style="padding:8px 10px; border-radius:9px; border:1px solid rgba(212,168,83,0.35); background:rgba(44,26,16,0.8);">
+        <div style="padding:8px 10px; border-radius:9px; border:1px solid rgba(212, 166, 58,0.35); background:rgba(22, 36, 64,0.8);">
           <div style="font-weight:800; color:#fcd34d; margin-bottom:2px;">🎤 가사 & 🎹 키</div>
           <b>🎤 가사</b> 안의 <b>✏️ 가사넣기</b>에서 <b>🎹 코드집(120종)</b>과 아래 <b>🎸 6줄</b>로 소리를 직접 들으며 <b>[코드]</b>를 콕콕 넣고, <b>🎸 코드 악보함</b>에 곡 제목별로 저장·내보내세요. <b>🎹 키</b>에서는 장조·단조 원키와 파생 텐션 코드를 한 번에 고릅니다.
         </div>
-        <div style="padding:8px 10px; border-radius:9px; border:1px solid rgba(212,168,83,0.35); background:rgba(44,26,16,0.8);">
+        <div style="padding:8px 10px; border-radius:9px; border:1px solid rgba(212, 166, 58,0.35); background:rgba(22, 36, 64,0.8);">
           <div style="font-weight:800; color:#fcd34d; margin-bottom:2px;">⚙️ 설정 & 🎧 이어폰</div>
           <b>⚙️ 설정</b>에서 통기타·나일론·클린일렉 음색과 베이스·트레블·에코우를 조절합니다. 이어폰을 꽂았는데 소리가 나지 않으면 상단 오른쪽 <b>🎧</b> 버튼을 눌러 오디오를 다시 깨워 주세요.
         </div>
-        <div style="padding:8px 10px; border-radius:9px; border:1px solid rgba(212,168,83,0.35); background:rgba(44,26,16,0.8);">
+        <div style="padding:8px 10px; border-radius:9px; border:1px solid rgba(212, 166, 58,0.35); background:rgba(22, 36, 64,0.8);">
           <div style="font-weight:800; color:#fcd34d; margin-bottom:2px;">🛒 마켓</div>
           PC에서 노래 한 곡을 6트랙 반주로 분리해 주는 <b>KITARUN MR Maker</b> 안내와 외국곡 악보·기타 추천 용품을 모아 두었습니다.
         </div>
 
         <div class="key-section-label" style="margin-top:4px;">💡 실전 활용 팁</div>
-        <div style="padding:8px 10px; border-radius:9px; border:1px solid rgba(212,168,83,0.45); background:rgba(62,36,20,0.85);">
+        <div style="padding:8px 10px; border-radius:9px; border:1px solid rgba(212, 166, 58,0.45); background:rgba(28, 46, 80,0.85);">
           <div style="font-weight:800; color:#fcd34d; margin-bottom:2px;">✨ 내 곡 · 가사코드집 10초 완성 팁</div>
           네이버에서 <b>가사 복사</b> + 블로그/카페의 <b>기타 코드표 이미지</b>를 받아 내 AI 비서(피클 등)에게 <b>"가사 위에 코드 얹어줘"</b>라고 시키면 바로 완성돼요! 완성된 텍스트를 <b>🎤 가사 → ✏️ 가사넣기</b>에 붙여넣고 <b>🎸 코드 악보함</b>에 저장하세요.
         </div>
-        <div style="padding:8px 10px; border-radius:9px; border:1px solid rgba(212,168,83,0.45); background:rgba(62,36,20,0.85);">
+        <div style="padding:8px 10px; border-radius:9px; border:1px solid rgba(212, 166, 58,0.45); background:rgba(28, 46, 80,0.85);">
           <div style="font-weight:800; color:#fcd34d; margin-bottom:2px;">🔇 내가 직접 치는 실전 연주 팁</div>
           <b>🔊 자동음</b>을 눌러 <b>🔇 내연주</b>로 바꾸면 자동 반주 기타 소리만 꺼지고 내가 치는 6줄 소리만 나옵니다. 가사 창만 보며 반주에 맞춰 치고 싶을 때는 <b>🎤 가사</b> 상단의 <b>🎵 반주 / 🔕 무음</b> 토글을 활용하세요.
         </div>
 
-        <button class="market-link-btn" id="shareModalBtn" type="button" style="cursor:pointer; width:100%; margin-top:2px; background:linear-gradient(135deg, rgba(212,168,83,0.28), rgba(62,36,20,0.95)); border-color:rgba(251,191,36,0.75); color:#fde68a;">📤 친구에게 키타런 무료 웹앱 공유하기</button>
+        <button class="market-link-btn" id="shareModalBtn" type="button" style="cursor:pointer; width:100%; margin-top:2px; background:linear-gradient(135deg, rgba(212, 166, 58,0.28), rgba(28, 46, 80,0.95)); border-color:rgba(251,191,36,0.75); color:#fde68a;">📤 친구에게 키타런 무료 웹앱 공유하기</button>
         <a class="market-link-btn" href="https://happynuri.linkstory.co.kr/shorts-studio" style="margin-top:2px;">🎬 해피누리 쇼츠 스튜디오 보러가기</a>
-        <a class="market-link-btn" href="https://pickle.com/i/CFBWVWBRFDYN" style="background:rgba(44,26,16,0.9); border-color:rgba(212,168,83,0.65); color:#fcd34d;">🥒 AI 비서 피클(Pickle) 시작하기 · 초대 혜택</a>
+        <a class="market-link-btn" href="https://pickle.com/i/CFBWVWBRFDYN" style="background:rgba(22, 36, 64,0.9); border-color:rgba(212, 166, 58,0.65); color:#fcd34d;">🥒 AI 비서 피클(Pickle) 시작하기 · 초대 혜택</a>
       </div>
     </div>
   </div>
@@ -3795,7 +4003,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       <div id="songsModalNow" style="font-size:11.5px; color:var(--muted); line-height:1.4; word-break:keep-all;">선택 중인 곡 없음</div>
       <button type="button" class="action-btn secondary" id="songsToSheetsBtn" style="width:100%; min-height:38px;">📚 추천 자료실 보기</button>
       <div style="display:flex; gap:6px;">
-        <input id="songTitleInput" type="text" placeholder="곡 제목 입력 (예: 광화문 연가)" style="flex:1; min-height:36px; border-radius:8px; border:1px solid rgba(212,168,83,0.45); background:rgba(20,12,8,0.95); color:var(--cream); padding:0 10px; font-size:13px;">
+        <input id="songTitleInput" type="text" placeholder="곡 제목 입력 (예: 광화문 연가)" style="flex:1; min-height:36px; border-radius:8px; border:1px solid rgba(212, 166, 58,0.45); background:rgba(11, 18, 32,0.95); color:var(--cream); padding:0 10px; font-size:13px;">
         <button class="action-btn" id="saveCurrentSongBtn">저장</button>
       </div>
       <div id="savedSongsList" style="display:flex; flex-direction:column; gap:6px; max-height:240px; overflow-y:auto;"></div>
@@ -3828,8 +4036,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         코드 1개든 곡 전체든 공백·줄바꿈·쉼표로 구분해 붙여넣으세요.<br>
         예: <code style="color:var(--perfect);">C Am Dm G7</code> 또는 주법 포함 <code style="color:var(--perfect);">C@arp Am Dm@calypso G7</code>
       </div>
-      <input id="aiPasteSongInput" type="text" placeholder="AI 질문용: 곡명 또는 가사 한 소절 (예: 광화문 연가)" style="width:100%; min-height:34px; border-radius:8px; border:1px solid rgba(212,168,83,0.4); background:rgba(20,12,8,0.95); color:var(--cream); padding:0 10px; font-size:12px;">
-      <textarea id="pasteProgTextarea" rows="5" style="width:100%; border-radius:10px; border:1px solid rgba(212,168,83,0.45); background:rgba(20,12,8,0.95); color:var(--cream); padding:10px; font-family:JetBrains Mono,'Pretendard Variable',Pretendard,monospace; font-size:13px; line-height:1.5; resize:vertical;" placeholder="여기에 코드를 붙여넣으세요..."></textarea>
+      <input id="aiPasteSongInput" type="text" placeholder="AI 질문용: 곡명 또는 가사 한 소절 (예: 광화문 연가)" style="width:100%; min-height:34px; border-radius:8px; border:1px solid rgba(212, 166, 58,0.4); background:rgba(11, 18, 32,0.95); color:var(--cream); padding:0 10px; font-size:12px;">
+      <textarea id="pasteProgTextarea" rows="5" style="width:100%; border-radius:10px; border:1px solid rgba(212, 166, 58,0.45); background:rgba(11, 18, 32,0.95); color:var(--cream); padding:10px; font-family:JetBrains Mono,'Pretendard Variable',Pretendard,monospace; font-size:13px; line-height:1.5; resize:vertical;" placeholder="여기에 코드를 붙여넣으세요..."></textarea>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button class="action-btn secondary" id="aiPromptPasteBtn" style="flex:1;">🤖 AI 질문문</button>
         <button class="action-btn secondary" id="copyProgTextBtn" style="flex:1;">📋 전체 선택</button>
@@ -4294,7 +4502,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         </div>
       </div>
     </div>
-    <div id="lyricsBoxPanel" style="display:none; flex-direction:column; gap:8px; padding:12px; margin:6px 0; border-radius:12px; border:1px solid rgba(212,168,83,0.45); background:rgba(28,16,10,0.96); max-height:70dvh; overflow-y:auto;">
+    <div id="lyricsBoxPanel" style="display:none; flex-direction:column; gap:8px; padding:12px; margin:6px 0; border-radius:12px; border:1px solid rgba(212, 166, 58,0.45); background:rgba(17, 28, 51,0.96); max-height:70dvh; overflow-y:auto;">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
         <span style="font-size:13px; font-weight:800; color:var(--brass);">🎸 코드 악보함 <span id="lyricsBoxCount" style="font-size:11px; font-weight:700; color:var(--muted);"></span></span>
         <button class="pill-btn" id="lyricsBoxCloseBtn" style="padding:3px 9px; font-size:11px;">닫기</button>
@@ -4305,21 +4513,21 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     <div class="lyrics-body" id="lyricsBody"></div>
     <div class="lyrics-editor" id="lyricsEditor">
       <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
-        <input id="aiLyricsSongInput" type="text" placeholder="저장할 파일명(곡 제목) · 검색용 (예: 이문세 광화문 연가)" style="flex:1; min-width:0; min-height:36px; border-radius:8px; border:1px solid rgba(212,168,83,0.45); background:rgba(20,12,8,0.95); color:var(--cream); padding:0 10px; font-size:13px;">
+        <input id="aiLyricsSongInput" type="text" placeholder="저장할 파일명(곡 제목) · 검색용 (예: 이문세 광화문 연가)" style="flex:1; min-width:0; min-height:36px; border-radius:8px; border:1px solid rgba(212, 166, 58,0.45); background:rgba(11, 18, 32,0.95); color:var(--cream); padding:0 10px; font-size:13px;">
         <button type="button" class="action-btn secondary" id="lyricsClearBtn" title="가사 입력창과 곡명을 비웁니다" style="flex:0 0 auto; padding:4px 9px; font-size:12px;">🧹 비우기</button>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; flex-shrink:0;">
-        <a id="naverBannerLink" href="https://m.naver.com" style="text-decoration:none; display:flex; flex-direction:column; gap:2px; padding:8px 10px; border-radius:10px; border:1px solid rgba(52,211,153,0.45); background:linear-gradient(135deg, rgba(16,185,129,0.18), rgba(20,12,8,0.92)); color:var(--cream);">
+        <a id="naverBannerLink" href="https://m.naver.com" style="text-decoration:none; display:flex; flex-direction:column; gap:2px; padding:8px 10px; border-radius:10px; border:1px solid rgba(52,211,153,0.45); background:linear-gradient(135deg, rgba(16,185,129,0.18), rgba(11, 18, 32,0.92)); color:var(--cream);">
           <span style="font-size:12px; font-weight:800; color:#6ee7b7;">🇰🇷 국내가요 가사</span>
           <span style="font-size:10px; color:rgba(255,248,231,0.75);">네이버 검색 · 곡명 자동복사</span>
         </a>
-        <a id="globalSheetBannerLink" href="https://www.sheetmusicplus.com/en/category/instruments/guitar/guitar-tablature/" style="text-decoration:none; display:flex; flex-direction:column; gap:2px; padding:8px 10px; border-radius:10px; border:1px solid rgba(212,168,83,0.5); background:linear-gradient(135deg, rgba(212,168,83,0.2), rgba(20,12,8,0.92)); color:var(--cream);">
+        <a id="globalSheetBannerLink" href="https://www.sheetmusicplus.com/en/category/instruments/guitar/guitar-tablature/" style="text-decoration:none; display:flex; flex-direction:column; gap:2px; padding:8px 10px; border-radius:10px; border:1px solid rgba(212, 166, 58,0.5); background:linear-gradient(135deg, rgba(212, 166, 58,0.2), rgba(11, 18, 32,0.92)); color:var(--cream);">
           <span style="font-size:12px; font-weight:800; color:#fcd34d;">🌍 외국곡 악보</span>
           <span style="font-size:10px; color:rgba(255,248,231,0.75);">Sheet Music Plus · 정식 악보</span>
         </a>
       </div>
       <div id="lyricsChordBar" style="display:flex; align-items:center; gap:5px; overflow-x:auto; scrollbar-width:none; flex-shrink:0; padding:2px 0;"></div>
-      <div id="lyricsChordBook" style="display:none; flex-direction:column; gap:6px; padding:8px 10px; border-radius:10px; border:1px solid rgba(212,168,83,0.45); background:rgba(30,18,11,0.96); flex-shrink:0; max-height:42dvh; overflow-y:auto;">
+      <div id="lyricsChordBook" style="display:none; flex-direction:column; gap:6px; padding:8px 10px; border-radius:10px; border:1px solid rgba(212, 166, 58,0.45); background:rgba(17, 28, 51,0.96); flex-shrink:0; max-height:42dvh; overflow-y:auto;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
           <span style="font-size:11.5px; font-weight:800; color:var(--brass);">🎹 코드집 (🔊 소리 먼저 듣고 ＋로 넣기)</span>
           <button type="button" class="prog-ctrl-btn" id="lyricsChordBookClose" style="padding:2px 8px; font-size:11px;">닫기</button>
@@ -4337,7 +4545,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </div>
       <div class="lyrics-ai-hint" id="lyricsAiHint">※ 챗GPT/제미나이가 줄별 코드만 주면 가사 위 빈 줄에 옮기거나, <b>[코드줄]</b>만 넣어도 바로 연주돼요</div>
     </div>
-    <div id="lyricsMiniStrum" style="display:flex; flex-direction:column; justify-content:space-between; height:96px; flex-shrink:0; margin-top:6px; padding:5px 8px; border-radius:10px; border:1px solid rgba(212,168,83,0.45); background:radial-gradient(circle at 50% 50%, #1a0f0a 0%, #2c190f 68%, #472817 100%); touch-action:none; user-select:none;"></div>
+    <div id="lyricsMiniStrum" style="display:flex; flex-direction:column; justify-content:space-between; height:96px; flex-shrink:0; margin-top:6px; padding:5px 8px; border-radius:10px; border:1px solid rgba(212, 166, 58,0.45); background:radial-gradient(circle at 50% 50%, #1a0f0a 0%, #2c190f 68%, #472817 100%); touch-action:none; user-select:none;"></div>
   </div>
 
   <div class="neck-overlay rotated" id="guitarNeckOverlay">
@@ -4658,7 +4866,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver kr-footer-ver--beta" id="krFooterVer">v12.25-l · BETA</p>
+      <p class="kr-footer-ver kr-footer-ver--beta" id="krFooterVer">v12.25-l · BETA2</p>
     </footer>
   </div>
 </section>
@@ -4909,6 +5117,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   // 지금 연주 중인 코드 시퀀스 (1회 모드에서는 oncePlaySeq가 우선)
   function getActiveChords() {
     if (oncePlaySeq && oncePlaySeq.length) return oncePlaySeq;
+    // (BETA2) 코드 연습 '진행연습' 모드는 내 코드 진행(customChords) 순서대로 진행한다
+    if (currentSong === 'chord_drill' && chordDrillSeq && customChords.length) return customChords.map(getBarChord);
     return SONGS[currentSong].chords;
   }
 
@@ -5002,6 +5212,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     renderFretboard();
     renderChordGrid();
     renderCustomProgBar();
+    updateKrKeyCapoPill();
   }
 
   const TONES = {
@@ -5857,6 +6068,24 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       krSongAfterWheelClose();
     }
   });
+  // (BETA2) 키 모달/5도권으로 키를 적용하면 '현재 키'를 기억하고 연주 화면 키·카포 필을 갱신한다
+  function krRememberCurrentKey(keyName, mode) {
+    const nm = String(keyName || '');
+    let next = null;
+    if (mode === 'minor') {
+      const ck = COF_KEYS.find(k => k.rel === nm);
+      if (ck) next = { name: ck.name, mode: 'minor' };
+    } else if (COF_KEYS.some(k => k.name === nm)) {
+      next = { name: nm, mode: 'major' };
+    } else if (/m$/.test(nm)) {
+      const ck = COF_KEYS.find(k => k.rel === nm);
+      if (ck) next = { name: ck.name, mode: 'minor' };
+    }
+    if (!next) return;
+    kitarunCurrentKey = next;
+    try { localStorage.setItem('kitarun_current_key', JSON.stringify(kitarunCurrentKey)); } catch (e) {}
+    updateKrKeyCapoPill();
+  }
   document.getElementById('applyKeyPadBtn').addEventListener('click', () => {
     activePadChords = [...KEY_MAPS[modalSelectedKey].fam];
     localStorage.setItem('kitarun_pad_chords', JSON.stringify(activePadChords));
@@ -5865,6 +6094,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     document.getElementById('keyModal').classList.remove('open');
     showToast(`${modalSelectedKey} 키 패드 적용!`, 'var(--good)');
     krSongAfterWheelClose();
+    krRememberCurrentKey(modalSelectedKey, /m$/.test(String(modalSelectedKey)) ? 'minor' : 'major');
   });
   document.getElementById('krCofApplyBtn').addEventListener('click', () => {
     const key = COF_KEYS[cofSelectedIdx];
@@ -5877,6 +6107,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     document.getElementById('keyModal').classList.remove('open');
     showToast(`✅ ${key.name} 메이저 키 적용! 패드 8코드 채움`, 'var(--good)', 2200);
     krSongAfterWheelClose();
+    krRememberCurrentKey(key.name, 'major');
   });
 
   function renderStrings() {
@@ -6219,11 +6450,13 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     if (page === 'practice') page = lastPracticeSub;
     if (page === 'chord' || page === 'stroke') lastPracticeSub = page;
     currentPage = page;
-    appEl.classList.remove('page-play', 'page-chord', 'page-stroke', 'page-sound', 'page-market');
+    appEl.classList.remove('page-play', 'page-chord', 'page-stroke', 'page-sound', 'page-market', 'page-songai');
     appEl.classList.add('page-' + page);
     const activeMain = (page === 'chord' || page === 'stroke') ? 'practice' : page;
     document.querySelectorAll('.main-tab-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.page === activeMain);
+      const on = b.dataset.page === activeMain;
+      b.classList.toggle('active', on);
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     document.querySelectorAll('.practice-sub-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.subpage === page);
@@ -6246,15 +6479,21 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       currentSong = 'custom';
       document.getElementById('chordHint').textContent = '아래 코드 패드를 눌러 순서를 담고 🤖 자동 + 시작을 누르세요!';
       renderCustomProgBar();
+      renderChordGrid();
+    } else {
+      // 🎵 곡·AI / 🛒 마켓 / ⚙️ 설정 탭에 오면 자동 연주를 멈춘다
+      if (playing) togglePlay();
     }
     updateMenuSummary();
+    if (page === 'play') updateKrNowSongBar();
+    else if (page === 'songai') updateSongAiStatus();
   }
 
   document.querySelectorAll('.main-tab-btn').forEach(btn => {
     btn.addEventListener('click', () => switchMainPage(btn.dataset.page));
   });
   document.querySelectorAll('.practice-sub-btn').forEach(btn => {
-    btn.addEventListener('click', () => switchMainPage(btn.dataset.subpage));
+    btn.addEventListener('click', () => { if (btn.dataset.subpage) switchMainPage(btn.dataset.subpage); });
   });
 
   function setChordDrillMode(seq) {
@@ -6745,7 +6984,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     const row = document.createElement('div');
     row.className = 'kr-mr-row' + (isCurrent ? ' is-active' : '');
     row.dataset.mrId = meta.id || '';
-    row.style.cssText = 'display:flex; align-items:center; gap:6px; padding:8px 10px; border-radius:10px; border:1px solid rgba(212,168,83,0.3); background:rgba(44,26,16,0.85);';
+    row.style.cssText = 'display:flex; align-items:center; gap:6px; padding:8px 10px; border-radius:10px; border:1px solid rgba(212,166,58,0.3); background:rgba(22,36,64,0.85);';
 
     if (mrRenamingId === meta.id) {
       const input = document.createElement('input');
@@ -6754,7 +6993,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       input.value = meta.name;
       input.maxLength = 60;
       input.setAttribute('aria-label', 'MR 이름 변경');
-      input.style.cssText = 'flex:1; min-width:0; min-height:34px; border-radius:8px; border:1px solid rgba(212,168,83,0.55); background:rgba(20,12,8,0.95); color:var(--cream); padding:0 8px; font-size:13px;';
+      input.style.cssText = 'flex:1; min-width:0; min-height:34px; border-radius:8px; border:1px solid rgba(212,166,58,0.55); background:rgba(11,18,32,0.95); color:var(--cream); padding:0 8px; font-size:13px;';
       input.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') { e.preventDefault(); krMrRename(meta.id, input.value); }
         else if (e.key === 'Escape') { e.preventDefault(); mrRenamingId = null; renderMrLibraryList(); }
@@ -6763,7 +7002,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       const saveBtn = document.createElement('button');
       saveBtn.type = 'button';
       saveBtn.className = 'prog-ctrl-btn kr-mr-rename-save';
-      saveBtn.style.cssText = 'padding:5px 8px; font-size:11px; color:var(--perfect); border-color:rgba(212,168,83,0.5); flex-shrink:0;';
+      saveBtn.style.cssText = 'padding:5px 8px; font-size:11px; color:var(--perfect); border-color:rgba(212,166,58,0.5); flex-shrink:0;';
       saveBtn.textContent = '저장';
       saveBtn.addEventListener('click', () => krMrRename(meta.id, input.value));
       row.appendChild(saveBtn);
@@ -6818,7 +7057,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     const playBtn = document.createElement('button');
     playBtn.type = 'button';
     playBtn.className = 'prog-ctrl-btn kr-mr-play';
-    playBtn.style.cssText = 'padding:4px 7px; font-size:11px; flex-shrink:0; white-space:nowrap;' + (isCurrent ? ' color:var(--perfect); border-color:rgba(212,168,83,0.5);' : '');
+    playBtn.style.cssText = 'padding:4px 7px; font-size:11px; flex-shrink:0; white-space:nowrap;' + (isCurrent ? ' color:var(--perfect); border-color:rgba(212,166,58,0.5);' : '');
     playBtn.textContent = isPlaying ? '⏸ 정지' : '▶ 재생';
     playBtn.title = isPlaying ? '이 MR 정지' : '이 MR 재생';
     playBtn.addEventListener('click', async (e) => {
@@ -7131,6 +7370,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       mrEl.classList.toggle('has-audio', hasAudio);
     }
     if (bar) bar.classList.toggle('has-song', !!song);
+    if (typeof updateSongAiStatus === 'function') updateSongAiStatus();
+    if (typeof updateKrKeyCapoPill === 'function') updateKrKeyCapoPill();
   }
   // 곡함 목록 · 가사함 목록 · 현재 곡 표시를 항상 같은 상태로 함께 갱신
   function krRefreshSongViews() {
@@ -7505,7 +7746,7 @@ Dm            G
     const row = document.createElement('div');
     row.className = 'kr-song-row' + (isActive ? ' is-active' : '');
     row.dataset.songId = item.id || '';
-    row.style.cssText = 'display:flex; align-items:center; gap:6px; padding:8px 10px; border-radius:10px; border:1px solid rgba(212,168,83,0.3); background:rgba(44,26,16,0.85);';
+    row.style.cssText = 'display:flex; align-items:center; gap:6px; padding:8px 10px; border-radius:10px; border:1px solid rgba(212,166,58,0.3); background:rgba(22,36,64,0.85);';
 
     const info = document.createElement('button');
     info.type = 'button';
@@ -7637,7 +7878,7 @@ Dm            G
       const tagBtn = document.createElement('button');
       tagBtn.type = 'button';
       tagBtn.textContent = styleKey ? `${chordName}·${STYLE_SHORT[styleKey] || styleKey}` : chordName;
-      tagBtn.style.cssText = 'display:inline-block;margin:0 0 2px 0;padding:1px 6px;border-radius:5px;border:1px solid var(--brass);background:rgba(212,168,83,0.22);color:var(--perfect);font-family:JetBrains Mono,monospace;font-size:12px;font-weight:800;line-height:1.25;cursor:pointer;';
+      tagBtn.style.cssText = 'display:inline-block;margin:0 0 2px 0;padding:1px 6px;border-radius:5px;border:1px solid var(--brass);background:rgba(212,166,58,0.22);color:var(--perfect);font-family:JetBrains Mono,monospace;font-size:12px;font-weight:800;line-height:1.25;cursor:pointer;';
       tagBtn.dataset.lyricChord = chordName;
       if (styleKey) tagBtn.dataset.lyricStyle = styleKey;
       tagBtn.addEventListener('click', () => {
@@ -7929,7 +8170,7 @@ Dm            G
       const rb = document.createElement('button');
       rb.type = 'button';
       rb.className = 'prog-ctrl-btn' + (r === lyricsBookRoot ? ' active' : '');
-      rb.style.cssText = 'flex-shrink:0; padding:4px 8px; font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:800;' + (r === lyricsBookRoot ? 'background:var(--brass);color:#1c120c;border-color:var(--brass);' : '');
+      rb.style.cssText = 'flex-shrink:0; padding:4px 8px; font-family:"JetBrains Mono",monospace; font-size:11.5px; font-weight:800;' + (r === lyricsBookRoot ? 'background:var(--brass);color:#0b1220;border-color:var(--brass);' : '');
       rb.textContent = r;
       rb.addEventListener('click', () => {
         lyricsBookRoot = r;
@@ -7942,7 +8183,7 @@ Dm            G
       const cname = lyricsBookRoot + q;
       if (!CHORDS[cname]) return;
       const cell = document.createElement('div');
-      cell.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:4px; padding:4px 6px; border-radius:8px; border:1px solid rgba(212,168,83,0.3); background:rgba(46,27,16,0.9);';
+      cell.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:4px; padding:4px 6px; border-radius:8px; border:1px solid rgba(212,166,58,0.3); background:rgba(22,36,64,0.9);';
 
       const playBtn = document.createElement('button');
       playBtn.type = 'button';
@@ -7974,7 +8215,7 @@ Dm            G
     const bookBtn = document.createElement('button');
     bookBtn.type = 'button';
     bookBtn.className = 'prog-ctrl-btn';
-    bookBtn.style.cssText = 'flex-shrink:0; padding:5px 8px; font-size:11.5px; font-weight:800; background:rgba(212,168,83,0.22); color:#fcd34d; border-color:var(--brass);';
+    bookBtn.style.cssText = 'flex-shrink:0; padding:5px 8px; font-size:11.5px; font-weight:800; background:rgba(212,166,58,0.22); color:#fcd34d; border-color:var(--brass);';
     bookBtn.textContent = '🎹 코드집';
     bookBtn.addEventListener('click', () => {
       const bk = document.getElementById('lyricsChordBook');
@@ -7995,7 +8236,7 @@ Dm            G
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'prog-ctrl-btn';
-      btn.style.cssText = 'flex-shrink:0; padding:5px 9px; font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:800; color:#fcd34d; border-color:rgba(212,168,83,0.45);';
+      btn.style.cssText = 'flex-shrink:0; padding:5px 9px; font-family:"JetBrains Mono",monospace; font-size:12px; font-weight:800; color:#fcd34d; border-color:rgba(212,166,58,0.45);';
       btn.textContent = `[${c}]`;
       btn.addEventListener('click', () => {
         previewChordSound(c);
@@ -8787,6 +9028,8 @@ Dm            G
   renderBeatSlots();
   updateScoreUI();
   updateMenuSummary();
+  // (BETA2) 첫 화면은 🎓 연습 탭(코드 연습) — 연습 화면을 바로 쓸 수 있게 기본 페이지를 연습으로 전환
+  switchMainPage('practice');
 
   // Landscape Guitar Neck Mode + Zero-Latency Touch Engine
   const neckOverlay = document.getElementById('guitarNeckOverlay');
@@ -11218,6 +11461,7 @@ Dm            G
     // ① 키 — 키타런 현재 키 (5도권 휠 위치 + 키 모달 선택 + 저장)
     kitarunCurrentKey = { name: cofKey.name, mode };
     try { localStorage.setItem('kitarun_current_key', JSON.stringify(kitarunCurrentKey)); } catch {}
+    updateKrKeyCapoPill();
     const cofIdx = COF_KEYS.findIndex(k => k.name === cofKey.name);
     if (cofIdx >= 0) cofSelectedIdx = cofIdx;
     const mapKey = mode === 'minor' ? cofKey.rel : cofKey.name;
@@ -12251,6 +12495,317 @@ Dm            G
     tunerUpdateRefInfo();
     tunerShowIdle();
   }
+
+  // ============================================================
+  // 🧪 BETA2 — 🎓 연습 도우미(추천 첫 연습 · 장르별 머니코드) · 🎵 곡·AI 패널 · 🛒 마켓 필터 · ⚙️ 설정 초기화
+  // ============================================================
+
+  // ▶ 현재 키 · 카포 필 (연주 화면) — 키/이조/곡이 바뀔 때마다 자동 동기화
+  function updateKrKeyCapoPill() {
+    const el = document.getElementById('krKeyCapoPill');
+    if (!el) return;
+    const song = (typeof krFindSavedSong === 'function') ? krFindSavedSong(currentSongId) : null;
+    let keyLabel = '';
+    if (song && typeof song.key === 'string' && song.key.trim()) {
+      keyLabel = song.key.trim().replace(/\s+키$/, '키');
+    }
+    if (!keyLabel) {
+      const ck = kitarunCurrentKey || { name: 'C', mode: 'major' };
+      const cof = COF_KEYS.find(k => k.name === ck.name) || COF_KEYS[0];
+      keyLabel = ck.mode === 'minor' ? `${cof.rel} 단조` : `${ck.name}키`;
+    }
+    const fret = transposeSteps >= 0 ? transposeSteps : 12 + transposeSteps;
+    el.textContent = `${keyLabel} · 카포 ${fret}F`;
+  }
+
+  // 🎵 곡·AI 탭 상태 배너 — 지금 곡 · MR 연결됨 ✅ / 코드만 있음
+  function updateSongAiStatus() {
+    const badge = document.getElementById('songAiBadge');
+    const titleEl = document.getElementById('songAiTitle');
+    const mrLine = document.getElementById('songAiMrLine');
+    const mrNameEl = document.getElementById('songAiMrName');
+    const song = (typeof krFindSavedSong === 'function') ? krFindSavedSong(currentSongId) : null;
+    const hasAudio = !!(mrAudio && mrAudio.hasAttribute('src'));
+    if (titleEl) titleEl.textContent = song ? `🎵 ${song.title}` : '선택한 곡 없음';
+    if (badge) {
+      badge.textContent = hasAudio ? 'MR 연결됨 ✅' : '코드만 있음';
+      badge.classList.toggle('is-mr', hasAudio);
+    }
+    if (mrLine) {
+      mrLine.textContent = hasAudio
+        ? `반주 연결됨: ${mrCurrentName || 'MR 음원'}`
+        : '반주 파일은 🎵 MR 보관함에서 고를 수 있어요';
+    }
+    if (mrNameEl) mrNameEl.textContent = hasAudio ? `🎵 ${mrCurrentName || 'MR 음원'}` : '반주 파일 없음';
+  }
+
+  // ---- 곡·AI 카드 → 기존 단일 버튼 위임 (.click()) — ID 중복 없음 ----
+  function krDelegateClick(fromId, toId) {
+    const b = document.getElementById(fromId);
+    if (b) b.addEventListener('click', () => {
+      const t = document.getElementById(toId);
+      if (t) t.click();
+    });
+  }
+  [
+    ['practiceSongbookBtn', 'savedSongsBtn'],
+    ['practiceLyricsBtn', 'lyricsOpenBtn'],
+    ['playLyricsBtn', 'lyricsOpenBtn'],
+    ['songAiMrOpenBtn', 'quickSongsBtn'],
+    ['songAiMrLoadBtn', 'mrLoadBtn'],
+    ['songAiSongbookBtn', 'savedSongsBtn'],
+    ['songAiPasteBtn', 'pasteProgBtn'],
+    ['songAiEditBtn', 'customEditBtn'],
+    ['songAiClearBtn', 'customClearBtn'],
+  ].forEach(([a, b]) => krDelegateClick(a, b));
+  const songAiEditBtnEl = document.getElementById('songAiEditBtn');
+  if (songAiEditBtnEl) songAiEditBtnEl.addEventListener('click', () => {
+    showToast(editingCustom ? '🔓 코드 패드를 누르면 내 코드 진행에 담겨요' : '🔒 담기 잠금 — 코드 패드를 눌러도 진행이 그대로예요', 'var(--good)', 1800);
+  });
+  const songAiClearBtnEl = document.getElementById('songAiClearBtn');
+  if (songAiClearBtnEl) songAiClearBtnEl.addEventListener('click', () => showToast('🧹 내 코드 진행을 비웠어요', 'var(--good)', 1600));
+
+  const songAiGoPlayBtn = document.getElementById('songAiGoPlayBtn');
+  if (songAiGoPlayBtn) songAiGoPlayBtn.addEventListener('click', () => {
+    switchMainPage('play');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ---- ▶ 추천 첫 연습 (C–G–Am–F · 72 BPM · 진행연습) ----
+  let krMoneyChordCat = 'all';
+  let krMoneyChordActiveId = null;
+
+  function krApplyFirstPractice() {
+    if (playing) togglePlay();
+    if (transposeSteps !== 0) applyTranspose(-transposeSteps);
+    switchMainPage('chord');
+    kitarunCurrentKey = { name: 'C', mode: 'major' };
+    try { localStorage.setItem('kitarun_current_key', JSON.stringify(kitarunCurrentKey)); } catch (e) {}
+    const cofIdx = COF_KEYS.findIndex(k => k.name === 'C');
+    if (cofIdx >= 0) cofSelectedIdx = cofIdx;
+    if (KEY_MAPS.C) modalSelectedKey = 'C';
+    customChords = ['C', 'G', 'Am', 'F'];
+    selectedBarIdx = null;
+    barIdx = 0;
+    stepIdx = 0;
+    try { localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords)); } catch (e) {}
+    const restPads = activePadChords.filter(c => CHORDS[c] && !customChords.includes(c));
+    activePadChords = ['C', 'G', 'Am', 'F'].concat(restPads).slice(0, 8);
+    try { localStorage.setItem('kitarun_pad_chords', JSON.stringify(activePadChords)); } catch (e) {}
+    bpm = 72;
+    const bpmBtn = document.getElementById('bpmBtn');
+    if (bpmBtn) bpmBtn.textContent = '72';
+    krSelectSong(null, { reason: 'new', silent: true });
+    currentSong = 'chord_drill';
+    currentChord = 'C';
+    document.getElementById('chordBadge').textContent = currentChord;
+    setChordDrillMode(true);
+    renderFretboard();
+    renderChordGrid();
+    renderCustomProgBar();
+    renderBeatSlots();
+    updateMenuSummary();
+    if (typeof renderNeckBoard === 'function') renderNeckBoard();
+    updateKrNowSongBar();
+    krMoneyChordActiveId = null;
+    renderKrMoneyChordList();
+    showToast('▶ 추천 첫 연습 준비! C–G–Am–F · 72 BPM', 'var(--perfect)', 2600);
+  }
+  const krFirstPracticeBtn = document.getElementById('krFirstPracticeBtn');
+  if (krFirstPracticeBtn) krFirstPracticeBtn.addEventListener('click', krApplyFirstPractice);
+
+  // ---- 🎼 장르별 머니코드 연습기 (KR_SONG_PROG_CATS · KR_SONG_PROGRESSIONS 단일 소스 재사용) ----
+  function krMoneyChordKeyInfo() {
+    const ck = kitarunCurrentKey || { name: 'C', mode: 'major' };
+    return { name: ck.name, mode: ck.mode === 'minor' ? 'minor' : 'major' };
+  }
+
+  function renderKrMoneyChordCats() {
+    const box = document.getElementById('krMoneyChordCats');
+    if (!box) return;
+    box.textContent = '';
+    KR_SONG_PROG_CATS.forEach(cat => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kr-money-cat' + (krMoneyChordCat === cat.id ? ' active' : '');
+      b.dataset.cat = cat.id;
+      b.textContent = cat.name;
+      b.addEventListener('click', () => {
+        krMoneyChordCat = cat.id;
+        renderKrMoneyChordCats();
+        renderKrMoneyChordList();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderKrMoneyChordList() {
+    const box = document.getElementById('krMoneyChordList');
+    if (!box) return;
+    const ki = krMoneyChordKeyInfo();
+    const items = KR_SONG_PROGRESSIONS.filter(p => krMoneyChordCat === 'all' || p.cat === krMoneyChordCat);
+    box.textContent = '';
+    items.forEach(p => {
+      const entries = krSongProgEntries(ki.name, ki.mode, p.id);
+      const disp = entries.map(e => e.disp).join('–');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kr-money-item' + (krMoneyChordActiveId === p.id ? ' active' : '');
+      b.dataset.prog = p.id;
+      b.title = `${p.name} — ${disp}`;
+      const nm = document.createElement('span');
+      nm.className = 'kr-money-item-name';
+      nm.textContent = p.name;
+      const ch = document.createElement('span');
+      ch.className = 'kr-money-item-chords';
+      ch.textContent = disp;
+      b.appendChild(nm);
+      b.appendChild(ch);
+      b.addEventListener('click', () => krLoadMoneyChord(p.id));
+      box.appendChild(b);
+    });
+    const cnt = document.getElementById('krMoneyChordCount');
+    if (cnt) cnt.textContent = `${items.length}종`;
+  }
+
+  function krLoadMoneyChord(progId) {
+    const prog = KR_SONG_PROGRESSIONS.find(p => p.id === progId);
+    if (!prog) return;
+    const ki = krMoneyChordKeyInfo();
+    const cofKey = krSongGetCof(ki.name);
+    const entries = krSongProgEntries(ki.name, ki.mode, prog.id);
+    const chords = entries.map(e => e.chord).filter(c => !!CHORDS[c]);
+    if (!chords.length) return;
+    if (playing) togglePlay();
+    if (transposeSteps !== 0) applyTranspose(-transposeSteps);
+    switchMainPage('chord');
+    customChords = chords.slice();
+    selectedBarIdx = null;
+    barIdx = 0;
+    stepIdx = 0;
+    try { localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords)); } catch (e) {}
+    const famPads = krSongFamEntries(cofKey, ki.mode).map(e => (e[1] && e[1].chord) || '').filter(c => !!CHORDS[c]);
+    if (ki.mode === 'minor' && CHORDS[cofKey.rel + '7']) famPads.push(cofKey.rel + '7');
+    else if (CHORDS[cofKey.v7]) famPads.push(cofKey.v7);
+    if (CHORDS[cofKey.imaj7]) famPads.push(cofKey.imaj7);
+    const merged = [];
+    chords.concat(famPads).forEach(c => { if (CHORDS[c] && !merged.includes(c)) merged.push(c); });
+    activePadChords = merged.slice(0, 8);
+    try { localStorage.setItem('kitarun_pad_chords', JSON.stringify(activePadChords)); } catch (e) {}
+    krSelectSong(null, { reason: 'new', silent: true });
+    currentSong = 'chord_drill';
+    currentChord = chords[0];
+    document.getElementById('chordBadge').textContent = currentChord;
+    setChordDrillMode(true);
+    renderFretboard();
+    renderChordGrid();
+    renderCustomProgBar();
+    renderBeatSlots();
+    updateMenuSummary();
+    if (typeof renderNeckBoard === 'function') renderNeckBoard();
+    updateKrNowSongBar();
+    krMoneyChordActiveId = prog.id;
+    renderKrMoneyChordList();
+    const details = document.getElementById('krMoneyChord');
+    if (details) details.open = false;
+    showToast(`🎼 ${prog.name} (${entries.map(e => e.disp).join('–')}) 연습 준비!`, 'var(--perfect)', 2400);
+  }
+
+  renderKrMoneyChordCats();
+  renderKrMoneyChordList();
+
+  // ---- 🛒 마켓 초심자 카테고리 필터 (전체 · 튜너 · 카포 · 피크 · 기타·악세서리) ----
+  let krMarketCat = 'all';
+  const KR_MARKET_CAT_LABELS = { all: '전체', tuner: '튜너', capo: '카포', pick: '피크', gear: '기타·악세서리' };
+  function applyKrMarketFilter(cat) {
+    const page = document.getElementById('marketPage');
+    if (!page) return;
+    krMarketCat = KR_MARKET_CAT_LABELS[cat] ? cat : 'all';
+    page.querySelectorAll('.market-chip').forEach(c => {
+      const on = c.dataset.krcat === krMarketCat;
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    let visibleCards = 0;
+    page.querySelectorAll('.market-card').forEach(card => {
+      const subItems = card.querySelectorAll('[data-krcat-item]');
+      if (subItems.length) {
+        let subShown = 0;
+        subItems.forEach(it => {
+          const cats = String(it.dataset.krcat || '').split(/\s+/);
+          const ok = krMarketCat === 'all' || cats.includes(krMarketCat);
+          it.classList.toggle('is-kr-hidden', !ok);
+          if (ok) subShown++;
+        });
+        const cardOk = krMarketCat === 'all' || subShown > 0;
+        card.classList.toggle('is-kr-hidden', !cardOk);
+        if (cardOk) visibleCards++;
+      } else {
+        const cats = String(card.dataset.krcat || '').split(/\s+/);
+        const ok = krMarketCat === 'all' || cats.includes(krMarketCat);
+        card.classList.toggle('is-kr-hidden', !ok);
+        if (ok) visibleCards++;
+      }
+    });
+    const empty = document.getElementById('marketEmpty');
+    if (empty) {
+      if (visibleCards === 0) {
+        empty.textContent = `🛒 ‘${KR_MARKET_CAT_LABELS[krMarketCat] || krMarketCat}’ 추천 상품은 준비 중이에요. 곧 이 자리에 올려 드릴게요!`;
+        empty.hidden = false;
+      } else {
+        empty.hidden = true;
+      }
+    }
+  }
+  document.querySelectorAll('#marketFilter .market-chip').forEach(chip => {
+    chip.addEventListener('click', () => applyKrMarketFilter(chip.dataset.krcat));
+  });
+  applyKrMarketFilter('all');
+
+  // ---- ⚙️ 🔄 소리·화면만 초기화 (곡·MR 보관함은 절대 지우지 않음) ----
+  const KR_SOFT_RESET_MSG = '소리·화면 설정만 처음 상태로 되돌릴까요?\n\n· BPM 92 · 통기타 음색 · 지판 ON\n· EQ·에코우·베이스·트레블 초기화\n· A-B 반복 구간 해제 · MR 속도 1.0x · 키(이조) 원키\n\n🎸 코드 악보함 · 🎵 MR 보관함 · 저장한 가사는 그대로 유지됩니다.';
+  function krSoftResetSoundUi() {
+    if (typeof window.confirm === 'function' && !window.confirm(KR_SOFT_RESET_MSG)) return;
+    if (playing) togglePlay();
+    bpm = 92;
+    const bpmBtn = document.getElementById('bpmBtn');
+    if (bpmBtn) bpmBtn.textContent = '92';
+    currentTone = 'acoustic';
+    try { localStorage.setItem('kitarun_tone', 'acoustic'); } catch (e) {}
+    document.querySelectorAll('.pill-btn[data-tone]').forEach(b => b.classList.toggle('active', b.dataset.tone === 'acoustic'));
+    updateMenuSummary();
+    const fb = document.getElementById('fretboard');
+    if (fb) fb.classList.remove('hidden');
+    const ftb = document.getElementById('fretToggleBtn');
+    if (ftb) { ftb.classList.add('active'); ftb.textContent = '지판 ON'; }
+    fxState.echo = 25; fxState.bass = 2; fxState.treble = 2;
+    fxState.eq = [0, 0, 0, 0, 0]; fxState.eqPreset = 'flat';
+    try { localStorage.setItem('kitarun_fx', JSON.stringify(fxState)); } catch (e) {}
+    const fxE = document.getElementById('fxEcho'); if (fxE) fxE.value = '25';
+    const fxB = document.getElementById('fxBass'); if (fxB) fxB.value = '2';
+    const fxT = document.getElementById('fxTreble'); if (fxT) fxT.value = '2';
+    syncEqUI();
+    loopA = null; loopB = null;
+    const hasAudio = !!(mrAudio && mrAudio.hasAttribute('src'));
+    const aBtn = document.getElementById('mrLoopABtn'); if (aBtn) { aBtn.textContent = 'A'; aBtn.disabled = !hasAudio; }
+    const bBtn = document.getElementById('mrLoopBBtn'); if (bBtn) { bBtn.textContent = 'B'; bBtn.disabled = !hasAudio; }
+    const clr = document.getElementById('mrLoopClrBtn'); if (clr) clr.style.display = 'none';
+    mrSpeedIdx = mrSpeeds.indexOf(1.0);
+    if (mrSpeedIdx < 0) mrSpeedIdx = 2;
+    try { mrAudio.playbackRate = mrSpeeds[mrSpeedIdx]; } catch (e) {}
+    const sp = document.getElementById('mrSpeedBtn'); if (sp) sp.textContent = (mrSpeedIdx === 2 ? '1.0x' : `${mrSpeeds[mrSpeedIdx]}x`);
+    if (transposeSteps !== 0) applyTranspose(-transposeSteps);
+    updateKrKeyCapoPill();
+    const st = document.getElementById('krSoftResetStatus');
+    if (st) st.textContent = '✅ 소리·화면 설정을 처음 상태로 되돌렸어요. (곡·MR 보관함 유지)';
+    showToast('🔄 소리·화면 설정 초기화! (곡·MR 보관함은 그대로)', 'var(--good)', 2600);
+  }
+  const krSoftResetBtn = document.getElementById('krSoftResetBtn');
+  if (krSoftResetBtn) krSoftResetBtn.addEventListener('click', krSoftResetSoundUi);
+
+  // 초기 상태 동기화
+  updateKrKeyCapoPill();
+  updateSongAiStatus();
 })();
 </script>
 <script>
