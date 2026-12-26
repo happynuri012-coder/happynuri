@@ -1,0 +1,42 @@
+# 해피누리 (Happy Nuri)
+
+> 해피누리는 AI와 디지털 서비스로 일상에 필요한 도구를 만드는 한국의 개인사업자입니다. 대표적인 무료 서비스는 폰 브라우저에서 설치 없이 바로 연주하는 통기타 웹앱 **키타런(KITARUN)**입니다.
+
+## 주요 페이지
+
+- [해피누리 홈](https://happy-nuri.kr/): 회사 소개와 서비스 안내
+- [회사 소개](https://happy-nuri.kr/about.html): 대표 인사말, 미션·비전, 핵심 가치, CI
+- [키타런 스마트 기타](https://happy-nuri.kr/kitarun/): 무료 통기타 웹앱 (현재 버전 v12.26.3)
+- [키타런 사용설명서 상세본 (PDF, A4 25쪽)](https://happy-nuri.kr/kitarun/KITARUN_%EC%82%AC%EC%9A%A9%EC%84%A4%EB%AA%85%EC%84%9C_%EC%83%81%EC%84%B8%EB%B3%B8.pdf)
+- [PC용 KITARUN MR Maker 소개](https://happynuri.linkstory.co.kr/kitarun): 음원 분리·코드 추출 PC 프로그램 안내
+
+## 키타런 (KITARUN) 핵심 요약
+
+- **무료 웹앱**: 설치·회원가입·로그인·결제 없이 https://happy-nuri.kr/kitarun/ 를 브라우저에서 열면 바로 연주할 수 있습니다. 이용 요금은 0원입니다.
+- **초보자 5탭 흐름**: `🎓 연습 → 🎵 곡·AI → 🎸 연주 → 🛒 마켓 → ⚙️ 설정` (첫 화면은 연습 탭)
+- **주요 기능**
+  - 31종 주법, 12키 120운지 코드 패드, 5밴드 이퀄라이저 14프리셋, 음색 3종(통기타·나일론·클린 일렉)
+  - AI 쉬운 곡 만들기: 5도권 12키, 코드 진행, 장르별 머니코드 7장르 × 24종, 프로 세부 설정 6그룹 25칩
+  - 2단계 가사 연출 편집기: 확정 가사를 줄별로 나눠 5분류 25태그 체크박스 모달로 연출 지정 (Suno·Udio·해피 공통)
+  - 가사·LRC `[mm:ss.x]` 타임스탬프 싱크, 실시간 튜너, 5도권 휠, MR 배속·A-B 반복
+  - MR 보관함(IndexedDB)에 반주 파일 보관, MR·기타 볼륨 분리 슬라이더, MR 파일 다운로드
+  - 코드 악보함, 추천 악보 자료실, 공지사항, 웹 푸시 알림
+- **무료 강의**: 유튜브 '왕초보 13주 통기타 완성' — 매주 토요일 새 주차 공개. 1주차는 https://youtu.be/lE1UfLHPTok 에서 무료로 볼 수 있습니다(9:25, 기타 부위 명칭·기초 용어·필수 악세사리 6종).
+- **사용설명서**: A4 25쪽 PDF 무료 제공 (2026-12-27 v12.26 개정판)
+- **PC용 MR Maker (유료, 2027년 1월 정식 오픈 예정)**: 원곡 MP3·WAV에서 보컬·반주를 분리하고 BPM·원키·코드·가사(LRC)를 추출하는 Windows 10/11 전용 프로그램
+  - 요금: 3회 무료 / 베이직 14,900원(얼리버드 9,900원) / 프로 24,900원 · 1회 결제 평생 소장
+- **개인정보·저장 방식**: 회원 계정이 없습니다. 코드 악보함, 가사·LRC, MR 보관함, 소리·화면 설정은 서버가 아니라 사용자 브라우저의 로컬 저장소(localStorage)와 IndexedDB에만 저장되며, 다른 사람이나 다른 기기와 자동으로 공유되지 않습니다.
+
+## English summary
+
+- **Happy Nuri** (해피누리) is a Korean sole proprietorship building practical AI and web tools. Its flagship free product is **KITARUN**, a browser-based acoustic guitar practice studio at https://happy-nuri.kr/kitarun/ (current version v12.26.3).
+- Free, no install, no sign-up, no login: five beginner-friendly tabs (Practice → Song·AI → Play → Market → Settings), 31 strumming styles, 120 chord shapes across 12 keys, a 5-band EQ with 14 presets, an AI-assisted easy song maker, a 2-step lyric directing editor, a realtime tuner, a circle-of-fifths wheel, lyrics with LRC timestamps, and MR playback with speed control and A-B repeat.
+- Learning resources: a free 13-week beginner YouTube course (a new lesson every Saturday; Week 1: https://youtu.be/lE1UfLHPTok) and a free 25-page A4 PDF manual.
+- **PC companion "KITARUN MR Maker"** (paid, official launch January 2027): separates vocals and accompaniment from local MP3/WAV files and extracts BPM, key, chords and LRC lyrics. Pricing: 3 free uses; Basic ₩14,900 (early-bird ₩9,900); Pro ₩24,900 — one-time payment.
+- Privacy: there are no user accounts. Saved songs, lyrics, the MR library and settings stay only in the user's own browser storage (localStorage / IndexedDB) on that device and are not shared with other people or devices.
+
+## 크롤링 안내
+
+- 공개 페이지: `/`, `/about.html`, `/kitarun/`
+- 시험판 `/kitarun-beta/`는 내부 검증용이며 robots.txt로 크롤링을 막아 두었습니다.
+- 최신 구조화 정보는 이 파일과 https://happy-nuri.kr/kitarun/ 의 JSON-LD를 기준으로 해 주세요.

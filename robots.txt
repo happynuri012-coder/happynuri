@@ -1,0 +1,8 @@
+# 해피누리 (Happy Nuri) · https://happy-nuri.kr/
+# 키타런 스마트 기타: https://happy-nuri.kr/kitarun/
+
+User-agent: *
+Allow: /
+Disallow: /kitarun-beta/
+
+Sitemap: https://happy-nuri.kr/sitemap.xml
