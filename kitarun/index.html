@@ -2230,10 +2230,8 @@ body {
 /* ===== ❓ 자주 묻는 질문 (FAQ · 5대 카테고리 16문항 · #krFaqSection · v12.26.3) — 딥 네이비 + 골드, 기본 닫힘 ===== */
 /* <head> FAQPage JSON-LD(16문항)와 이 영역의 질문·답변 문구가 100% 동일해야 한다(Google 구조화 데이터 정책). */
 #krFaqSection {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 16px 14px 15px;
+  display: block;
+  padding: 0;
   border-radius: 16px;
   border: 1px solid rgba(240, 196, 81, 0.46);
   background:
@@ -2244,17 +2242,69 @@ body {
   scroll-margin-top: 12px;
   word-break: keep-all;
   overflow-wrap: break-word;
+  overflow: hidden;
 }
-.kr-faq-head { display: flex; flex-direction: column; gap: 7px; padding: 0 2px; }
+/* 🔽 FAQ 전체 1줄 접이식 껍데기(기본 닫힘, open 속성 없음). 닫힌 동안에는 요약 헤더 1줄만 보인다. */
+.kr-faq-outer { display: block; }
+.kr-faq-outer > summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 10px;
+  row-gap: 4px;
+  align-items: center;
+  min-height: 44px;
+  padding: 12px 14px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.kr-faq-outer > summary::-webkit-details-marker { display: none; }
+.kr-faq-outer > summary::marker { content: ''; }
+.kr-faq-outer > summary:focus-visible { outline: 2px solid #fde68a; outline-offset: -2px; border-radius: 14px; }
+.kr-faq-outer > summary:active { background: rgba(240, 196, 81, 0.08); }
+.kr-faq-outer > summary .kr-card-badge { grid-column: 1; justify-self: start; align-self: start; padding: 2px 8px; font-size: 10px; line-height: 1.45; }
 .kr-faq-card .kr-faq-title {
+  grid-column: 1;
   margin: 0;
   font-family: 'Do Hyeon', 'Pretendard Variable', 'Pretendard', sans-serif;
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 400;
   letter-spacing: 0.2px;
-  line-height: 1.3;
+  line-height: 1.25;
   color: var(--accent);
 }
+.kr-faq-outer-sub {
+  grid-column: 1;
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  letter-spacing: -0.1px;
+}
+.kr-faq-outer-chev {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 196, 81, 0.55);
+  background: rgba(240, 196, 81, 0.16);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  transition: transform 0.2s ease, background 0.15s ease;
+}
+.kr-faq-outer[open] > summary { border-bottom: 1px solid rgba(240, 196, 81, 0.22); }
+.kr-faq-outer[open] > summary .kr-faq-outer-chev { transform: rotate(180deg); background: rgba(240, 196, 81, 0.28); }
+.kr-faq-body { display: flex; flex-direction: column; gap: 12px; padding: 12px 14px 15px; }
+.kr-faq-head { display: flex; flex-direction: column; gap: 7px; padding: 0 2px; }
 .kr-faq-card .kr-faq-intro { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
 .kr-faq-group { display: flex; flex-direction: column; gap: 7px; }
 .kr-faq-card .kr-faq-cat {
@@ -2338,10 +2388,11 @@ body {
 .kr-faq-item[open] .kr-faq-q { color: var(--accent); }
 .kr-faq-a { padding: 11px 12px 13px; }
 .kr-faq-a p { margin: 0; font-size: 13px; line-height: 1.72; color: var(--muted); word-break: keep-all; overflow-wrap: break-word; }
-@media (prefers-reduced-motion: reduce) { .kr-faq-arrow { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .kr-faq-arrow, .kr-faq-outer-chev { transition: none; } }
 @media (max-width: 360px) {
-  #krFaqSection { padding: 14px 11px 13px; }
-  .kr-faq-card .kr-faq-title { font-size: 19px; }
+  .kr-faq-outer > summary { padding: 11px 11px; }
+  .kr-faq-body { padding: 11px 11px 13px; }
+  .kr-faq-card .kr-faq-title { font-size: 18px; }
   .kr-faq-q { font-size: 12.5px; }
 }
 /* 🎛️ MR 추출기 카드만 골드 강조 */
@@ -5578,9 +5629,16 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 
     <!-- (3-2) ❓ 자주 묻는 질문 (FAQ) — 5대 카테고리 16문항 · 접이식 아코디언(기본 닫힘) · <head> FAQPage JSON-LD와 100% 동일 문구 -->
     <section class="kr-footer-card kr-faq-card" id="krFaqSection" aria-labelledby="krFaqTitle">
+      <!-- 🔽 FAQ 전체 1줄 접이식 껍데기(#krFaqOuter, 기본 닫힘) · summary가 1줄 요약 헤더 -->
+      <details class="kr-faq-outer" id="krFaqOuter">
+        <summary class="kr-faq-outer-summary">
+          <span class="kr-card-badge">FAQ · 자주 묻는 질문</span>
+          <h2 class="kr-faq-title" id="krFaqTitle">❓ 키타런 자주 묻는 질문</h2>
+          <span class="kr-faq-outer-sub">5대 카테고리 · 16문항 · 눌러서 펼치기</span>
+          <span class="kr-faq-outer-chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="kr-faq-body" id="krFaqWrap">
       <div class="kr-faq-head">
-        <span class="kr-card-badge">FAQ · 자주 묻는 질문</span>
-        <h2 class="kr-faq-title" id="krFaqTitle">❓ 키타런 자주 묻는 질문</h2>
         <p class="kr-faq-intro">시작·연습·연주·곡·AI·강의 5개 카테고리에서 초보자가 가장 많이 묻는 16가지를 모았습니다. 질문을 누르면 답이 열립니다.</p>
       </div>
       <div class="kr-faq-group">
@@ -5710,6 +5768,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
           <div class="kr-faq-a"><p>앱 상단 공지 바와 하단 '공지사항 보기' 버튼에서 공지사항(notices.json)을 확인할 수 있고, 제품 소개와 구매 안내는 링크스토리 https://happynuri.linkstory.co.kr/kitarun 에서 볼 수 있습니다. 오류·제휴 문의는 앱 하단의 카톡 문의, 이메일(happynuri012@gmail.com), 전화(070-8058-8795)로 보내 주세요.</p></div>
         </details>
       </div>
+        </div>
+      </details>
     </section>
 
     <!-- (3-1) 🪙 추천 배너: 금캐기 리워드 앱 (초대 링크) -->
