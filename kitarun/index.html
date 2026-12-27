@@ -83,7 +83,7 @@
       "browserRequirements": "최신 모바일·PC 웹 브라우저 (JavaScript 필요)",
       "inLanguage": "ko-KR",
       "isAccessibleForFree": true,
-      "softwareVersion": "v12.26.3",
+      "softwareVersion": "v12.26.4",
       "image": "https://happy-nuri.kr/kitarun/og-kitarun.png",
       "featureList": [
         "초보자 5탭 흐름: 연습 → 곡·AI → 연주 → 마켓 → 설정",
@@ -737,6 +737,15 @@ body {
   background: rgba(17, 28, 51, 0.9);
   color: var(--cream);
   border: 1px solid rgba(212, 166, 58, 0.45);
+}
+/* (v12.26.4) 🔁 한코드(단일 코드 연습)에선 시작 버튼 비활성 — 노란 강조 끄고 흐리게 + not-allowed */
+#playBtn:disabled {
+  background: rgba(17, 28, 51, 0.78);
+  color: rgba(255, 244, 224, 0.34);
+  opacity: 0.62;
+  filter: grayscale(0.35);
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 /* 6 Strings Interactive Zone */
@@ -4554,7 +4563,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
           <button class="action-btn secondary phone-guitar-btn" id="phoneGuitarBtn" style="padding:4px 7px; font-size:11px;" title="가로 기타 넥 모드로 열기">📐 가로넥</button>
           <button class="action-btn secondary" id="bpmBtn" style="padding:4px 7px; font-size:11px;">92</button>
           <button class="action-btn secondary repeat-toggle-btn" id="repeatToggleCtrl" type="button" aria-pressed="false" title="계속 반복 / 1회 재생 전환">🔁 반복</button>
-          <button class="action-btn" id="playBtn" style="padding:4px 10px; font-size:11px;">시작</button>
+          <button class="action-btn" id="playBtn" style="padding:4px 10px; font-size:11px;" disabled title="진행연습 모드에서 활성화됩니다" aria-label="시작 — 진행연습 모드에서 활성화됩니다" aria-disabled="true">시작</button>
         </div>
       </div>
 
@@ -5842,7 +5851,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver" id="krFooterVer">v12.26.3</p>
+      <p class="kr-footer-ver" id="krFooterVer">v12.26.4</p>
     </footer>
   </div>
 </section>
@@ -7340,6 +7349,12 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   }
 
   function togglePlay() {
+    // (v12.26.4) 🔁 한코드(단일 코드 연습)에선 시작(자동 진행)을 막는다 — 시작 버튼 disabled + 코드 호출 가드
+    if (!playing && isStartLockedInOneChord()) {
+      syncStartBtnState();
+      showToast('🔁 한코드 연습 중 — 시작은 진행연습 모드에서 활성화됩니다', 'var(--perfect)', 1800);
+      return;
+    }
     ensureAudio();
     playing = !playing;
     const btn = document.getElementById('playBtn');
@@ -7546,6 +7561,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     updateMenuSummary();
     if (page === 'play' || page === 'stroke') updateKrNowSongBar();
     else if (page === 'songai') updateSongAiStatus();
+    syncStartBtnState(); // (v12.26.4) 페이지 전환 때마다 시작 버튼 활성/비활성 동기화
   }
 
   document.querySelectorAll('.main-tab-btn').forEach(btn => {
@@ -7555,8 +7571,31 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     btn.addEventListener('click', () => { if (btn.dataset.subpage) switchMainPage(btn.dataset.subpage); });
   });
 
+  // (v12.26.4) 🔁 한코드 / ➡️ 진행연습 모드 ↔ 시작 버튼 활성 연동
+  //   · 🎓 연습 → 🎯 코드 연습(chord_drill)에서 🔁 한코드(!chordDrillSeq)일 때만 시작 버튼을 비활성(자동 진행 금지)
+  //   · ➡️ 진행연습(seq) · 🥁 스트록 연습 · 🎸 연주 탭의 시작 버튼은 기존 그대로 활성
+  function isStartLockedInOneChord() {
+    return currentPage === 'chord' && currentSong === 'chord_drill' && !chordDrillSeq;
+  }
+  function syncStartBtnState() {
+    const btn = document.getElementById('playBtn');
+    if (!btn) return;
+    const locked = isStartLockedInOneChord();
+    btn.disabled = locked;
+    btn.setAttribute('aria-disabled', locked ? 'true' : 'false');
+    if (locked) {
+      btn.title = '진행연습 모드에서 활성화됩니다';
+      btn.setAttribute('aria-label', '시작 — 진행연습 모드에서 활성화됩니다');
+    } else {
+      btn.removeAttribute('title');
+      btn.removeAttribute('aria-label');
+    }
+  }
+
   function setChordDrillMode(seq) {
     chordDrillSeq = seq;
+    // (v12.26.4) 🔁 한코드로 바꾸면 진행 중인 자동 진행을 즉시 정지한다
+    if (!seq && playing) togglePlay();
     document.getElementById('drillSingleBtn').classList.toggle('active', !seq);
     document.getElementById('drillSeqBtn').classList.toggle('active', seq);
     document.getElementById('chordDrillStatus').textContent = seq
@@ -7574,6 +7613,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     renderFretboard();
     renderChordGrid();
     renderCustomProgBar();
+    syncStartBtnState(); // (v12.26.4) 모드 전환 즉시 시작 버튼 활성/비활성 반영
   }
   document.getElementById('drillSingleBtn').addEventListener('click', () => setChordDrillMode(false));
   document.getElementById('drillSeqBtn').addEventListener('click', () => setChordDrillMode(true));
