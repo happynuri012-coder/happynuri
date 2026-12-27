@@ -83,7 +83,7 @@
       "browserRequirements": "최신 모바일·PC 웹 브라우저 (JavaScript 필요)",
       "inLanguage": "ko-KR",
       "isAccessibleForFree": true,
-      "softwareVersion": "v12.26.4",
+      "softwareVersion": "v12.26.5",
       "image": "https://happy-nuri.kr/kitarun/og-kitarun.png",
       "featureList": [
         "초보자 5탭 흐름: 연습 → 곡·AI → 연주 → 마켓 → 설정",
@@ -884,6 +884,15 @@ body {
   background: var(--good);
   color: #0d2818;
   border-color: var(--good);
+}
+/* (v12.26.5) 🔗 동시 모드 ON 표시 — 반주·기타 동시 시작 / 어느 쪽 정지든 둘 다 정지 */
+.mr-btn.sync-on,
+.play-quick-bar .mr-btn.sync-on {
+  background: linear-gradient(135deg, #f5c451 0%, #d4a63a 100%);
+  color: #0b1220;
+  border-color: #ffe08a;
+  font-weight: 900;
+  box-shadow: 0 0 0 1px rgba(255, 224, 138, 0.55), 0 2px 8px rgba(240, 196, 81, 0.35);
 }
 .mr-name {
   flex: 1;
@@ -3434,6 +3443,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 
 /* ===== 🤖 AI 질문문 전용 팝업 (#krAiPromptModal) ===== */
 .kr-ai-prompt-card { max-width: 410px; }
+/* (v12.26.5) 키보드가 올라와 카드 높이가 줄어도 안내문·닫기 버튼이 눌려 글자가 겹치지 않게 — 카드가 스크롤된다 */
+.kr-ai-prompt-card > * { flex-shrink: 0; }
 .kr-ai-prompt-steps { display: flex; flex-direction: column; gap: 5px; }
 .kr-ai-prompt-step {
   display: flex; align-items: flex-start; gap: 7px;
@@ -3479,6 +3490,22 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   word-break: keep-all; overflow-wrap: break-word;
 }
 .kr-ai-merge-guide b { color: #ffe08a; font-weight: 800; }
+/* (v12.26.5) 💡 코드 위치 수정 팁 — 딥네이비·골드 테마 */
+.kr-ai-merge-tip {
+  padding: 9px 11px 10px; border-radius: 10px;
+  border: 1px solid rgba(245, 196, 81, 0.62);
+  border-left: 3px solid #f5c451;
+  background: linear-gradient(135deg, rgba(245, 196, 81, 0.14), rgba(7, 18, 36, 0.92));
+  color: #e6edf7; font-size: 11.5px; font-weight: 600; line-height: 1.5;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.kr-ai-merge-tip-title { margin-bottom: 4px; font-size: 12px; font-weight: 900; line-height: 1.35; color: #ffe08a; }
+.kr-ai-merge-tip-body b { color: #ffe08a; font-weight: 800; }
+.kr-ai-merge-tip-body code {
+  padding: 1px 4px; border-radius: 4px;
+  background: rgba(245, 196, 81, 0.18); color: #fde68a;
+  font-family: 'JetBrains Mono', 'Pretendard Variable', monospace; font-size: 10.5px; font-weight: 800;
+}
 .kr-ai-merge-input {
   min-height: 120px; max-height: 30dvh; resize: none;
   font-size: 12px; word-break: break-word;
@@ -3507,7 +3534,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   border: 1px solid rgba(245, 196, 81, 0.4); background: rgba(7, 18, 36, 0.7);
   color: #c9d6e8; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
 }
-.kr-ai-prompt-status { min-height: 15px; font-size: 11px; font-weight: 700; line-height: 1.4; color: #6ee7b7; text-align: center; }
+.kr-ai-prompt-status { min-height: 15px; margin-bottom: 3px; font-size: 11px; font-weight: 700; line-height: 1.4; color: #6ee7b7; text-align: center; } /* (v12.26.5) 안내 문구 ↔ 닫기 버튼 14px 간격(카드 gap 11 + 3) */
 .kr-ai-prompt-tip { font-size: 10.5px; line-height: 1.5; color: #93a7c2; text-align: center; }
 
 /* 🎯 실시간 통기타 튜너 (#krTunerModal) — 딥 네이비(#071426/#0D2342) + 골드(#C9A449/#f5c451) + 정음 초록(#34d399) */
@@ -3814,6 +3841,10 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-now-song .kr-now-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; color: var(--cream); }
 .kr-now-song .kr-now-mr { flex: 0 1 auto; min-width: 0; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
 .kr-now-song .kr-now-mr.has-audio { color: var(--perfect); font-weight: 700; }
+/* (v12.26.5) 🎸 연주 탭 현재 곡 · 현재 MR — 두 이름이 한 줄에 눌려 잘리지 않게: 제목은 첫 줄에 끝까지, MR 은 다음 줄에 온전히 */
+.app.page-play .kr-now-song { flex-wrap: wrap; row-gap: 1px; padding: 5px 8px; }
+.app.page-play .kr-now-song .kr-now-title { flex: 1 1 0; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35; }
+.app.page-play .kr-now-song .kr-now-mr { flex: 1 1 100%; max-width: 100%; white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35; }
 /* (v12.26.2) 🎓 연습 탭 현재 곡 요약 스트립 — 선택 곡의 제목·속도·주법·키·전체 코드 진행 (딥네이비+골드) */
 .kr-practice-now { display: none; flex-direction: column; gap: 3px; min-width: 0; padding: 5px 9px; border-radius: 10px; border: 1px solid rgba(240, 196, 81, 0.55); background: linear-gradient(135deg, rgba(240, 196, 81, 0.16) 0%, rgba(17, 28, 51, 0.96) 55%, rgba(13, 22, 40, 0.97) 100%); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28); }
 .app.page-chord .kr-practice-now,
@@ -4117,6 +4148,34 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-tip--play { margin: 3px 8px 0; }
 .app:not(.page-play) .kr-tip--play { display: none !important; }
 .modal-card > .kr-tip { margin: 2px 0 0; }
+
+/* ============================================================
+   🖥️ (v12.26.5) PC·넓은 화면 — 폰과 똑같은 단일 세로 흐름(1열)을 유지하고 가로만 ~760px 로 키워 가운데 정렬
+   · 모바일(390×844 · 360×740)에는 적용되지 않는다 (min-width: 780px)
+   · html·body 세로 스크롤은 그대로 살려 둔다 (height 고정·overflow hidden 금지)
+   ============================================================ */
+@media (min-width: 780px) {
+  html { height: auto; min-height: 100%; overflow-y: auto; }
+  body { height: auto; min-height: 100dvh; overflow-y: visible; }
+  .app { width: 100%; max-width: 760px; margin: 0 auto; }
+  /* 예전 PC 2단(좌 44% / 우 56%) 가로 배열 → 폰과 같은 세로 1열 */
+  .workspace { flex-direction: column; }
+  .left-zone { width: 100%; border-right: none; border-bottom: 2px solid var(--brass-dim) !important; }
+  .right-zone { width: 100%; }
+  .kr-footer-inner { max-width: 760px; }
+  /* 모달·카드도 가운데 정렬된 채 폰 비율로 시원하게 */
+  .modal-card,
+  #krFaqModal .modal-card,
+  .kr-aihub-card,
+  .kr-ai-prompt-card,
+  .kr-song-card,
+  .kr-tuner-card,
+  .kr-notice-card,
+  .kr-stage-modal-card,
+  .kr-mrmaker-modal-card { max-width: 720px; }
+  /* 가사 오버레이는 전체 화면을 덮되 본문은 760px 칼럼으로 */
+  .lyrics-overlay { padding-left: max(16px, calc(50vw - 380px + 16px)); padding-right: max(16px, calc(50vw - 380px + 16px)); }
+}
 </style>
 </head>
 <body>
@@ -4144,9 +4203,10 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     </div>
   </header>
 
+  <!-- (v12.26.5) 상단 탭 순서: 🎵 곡·AI → 🎓 연습 → 🎸 연주 → 🛒 마켓 → ⚙️ 설정 -->
   <nav class="main-tabs" id="mainPageTabs">
-    <button class="main-tab-btn active" data-page="practice">🎓 연습</button>
-    <button class="main-tab-btn" data-page="songai">🎵 곡·AI</button>
+    <button class="main-tab-btn active" data-page="songai">🎵 곡·AI</button>
+    <button class="main-tab-btn" data-page="practice">🎓 연습</button>
     <button class="main-tab-btn" data-page="play">🎸 연주</button>
     <button class="main-tab-btn" data-page="market">🛒 마켓</button>
     <button class="main-tab-btn" data-page="sound">⚙️ 설정</button>
@@ -5324,6 +5384,11 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         <button type="button" class="kr-aihub-close" id="krMergeChordsClose" aria-label="AI 코드 합치기 팝업 닫기">✕</button>
       </div>
       <div class="kr-ai-merge-guide">챗GPT·제미나이가 준 <b>1줄: [C] [G]</b> 결과를 아래에 붙여넣으면, 현재 가사 줄 위에 코드를 자동으로 올려 드려요!</div>
+      <!-- (v12.26.5) 💡 코드 위치 수정 팁 — AI 코드는 소절 앞 기준이라 실제 코드 전환 글자와 다를 수 있음을 고지 -->
+      <div class="kr-ai-merge-tip" id="krMergeChordsTip" role="note" aria-label="코드 위치 수정 팁">
+        <div class="kr-ai-merge-tip-title">💡 코드 바뀌는 위치는 꼭 직접 확인해 주세요</div>
+        <div class="kr-ai-merge-tip-body">AI가 올려 주는 코드는 소절 앞쪽 기준이라, 실제로 코드가 바뀌는 <b>정확한 글자</b>와 다를 수 있어요. 초보자용 무료 프로그램이 곡을 분석해 코드 변환 시점을 정확히 찾아내기는 어렵습니다. <b>합친 뒤 직접 반주에 맞춰 쳐 보면서</b>, 코드가 바뀌는 글자 위로 <code>[코드]</code> 자리를 옮겨 주시면 훨씬 자연스러운 내 악보가 됩니다.</div>
+      </div>
       <textarea class="kr-ai-prompt-preview kr-ai-merge-input" id="krMergeChordsInput" rows="6" placeholder="1줄: [C] [Am] [Dm] [G7]&#10;2줄: [C] [G] [Am] [F]" aria-label="줄별 코드 붙여넣기"></textarea>
       <div class="kr-ai-prompt-actions">
         <button type="button" class="kr-ai-prompt-btn primary" id="krMergeChordsApplyBtn">✅ 가사 위에 합치기</button>
@@ -5851,7 +5916,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver" id="krFooterVer">v12.26.4</p>
+      <p class="kr-footer-ver" id="krFooterVer">v12.26.5</p>
     </footer>
   </div>
 </section>
@@ -6224,6 +6289,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     renderChordGrid();
     renderCustomProgBar();
     updateKrKeyCapoPill();
+    // (v12.26.5) 이조하면 '현재 곡' 요약(전체 코드·키)·가사 헤더도 즉시 같이 맞춘다
+    if (typeof updateKrNowSongBar === 'function') updateKrNowSongBar();
   }
 
   const TONES = {
@@ -6652,7 +6719,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     if (customChords.length === 0) {
       const empty = document.createElement('span');
       empty.style.cssText = 'font-size:11px;color:var(--muted);';
-      empty.textContent = '아래 코드를 눌러 순서대로 담아주세요';
+      // (v12.26.5) 매칭 코드 악보가 없는 외부 MR 을 고르면 전용 안내, 아니면 기본 안내
+      empty.textContent = (typeof krProgEmptyNote === 'string' && krProgEmptyNote) ? krProgEmptyNote : '아래 코드를 눌러 순서대로 담아주세요';
       chips.appendChild(empty);
       editor.style.display = 'none';
       return;
@@ -6661,13 +6729,26 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       const c = getBarChord(item);
       const st = getBarStyle(item);
       const btn = document.createElement('button');
+      // (v12.26.5) 현재 마디(barIdx) 칩을 항상 하이라이트 — 연주 중이든 멈춰 있든 현재 코드 배지와 같은 코드를 가리킨다
       btn.className = 'prog-chip'
-        + (playing && idx === (barIdx % customChords.length) ? ' now-bar' : '')
+        + (idx === (barIdx % customChords.length) ? ' now-bar' : '')
         + (selectedBarIdx === idx ? ' active' : '');
       btn.style.borderColor = selectedBarIdx === idx ? 'var(--accent)' : '';
       btn.textContent = st ? `${idx + 1}.${c}[${STYLE_SHORT[st] || st}]` : `${idx + 1}.${c}`;
       btn.addEventListener('click', () => {
-        selectedBarIdx = selectedBarIdx === idx ? null : idx;
+        const wasSel = selectedBarIdx === idx;
+        selectedBarIdx = wasSel ? null : idx;
+        // (v12.26.5) 칩을 누르면 그 코드로 현재 코드 배지·지판을 즉시 맞추고, 연주 중이면 그 마디로 이동한다
+        barIdx = idx;
+        const chipChord = getBarChord(customChords[idx]);
+        if (CHORDS[chipChord]) {
+          currentChord = chipChord;
+          document.getElementById('chordBadge').textContent = currentChord;
+          const lp = document.getElementById('lyricsChordPill');
+          if (lp) lp.textContent = currentChord;
+          renderFretboard();
+          renderChordGrid();
+        }
         renderCustomProgBar();
       });
       chips.appendChild(btn);
@@ -6695,6 +6776,10 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     if (addToCustom && currentSong === 'custom' && editingCustom) {
       customChords.push(name);
       localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords));
+      // (v12.26.5) 직접 담은 진행은 곡 코드가 아니므로 곡 연결 해제 + 방금 담은 칩을 현재 마디로
+      if (typeof krProgOwnerSongId !== 'undefined') krProgOwnerSongId = null;
+      if (typeof krProgEmptyNote !== 'undefined') krProgEmptyNote = '';
+      if (!playing) barIdx = customChords.length - 1;
       renderCustomProgBar();
     }
     renderFretboard();
@@ -7122,28 +7207,25 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     try { localStorage.setItem('kitarun_current_key', JSON.stringify(kitarunCurrentKey)); } catch (e) {}
     updateKrKeyCapoPill();
   }
+  // (v12.26.5) 🎹 원키·파생 / 🧭 5도권 적용 — 두 버튼 모두 krApplyPracticeKey 로 현재 키·8코드 패드·첫 코드·내 코드 진행(이조)·배지·모든 탭을 한 번에 맞춘다
   document.getElementById('applyKeyPadBtn').addEventListener('click', () => {
-    activePadChords = [...KEY_MAPS[modalSelectedKey].fam];
-    localStorage.setItem('kitarun_pad_chords', JSON.stringify(activePadChords));
-    editingPadSlot = null;
-    selectChord(activePadChords[0], false);
+    const map = KEY_MAPS[modalSelectedKey];
+    const keyInfo = krKeyInfoFromMapKey(modalSelectedKey);
+    if (!map || !keyInfo) return;
+    if (!krApplyPracticeKey(keyInfo, map.fam)) return;
     document.getElementById('keyModal').classList.remove('open');
-    showToast(`${modalSelectedKey} 키 패드 적용!`, 'var(--good)');
+    showToast(`🎹 ${krKeyLabelOf(keyInfo)} 적용! 패드 8코드·내 코드 진행을 함께 맞췄어요`, 'var(--good)', 2200);
     krSongAfterWheelClose();
-    krRememberCurrentKey(modalSelectedKey, /m$/.test(String(modalSelectedKey)) ? 'minor' : 'major');
   });
   document.getElementById('krCofApplyBtn').addEventListener('click', () => {
     const key = COF_KEYS[cofSelectedIdx];
     const pads = key.fam.map(f => f[1]).concat([key.v7, key.imaj7]).filter(c => CHORDS[c]);
-    activePadChords = pads.slice(0, 8);
-    localStorage.setItem('kitarun_pad_chords', JSON.stringify(activePadChords));
     if (KEY_MAPS[key.name]) modalSelectedKey = key.name;
-    editingPadSlot = null;
-    selectChord(activePadChords[0], false);
+    const keyInfo = { name: key.name, mode: 'major' };
+    if (!krApplyPracticeKey(keyInfo, pads.slice(0, 8))) return;
     document.getElementById('keyModal').classList.remove('open');
-    showToast(`✅ ${key.name} 메이저 키 적용! 패드 8코드 채움`, 'var(--good)', 2200);
+    showToast(`🧭 ${key.name} 메이저 키 적용! 패드 8코드·내 코드 진행을 함께 맞췄어요`, 'var(--good)', 2200);
     krSongAfterWheelClose();
-    krRememberCurrentKey(key.name, 'major');
   });
 
   function renderStrings() {
@@ -7511,9 +7593,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       document.getElementById('chordHint').textContent = `🎯 운지: ${formatFingeringText(currentChord)}`;
       renderCustomProgBar();
     } else if (page === 'stroke') {
-      // (v12.26.3) 선택 곡(currentSongId)이 있으면 스트록 연습의 주법·BPM·시작 코드 배지를 그 곡에 맞춘다.
-      //   곡이 없으면 기존 스트록 연습 기본(C–G–Am–F · 현재 주법 유지) 그대로 두고, 스트록 안내 문구는 덮어쓰지 않는다.
-      currentSong = 'stroke_drill';
+      // (v12.26.5) 스트록 연습도 지금 내 코드 진행(customChords — 선택 곡·원키·파생·5도권·키± 반영)을 그대로 따른다.
+      //   선택 곡이 있으면 주법·BPM 도 그 곡에 맞춘다. 기본 상태의 C–G–Am–F · 스트록 안내 문구는 그대로 유지된다.
       const strokeSong = (typeof krFindSavedSong === 'function' && currentSongId) ? krFindSavedSong(currentSongId) : null;
       if (strokeSong) {
         if (strokeSong.style && STYLES[strokeSong.style]) {
@@ -7527,23 +7608,20 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
           const bpmBtn = document.getElementById('bpmBtn');
           if (bpmBtn) bpmBtn.textContent = `${bpm}`;
         }
-        const strokeChords = (Array.isArray(strokeSong.chords) ? strokeSong.chords : []).filter(c => !!CHORDS[getBarChord(c)]);
-        if (strokeChords.length) {
-          if (!customChords.length) {
-            customChords = strokeChords.map(c => (c && typeof c === 'object') ? Object.assign({}, c) : c);
-            try { localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords)); } catch (e) {}
-          }
-          currentSong = 'custom';
-          barIdx = 0;
-          stepIdx = 0;
-          currentChord = getBarChord(customChords[0]);
-          const badge = document.getElementById('chordBadge');
-          if (badge) badge.textContent = currentChord;
-          const lp = document.getElementById('lyricsChordPill');
-          if (lp) lp.textContent = currentChord;
-          renderFretboard();
-        }
       }
+      currentSong = customChords.length ? 'custom' : 'stroke_drill';
+      barIdx = 0;
+      stepIdx = 0;
+      const strokeFirst = customChords.length ? getBarChord(customChords[0]) : currentChord;
+      if (CHORDS[strokeFirst]) {
+        currentChord = strokeFirst;
+        const badge = document.getElementById('chordBadge');
+        if (badge) badge.textContent = currentChord;
+        const lp = document.getElementById('lyricsChordPill');
+        if (lp) lp.textContent = currentChord;
+      }
+      renderFretboard();
+      renderChordGrid();
       drillBar.classList.remove('show');
       document.getElementById('chordHint').textContent = '🥁 ▶ 시작 후 박자 슬롯(↓↑✕ 또는 B·1·2·3·4·P)에 맞춰 쳐보세요!';
       renderCustomProgBar();
@@ -7551,6 +7629,15 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     } else if (page === 'play') {
       drillBar.classList.remove('show');
       currentSong = 'custom';
+      // (v12.26.5) 연주 탭에 오면 현재 코드 배지·지판·칩 하이라이트를 내 코드 진행 첫 마디와 맞춘다
+      if (customChords.length && CHORDS[getBarChord(customChords[0])]) {
+        barIdx = 0; stepIdx = 0;
+        currentChord = getBarChord(customChords[0]);
+        document.getElementById('chordBadge').textContent = currentChord;
+        const lp = document.getElementById('lyricsChordPill');
+        if (lp) lp.textContent = currentChord;
+        renderFretboard();
+      }
       document.getElementById('chordHint').textContent = '아래 코드 패드를 눌러 순서를 담고 🤖 자동 + 시작을 누르세요!';
       renderCustomProgBar();
       renderChordGrid();
@@ -7649,7 +7736,11 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   document.getElementById('customClearBtn').addEventListener('click', () => {
     customChords = [];
     localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords));
+    if (typeof krProgOwnerSongId !== 'undefined') krProgOwnerSongId = null;
+    if (typeof krProgEmptyNote !== 'undefined') krProgEmptyNote = '';
+    barIdx = 0; stepIdx = 0; selectedBarIdx = null;
     renderCustomProgBar();
+    if (typeof updateKrNowSongBar === 'function') updateKrNowSongBar();
   });
 
   document.getElementById('styleSelect').addEventListener('change', (e) => {
@@ -7696,7 +7787,12 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     }
   });
 
-  document.getElementById('playBtn').addEventListener('click', togglePlay);
+  document.getElementById('playBtn').addEventListener('click', () => {
+    const wasPlaying = playing;
+    togglePlay();
+    // (v12.26.5) 🔗 동시 모드 — 기타 정지(시작→정지)를 누르면 반주(MR)도 함께 정지
+    if (wasPlaying && !playing) krSyncStopPartner('guitar');
+  });
   document.getElementById('bpmBtn').addEventListener('click', () => {
     bpm = bpm >= 120 ? 72 : bpm + 8;
     document.getElementById('bpmBtn').textContent = `${bpm}`;
@@ -7830,6 +7926,10 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   let mrCurrentBlob = null;      // 지금 mrAudio에 올라간 Blob (재사용)
   let mrCurrentName = '';        // 지금 mrAudio에 올라간 MR 표시 이름
   let mrNoAudioKind = '';        // 음원 없이 ▶ 재생을 눌렀을 때 보여 줄 안내 종류
+  let krMrSongSyncBusy = false;  // (v12.26.5) 곡 선택 ↔ MR 자동 연결 왕복 재귀 방지
+  let krProgOwnerSongId = null;  // (v12.26.5) 지금 내 코드 진행이 어느 코드 악보함 곡에서 왔는지
+  let krProgEmptyNote = '';      // (v12.26.5) 내 코드 진행이 비었을 때 보여 줄 안내 (외부 MR 등)
+  let krPlaySyncOn = false;      // (v12.26.5) 🔗 동시 모드 — MR·기타 동시 시작 / 어느 쪽 정지든 둘 다 정지
 
   const KR_MR_NO_AUDIO_MSG = {
     none: 'MR 보관함에 반주 음원이 없어요 — 📂 MR 또는 🎵 MR 보관함에서 추가해 주세요'
@@ -8030,9 +8130,90 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     krMrSaveMeta();
     mrNoAudioKind = '';
     krMountMrBlob(rec.blob, meta.name, { autoplay: !!opts.autoplay });
+    // (v12.26.5) 🎵 MR ↔ 🎸 코드 악보함 양방향 동기화 — MR을 고르면 같은 곡을 함께 불러온다 (곡→MR 자동 연결 때는 건너뜀)
+    let syncedSong = null;
+    let detachedSong = false;
+    if (!opts.fromSongLink) {
+      const beforeSongId = currentSongId;
+      syncedSong = krSyncSongWithSelectedMr(meta, opts);
+      detachedSong = !syncedSong && !!beforeSongId;
+    }
     renderMrLibraryList();
-    if (!opts.silent) showToast(`🎵 MR 보관함 · '${meta.name}' ${opts.autoplay ? '재생' : '선택'}`, 'var(--good)', 1800);
+    if (!opts.silent) {
+      if (syncedSong) showToast(`🎵 MR과 곡·코드 진행을 함께 불러왔어요 · '${syncedSong.title}'`, 'var(--good)', 2400);
+      else if (detachedSong) showToast(`🎵 MR '${meta.name}' 선택 · 연결된 코드 악보가 없어 이전 곡의 내 코드 진행을 비웠어요`, 'var(--good)', 2600);
+      else showToast(`🎵 MR 보관함 · '${meta.name}' ${opts.autoplay ? '재생' : '선택'}`, 'var(--good)', 1800);
+    }
     return true;
+  }
+
+  // ---------- 🎵 MR ↔ 🎸 코드 악보함 양방향 동기화 (v12.26.5) ----------
+  //   MR함에서 MR을 고르면 같은 제목의 곡을 찾아 현재 곡·내 코드 진행·가사·키·BPM·주법·8코드 패드·연습/스트록/연주를 모두 불러오고,
+  //   매칭 곡이 없는 외부 MR 이면 이전 곡의 내 코드 진행이 섞여 보이지 않게 분리한다.
+  function krFindSongForMr(meta) {
+    if (!meta || !Array.isArray(savedSongs) || !savedSongs.length) return null;
+    if (meta.songId) {
+      const bySongId = savedSongs.find(s => s && s.id === String(meta.songId));
+      if (bySongId) return bySongId;
+    }
+    const byLink = savedSongs.find(s => s && s.mrId === meta.id);
+    if (byLink) return byLink;
+    const mrKeys = [krMrNormKey(meta.name), krMrNormKey(meta.fileName)].filter(Boolean);
+    const mrLoose = [krMrNormLooseKey(meta.name), krMrNormLooseKey(meta.fileName)].filter(Boolean);
+    let looseHit = null;
+    for (let i = 0; i < savedSongs.length; i++) {
+      const s = savedSongs[i];
+      if (!s || !s.title) continue;
+      const sk = krMrNormKey(s.title);
+      if (!sk) continue;
+      if (mrKeys.includes(sk)) return s;
+      if (!looseHit && mrLoose.includes(krMrNormLooseKey(s.title))) looseHit = s;
+    }
+    return looseHit;
+  }
+  function krSyncSongWithSelectedMr(meta, opts) {
+    opts = opts || {};
+    const matched = krFindSongForMr(meta);
+    if (matched) {
+      // 이미 그 곡이 선택돼 있으면 명시 연결(mrId)만 기록
+      if (currentSongId === matched.id) {
+        if (matched.mrId !== meta.id && typeof krSaveSavedSongs === 'function') { matched.mrId = meta.id; krSaveSavedSongs(); }
+        if (typeof updateKrNowSongBar === 'function') updateKrNowSongBar();
+        return matched;
+      }
+      krMrSongSyncBusy = true;
+      try {
+        krSelectSong(matched.id, { reason: 'mr', silent: true });
+      } finally { krMrSongSyncBusy = false; }
+      if (matched.mrId !== meta.id && typeof krSaveSavedSongs === 'function') { matched.mrId = meta.id; krSaveSavedSongs(); }
+      if (typeof updateKrNowSongBar === 'function') updateKrNowSongBar();
+      return matched;
+    }
+    // 매칭되는 코드 악보가 없는 외부 MR — MR곡과 이전 곡 코드 진행이 섞여 보이지 않게 분리
+    const hadSong = !!currentSongId || !!krProgOwnerSongId;
+    if (currentSongId) {
+      krMrSongSyncBusy = true;
+      try { krSelectSong(null, { reason: 'mr', silent: true }); } finally { krMrSongSyncBusy = false; }
+    }
+    if (hadSong && customChords.length) {
+      customChords = [];
+      krProgOwnerSongId = null;
+      try { localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords)); } catch (e) {}
+      krProgEmptyNote = '연결된 코드 악보가 없어요 — 코드 패드를 눌러 직접 담거나 🎸 코드 악보함에서 곡을 골라 주세요';
+      barIdx = 0; stepIdx = 0; selectedBarIdx = null;
+      if (activePadChords.length && CHORDS[activePadChords[0]]) {
+        currentChord = activePadChords[0];
+        const b = document.getElementById('chordBadge');
+        if (b) b.textContent = currentChord;
+        const lp = document.getElementById('lyricsChordPill');
+        if (lp) lp.textContent = currentChord;
+      }
+      renderFretboard();
+      renderChordGrid();
+      renderCustomProgBar();
+      if (typeof updateKrNowSongBar === 'function') updateKrNowSongBar();
+    }
+    return null;
   }
 
   function krMrClearCurrent(opts) {
@@ -8233,6 +8414,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
           try { await mrAudio.play(); } catch (e) {}
         } else {
           try { mrAudio.pause(); } catch (e) {}
+          krSyncStopPartner('mr'); // (v12.26.5) 🔗 동시 모드면 기타도 함께 정지
         }
         renderMrLibraryList();
         return;
@@ -8251,6 +8433,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       e.stopPropagation();
       if (isCurrent && mrAudio && mrAudio.hasAttribute('src') && !mrAudio.paused) {
         try { mrAudio.pause(); } catch (err) {}
+        krSyncStopPartner('mr'); // (v12.26.5) 🔗 동시 모드면 기타도 함께 정지
         renderMrLibraryList();
         return;
       }
@@ -8431,8 +8614,72 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     updateKrNowSongBar();
   }
 
+  // ============================================================
+  // 🎵 곡 ↔ MR 자동 연결 (v12.26.5) — 코드 악보함에서 곡을 고르면
+  //   같은 곡의 MR 음원이 🎵 MR 보관함에 있을 때 반주(mrAudio)에도 자동으로 올린다 (자동 재생 X · 로드만)
+  //   매칭 우선순위: ① 곡 데이터의 명시적 mrId/audioId ② MR 메타의 songId ③ 정규화한 제목 일치
+  // ============================================================
+  function krMrNormKey(str) {
+    let k = String(str == null ? '' : str).toLowerCase()
+      .replace(/\.(?:mp3|wav|m4a|aac|ogg|oga|opus|flac|webm|weba|aiff|aif|mp4)$/i, '')
+      .replace(/[\s\u00a0·._\-–—~!@#$%^&*()+=\[\]{};:'"\\|,.<>/?`’“”‘’…]+/g, '');
+    // (v12.26.5) 파일명 앞의 'kitarun_' 접두어 제거 (예: kitarun_이루어질 수 없는 사랑.mp3)
+    k = k.replace(/^kitarun/, '');
+    return k;
+  }
+  // 제목 앞뒤에 흔히 붙는 MR 표기(예: '사랑 (MR)', 'MR_사랑', '사랑 반주')를 뗀 느슨한 키
+  function krMrNormLooseKey(str) {
+    let k = krMrNormKey(str);
+    if (k.length <= 2) return k;
+    k = k.replace(/(?:mr|inst|instrumental|acoustic|cover|반주음원|반주|노래방|음원|커버)$/i, '');
+    k = k.replace(/^(?:mr|inst|instrumental|acoustic|cover|반주음원|반주|노래방|음원|커버)/i, '');
+    return k;
+  }
+  function krFindMrForSong(song) {
+    if (!song || !Array.isArray(mrLibrary) || !mrLibrary.length) return null;
+    const byId = (v) => v ? (mrLibrary.find(m => m && m.id === String(v)) || null) : null;
+    // ① 곡 데이터에 명시된 mrId / audioId
+    const explicit = byId(song.mrId) || byId(song.audioId);
+    if (explicit) return explicit;
+    // ② MR 메타에 기록된 songId
+    const bySongId = mrLibrary.find(m => m && m.songId && song.id && String(m.songId) === String(song.id)) || null;
+    if (bySongId) return bySongId;
+    // ③ 제목 정규화 일치 (공백·특수문자 제거 · 소문자) → 흔한 MR 표기만 뗀 느슨한 일치 순
+    const titleKey = krMrNormKey(song.title);
+    if (!titleKey) return null;
+    const titleLoose = krMrNormLooseKey(song.title);
+    let looseHit = null;
+    for (let i = 0; i < mrLibrary.length; i++) {
+      const m = mrLibrary[i];
+      if (!m) continue;
+      if (krMrNormKey(m.name) === titleKey || krMrNormKey(m.fileName) === titleKey) return m;
+      if (!looseHit && titleLoose.length >= 2 && (krMrNormLooseKey(m.name) === titleLoose || krMrNormLooseKey(m.fileName) === titleLoose)) looseHit = m;
+    }
+    return looseHit;
+  }
+  let krMrAutoLinkSeq = 0;
+  async function krAutoLinkMrForSong(song, opts) {
+    opts = opts || {};
+    if (!song || krMrSongSyncBusy) return false;
+    const seq = ++krMrAutoLinkSeq;
+    const match = krFindMrForSong(song);
+    if (!match) return false;
+    // 이미 같은 MR 이 반주로 올라가 있으면 그대로 둔다 (재생 중이어도 건드리지 않음) — 명시 연결만 기록
+    if (mrCurrentId === match.id && mrAudio && mrAudio.hasAttribute('src')) {
+      if (song.mrId !== match.id && typeof krSaveSavedSongs === 'function') { song.mrId = match.id; krSaveSavedSongs(); }
+      return true;
+    }
+    // 재생 중이었다면 krMrSelect → krMountMrBlob 이 안전하게 정지·전환한다 (자동 재생은 하지 않음 · 곡→MR 이므로 MR→곱 되돌림은 건너뜀)
+    const ok = await krMrSelect(match.id, { autoplay: false, silent: true, fromSongLink: true });
+    if (!ok || seq !== krMrAutoLinkSeq) return false;
+    if (song.mrId !== match.id && typeof krSaveSavedSongs === 'function') { song.mrId = match.id; krSaveSavedSongs(); }
+    if (!opts.silent) showToast(`🎵 MR 반주도 함께 연결됐어요 · '${match.name}'`, 'var(--good)', 2200);
+    return true;
+  }
+
   // 🎯 🎸 코드 악보함 단일 선택 함수 — 코드 패드·주법·BPM·음색·키/패드·가사 본문·제목을 한 번에 반영한다.
-  //    (v12.25-d) MR 보관함·mrAudio 는 절대 건드리지 않는다 — 위쪽에서 켜 둔 MR 은 계속 그대로 유지된다.
+  //    (v12.26.5) 고른 곡과 같은 MR 음원이 🎵 MR 보관함에 있으면 반주(mrAudio)에도 자동으로 올린다(자동 재생 X).
+  //    MR 보관함에 없는 곡이면 지금 켜 둔 MR 은 그대로 조용히 유지한다.
   //   opts: { reason, silent, toast, toastMs }
   function krSelectSong(songId, opts) {
     opts = opts || {};
@@ -8472,6 +8719,9 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     // ⑤ 코드 악보함 목록 · 현재 곡 표시를 같은 상태로 즉시 갱신
     krRefreshSongViews();
 
+    // ⑤-1 (v12.26.5) 고른 곡의 MR 음원이 MR 보관함에 있으면 반주(MR)에도 자동으로 올린다 (없으면 기존 반주 그대로)
+    if (song) krAutoLinkMrForSong(song, { silent: !!opts.silent });
+
     // ⑥ MR 이 재생 중이면 새 가사의 싱크 루프를 다시 켠다 (MR 은 그대로 계속 재생)
     if (krLyricsMrPlaying()) {
       const ov = document.getElementById('lyricsOverlay');
@@ -8496,6 +8746,21 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   // 곡 레코드 1개를 연주·가사 화면 전체에 반영 (오디오는 건드리지 않음)
   function krApplySongToUi(song) {
     if (!song) return;
+    // (v12.26.5) 새 곡은 원키(이조 0 = 카포 0F)부터 — 폼 카포 표시 초기화
+    transposeSteps = 0;
+    const transLabelEl = document.getElementById('transLabel');
+    if (transLabelEl) transLabelEl.textContent = formatTransposeLabel(0);
+    // (v12.26.5) 현재 키를 이 곡에 맞춘다 — 곡의 key 우선, 없으면 코드 진행에서 추정
+    const songKeyInfo = krParseKeyName(song.key) || (function () {
+      const d = krSongDetectKey((Array.isArray(song.chords) ? song.chords : []).map(getBarChord));
+      return d ? { name: d.cofKey.name, mode: d.mode } : null;
+    })();
+    if (songKeyInfo) {
+      kitarunCurrentKey = songKeyInfo;
+      try { localStorage.setItem('kitarun_current_key', JSON.stringify(kitarunCurrentKey)); } catch (e) {}
+    }
+    krProgOwnerSongId = song.id || null;
+    krProgEmptyNote = '';
     // 코드 진행 (객체 항목은 복사해 원본 곡 레코드가 변이되지 않게)
     let chords = Array.isArray(song.chords) ? song.chords.filter(c => !!CHORDS[getBarChord(c)]) : [];
     if (chords.length === 0) chords = ['C'];
@@ -8592,7 +8857,10 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     const styleKey = song.style || '';
     const styleName = (styleKey && STYLES[styleKey] && STYLES[styleKey].name) || styleKey;
     if (styleName) parts.push(styleName);
-    const keyTxt = (typeof song.key === 'string') ? song.key.trim() : '';
+    // (v12.26.5) 키는 현재 키 단일 소스(원키·파생·5도권·키±·곡 선택)를 따른다
+    const keyTxt = (typeof krCurrentSongKeyLabel === 'function')
+      ? krCurrentSongKeyLabel(song)
+      : ((typeof song.key === 'string') ? song.key.trim() : '');
     if (keyTxt) parts.push(keyTxt);
     return parts.join(' · ');
   }
@@ -8623,7 +8891,11 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     if (emptyEl) emptyEl.textContent = '';
     if (titleEl) titleEl.textContent = song.title || '제목 없는 곡';
     if (metaEl) metaEl.textContent = krSongMetaSummary(song);
-    if (chordsEl) chordsEl.textContent = krSongChordSeqText(song) || '저장된 코드 없음';
+    // (v12.26.5) '전체 코드'는 지금 연습하는 내 코드 진행을 그대로 보여 준다 — 곡 선택 직후는 곡 코드와 같고,
+    //   원키·파생/5도권/키± 로 키를 바꾸거나 이조하면 이조된 코드가 즉시 보인다
+    const progSeqNow = (typeof customChords !== 'undefined' && Array.isArray(customChords))
+      ? customChords.map(getBarChord).filter(c => !!CHORDS[c]) : [];
+    if (chordsEl) chordsEl.textContent = progSeqNow.length ? progSeqNow.join(' → ') : '내 코드 진행 비어 있음';
   }
   // (v12.26.2) 🎤 가사 화면 “현재 곡” 헤더 — 선택 곡 제목·속도·주법을 가사 본문 위에 표시
   function updateLyricsNowSongHeader() {
@@ -8704,7 +8976,37 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 
   // 처음에는 음원이 없어도 ▶ 재생 버튼을 눌러 안내를 볼 수 있게 초기화
   krSetMrUi(false, '');
+  krSetPlaySyncUi(); // (v12.26.5) 🔗 동시 버튼 초기 상태 (OFF)
 
+  // (v12.26.5) 🔗 동시 모드 UI — 버튼에 ON 상태 표시 (누르면 해제)
+  function krSetPlaySyncUi() {
+    const b = document.getElementById('mrSyncStartBtn');
+    if (!b) return;
+    b.classList.toggle('sync-on', !!krPlaySyncOn);
+    b.setAttribute('aria-pressed', krPlaySyncOn ? 'true' : 'false');
+    b.title = krPlaySyncOn
+      ? '🔗 동시 모드 ON — 반주·기타가 함께 시작되고, 어느 쪽 정지를 눌러도 둘 다 멈춰요 (누르면 해제)'
+      : 'MR과 기타 동시 시작 (동시 모드)';
+  }
+  // (v12.26.5) 🔗 동시 모드에서 한쪽을 정지하면 반대쪽도 함께 정지한다. 동시 모드가 아니면 아무것도 하지 않는다.
+  function krSyncStopPartner(from) {
+    if (!krPlaySyncOn) return false;
+    let stopped = false;
+    if (from === 'guitar') {
+      if (mrAudio && mrAudio.hasAttribute('src') && !mrAudio.paused) {
+        try { mrAudio.pause(); } catch (e) {}
+        stopped = true;
+      }
+    } else if (from === 'mr') {
+      if (playing) { togglePlay(); stopped = true; }
+    }
+    if (stopped) {
+      krPlaySyncOn = false;
+      krSetPlaySyncUi();
+      showToast('🔗 동시 정지 — 반주와 기타를 함께 멈췄어요', 'var(--good)', 1800);
+    }
+    return stopped;
+  }
   document.getElementById('mrPlayBtn').addEventListener('click', () => {
     if (!mrAudio.src) {
       showToast(krMrPickNoAudioMsg(), 'var(--good)', 2800);
@@ -8720,6 +9022,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       mrAudio.pause();
       playBtn.classList.remove('playing');
       playBtn.textContent = '▶ 재생';
+      // (v12.26.5) 🔗 동시 모드 — 반주 정지 시 기타 자동 진행도 함께 정지
+      krSyncStopPartner('mr');
     }
   });
 
@@ -8870,7 +9174,17 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   });
 
   document.getElementById('mrSyncStartBtn').addEventListener('click', () => {
-    if (!mrAudio.src) return;
+    // (v12.26.5) 🔗 동시 모드 토글 — ON 이면 반주·기타를 함께 시작, 한 번 더 누르면 해제(따로 제어)
+    if (krPlaySyncOn) {
+      krPlaySyncOn = false;
+      krSetPlaySyncUi();
+      showToast('🔗 동시 모드 해제 — MR·기타를 따로 재생/정지할 수 있어요', 'var(--good)', 1800);
+      return;
+    }
+    if (!mrAudio.src) {
+      showToast(krMrPickNoAudioMsg(), 'var(--good)', 2800);
+      return;
+    }
     ensureAudio();
     if (!autoStrum) {
       autoStrum = true;
@@ -8879,14 +9193,19 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       ab.textContent = '🤖 자동 ON';
     }
     if (playing) togglePlay();
+    krPlaySyncOn = true;
+    krSetPlaySyncUi();
     mrAudio.currentTime = loopA !== null ? loopA : 0;
     mrAudio.play().then(() => {
       const playBtn = document.getElementById('mrPlayBtn');
       playBtn.classList.add('playing');
       playBtn.textContent = '⏸ 정지';
       togglePlay();
-      showToast('🔗 동시 시작!', 'var(--good)');
-    }).catch(() => {});
+      showToast('🔗 동시 시작! — 어느 쪽 정지를 눌러도 반주·기타가 함께 멈춰요', 'var(--good)', 2200);
+    }).catch(() => {
+      krPlaySyncOn = false;
+      krSetPlaySyncUi();
+    });
   });
 
   document.getElementById('syncBeatBtn').addEventListener('click', () => {
@@ -10015,7 +10334,7 @@ Dm            G
       try { ta.focus(); } catch (e) {}
     }
     closeKrMergeModal();
-    showToast(`${mergedCount}줄에 코드를 자동으로 올렸어요! 저장 & 보기를 눌러 보세요`, 'var(--perfect)', 2600);
+    showToast(`${mergedCount}줄에 코드를 합쳤어요! 직접 쳐 보며 코드가 바뀌는 정확한 글자 위치로 손봐 주세요 💡`, 'var(--perfect)', 3200);
   }
   function openKrMergeModal() {
     if (!krMergeModal) return;
@@ -10329,7 +10648,10 @@ Dm            G
     }
     customChords = [...customChords, ...parsed];
     localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords));
+    if (typeof krProgOwnerSongId !== 'undefined') krProgOwnerSongId = null;
+    if (typeof krProgEmptyNote !== 'undefined') krProgEmptyNote = '';
     renderCustomProgBar();
+    if (typeof updateKrNowSongBar === 'function') updateKrNowSongBar();
     document.getElementById('pasteModal').classList.remove('open');
     showToast(`➕ ${parsed.length}개 이어붙임!`, 'var(--good)');
   });
@@ -10341,12 +10663,18 @@ Dm            G
     }
     customChords = parsed;
     selectedBarIdx = null;
+    if (typeof krProgOwnerSongId !== 'undefined') krProgOwnerSongId = null;
+    if (typeof krProgEmptyNote !== 'undefined') krProgEmptyNote = '';
+    barIdx = 0; stepIdx = 0;
     localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords));
     currentChord = getBarChord(customChords[0]);
     document.getElementById('chordBadge').textContent = currentChord;
+    const lpPaste = document.getElementById('lyricsChordPill');
+    if (lpPaste) lpPaste.textContent = currentChord;
     renderCustomProgBar();
     renderFretboard();
     renderChordGrid();
+    if (typeof updateKrNowSongBar === 'function') updateKrNowSongBar();
     document.getElementById('pasteModal').classList.remove('open');
     showToast(`🔄 ${parsed.length}개 코드 적용!`, 'var(--good)');
   });
@@ -10369,14 +10697,22 @@ Dm            G
     });
   }
 
+  // (v12.26.5) 새로고침 후에도 현재 코드 배지가 저장된 내 코드 진행의 첫 코드와 일치하도록 초기 동기화
+  if (Array.isArray(customChords) && customChords.length && CHORDS[getBarChord(customChords[0])]) {
+    currentChord = getBarChord(customChords[0]);
+    const initBadge = document.getElementById('chordBadge');
+    if (initBadge) initBadge.textContent = currentChord;
+    const initLyricPill = document.getElementById('lyricsChordPill');
+    if (initLyricPill) initLyricPill.textContent = currentChord;
+  }
   renderStrings();
   renderFretboard();
   renderChordGrid();
   renderBeatSlots();
   updateScoreUI();
   updateMenuSummary();
-  // (BETA2) 첫 화면은 🎓 연습 탭(코드 연습) — 연습 화면을 바로 쓸 수 있게 기본 페이지를 연습으로 전환
-  switchMainPage('practice');
+  // (v12.26.5) 상단 탭 순서가 🎵 곡·AI 가 첫 번째 → 첫 화면도 🎵 곡·AI 로 연다 (연습 탭은 탭을 누르면 lastPracticeSub=🎯 코드 연습)
+  switchMainPage('songai');
 
   // Landscape Guitar Neck Mode + Zero-Latency Touch Engine
   const neckOverlay = document.getElementById('guitarNeckOverlay');
@@ -14812,22 +15148,133 @@ Dm            G
   // ============================================================
 
   // ▶ 현재 키 · 카포 필 (연주 화면) — 키/이조/곡이 바뀔 때마다 자동 동기화
+  // ============================================================
+  // 🎹 키 단일 소스 (v12.26.5) — 현재 키 라벨·해석·반음 계산을 한 곳에서
+  //   원키·파생 적용 / 5도권 휠 적용 / 곡 선택 / 키-·원키·키+ 가 모두 같은 기준을 쓴다
+  // ============================================================
+  function krKeyLabelOf(keyInfo) {
+    const k = keyInfo || kitarunCurrentKey || { name: 'C', mode: 'major' };
+    const cof = COF_KEYS.find(x => x.name === k.name) || COF_KEYS[0];
+    return k.mode === 'minor' ? `${cof.rel} 단조` : `${k.name}키`;
+  }
+  // 문자열 키(예: 'C키', 'Am 단조', 'G', 'Am', 'Bb 키') → { name, mode } | null
+  function krParseKeyName(str) {
+    let s = String(str == null ? '' : str).trim().replace(/\s+/g, '');
+    if (!s) return null;
+    let minor = /단조$/.test(s) || /minor$/i.test(s);
+    s = s.replace(/(마이너|메이저|키|key|major|minor|단조)$/i, '');
+    if (!minor && /^[A-G][#b]?m$/.test(s)) { minor = true; s = s.replace(/m$/, ''); }
+    if (!/^[A-G][#b]?$/.test(s)) return null;
+    const enh = { 'C#': 'Db', 'Gb': 'F#', 'D#': 'Eb', 'G#': 'Ab', 'A#': 'Bb' };
+    const root = enh[s] || s;
+    if (minor) {
+      const ck = COF_KEYS.find(x => x.rel === (root + 'm'));
+      return ck ? { name: ck.name, mode: 'minor' } : null;
+    }
+    const ck = COF_KEYS.find(x => x.name === root);
+    return ck ? { name: ck.name, mode: 'major' } : null;
+  }
+  // KEY_MAPS 키(예: 'D', 'Am') → { name, mode }
+  function krKeyInfoFromMapKey(k) {
+    const raw = String(k || '').trim();
+    if (!raw) return null;
+    if (/^[A-G][#b]?m$/.test(raw)) {
+      const ck = COF_KEYS.find(x => x.rel === raw);
+      return ck ? { name: ck.name, mode: 'minor' } : null;
+    }
+    const ck = COF_KEYS.find(x => x.name === raw);
+    return ck ? { name: ck.name, mode: 'major' } : null;
+  }
+  // 현재 키의 으뜸음 반음 인덱스 (CHROMA 기준 · 단조는 나란한 단조 으뜸음)
+  function krKeyTonicPc(keyInfo) {
+    const k = keyInfo || kitarunCurrentKey || { name: 'C', mode: 'major' };
+    const cof = COF_KEYS.find(x => x.name === k.name) || COF_KEYS[0];
+    const root = k.mode === 'minor' ? String(cof.rel || '').replace(/m$/, '') : cof.pc;
+    const norm = FLAT_MAP[root] || root;
+    const idx = CHROMA.indexOf(norm);
+    return idx >= 0 ? idx : 0;
+  }
+  // 키·카포 배지와 '현재 곡' 요약에 쓰는 키 라벨 — 해석 불가능한 자유 텍스트 곡 키만 그대로 표시
+  function krCurrentSongKeyLabel(song) {
+    if (song && typeof song.key === 'string' && song.key.trim() && !krParseKeyName(song.key)) return song.key.trim();
+    return krKeyLabelOf(kitarunCurrentKey);
+  }
   function updateKrKeyCapoPill() {
     const el = document.getElementById('krKeyCapoPill');
     if (!el) return;
     const song = (typeof krFindSavedSong === 'function') ? krFindSavedSong(currentSongId) : null;
-    let keyLabel = '';
-    if (song && typeof song.key === 'string' && song.key.trim()) {
-      keyLabel = song.key.trim().replace(/\s+키$/, '키');
-    }
-    if (!keyLabel) {
-      const ck = kitarunCurrentKey || { name: 'C', mode: 'major' };
-      const cof = COF_KEYS.find(k => k.name === ck.name) || COF_KEYS[0];
-      keyLabel = ck.mode === 'minor' ? `${cof.rel} 단조` : `${ck.name}키`;
-    }
+    const keyLabel = (typeof krCurrentSongKeyLabel === 'function') ? krCurrentSongKeyLabel(song) : krKeyLabelOf(kitarunCurrentKey);
     const fret = transposeSteps >= 0 ? transposeSteps : 12 + transposeSteps;
     const krKeyCapoTextEl = document.getElementById('krKeyCapoText') || el;
     krKeyCapoTextEl.textContent = `${keyLabel} · 카포 ${fret}F`;
+  }
+
+  // (v12.26.5) 🎹 원키·파생 / 🧭 5도권 휠 적용 공통 처리 —
+  //   현재 키 · 8코드 패드 · 현재 코드(첫 코드) · 내 코드 진행(새 키만큼 이조) · 키/카포 배지 · 현재 곡 요약 · 모든 탭을 한 번에 동기화한다.
+  //   예: C키 C·Am·Dm·G7 에서 G키 적용 → G·Em·Am·D7 로 이조 + G키 대표 8코드 패드
+  function krApplyPracticeKey(keyInfo, pads, opts) {
+    opts = opts || {};
+    const nextPads = (Array.isArray(pads) ? pads : []).filter(c => !!CHORDS[c]).slice(0, 8);
+    if (!keyInfo || !nextPads.length) return false;
+    if (playing) togglePlay();
+    editingPadSlot = null;
+
+    // ① 지금 연주 중인 키(폼 키 + 이조 누적)에서 새 키까지의 반음 차
+    const curPc = (krKeyTonicPc(kitarunCurrentKey) + transposeSteps + 120) % 12;
+    const nextPc = krKeyTonicPc(keyInfo);
+    let delta = ((nextPc - curPc + 12) % 12);
+    if (delta > 6) delta -= 12;
+    if (delta === 6) delta = -6;
+
+    // 이조 누적(키-/키+)은 0(원키 폼 = 카포 0F)으로 되돌린다 — 방금 고른 키가 새 기준
+    transposeSteps = 0;
+    const transLabelEl = document.getElementById('transLabel');
+    if (transLabelEl) transLabelEl.textContent = formatTransposeLabel(0);
+
+    // ② 내 코드 진행(곡 코드 포함)을 새 키만큼 이조 — C·Am·Dm·G7 → G·Em·Am·D7
+    if (delta !== 0 && customChords.length) {
+      customChords = customChords.map(item => {
+        const nc = transposeChordName(getBarChord(item), delta);
+        return typeof item === 'object' ? Object.assign({}, item, { c: nc }) : nc;
+      });
+      if (typeof lyricsText === 'string' && lyricsText) {
+        lyricsText = lyricsText.replace(/\[([A-G][#b]?[^\]@\s]*)(@[a-z0-9]+)?\]/g, (m, c, st) => `[${transposeChordName(c, delta)}${st || ''}]`);
+        try { localStorage.setItem('kitarun_lyrics', lyricsText); } catch (e) {}
+        if (typeof renderLyricsView === 'function') renderLyricsView();
+      }
+    }
+    if (customChords.length) {
+      try { localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords)); } catch (e) {}
+    }
+    selectedBarIdx = null; barIdx = 0; stepIdx = 0;
+
+    // ③ 이 키의 대표 8코드로 코드 패드 채우기
+    activePadChords = nextPads;
+    try { localStorage.setItem('kitarun_pad_chords', JSON.stringify(activePadChords)); } catch (e) {}
+
+    // ④ 현재 키 기억 → 키·카포 배지·현재 곡 요약·가사 헤더까지 한 번에
+    kitarunCurrentKey = keyInfo;
+    try { localStorage.setItem('kitarun_current_key', JSON.stringify(kitarunCurrentKey)); } catch (e) {}
+
+    // ⑤ 첫 코드 = 이조된 내 코드 진행의 첫 코드 (진행이 없으면 패드 첫 코드)
+    let firstChord = customChords.length ? getBarChord(customChords[0]) : activePadChords[0];
+    if (!CHORDS[firstChord]) firstChord = activePadChords[0];
+    currentChord = firstChord;
+    document.getElementById('chordBadge').textContent = currentChord;
+    const lp = document.getElementById('lyricsChordPill');
+    if (lp) lp.textContent = currentChord;
+
+    // ⑥ 다시 그리기 (코드 연습 · 스트록 연습 · 연주 탭 공용)
+    renderFretboard();
+    renderChordGrid();
+    renderCustomProgBar();
+    renderBeatSlots();
+    updateMenuSummary();
+    if (typeof renderNeckBoard === 'function') renderNeckBoard();
+    updateKrNowSongBar();
+    updateKrKeyCapoPill();
+    if (typeof syncStartBtnState === 'function') syncStartBtnState();
+    return true;
   }
 
   // 🎵 곡·AI 탭 상태 배너 — 지금 곡 · MR 연결됨 ✅ / 코드만 있음
@@ -14900,6 +15347,8 @@ Dm            G
     selectedBarIdx = null;
     barIdx = 0;
     stepIdx = 0;
+    if (typeof krProgOwnerSongId !== 'undefined') krProgOwnerSongId = null;
+    if (typeof krProgEmptyNote !== 'undefined') krProgEmptyNote = '';
     try { localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords)); } catch (e) {}
     const restPads = activePadChords.filter(c => CHORDS[c] && !customChords.includes(c));
     activePadChords = ['C', 'G', 'Am', 'F'].concat(restPads).slice(0, 8);
@@ -14995,6 +15444,8 @@ Dm            G
     selectedBarIdx = null;
     barIdx = 0;
     stepIdx = 0;
+    if (typeof krProgOwnerSongId !== 'undefined') krProgOwnerSongId = null;
+    if (typeof krProgEmptyNote !== 'undefined') krProgEmptyNote = '';
     try { localStorage.setItem('kitarun_custom_chords', JSON.stringify(customChords)); } catch (e) {}
     const famPads = krSongFamEntries(cofKey, ki.mode).map(e => (e[1] && e[1].chord) || '').filter(c => !!CHORDS[c]);
     if (ki.mode === 'minor' && CHORDS[cofKey.rel + '7']) famPads.push(cofKey.rel + '7');
