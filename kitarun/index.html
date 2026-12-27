@@ -83,7 +83,7 @@
       "browserRequirements": "최신 모바일·PC 웹 브라우저 (JavaScript 필요)",
       "inLanguage": "ko-KR",
       "isAccessibleForFree": true,
-      "softwareVersion": "v12.26.6",
+      "softwareVersion": "v12.26.7",
       "image": "https://happy-nuri.kr/kitarun/og-kitarun.png",
       "featureList": [
         "초보자 5탭 흐름: 곡·AI → 연습 → 연주 → 마켓 → 설정",
@@ -4003,6 +4003,26 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 /* 연주 탭(.app.page-play) 전용 — 곡·AI·연습·마켓·설정 탭에서는 숨긴다 */
 .app:not(.page-play) .kr-vol-strip { display: none !important; }
 
+/* 11-1) (v12.26.7) 🔗 동시 재생 싱크 — 곡별 기타 시작 지연(초) · 🎤 첫 가사 맞춤 · 📍 지금 위치 지정 (딥네이비+골드) */
+.kr-sync-bar { display: flex; flex-direction: column; gap: 4px; width: 100%; min-width: 0; padding: 5px 8px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.45); background: linear-gradient(180deg, rgba(22, 36, 64, 0.96) 0%, rgba(13, 22, 40, 0.96) 100%); flex-shrink: 0; box-sizing: border-box; }
+.kr-sync-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; min-width: 0; }
+.kr-sync-title { flex-shrink: 0; font-size: 11px; font-weight: 800; color: #ffe08a; white-space: nowrap; letter-spacing: -0.2px; }
+.kr-sync-btn { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; min-height: 26px; padding: 2px 7px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.5); background: rgba(11, 18, 32, 0.85); color: #f7f2e6; font-family: inherit; font-size: 10.5px; font-weight: 800; line-height: 1.1; white-space: nowrap; cursor: pointer; }
+.kr-sync-btn:active { transform: scale(0.96); }
+.kr-sync-btn:disabled { opacity: 0.42; cursor: default; }
+.kr-sync-btn.active { background: linear-gradient(135deg, #f5c451 0%, #d4a63a 100%); color: #0b1220; border-color: #ffe08a; font-weight: 900; box-shadow: 0 0 0 1px rgba(255, 224, 138, 0.5); }
+.kr-sync-num-wrap { flex-shrink: 0; display: inline-flex; align-items: center; gap: 2px; min-height: 26px; padding: 0 6px; border-radius: 8px; border: 1px solid rgba(245, 196, 81, 0.55); background: rgba(10, 20, 38, 0.95); }
+.kr-sync-num { width: 42px; margin: 0; padding: 0; border: none; background: transparent; color: #ffe08a; font-family: 'JetBrains Mono', 'Pretendard Variable', monospace; font-size: 12px; font-weight: 800; text-align: right; outline: none; -moz-appearance: textfield; appearance: textfield; }
+.kr-sync-num::-webkit-outer-spin-button, .kr-sync-num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.kr-sync-num:focus-visible { outline: 1px solid #fde68a; outline-offset: 2px; border-radius: 4px; }
+.kr-sync-unit { flex-shrink: 0; font-size: 10px; font-weight: 700; color: #9fb4cf; white-space: nowrap; }
+.kr-sync-status { flex: 1 1 120px; min-width: 0; font-size: 10px; font-weight: 700; line-height: 1.35; color: #b9c6da; text-align: right; word-break: keep-all; overflow-wrap: anywhere; }
+.kr-sync-status[data-tone="wait"] { color: #ffe08a; font-weight: 800; }
+.kr-sync-status[data-tone="on"] { color: #7ef0b0; font-weight: 800; }
+.kr-sync-status[data-tone="lrc"] { color: #c4b5fd; font-weight: 800; }
+/* 연주 탭(.app.page-play) 전용 — 다른 탭에서는 숨긴다 */
+.app:not(.page-play) .kr-sync-bar { display: none !important; }
+
 /* 12) 🎬 BETA2.4 — 2단계 가사 연출 편집기 (선택 · 접힘 기본 · 딥네이비+골드 #d4af37) */
 .kr-song-stage { border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.46); background: rgba(8, 20, 40, 0.62); min-width: 0; }
 .kr-song-stage > summary { list-style: none; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 46px; padding: 9px 10px; border-radius: 12px; cursor: pointer; user-select: none; font-size: 12.5px; font-weight: 900; letter-spacing: 0.2px; color: #ffe08a; word-break: keep-all; }
@@ -4477,6 +4497,21 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
           <button class="pill-btn" id="transDownBtn">키-</button>
           <span id="transLabel" title="누르면 원키로 초기화" style="font-size:10.5px;font-weight:800;color:var(--perfect);min-width:38px;text-align:center;cursor:pointer;">원키</span>
           <button class="pill-btn" id="transUpBtn">키+</button>
+        </div>
+      </div>
+
+      <!-- (v12.26.7) 🔗 동시 재생 싱크 — MR 소리(playing) 기준 출발 · 곡별 시작 지연(초) · 🎤 첫 가사 맞춤 · 📍 지금 위치 지정 -->
+      <div class="kr-sync-bar" id="krSyncBar" role="group" aria-label="동시 재생 시작 지연 설정">
+        <div class="kr-sync-row">
+          <span class="kr-sync-title">🎛️ 시작 지연</span>
+          <button type="button" class="kr-sync-btn" id="krSyncOffMinus" title="시작 지연 0.5초 줄이기 (−0.5s)" aria-label="시작 지연 0.5초 줄이기">−0.5s</button>
+          <span class="kr-sync-num-wrap"><input type="number" class="kr-sync-num" id="krSyncOffsetInput" min="-5" max="30" step="0.1" value="0.0" inputmode="decimal" aria-label="기타 시작 지연(초)" title="기타 시작 지연(초) — MR 재생 시작 후 이 시간이 지나면 기타가 첫 코드부터 출발"><span class="kr-sync-unit">초</span></span>
+          <button type="button" class="kr-sync-btn" id="krSyncOffPlus" title="시작 지연 0.5초 늘리기 (+0.5s)" aria-label="시작 지연 0.5초 늘리기">+0.5s</button>
+        </div>
+        <div class="kr-sync-row">
+          <button type="button" class="kr-sync-btn" id="krSyncLrcBtn" aria-pressed="false" title="LRC 첫 가사 시각에 맞춰 기타 출발 대기">🎤 첫 가사 맞춤</button>
+          <button type="button" class="kr-sync-btn" id="krSyncPickBtn" disabled title="MR 재생 중 전주가 끝나는 순간 누르면 지금 위치를 시작 지연(초)으로 저장">📍 지금 위치</button>
+          <span class="kr-sync-status" id="krSyncStatus" aria-live="polite">🎵 MR 소리와 함께 출발 · 0.0s</span>
         </div>
       </div>
 
@@ -5915,7 +5950,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver" id="krFooterVer">v12.26.6</p>
+      <p class="kr-footer-ver" id="krFooterVer">v12.26.7</p>
     </footer>
   </div>
 </section>
@@ -7788,9 +7823,17 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 
   document.getElementById('playBtn').addEventListener('click', () => {
     const wasPlaying = playing;
+    // (v12.26.7) 지연 대기 중 시작을 누르면 대기 타이머를 취소하고 바로 수동 출발 (중복 발화 0)
+    if (!wasPlaying && krPlaySyncOn && krSyncWaiting && krSyncArmed) {
+      krSyncClearWaitTimer();
+      krSyncWaiting = false;
+      krSyncArmed = false;
+      krSyncGuitarStarted = true;
+    }
     togglePlay();
     // (v12.26.5) 🔗 동시 모드 — 기타 정지(시작→정지)를 누르면 반주(MR)도 함께 정지
     if (wasPlaying && !playing) krSyncStopPartner('guitar');
+    else if (!wasPlaying && playing && krPlaySyncOn) krSyncUpdateStatus();
   });
   document.getElementById('bpmBtn').addEventListener('click', () => {
     bpm = bpm >= 120 ? 72 : bpm + 8;
@@ -7929,6 +7972,19 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   let krProgOwnerSongId = null;  // (v12.26.5) 지금 내 코드 진행이 어느 코드 악보함 곡에서 왔는지
   let krProgEmptyNote = '';      // (v12.26.5) 내 코드 진행이 비었을 때 보여 줄 안내 (외부 MR 등)
   let krPlaySyncOn = false;      // (v12.26.5) 🔗 동시 모드 — MR·기타 동시 시작 / 어느 쪽 정지든 둘 다 정지
+  // (v12.26.7) 🔗 동시 재생 싱크 — MR 실제 소리(playing) 기준 출발 · 곡별 기타 시작 지연(초) · LRC 첫 가사 자동 대기 · MR ended 자동 정지
+  const KR_MR_OFFSET_KEY = 'kr_mr_guitar_offset_v1';
+  const KR_SYNC_OFFSET_MIN = -5.0;
+  const KR_SYNC_OFFSET_MAX = 30.0;
+  let krSyncOffsets = {};           // { [key]: { offset: number, lrc: boolean, updatedAt: number } }
+  let krSyncOffset = 0;             // 현재 곡의 기타 시작 지연(초)
+  let krSyncUseLrc = false;         // 현재 곡 LRC 첫 가사 자동 맞춤 ON 여부
+  let krSyncArmed = false;          // 🔗 동시 시작 시퀀스 대기 중 (playing 이벤트·지연 대기 포함)
+  let krSyncWaiting = false;        // 지연 대기 중 (⏳ 전주 대기)
+  let krSyncGuitarStarted = false;  // 이번 동시 시퀀스에서 기타가 출발했는지
+  let krSyncStartTime = 0;          // 동시 시작 시점의 MR 위치(초) — 지연 계산 기준
+  let krSyncWaitDelay = 0;          // 이번 대기 목표 지연(초)
+  let krSyncWaitTimer = null;       // 대기 setTimeout id
 
   const KR_MR_NO_AUDIO_MSG = {
     none: 'MR 보관함에 반주 음원이 없어요 — 📂 MR 또는 🎵 MR 보관함에서 추가해 주세요'
@@ -7971,6 +8027,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 
   // mrAudio를 완전히 비운다 — 이전 곡 음원이 남아 다른 곡에서 재생되는 일을 막는다
   function krClearMrAudio() {
+    if (typeof krSyncHandleMrSourceChange === 'function') krSyncHandleMrSourceChange();
     try { mrAudio.pause(); } catch (e) {}
     try { mrAudio.currentTime = 0; } catch (e) {}
     mrAudio.removeAttribute('src');
@@ -7980,12 +8037,14 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     mrCurrentBlob = null;
     mrCurrentName = '';
     krSetMrUi(false, '');
+    if (typeof krSyncLoadForCurrent === 'function') krSyncLoadForCurrent();
   }
 
   // mrAudio에 Blob을 실제로 올린다 (이전 소리 정지 + ObjectURL 해제 + 표시 갱신)
   function krMountMrBlob(blob, name, opts) {
     if (!blob) return false;
     opts = opts || {};
+    if (typeof krSyncHandleMrSourceChange === 'function') krSyncHandleMrSourceChange();
     try { mrAudio.pause(); } catch (e) {}
     try { mrAudio.currentTime = 0; } catch (e) {}
     if (mrUrl) { try { URL.revokeObjectURL(mrUrl); } catch (e) {} mrUrl = null; }
@@ -7996,6 +8055,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     mrCurrentBlob = blob;
     mrCurrentName = name || 'MR 음원';
     krSetMrUi(true, mrCurrentName);
+    if (typeof krSyncLoadForCurrent === 'function') krSyncLoadForCurrent();
     const playBtn = document.getElementById('mrPlayBtn');
     if (opts.autoplay) {
       mrAudio.play().then(() => {
@@ -8726,6 +8786,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       const ov = document.getElementById('lyricsOverlay');
       if (ov && ov.classList.contains('open') && !lyricsEditing) startLyricsSyncLoop();
     }
+    // (v12.26.7) 곡을 바꾸면 그 곡의 기타 시작 지연(localStorage kr_mr_guitar_offset_v1)을 복원한다
+    if (typeof krSyncLoadForCurrent === 'function') krSyncLoadForCurrent();
 
     if (!opts.silent && song) {
       const msg = opts.toast || `🎸 ${song.title}`;
@@ -8984,28 +9046,337 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     b.classList.toggle('sync-on', !!krPlaySyncOn);
     b.setAttribute('aria-pressed', krPlaySyncOn ? 'true' : 'false');
     b.title = krPlaySyncOn
-      ? '🔗 동시 모드 ON — 반주·기타가 함께 시작되고, 어느 쪽 정지를 눌러도 둘 다 멈춰요 (누르면 해제)'
+      ? '🔗 동시 모드 ON — 반주 소리 시작 기준 + 시작 지연 후 기타 출발 · 반주가 끝나면 기타도 함께 정지 (누르면 해제)'
       : 'MR과 기타 동시 시작 (동시 모드)';
+  }
+
+  // ============================================================
+  // (v12.26.7) 🔗 동시 재생 싱크 — MR 소리(playing)·currentTime 기준 출발 / 곡별 시작 지연(초) /
+  //   🎤 LRC 첫 가사 자동 맞춤 · 📍 지금 위치 지정 · MR ended 자동 정지 · 대기 타이머 깨끗한 해제
+  // ============================================================
+  function krSyncClampOffset(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return 0;
+    const r = Math.round(n * 10) / 10;
+    return Math.max(KR_SYNC_OFFSET_MIN, Math.min(KR_SYNC_OFFSET_MAX, r));
+  }
+  function krSyncFmtOffset(v) {
+    return (Math.round(Number(v || 0) * 10) / 10).toFixed(1);
+  }
+  function krSyncEffectiveDelay() {
+    return Math.max(0, krSyncClampOffset(krSyncOffset));
+  }
+  function krSyncLoadStore() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(KR_MR_OFFSET_KEY) || '{}');
+      krSyncOffsets = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+    } catch (e) { krSyncOffsets = {}; }
+  }
+  function krSyncSaveStore() {
+    try { localStorage.setItem(KR_MR_OFFSET_KEY, JSON.stringify(krSyncOffsets)); } catch (e) {}
+  }
+  // 곡별 키 — MR 파일명(정규화) 우선, 없으면 MR ID → 곡 제목(정규화) → 곡 ID 순
+  function krSyncOffsetKey() {
+    const meta = (Array.isArray(mrLibrary) ? mrLibrary.find(m => m && m.id === mrCurrentId) : null);
+    if (meta) {
+      const fnKey = krMrNormKey(meta.fileName || meta.name || '');
+      if (fnKey) return 'mr:' + fnKey;
+      if (meta.id) return 'mrid:' + meta.id;
+    }
+    const song = (typeof krFindSavedSong === 'function' && currentSongId) ? krFindSavedSong(currentSongId) : null;
+    if (song) {
+      const sk = krMrNormKey(song.title || '');
+      if (sk) return 'song:' + sk;
+      if (song.id) return 'songid:' + song.id;
+    }
+    return '';
+  }
+  function krSyncSongOffsetKey() {
+    const song = (typeof krFindSavedSong === 'function' && currentSongId) ? krFindSavedSong(currentSongId) : null;
+    if (!song) return '';
+    const sk = krMrNormKey(song.title || '');
+    return sk ? ('song:' + sk) : '';
+  }
+  // 현재 곡 가사의 LRC 첫 타임스탬프(초) — 없으면 null (예: "[00:05.00] [C]첫 가사" → 5)
+  function krSyncLrcFirstTime() {
+    const song = (typeof krFindSavedSong === 'function' && currentSongId) ? krFindSavedSong(currentSongId) : null;
+    const text = song && typeof song.lyrics === 'string' ? song.lyrics : '';
+    if (!text) return null;
+    let first = null;
+    const re = /^\s*\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]/;
+    String(text).split('\n').forEach((line) => {
+      const m = re.exec(line);
+      if (!m) return;
+      const frac = m[3] ? parseInt(m[3], 10) / Math.pow(10, m[3].length) : 0;
+      const t = parseInt(m[1], 10) * 60 + parseInt(m[2], 10) + frac;
+      if (first === null || t < first) first = t;
+    });
+    return first;
+  }
+  function krSyncSetStatus(text, tone) {
+    const el = document.getElementById('krSyncStatus');
+    if (!el) return;
+    if (el.textContent !== text) el.textContent = text;
+    if (tone) el.dataset.tone = tone; else delete el.dataset.tone;
+  }
+  function krSyncUpdateStatus() {
+    if (krSyncWaiting && krPlaySyncOn) {
+      const rem = Math.max(0, krSyncWaitDelay - ((mrAudio.currentTime || 0) - krSyncStartTime));
+      krSyncSetStatus(`⏳ 전주 대기 ${krSyncFmtOffset(rem)}s`, 'wait');
+      return;
+    }
+    if (krPlaySyncOn && krSyncGuitarStarted) {
+      krSyncSetStatus(`✅ 동시 재생 중 · 지연 ${krSyncFmtOffset(krSyncOffset)}s`, 'on');
+      return;
+    }
+    const first = krSyncLrcFirstTime();
+    if (krSyncUseLrc && first !== null && first > 0) {
+      krSyncSetStatus(`🎤 첫 가사 ${krSyncFmtOffset(krSyncOffset)}s에 출발`, 'lrc');
+    } else if (krSyncOffset > 0) {
+      krSyncSetStatus(`⏳ 지연 ${krSyncFmtOffset(krSyncOffset)}s 후 기타 출발`, '');
+    } else if (krSyncOffset < 0) {
+      krSyncSetStatus(`⚡ 지연 ${krSyncFmtOffset(krSyncOffset)}s · 즉시 출발`, '');
+    } else {
+      krSyncSetStatus('🎵 MR 소리와 함께 출발 · 0.0s', '');
+    }
+  }
+  function krSyncRenderUi() {
+    const inp = document.getElementById('krSyncOffsetInput');
+    if (inp) inp.value = krSyncFmtOffset(krSyncOffset);
+    const lrcBtn = document.getElementById('krSyncLrcBtn');
+    if (lrcBtn) {
+      const first = krSyncLrcFirstTime();
+      const hasLrc = first !== null && first > 0;
+      lrcBtn.classList.toggle('active', !!krSyncUseLrc);
+      lrcBtn.setAttribute('aria-pressed', krSyncUseLrc ? 'true' : 'false');
+      lrcBtn.title = krSyncUseLrc
+        ? `🎤 첫 가사 맞춤 ON — LRC 첫 가사 ${krSyncFmtOffset(krSyncOffset)}초에 기타 출발 (누르면 해제 · 수동 조정 시 수동값 우선)`
+        : (hasLrc ? `🎤 첫 가사 맞춤 — 이 곡 LRC 첫 가사 ${krSyncFmtOffset(first)}초에 맞춰 기타 출발 대기` : '🎤 첫 가사 맞춤 — 이 곡에는 LRC 첫 타임스탬프([00:05.0])가 없어요');
+    }
+    const pickBtn = document.getElementById('krSyncPickBtn');
+    if (pickBtn) pickBtn.disabled = !(mrAudio && mrAudio.hasAttribute('src'));
+    krSyncUpdateStatus();
+  }
+  // 현재 MR·곡 기준으로 저장된 시작 지연을 복원한다 (없으면 0.0초 · LRC 자동 OFF)
+  function krSyncLoadForCurrent() {
+    krSyncLoadStore();
+    const key = krSyncOffsetKey();
+    const songKey = krSyncSongOffsetKey();
+    let rec = key ? krSyncOffsets[key] : null;
+    if (!rec && songKey && krSyncOffsets[songKey]) rec = krSyncOffsets[songKey];
+    if (rec && typeof rec === 'object' && Number.isFinite(Number(rec.offset))) {
+      krSyncOffset = krSyncClampOffset(Number(rec.offset));
+      krSyncUseLrc = !!rec.lrc;
+    } else {
+      krSyncOffset = 0;
+      krSyncUseLrc = false;
+    }
+    if (krSyncUseLrc) {
+      const first = krSyncLrcFirstTime();
+      if (first !== null && first > 0) krSyncOffset = krSyncClampOffset(first);
+    }
+    krSyncRenderUi();
+  }
+  function krSyncSaveForCurrent() {
+    const key = krSyncOffsetKey() || krSyncSongOffsetKey();
+    if (!key) return false;
+    krSyncOffsets[key] = { offset: krSyncClampOffset(krSyncOffset), lrc: !!krSyncUseLrc, updatedAt: Date.now() };
+    krSyncSaveStore();
+    return true;
+  }
+  function krSyncClearWaitTimer() {
+    if (krSyncWaitTimer !== null) { try { clearTimeout(krSyncWaitTimer); } catch (e) {} krSyncWaitTimer = null; }
+  }
+  // 대기 타이머·대기 상태·동시 시퀀스를 모두 해제 (잔존 타이머·중복 발화 0)
+  function krSyncCancelPending(opts) {
+    opts = opts || {};
+    krSyncClearWaitTimer();
+    const wasPending = krSyncArmed || krSyncWaiting || krSyncGuitarStarted;
+    krSyncArmed = false;
+    krSyncWaiting = false;
+    krSyncGuitarStarted = false;
+    krSyncWaitDelay = 0;
+    if (opts.restoreLoop) { try { mrAudio.loop = true; } catch (e) {} }
+    if (wasPending) krSyncUpdateStatus();
+  }
+  // MR을 다른 음원으로 바꿀 때 동시 대기·상태를 깨끗이 정리
+  function krSyncHandleMrSourceChange() {
+    krSyncClearWaitTimer();
+    krSyncArmed = false;
+    krSyncWaiting = false;
+    krSyncGuitarStarted = false;
+    krSyncWaitDelay = 0;
+    if (krPlaySyncOn) {
+      if (playing) togglePlay();
+      krPlaySyncOn = false;
+      krSetPlaySyncUi();
+    }
+    try { mrAudio.loop = true; } catch (e) {}
+  }
+  // 지연 초 도달 → 기타 코드 진행을 첫 코드(1번)부터 정확히 출발
+  function krSyncStartGuitar() {
+    krSyncClearWaitTimer();
+    krSyncWaiting = false;
+    krSyncArmed = false;
+    krSyncGuitarStarted = true;
+    if (!playing) {
+      if (typeof isStartLockedInOneChord === 'function' && isStartLockedInOneChord()) {
+        krSyncGuitarStarted = false;
+        krSyncUpdateStatus();
+        return;
+      }
+      // togglePlay 가 stepIdx=0 · barIdx=0 · 첫 코드 배지로 초기화하고 첫 박부터 출발한다
+      togglePlay();
+    }
+    krSyncUpdateStatus();
+    showToast(`🔗 동시 시작! — ${krSyncFmtOffset(krSyncOffset)}초 지점에서 기타가 첫 코드부터 출발해요 · 어느 쪽 정지를 눌러도 함께 멈춰요`, 'var(--good)', 2400);
+  }
+  // 지연 대기 루프 — MR currentTime 기준이라 일시정지·seek·배속에도 오차 없이 다시 평가한다
+  function krSyncWaitTick() {
+    krSyncWaitTimer = null;
+    if (!krSyncWaiting || !krSyncArmed || !krPlaySyncOn) return;
+    if (mrAudio.paused || mrAudio.ended) return;
+    const elapsed = (mrAudio.currentTime || 0) - krSyncStartTime;
+    const rem = krSyncWaitDelay - elapsed;
+    if (rem <= 0.02) { krSyncStartGuitar(); return; }
+    krSyncSetStatus(`⏳ 전주 대기 ${krSyncFmtOffset(Math.max(0, rem))}s`, 'wait');
+    krSyncWaitTimer = setTimeout(krSyncWaitTick, 40);
+  }
+  function krSyncBeginWait(delay) {
+    krSyncClearWaitTimer();
+    krSyncWaiting = true;
+    krSyncWaitDelay = delay;
+    krSyncUpdateStatus();
+    krSyncWaitTick();
+  }
+  // MR 실제 재생 시작('playing' / currentTime 기준) — 버퍼링 지연 제거 후 지연 대기 또는 즉시 출발
+  function krSyncOnMrPlaying() {
+    if (!krPlaySyncOn || !krSyncArmed || krSyncGuitarStarted || krSyncWaiting) return;
+    const delay = krSyncEffectiveDelay();
+    if (delay <= 0) {
+      krSyncStartGuitar();
+    } else {
+      krSyncBeginWait(delay);
+    }
+  }
+  // MR이 끝나면(ended) 기타도 즉시 정지 + 양쪽 버튼 상태 복귀 (동시 모드 ON일 때만)
+  function krSyncHandleMrEnded() {
+    if (!krPlaySyncOn) return false;
+    krSyncClearWaitTimer();
+    const wasGuitar = playing;
+    const wasWaiting = krSyncWaiting;
+    krSyncArmed = false;
+    krSyncWaiting = false;
+    krSyncGuitarStarted = false;
+    krSyncWaitDelay = 0;
+    if (wasGuitar) togglePlay();
+    krPlaySyncOn = false;
+    try { mrAudio.loop = true; } catch (e) {}   // 다음 독립 재생은 기존처럼 반주만 계속 반복
+    krSetPlaySyncUi();
+    const pb = document.getElementById('mrPlayBtn');
+    if (pb) { pb.classList.remove('playing'); pb.textContent = '▶ 재생'; }
+    if (wasGuitar) showToast('🎵 반주가 끝나서 기타 연주도 함께 정지했어요', 'var(--good)', 2200);
+    else if (wasWaiting) showToast('🎵 반주가 끝났어요 — 기타 출발 전에 곡이 끝났어요', 'var(--good)', 2200);
+    krSyncUpdateStatus();
+    return true;
+  }
+  function krSyncSetOffset(v, opts) {
+    opts = opts || {};
+    const raw = String(v == null ? '' : v).trim();
+    if (raw === '' || !Number.isFinite(Number(raw))) { krSyncRenderUi(); return; }
+    krSyncOffset = krSyncClampOffset(raw);
+    if (!opts.keepLrc) krSyncUseLrc = false;   // 수동 조정 시 수동값 우선 (LRC 자동 맞춤 해제)
+    krSyncSaveForCurrent();
+    krSyncRenderUi();
+    // 지연 대기 중에 값을 바꿨어도 이미 도달했으면 바로 출발, 아니면 새 지연으로 대기 계속
+    if (krPlaySyncOn && krSyncWaiting && krSyncArmed && !krSyncGuitarStarted) {
+      krSyncWaitDelay = krSyncEffectiveDelay();
+      krSyncClearWaitTimer();
+      krSyncWaitTick();
+    }
   }
   // (v12.26.5) 🔗 동시 모드에서 한쪽을 정지하면 반대쪽도 함께 정지한다. 동시 모드가 아니면 아무것도 하지 않는다.
   function krSyncStopPartner(from) {
     if (!krPlaySyncOn) return false;
     let stopped = false;
+    const wasPending = krSyncArmed || krSyncWaiting;
     if (from === 'guitar') {
+      const mrActive = mrAudio && mrAudio.hasAttribute('src') && (!mrAudio.paused || wasPending);
+      krSyncCancelPending({ restoreLoop: true });
       if (mrAudio && mrAudio.hasAttribute('src') && !mrAudio.paused) {
         try { mrAudio.pause(); } catch (e) {}
-        stopped = true;
       }
+      stopped = mrActive;
     } else if (from === 'mr') {
-      if (playing) { togglePlay(); stopped = true; }
+      const wasActive = playing || wasPending;
+      krSyncCancelPending({ restoreLoop: true });
+      if (playing) togglePlay();
+      stopped = wasActive;
     }
     if (stopped) {
       krPlaySyncOn = false;
       krSetPlaySyncUi();
+      krSyncUpdateStatus();
       showToast('🔗 동시 정지 — 반주와 기타를 함께 멈췄어요', 'var(--good)', 1800);
     }
     return stopped;
   }
+  // 🎛️ 시작 지연 조절 UI — −0.5s / 숫자(-5.0~+30.0, 0.1 단위) / +0.5s / 🎤 첫 가사 맞춤 / 📍 지금 위치
+  document.getElementById('krSyncOffMinus').addEventListener('click', () => {
+    krSyncSetOffset(krSyncOffset - 0.5);
+    showToast(`🎛️ 기타 시작 지연 ${krSyncFmtOffset(krSyncOffset)}초`, 'var(--good)', 1200);
+  });
+  document.getElementById('krSyncOffPlus').addEventListener('click', () => {
+    krSyncSetOffset(krSyncOffset + 0.5);
+    showToast(`🎛️ 기타 시작 지연 ${krSyncFmtOffset(krSyncOffset)}초`, 'var(--good)', 1200);
+  });
+  const krSyncInputEl = document.getElementById('krSyncOffsetInput');
+  if (krSyncInputEl) {
+    krSyncInputEl.addEventListener('change', () => krSyncSetOffset(krSyncInputEl.value));
+    krSyncInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); krSyncSetOffset(krSyncInputEl.value); try { krSyncInputEl.blur(); } catch (err) {} }
+    });
+  }
+  document.getElementById('krSyncLrcBtn').addEventListener('click', () => {
+    if (krSyncUseLrc) {
+      krSyncUseLrc = false;
+      krSyncSaveForCurrent();
+      krSyncRenderUi();
+      showToast(`🎤 첫 가사 맞춤 해제 — 수동 지연 ${krSyncFmtOffset(krSyncOffset)}초 유지`, 'var(--good)', 1800);
+      return;
+    }
+    const first = krSyncLrcFirstTime();
+    if (first === null || first <= 0) {
+      krSyncRenderUi();
+      showToast('🎤 이 곡에는 LRC 첫 타임스탬프([00:05.0])가 없어요 — 가사에 [mm:ss.x] 형식을 넣어 주세요', 'var(--good)', 2600);
+      return;
+    }
+    krSyncOffset = krSyncClampOffset(first);
+    krSyncUseLrc = true;
+    krSyncSaveForCurrent();
+    krSyncRenderUi();
+    if (krPlaySyncOn && krSyncWaiting && krSyncArmed && !krSyncGuitarStarted) {
+      krSyncWaitDelay = krSyncEffectiveDelay();
+      krSyncClearWaitTimer();
+      krSyncWaitTick();
+    }
+    showToast(`🎤 LRC 첫 가사 ${krSyncFmtOffset(krSyncOffset)}초에 맞춰 기타 출발 대기`, 'var(--good)', 2000);
+  });
+  document.getElementById('krSyncPickBtn').addEventListener('click', () => {
+    if (!mrAudio || !mrAudio.hasAttribute('src')) {
+      showToast('🎵 MR 반주가 없어요 — 먼저 MR을 불러와 주세요', 'var(--good)', 2200);
+      return;
+    }
+    if (mrAudio.paused) {
+      showToast('▶ MR 재생 중 전주가 끝나는 순간 눌러 주세요', 'var(--good)', 2200);
+      return;
+    }
+    const cur = Math.round((mrAudio.currentTime || 0) * 10) / 10;
+    krSyncSetOffset(cur);
+    showToast(`📍 지금 위치 ${krSyncFmtOffset(krSyncOffset)}초를 기타 시작 지연으로 저장했어요`, 'var(--good)', 2200);
+  });
+  krSyncLoadStore();
+  krSyncLoadForCurrent();
   document.getElementById('mrPlayBtn').addEventListener('click', () => {
     if (!mrAudio.src) {
       showToast(krMrPickNoAudioMsg(), 'var(--good)', 2800);
@@ -9086,18 +9457,42 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     if (ov && ov.classList.contains('open') && !lyricsEditing) startLyricsSyncLoop();
     krSyncMrPlayUi();
   });
+  // (v12.26.7) 🔗 동시 모드 — MR 실제 소리가 나기 시작한 'playing' 시점 기준으로 지연 대기/출발을 시작한다
+  mrAudio.addEventListener('playing', () => {
+    if (!krPlaySyncOn || !krSyncArmed) return;
+    if (krSyncWaiting) {
+      // 일시정지 후 재개 — 남은 시간부터 대기 계속 (타이머 중복 없음)
+      krSyncClearWaitTimer();
+      krSyncWaitTick();
+    } else {
+      krSyncOnMrPlaying();
+    }
+  });
   mrAudio.addEventListener('pause', () => {
     stopLyricsSyncLoop(false);
+    if (krPlaySyncOn && krSyncWaiting && krSyncArmed && !mrAudio.ended) {
+      // 지연 대기 중 일시정지 — 타이머를 멈추고 남은 시간을 표시한다 (재개하면 'playing' 에서 다시 켜짐)
+      krSyncClearWaitTimer();
+      const rem = Math.max(0, krSyncWaitDelay - ((mrAudio.currentTime || 0) - krSyncStartTime));
+      krSyncSetStatus(`⏸ 전주 대기 일시정지 ${krSyncFmtOffset(rem)}s`, 'wait');
+    }
     krSyncMrPlayUi();
   });
   mrAudio.addEventListener('ended', () => {
     stopLyricsSyncLoop(false);
+    // (v12.26.7) 🔗 동시 모드 — MR이 끝나면 기타 자동 진행도 즉시 정지 + 양쪽 버튼 상태 복귀
+    krSyncHandleMrEnded();
     krSyncMrPlayUi();
   });
   // (v12.25-h) seek(되감기·구간 이동) 직후에도 가사 줄을 즉시 그 초로 맞춘다
   mrAudio.addEventListener('seeked', () => {
     const ov = document.getElementById('lyricsOverlay');
     if (ov && ov.classList.contains('open') && !lyricsEditing) updateLyricsSync();
+    // (v12.26.7) 지연 대기 중 seek — 새 위치 기준으로 오차·중복 없이 다시 평가
+    if (krPlaySyncOn && krSyncArmed && !krSyncGuitarStarted) {
+      if (krSyncWaiting) { krSyncClearWaitTimer(); krSyncWaitTick(); }
+      else krSyncOnMrPlaying();
+    }
   });
 
   // 🔊 BETA2.3 — MR 볼륨(0~100%) · 기타 볼륨(0~100%) : 저장 + 즉시 반영 + UI 동기화
@@ -9173,10 +9568,12 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   });
 
   document.getElementById('mrSyncStartBtn').addEventListener('click', () => {
-    // (v12.26.5) 🔗 동시 모드 토글 — ON 이면 반주·기타를 함께 시작, 한 번 더 누르면 해제(따로 제어)
+    // (v12.26.7) 🔗 동시 모드 토글 — ON 이면 MR 실제 소리(playing) 기준 + 곡별 시작 지연 후 기타 출발, MR이 끝나면 기타도 자동 정지
     if (krPlaySyncOn) {
       krPlaySyncOn = false;
+      krSyncCancelPending({ restoreLoop: true });
       krSetPlaySyncUi();
+      krSyncUpdateStatus();
       showToast('🔗 동시 모드 해제 — MR·기타를 따로 재생/정지할 수 있어요', 'var(--good)', 1800);
       return;
     }
@@ -9192,19 +9589,30 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       ab.textContent = '🤖 자동 ON';
     }
     if (playing) togglePlay();
+    krSyncClearWaitTimer();
+    krSyncArmed = true;            // 'playing' 이벤트가 오면 지연 대기 → 도달 시 기타 출발
+    krSyncWaiting = false;
+    krSyncGuitarStarted = false;
     krPlaySyncOn = true;
+    try { mrAudio.loop = false; } catch (e) {}   // 동시 모드에서는 MR이 끝나면 'ended' 로 기타까지 함께 정지
     krSetPlaySyncUi();
-    mrAudio.currentTime = loopA !== null ? loopA : 0;
-    mrAudio.play().then(() => {
-      const playBtn = document.getElementById('mrPlayBtn');
-      playBtn.classList.add('playing');
-      playBtn.textContent = '⏸ 정지';
-      togglePlay();
-      showToast('🔗 동시 시작! — 어느 쪽 정지를 눌러도 반주·기타가 함께 멈춰요', 'var(--good)', 2200);
-    }).catch(() => {
-      krPlaySyncOn = false;
-      krSetPlaySyncUi();
-    });
+    const startAt = loopA !== null ? loopA : 0;
+    krSyncStartTime = startAt;
+    mrAudio.currentTime = startAt;
+    krSyncUpdateStatus();
+    const syncPlayPromise = mrAudio.play();
+    if (syncPlayPromise && typeof syncPlayPromise.then === 'function') {
+      syncPlayPromise.then(() => {
+        // play() 가 해결돼도 실제 소리 기준은 'playing' 이벤트 — 중복 출발은 내부 가드(krSyncArmed·Waiting·Started)로 막는다
+        if (krPlaySyncOn && krSyncArmed) krSyncOnMrPlaying();
+      }).catch(() => {
+        krSyncCancelPending({ restoreLoop: true });
+        krPlaySyncOn = false;
+        krSetPlaySyncUi();
+        krSyncUpdateStatus();
+        showToast('🎵 MR을 재생할 수 없어요 — 다시 시도해 주세요', 'var(--danger)', 2400);
+      });
+    }
   });
 
   document.getElementById('syncBeatBtn').addEventListener('click', () => {
