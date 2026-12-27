@@ -76,17 +76,17 @@
       "name": "키타런 (KITARUN)",
       "alternateName": ["키타런 스마트 기타", "KITARUN 스마트 기타"],
       "url": "https://happy-nuri.kr/kitarun/",
-      "description": "설치·회원가입 없이 폰 브라우저에서 바로 연주하는 무료 통기타 웹앱. 초보자 5탭(연습→곡·AI→연주→마켓→설정), 31종 주법, 12키 120운지, 5밴드 이퀄라이저, AI 쉬운 곡 만들기·2단계 가사 연출, 실시간 튜너, 5도권.",
+      "description": "설치·회원가입 없이 폰 브라우저에서 바로 연주하는 무료 통기타 웹앱. 초보자 5탭(곡·AI→연습→연주→마켓→설정), 31종 주법, 12키 120운지, 5밴드 이퀄라이저, AI 쉬운 곡 만들기·2단계 가사 연출, 실시간 튜너, 5도권.",
       "applicationCategory": "MusicApplication",
       "applicationSubCategory": "Guitar Practice",
       "operatingSystem": "Any (Web Browser)",
       "browserRequirements": "최신 모바일·PC 웹 브라우저 (JavaScript 필요)",
       "inLanguage": "ko-KR",
       "isAccessibleForFree": true,
-      "softwareVersion": "v12.26.5",
+      "softwareVersion": "v12.26.6",
       "image": "https://happy-nuri.kr/kitarun/og-kitarun.png",
       "featureList": [
-        "초보자 5탭 흐름: 연습 → 곡·AI → 연주 → 마켓 → 설정",
+        "초보자 5탭 흐름: 곡·AI → 연습 → 연주 → 마켓 → 설정",
         "31종 주법과 12키 120운지 코드 패드",
         "AI 쉬운 곡 만들기, 머니코드 24종, 프로 세부 설정",
         "2단계 가사 연출 편집기 (5분류 25태그 체크박스 모달)",
@@ -152,7 +152,7 @@
           "name": "초보자는 어디부터 연습하면 좋을까요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "첫 화면 🎓 연습 탭의 '▶ 추천 첫 연습 (C–G–Am–F · 72 BPM)'을 눌러 보세요. 코드 4개를 천천히 바꿔 치는 것부터 시작하면 되고, 지루해지면 같은 탭의 🎼 장르별 머니코드 연습기(7장르 × 24종)에서 좋아하는 장르로 바꿔 연습해 보세요."
+            "text": "첫 화면인 🎵 곡·AI 탭에서 내 곡을 고르거나, 🎓 연습 탭의 '▶ 추천 첫 연습 (C–G–Am–F · 72 BPM)'을 눌러 보세요. 코드 4개를 천천히 바꿔 치는 것부터 시작하면 되고, 지루해지면 같은 탭의 🎼 장르별 머니코드 연습기(7장르 × 24종)에서 좋아하는 장르로 바꿔 연습해 보세요."
           }
         },
         {
@@ -2168,14 +2168,14 @@ body {
 .kr-btn-ghost:active { background: rgba(245, 158, 11, 0.16); }
 .kr-manual-meta { font-size: 10.5px !important; color: #8fa1ba !important; text-align: center; line-height: 1.4 !important; }
 
-/* ✨ 사용설명서 최신 기능 블록 (2026-12-22~25 추가분) */
-.kr-update-box { display: flex; flex-direction: column; gap: 7px; padding: 10px 11px; border-radius: 11px; border: 1px solid rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.08); }
+/* ✨ 사용설명서 최신 기능 블록 (2026-12-22~25 추가분) — (v12.26.6) 코드·배지 줄바꿈으로 카드 오른쪽 밀림(넘침) 방지 */
+.kr-update-box { display: flex; flex-direction: column; gap: 7px; padding: 10px 11px; border-radius: 11px; border: 1px solid rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.08); min-width: 0; max-width: 100%; }
 .kr-update-head { font-size: 12px; font-weight: 800; color: #fbbf24; line-height: 1.45; }
 .kr-update-list { margin: 0; padding: 0; list-style: none; counter-reset: krupd; display: flex; flex-direction: column; gap: 6px; }
 .kr-update-list li { position: relative; padding-left: 19px; font-size: 11.8px; line-height: 1.62; color: #d5deeb; counter-increment: krupd; }
 .kr-update-list li::before { content: counter(krupd); position: absolute; left: 0; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #f59e0b; color: #101a2c; font-size: 9.5px; font-weight: 800; line-height: 14px; text-align: center; }
 .kr-update-list li b { color: #fde6b3; }
-.kr-update-list li code { white-space: nowrap; }
+.kr-update-list li code { white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; display: inline-block; }
 /* 🎛️ MR Maker 베이직 / 프로 2단 구성 */
 .kr-tier-box { display: flex; flex-direction: column; gap: 5px; padding: 10px 11px; border-radius: 11px; border: 1px solid rgba(245, 158, 11, 0.32); background: rgba(8, 20, 40, 0.55); }
 .kr-tier-box.pro { border-color: rgba(251, 191, 36, 0.62); background: rgba(245, 158, 11, 0.08); }
@@ -2235,8 +2235,8 @@ body {
 }
 .kr-acc-card[open] > summary { border-bottom: 1px solid rgba(245, 158, 11, 0.28); }
 .kr-acc-card[open] > summary .kr-acc-arrow { transform: rotate(180deg); background: rgba(245, 158, 11, 0.26); }
-.kr-acc-body { display: flex; flex-direction: column; gap: 9px; padding: 13px 15px 15px; }
-.kr-acc-body code { padding: 1px 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); color: #fde6b3; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+.kr-acc-body { display: flex; flex-direction: column; gap: 9px; padding: 13px 15px 15px; min-width: 0; }
+.kr-acc-body code { padding: 1px 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); color: #fde6b3; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; display: inline-block; }
 .kr-acc-actions { display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
 .kr-acc-btn { width: 100%; font-family: inherit; -webkit-appearance: none; appearance: none; }
 .kr-btn:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
@@ -3871,7 +3871,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-mr-row .kr-mr-picked { flex-shrink: 0; font-size: 10px; font-weight: 800; color: #0b1220; background: var(--brass); border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
 
 /* ============================================================
-   🧪 BETA2 — 5탭(연습·곡·AI·연주·마켓·설정) · 딥네이비+골드 크롬 · 연습 도우미 · 곡·AI 패널
+   🧪 BETA2 — 5탭(곡·AI·연습·연주·마켓·설정) · 딥네이비+골드 크롬 · 연습 도우미 · 곡·AI 패널
    · .strum-area(기타줄·사운드홀)만 나무결 유지 / 나머지 상단 UI는 딥네이비(#0b1220·#111c33·#162440)+골드(#f0c451·#d4a63a)
    ============================================================ */
 
@@ -3882,7 +3882,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .topbar .tone-group .kr-faq-open-btn { letter-spacing: 0.1px; }
 .topbar .tone-group .kr-faq-open-btn:active { transform: scale(0.95); background: rgba(240, 196, 81, 0.26); }
 
-/* 2) 5탭 바 — 390px·360px 모두 1줄 고정 (연습 · 곡·AI · 연주 · 마켓 · 설정) */
+/* 2) 5탭 바 — 390px·360px 모두 1줄 고정 (곡·AI · 연습 · 연주 · 마켓 · 설정) */
 .main-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 5px 7px; background: #0a1425; border-bottom: 1px solid rgba(212, 166, 58, 0.28); }
 .main-tab-btn { min-width: 0; min-height: 36px; padding: 4px 1px; border-radius: 9px; border: 1px solid rgba(212, 166, 58, 0.30); background: linear-gradient(180deg, #1b2e52 0%, #131f38 100%); color: #c8d4e6; font-size: 11.5px; font-weight: 800; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .main-tab-btn.active { background: linear-gradient(135deg, #f0c451 0%, #d4a63a 100%); color: #0b1220; border-color: #ffe08a; box-shadow: 0 2px 10px rgba(240, 196, 81, 0.30); }
@@ -4000,7 +4000,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-vol-val { flex-shrink: 0; min-width: 40px; text-align: right; font-family: 'JetBrains Mono', 'Pretendard Variable', monospace; font-size: 12px; font-weight: 800; color: #f0c451; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .kr-vol-strip.is-muted .kr-vol-val { color: #ff9b9b; }
 .kr-vol-strip.is-muted .kr-vol-range { accent-color: #c96060; }
-/* 연주 탭(.app.page-play) 전용 — 연습·곡·AI·마켓·설정 탭에서는 숨긴다 */
+/* 연주 탭(.app.page-play) 전용 — 곡·AI·연습·마켓·설정 탭에서는 숨긴다 */
 .app:not(.page-play) .kr-vol-strip { display: none !important; }
 
 /* 12) 🎬 BETA2.4 — 2단계 가사 연출 편집기 (선택 · 접힘 기본 · 딥네이비+골드 #d4af37) */
@@ -4656,14 +4656,14 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         <button class="pill-btn" id="tipsModalClose">닫기</button>
       </div>
       <div style="display:flex; flex-direction:column; gap:8px; font-size:12px; line-height:1.5; color:var(--cream);">
-        <div class="key-section-label" style="margin-top:2px;">🧭 초보자 5탭 흐름 — 연습 → 곡·AI → 연주 → 마켓 → 설정</div>
+        <div class="key-section-label" style="margin-top:2px;">🧭 초보자 5탭 흐름 — 곡·AI → 연습 → 연주 → 마켓 → 설정</div>
         <div style="padding:8px 10px; border-radius:9px; border:1px solid rgba(212, 166, 58,0.35); background:rgba(22, 36, 64,0.8);">
-          <div style="font-weight:800; color:#fcd34d; margin-bottom:2px;">🎓 연습 (첫 화면)</div>
-          첫 화면은 <b>🎓 연습</b>이에요. <b>▶ 추천 첫 연습 (C–G–Am–F · 72 BPM)</b>으로 바로 시작하거나 <b>🎯 코드 연습</b>·<b>🥁 스트록 연습</b>·<b>🧭 5도권</b>·<b>🎙 튜너</b>를 골라 보세요. <b>🎼 장르별 머니코드 연습기</b>에서 원하는 장르를 누르면 대표 코드 진행(7장르 24종)이 바로 바뀌고, <b>🎸 코드 악보함</b>·<b>🎤 가사</b>로 저장해 둔 내 곡을 여기서 바로 불러와 연습할 수 있어요.
+          <div style="font-weight:800; color:#fcd34d; margin-bottom:2px;">🎵 곡·AI (첫 화면)</div>
+          첫 화면은 <b>🎵 곡·AI</b>예요. <b>✨ AI 쉬운 곡 만들기</b>로 버튼만 톡톡 눌러 노래 프롬프트를 만들고, <b>🎛️ 프로 세부 설정</b>(6그룹 25칩)과 <b>🎬 2단계 가사 연출 편집기</b>(Suno·Udio·해피 공통)로 숨소리·호흡·줄별 연출까지 다듬어요. 줄별 연출은 줄을 누르면 열리는 <b>☑️ 체크박스 모달</b>에서 5분류 25태그를 골라 <b>적용</b>만 누르면 돼요. <b>🎵 MR 보관함</b>·<b>🎸 코드 악보함</b>·<b>가사 · LRC</b>도 여기서 열립니다.
         </div>
         <div style="padding:8px 10px; border-radius:9px; border:1px solid rgba(212, 166, 58,0.35); background:rgba(22, 36, 64,0.8);">
-          <div style="font-weight:800; color:#fcd34d; margin-bottom:2px;">🎵 곡·AI</div>
-          <b>✨ AI 쉬운 곡 만들기</b>로 버튼만 톡톡 눌러 노래 프롬프트를 만들고, <b>🎛️ 프로 세부 설정</b>(6그룹 25칩)과 <b>🎬 2단계 가사 연출 편집기</b>(Suno·Udio·해피 공통)로 숨소리·호흡·줄별 연출까지 다듬어요. 줄별 연출은 줄을 누르면 열리는 <b>☑️ 체크박스 모달</b>에서 5분류 25태그를 골라 <b>적용</b>만 누르면 돼요. <b>🎵 MR 보관함</b>·<b>🎸 코드 악보함</b>·<b>가사 · LRC</b>도 여기서 열립니다.
+          <div style="font-weight:800; color:#fcd34d; margin-bottom:2px;">🎓 연습</div>
+          <b>▶ 추천 첫 연습 (C–G–Am–F · 72 BPM)</b>으로 바로 시작하거나 <b>🎯 코드 연습</b>·<b>🥁 스트록 연습</b>·<b>🧭 5도권</b>·<b>🎙 튜너</b>를 골라 보세요. <b>🎼 장르별 머니코드 연습기</b>에서 원하는 장르를 누르면 대표 코드 진행(7장르 24종)이 바로 바뀌고, <b>🎸 코드 악보함</b>·<b>🎤 가사</b>로 저장해 둔 내 곡을 여기서 바로 불러와 연습할 수 있어요.
         </div>
         <div style="padding:8px 10px; border-radius:9px; border:1px solid rgba(212, 166, 58,0.35); background:rgba(22, 36, 64,0.8);">
           <div style="font-weight:800; color:#fcd34d; margin-bottom:2px;">🎸 연주</div>
@@ -4812,7 +4812,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
             <span class="kr-faq-q">초보자는 어디부터 연습하면 좋을까요?</span>
             <span class="kr-faq-arrow" aria-hidden="true">▾</span>
           </summary>
-          <div class="kr-faq-a"><p>첫 화면 🎓 연습 탭의 '▶ 추천 첫 연습 (C–G–Am–F · 72 BPM)'을 눌러 보세요. 코드 4개를 천천히 바꿔 치는 것부터 시작하면 되고, 지루해지면 같은 탭의 🎼 장르별 머니코드 연습기(7장르 × 24종)에서 좋아하는 장르로 바꿔 연습해 보세요.</p></div>
+          <div class="kr-faq-a"><p>첫 화면인 🎵 곡·AI 탭에서 내 곡을 고르거나, 🎓 연습 탭의 '▶ 추천 첫 연습 (C–G–Am–F · 72 BPM)'을 눌러 보세요. 코드 4개를 천천히 바꿔 치는 것부터 시작하면 되고, 지루해지면 같은 탭의 🎼 장르별 머니코드 연습기(7장르 × 24종)에서 좋아하는 장르로 바꿔 연습해 보세요.</p></div>
         </details>
       </div>
       <div class="kr-faq-group">
@@ -5754,11 +5754,11 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </div>
     </details>
 
-    <!-- (3) 사용설명서 상세본 다운로드 카드 — 접이식 아코디언 (v12.26 개정판 · 22쪽) -->
+    <!-- (3) 사용설명서 상세본 다운로드 카드 — 접이식 아코디언 (v12.26.6 최신 기준 · 26쪽) -->
     <details class="kr-footer-card kr-acc-card" id="krManualCard">
       <summary>
         <span class="kr-acc-sum-body">
-          <span class="kr-card-badge">상세 사용설명서 · v12.26</span>
+          <span class="kr-card-badge">상세 사용설명서 · v12.26.6</span>
           <span class="kr-acc-title">📖 KITARUN 사용설명서 상세본 (PDF)</span>
           <span class="kr-acc-sub">A4 · 26쪽 · 초보자 5탭 흐름 + 딥네이비·골드 · 곡·AI 프로 세부 설정 · 2단계 가사 연출 · MR Maker 새 가격</span>
         </span>
@@ -5766,16 +5766,15 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </summary>
       <div class="kr-acc-body">
         <p>
-          <b>🎓 연습 → 🎵 곡·AI → 🎸 연주 → 🛒 마켓 → ⚙️ 설정</b>, 초보자 5탭 흐름을 따라가며 버튼 하나하나의 역할을
-          그림처럼 풀어 쓴 <b>v12.26 개정판</b>입니다. 내려받아 소지하거나 새 탭에서 바로 펼쳐 보세요.
+          <b>🎵 곡·AI → 🎓 연습 → 🎸 연주 → 🛒 마켓 → ⚙️ 설정</b>, 초보자 5탭 흐름을 따라가며 버튼 하나하나의 역할을
+          그림처럼 풀어 쓴 <b>v12.26.6 최신 기준</b>의 안내서입니다. 내려받아 소지하거나 새 탭에서 바로 펼쳐 보세요.
         </p>
         <div class="kr-update-box">
-          <div class="kr-update-head">🆕 v12.26 초보자 5탭 개편 (2026년 12월 27일 개정 · 상세본 P.03~11)</div>
+          <div class="kr-update-head">🆕 v12.26 초보자 5탭 개편 — 최신 기준 v12.26.6 (2026년 12월 28일 정리 · 상세본 P.03~11)</div>
           <ol class="kr-update-list">
-            <li><b>5탭 초보자 흐름 + 딥네이비·골드</b> — 첫 화면은 <code>🎓 연습</code>. <code>🎓 연습 → 🎵 곡·AI → 🎸 연주 → 🛒 마켓 → ⚙️ 설정</code> 순서로 나뉘고, 기타줄(운지 덱)만 나무결을 그대로 지켰어요.</li>
+            <li><b>5탭 초보자 흐름 + 딥네이비·골드</b> — 첫 화면은 <code>🎵 곡·AI</code>. <code>🎵 곡·AI → 🎓 연습 → 🎸 연주 → 🛒 마켓 → ⚙️ 설정</code> 순서로 나뉘고, 기타줄(운지 덱)만 나무결을 그대로 지켰어요.</li>
+            <li><b>🎵 곡·AI 탭</b> — ① <b>🎛️ 프로 세부 설정</b>: 호흡·가사 밀도, 박자·그루브, 전주·간주, 보컬 질감(숨소리 포함), 후렴 폭발력, 충돌 정리 6그룹 25칩. 손대지 않으면 기본(자동) 그대로. ② <b>🎬 2단계 가사 연출 편집기 (Suno·Udio·해피 공통)</b>: 1단계 무료 AI 가사 프롬프트 → 2단계 확정 가사를 줄별로 나눠 <b>☑️ 체크박스 모달</b>(5분류 25태그)로 연출 선택. <code>[Verse 1]</code> 같은 구간 머리글도 자동 인식하고 <code>kr_stage2_draft_v1</code>로 자동 저장돼요.</li>
             <li><b>🎓 연습 탭</b> — <code>▶ 추천 첫 연습 (C–G–Am–F · 72 BPM)</code>, <code>🎼 장르별 머니코드 연습기</code> 7장르 × 24종, <code>🎸 코드 악보함</code>·<code>🎤 가사</code>로 저장한 곡 바로 불러오기, <code>🧭 5도권</code>·<code>🎙 튜너</code>.</li>
-            <li><b>🎵 곡·AI 탭 ① 🎛️ 프로 세부 설정</b> — 호흡·가사 밀도, 박자·그루브, 전주·간주, 보컬 질감(숨소리 포함), 후렴 폭발력, 충돌 정리 6그룹 25칩. 손대지 않으면 기본(자동) 그대로.</li>
-            <li><b>🎵 곡·AI 탭 ② 🎬 2단계 가사 연출 편집기 (Suno·Udio·해피 공통)</b> — 1단계 무료 AI 가사 프롬프트 → 2단계 확정 가사를 줄별로 나눠 <b>☑️ 체크박스 모달</b>(5분류 25태그)로 연출 선택. <code>[Verse 1]</code> 같은 구간 머리글도 자동 인식하고 <code>kr_stage2_draft_v1</code>로 자동 저장돼요.</li>
             <li><b>🎸 연주 탭</b> — <code>🎵 MR 볼륨</code>·<code>🎸 기타 볼륨</code> 독립 슬라이더(0~100%), <code>현재 키 · 카포</code> 배지, <code>🎵 MR 보관함</code> 곡별 <code>⬇ 다운</code> 버튼.</li>
             <li><b>🛒 마켓 · ⚙️ 설정 탭</b> — 입문자 카테고리 칩(튜너·피크는 12월 28일 추가 예정), <code>🔄 소리·화면만 초기화</code>(곡함·MR 보관함은 유지)와 <code>📖 이용 안내</code>.</li>
             <li><b>💡 초보자 인라인 팁</b> — 헷갈리기 쉬운 곳마다 1문장 <code>💡</code> 팁을 붙여 두었어요(상세본 P.22에 모음).</li>
@@ -5799,7 +5798,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
           <a class="kr-btn kr-btn-gold" href="./KITARUN_사용설명서_상세본.pdf" download="KITARUN_사용설명서_상세본.pdf">⬇ 사용설명서 PDF 내려받기</a>
           <a class="kr-btn kr-btn-ghost" href="./KITARUN_사용설명서_상세본.pdf" target="_blank" rel="noopener">📖 새 탭에서 바로 보기</a>
         </div>
-        <p class="kr-manual-meta">A4 · 26쪽 · 2026년 12월 27일 개정 (v12.26) · 무료 제공</p>
+        <p class="kr-manual-meta">A4 · 26쪽 · 2026년 12월 27일 개정 · 최신 기준 v12.26.6 · 무료 제공</p>
       </div>
     </details>
 
@@ -5916,7 +5915,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver" id="krFooterVer">v12.26.5</p>
+      <p class="kr-footer-ver" id="krFooterVer">v12.26.6</p>
     </footer>
   </div>
 </section>
