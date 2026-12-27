@@ -42,7 +42,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://happy-nuri.kr/kitarun/">
 <meta property="og:title" content="KITARUN 키타런 — 내 손안의 무료 통기타 스튜디오">
-<meta property="og:description" content="설치·회원가입 없이 폰 브라우저에서 바로 치는 무료 통기타 스튜디오. 초보자 5탭, 31종 주법, 120운지, AI 쉬운 곡 만들기·2단계 가사 연출, 13주 무료 강의, 25쪽 사용설명서까지 모두 무료.">
+<meta property="og:description" content="설치·회원가입 없이 폰 브라우저에서 바로 치는 무료 통기타 스튜디오. 초보자 5탭, 31종 주법, 120운지, AI 쉬운 곡 만들기·2단계 가사 연출, 13주 무료 강의, 26쪽 사용설명서까지 모두 무료.">
 <meta property="og:image" content="https://happy-nuri.kr/kitarun/og-kitarun.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -50,7 +50,7 @@
 <meta property="og:image:alt" content="KITARUN 키타런 — 내 손안의 무료 통기타 스튜디오">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="KITARUN 키타런 — 내 손안의 무료 통기타 스튜디오">
-<meta name="twitter:description" content="설치·회원가입 없이 폰 브라우저에서 바로 치는 무료 통기타 스튜디오. 초보자 5탭, 31종 주법, 120운지, AI 쉬운 곡 만들기·2단계 가사 연출, 13주 무료 강의, 25쪽 사용설명서까지 모두 무료.">
+<meta name="twitter:description" content="설치·회원가입 없이 폰 브라우저에서 바로 치는 무료 통기타 스튜디오. 초보자 5탭, 31종 주법, 120운지, AI 쉬운 곡 만들기·2단계 가사 연출, 13주 무료 강의, 26쪽 사용설명서까지 모두 무료.">
 <meta name="twitter:image" content="https://happy-nuri.kr/kitarun/og-kitarun.png">
 <meta name="twitter:image:alt" content="KITARUN 키타런 — 내 손안의 무료 통기타 스튜디오">
 <script type="application/ld+json">
@@ -92,7 +92,7 @@
         "2단계 가사 연출 편집기 (5분류 25태그 체크박스 모달)",
         "실시간 튜너, 5도권 휠, 5밴드 이퀄라이저 14프리셋",
         "가사·LRC 타임스탬프 싱크, MR 배속·A-B 반복",
-        "왕초보 13주 무료 유튜브 강의, A4 25쪽 사용설명서 PDF"
+        "왕초보 13주 무료 유튜브 강의, A4 26쪽 사용설명서 PDF"
       ],
       "offers": {
         "@type": "Offer",
@@ -109,7 +109,7 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "키타런은 설치나 회원가입이 필요한가요?",
+          "name": "설치나 회원가입, 이용 요금이 필요한가요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "아니요. https://happy-nuri.kr/kitarun/ 주소를 폰이나 PC 브라우저에서 열면 바로 연주할 수 있습니다. 앱 설치, 회원가입, 로그인, 이용 요금이 모두 필요 없는 무료 웹앱입니다."
@@ -117,26 +117,122 @@
         },
         {
           "@type": "Question",
-          "name": "저장한 곡이나 가사가 다른 사람과 공유되나요?",
+          "name": "저장한 곡·가사·MR이 다른 사람과 공유되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아니요. 코드 악보함, 가사·LRC, MR 보관함, 소리·화면 설정은 서버 계정이 아니라 지금 사용하는 브라우저의 로컬 저장소와 IndexedDB에만 저장됩니다. 그래서 다른 사람이나 다른 기기·브라우저와 자동으로 공유되지 않으며, 브라우저의 사이트 데이터를 지우면 함께 지워질 수 있습니다."
+            "text": "아니요. 코드 악보함, 가사·LRC, MR 보관함, 소리·화면 설정은 서버 계정이 아니라 지금 사용하는 브라우저의 로컬 저장소(localStorage)와 IndexedDB에만 저장됩니다. 그래서 다른 사람이나 다른 기기·브라우저와 자동으로 공유되지 않으며, 브라우저의 사이트 데이터를 지우면 함께 지워질 수 있습니다. 중요한 가사는 가사 목록의 .txt 다운로드 버튼으로 백업해 두세요."
           }
         },
         {
           "@type": "Question",
-          "name": "왕초보 강의와 사용설명서도 있나요?",
+          "name": "폰 홈 화면에 앱처럼 추가할 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네. 유튜브에서 '왕초보 13주 통기타 완성' 무료 강의를 매주 토요일 올립니다. 1주차(헤드부터 브릿지까지 부위 명칭·용어·필수 악세사리 6종)는 https://youtu.be/lE1UfLHPTok 에서 무료로 볼 수 있습니다. 앱 안의 '사용설명서 상세본'은 A4 25쪽 PDF로 누구나 무료로 내려받아 볼 수 있습니다."
+            "text": "네. 안드로이드 Chrome은 주소창 오른쪽의 ⋮ 메뉴에서 '홈 화면에 추가', 아이폰 Safari는 아래 공유 버튼에서 '홈 화면에 추가'를 누르면 됩니다. 별도 앱을 설치하지 않고도 홈 화면 아이콘으로 키타런을 바로 열 수 있습니다."
           }
         },
         {
           "@type": "Question",
-          "name": "PC용 MR Maker 요금은 얼마인가요?",
+          "name": "기타 소리가 안 날 때는 어떻게 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "PC용 KITARUN MR Maker는 음원에서 보컬·반주를 분리하고 코드·가사(LRC)를 추출하는 유료 PC 프로그램으로, 3회 무료 체험이 제공됩니다. 베이직은 14,900원(얼리버드 9,900원), 프로는 24,900원이며 1회 결제 후 평생 소장 방식입니다. 2027년 1월 정식 오픈 예정입니다."
+            "text": "아이폰은 기기 옆의 물리 무음 스위치가 켜져 있으면 소리가 나지 않으니 스위치를 해제해 주세요. 미디어 볼륨이 줄어 있지 않은지 확인하고, 브라우저 정책상 첫 터치 전에는 소리가 열리지 않으니 화면을 한 번 터치한 뒤 코드를 다시 눌러 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "마이크 연주체크·실시간 튜너가 작동하지 않을 때는?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "브라우저 주소창의 마이크 권한을 '허용'으로 바꿔 주세요. 튜너와 연주체크는 주변 소음이 적은 조용한 곳에서 쓰는 것이 좋고, 주소가 https://happy-nuri.kr/kitarun/ 인지도 확인해 주세요. 마이크는 HTTPS 보안 주소에서만 사용할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "초보자는 어디부터 연습하면 좋을까요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "첫 화면 🎓 연습 탭의 '▶ 추천 첫 연습 (C–G–Am–F · 72 BPM)'을 눌러 보세요. 코드 4개를 천천히 바꿔 치는 것부터 시작하면 되고, 지루해지면 같은 탭의 🎼 장르별 머니코드 연습기(7장르 × 24종)에서 좋아하는 장르로 바꿔 연습해 보세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "카포(조옮김)는 언제 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "손가락이 아파서 어려운 코드 폼을 쉽게 바꾸고 싶을 때, 또는 원곡 키가 내 목소리 음역대와 맞지 않을 때 사용합니다. 예를 들어 카포를 2프렛에 끼우고 쉬운 코드 폼으로 치면 실제 소리는 원곡 키보다 반음 2개(한 키) 높아져 내 목소리에 맞추기 쉬워집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "곡을 고르면 연습·스트록·가사 화면이 같이 바뀌나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. v12.26.3부터 코드 악보함·가사함·추천 자료실에서 곡을 선택하면 '현재 곡' 바와 진행연습·주법·BPM·가사 헤더가 함께 바뀌도록 유기적으로 동기화됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MR 볼륨과 기타 볼륨을 따로 조절하거나 MR을 내려받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 🎸 연주 탭에서 MR 볼륨과 기타 볼륨을 각각 0~100%로 따로 조절할 수 있고, 🎵 MR 보관함에 담은 곡은 곡별 '⬇ 다운' 버튼으로 폰이나 PC에 파일로 저장할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 쉬운 곡 만들기·2단계 가사 연출 편집기는 어떻게 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1단계에서 무료 AI로 가사를 확정한 뒤, 2단계에서 가사를 줄별로 나눠 체크박스 모달로 구간·연출 태그(5분류 25태그)를 고르면 완성 프롬프트가 만들어집니다. 이 프롬프트를 Suno·Udio 같은 AI 음악 도구에 그대로 붙여 넣으면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "가사 싱크(LRC) [00:10.4] 가사는 어떻게 맞추나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "곡이 있는 MP3를 기준으로 전주가 끝나고 첫 보컬이 시작되는 시각을 소수 첫째 자리까지 [00:10.4] 형식으로 적으면, 그 시각을 기준으로 가사가 자동으로 싱크됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "허밍 녹음 파일만으로 바로 노래를 만들 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "키타런은 프롬프트를 만들고 연주를 연습하는 웹앱이라, 허밍 녹음 파일로 노래(음원)를 직접 만들지는 않습니다. 허밍 음원을 바탕으로 노래를 만들고 싶다면 오디오 업로드를 지원하는 Suno 같은 AI 음악 도구를 이용해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "왕초보 강의는 어디서 보나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "매주 토요일 유튜브 '왕초보 13주 통기타 완성' 무료 강의가 새 주차로 올라옵니다. 1주차는 https://youtu.be/lE1UfLHPTok 에서 무료로 볼 수 있고, 앱 아래 🎥 왕초보 13주 강의실 카드에서도 바로 볼 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "상세 사용설명서 PDF는 무료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. A4 26쪽 PDF인 'KITARUN 사용설명서 상세본'을 https://happy-nuri.kr/kitarun/KITARUN_사용설명서_상세본.pdf 에서 무료로 열람·다운로드할 수 있습니다. 앱 아래 📖 사용설명서 카드에서도 내려받을 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PC용 KITARUN MR Maker 요금은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3회 무료 체험이 제공되고, 베이직 14,900원(얼리버드 9,900원), 프로 24,900원입니다. 1회 결제 후 평생 소장하는 방식이며, 2027년 1월 정식 오픈 예정입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "제휴·오류 문의나 공지사항은 어디서 확인하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "앱 상단 공지 바와 하단 '공지사항 보기' 버튼에서 공지사항(notices.json)을 확인할 수 있고, 제품 소개와 구매 안내는 링크스토리 https://happynuri.linkstory.co.kr/kitarun 에서 볼 수 있습니다. 오류·제휴 문의는 앱 하단의 카톡 문의, 이메일(happynuri012@gmail.com), 전화(070-8058-8795)로 보내 주세요."
           }
         }
       ]
@@ -2130,6 +2226,123 @@ body {
 @media (max-width: 360px) {
   .kr-acc-card > summary { padding: 14px 12px 13px 13px; }
   .kr-acc-title { font-size: 15px; }
+}
+/* ===== ❓ 자주 묻는 질문 (FAQ · 5대 카테고리 16문항 · #krFaqSection · v12.26.3) — 딥 네이비 + 골드, 기본 닫힘 ===== */
+/* <head> FAQPage JSON-LD(16문항)와 이 영역의 질문·답변 문구가 100% 동일해야 한다(Google 구조화 데이터 정책). */
+#krFaqSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 14px 15px;
+  border-radius: 16px;
+  border: 1px solid rgba(240, 196, 81, 0.46);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(240, 196, 81, 0.15) 0%, transparent 46%),
+    linear-gradient(180deg, var(--rosewood-light) 0%, var(--rosewood) 55%, var(--wood-dark) 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+  color: var(--cream);
+  scroll-margin-top: 12px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.kr-faq-head { display: flex; flex-direction: column; gap: 7px; padding: 0 2px; }
+.kr-faq-card .kr-faq-title {
+  margin: 0;
+  font-family: 'Do Hyeon', 'Pretendard Variable', 'Pretendard', sans-serif;
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  line-height: 1.3;
+  color: var(--accent);
+}
+.kr-faq-card .kr-faq-intro { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+.kr-faq-group { display: flex; flex-direction: column; gap: 7px; }
+.kr-faq-card .kr-faq-cat {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 5px 2px 1px;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--accent);
+  letter-spacing: -0.1px;
+}
+.kr-faq-cat-num {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 196, 81, 0.55);
+  background: rgba(240, 196, 81, 0.16);
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+.kr-faq-item {
+  border-radius: 12px;
+  border: 1px solid rgba(240, 196, 81, 0.28);
+  background: rgba(11, 18, 32, 0.62);
+  overflow: hidden;
+}
+.kr-faq-item > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 11px 12px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.kr-faq-item > summary::-webkit-details-marker { display: none; }
+.kr-faq-item > summary::marker { content: ''; }
+.kr-faq-item > summary:focus-visible { outline: 2px solid #fde68a; outline-offset: -2px; border-radius: 12px; }
+.kr-faq-item > summary:active { background: rgba(240, 196, 81, 0.08); }
+.kr-faq-q {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #fff7e0;
+  letter-spacing: -0.1px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.kr-faq-arrow {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 196, 81, 0.45);
+  background: rgba(240, 196, 81, 0.12);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  transition: transform 0.2s ease, background 0.15s ease;
+}
+.kr-faq-item[open] > summary { border-bottom: 1px solid rgba(240, 196, 81, 0.22); }
+.kr-faq-item[open] > summary .kr-faq-arrow { transform: rotate(180deg); background: rgba(240, 196, 81, 0.26); }
+.kr-faq-item[open] .kr-faq-q { color: var(--accent); }
+.kr-faq-a { padding: 11px 12px 13px; }
+.kr-faq-a p { margin: 0; font-size: 13px; line-height: 1.72; color: var(--muted); word-break: keep-all; overflow-wrap: break-word; }
+@media (prefers-reduced-motion: reduce) { .kr-faq-arrow { transition: none; } }
+@media (max-width: 360px) {
+  #krFaqSection { padding: 14px 11px 13px; }
+  .kr-faq-card .kr-faq-title { font-size: 19px; }
+  .kr-faq-q { font-size: 12.5px; }
 }
 /* 🎛️ MR 추출기 카드만 골드 강조 */
 #krMrMakerCard {
@@ -5275,7 +5488,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         <span class="kr-acc-sum-body">
           <span class="kr-card-badge">상세 사용설명서 · v12.26</span>
           <span class="kr-acc-title">📖 KITARUN 사용설명서 상세본 (PDF)</span>
-          <span class="kr-acc-sub">A4 · 25쪽 · 초보자 5탭 흐름 + 딥네이비·골드 · 곡·AI 프로 세부 설정 · 2단계 가사 연출 · MR Maker 새 가격</span>
+          <span class="kr-acc-sub">A4 · 26쪽 · 초보자 5탭 흐름 + 딥네이비·골드 · 곡·AI 프로 세부 설정 · 2단계 가사 연출 · MR Maker 새 가격</span>
         </span>
         <span class="kr-acc-arrow" aria-hidden="true">▾</span>
       </summary>
@@ -5314,7 +5527,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
           <a class="kr-btn kr-btn-gold" href="./KITARUN_사용설명서_상세본.pdf" download="KITARUN_사용설명서_상세본.pdf">⬇ 사용설명서 PDF 내려받기</a>
           <a class="kr-btn kr-btn-ghost" href="./KITARUN_사용설명서_상세본.pdf" target="_blank" rel="noopener">📖 새 탭에서 바로 보기</a>
         </div>
-        <p class="kr-manual-meta">A4 · 25쪽 · 2026년 12월 27일 개정 (v12.26) · 무료 제공</p>
+        <p class="kr-manual-meta">A4 · 26쪽 · 2026년 12월 27일 개정 (v12.26) · 무료 제공</p>
       </div>
     </details>
 
@@ -5362,6 +5575,142 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
         </div>
       </div>
     </details>
+
+    <!-- (3-2) ❓ 자주 묻는 질문 (FAQ) — 5대 카테고리 16문항 · 접이식 아코디언(기본 닫힘) · <head> FAQPage JSON-LD와 100% 동일 문구 -->
+    <section class="kr-footer-card kr-faq-card" id="krFaqSection" aria-labelledby="krFaqTitle">
+      <div class="kr-faq-head">
+        <span class="kr-card-badge">FAQ · 자주 묻는 질문</span>
+        <h2 class="kr-faq-title" id="krFaqTitle">❓ 키타런 자주 묻는 질문</h2>
+        <p class="kr-faq-intro">시작·연습·연주·곡·AI·강의 5개 카테고리에서 초보자가 가장 많이 묻는 16가지를 모았습니다. 질문을 누르면 답이 열립니다.</p>
+      </div>
+      <div class="kr-faq-group">
+        <h3 class="kr-faq-cat"><span class="kr-faq-cat-num" aria-hidden="true">01</span>시작 · 무료 · 저장</h3>
+        <details class="kr-faq-item">
+          <summary>
+            <span class="kr-faq-q">설치나 회원가입, 이용 요금이 필요한가요?</span>
+            <span class="kr-faq-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="kr-faq-a"><p>아니요. https://happy-nuri.kr/kitarun/ 주소를 폰이나 PC 브라우저에서 열면 바로 연주할 수 있습니다. 앱 설치, 회원가입, 로그인, 이용 요금이 모두 필요 없는 무료 웹앱입니다.</p></div>
+        </details>
+        <details class="kr-faq-item">
+          <summary>
+            <span class="kr-faq-q">저장한 곡·가사·MR이 다른 사람과 공유되나요?</span>
+            <span class="kr-faq-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="kr-faq-a"><p>아니요. 코드 악보함, 가사·LRC, MR 보관함, 소리·화면 설정은 서버 계정이 아니라 지금 사용하는 브라우저의 로컬 저장소(localStorage)와 IndexedDB에만 저장됩니다. 그래서 다른 사람이나 다른 기기·브라우저와 자동으로 공유되지 않으며, 브라우저의 사이트 데이터를 지우면 함께 지워질 수 있습니다. 중요한 가사는 가사 목록의 .txt 다운로드 버튼으로 백업해 두세요.</p></div>
+        </details>
+        <details class="kr-faq-item">
+          <summary>
+            <span class="kr-faq-q">폰 홈 화면에 앱처럼 추가할 수 있나요?</span>
+            <span class="kr-faq-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="kr-faq-a"><p>네. 안드로이드 Chrome은 주소창 오른쪽의 ⋮ 메뉴에서 '홈 화면에 추가', 아이폰 Safari는 아래 공유 버튼에서 '홈 화면에 추가'를 누르면 됩니다. 별도 앱을 설치하지 않고도 홈 화면 아이콘으로 키타런을 바로 열 수 있습니다.</p></div>
+        </details>
+      </div>
+      <div class="kr-faq-group">
+        <h3 class="kr-faq-cat"><span class="kr-faq-cat-num" aria-hidden="true">02</span>연습 · 소리 · 마이크</h3>
+        <details class="kr-faq-item">
+          <summary>
+            <span class="kr-faq-q">기타 소리가 안 날 때는 어떻게 하나요?</span>
+            <span class="kr-faq-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="kr-faq-a"><p>아이폰은 기기 옆의 물리 무음 스위치가 켜져 있으면 소리가 나지 않으니 스위치를 해제해 주세요. 미디어 볼륨이 줄어 있지 않은지 확인하고, 브라우저 정책상 첫 터치 전에는 소리가 열리지 않으니 화면을 한 번 터치한 뒤 코드를 다시 눌러 보세요.</p></div>
+        </details>
+        <details class="kr-faq-item">
+          <summary>
+            <span class="kr-faq-q">마이크 연주체크·실시간 튜너가 작동하지 않을 때는?</span>
+            <span class="kr-faq-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="kr-faq-a"><p>브라우저 주소창의 마이크 권한을 '허용'으로 바꿔 주세요. 튜너와 연주체크는 주변 소음이 적은 조용한 곳에서 쓰는 것이 좋고, 주소가 https://happy-nuri.kr/kitarun/ 인지도 확인해 주세요. 마이크는 HTTPS 보안 주소에서만 사용할 수 있습니다.</p></div>
+        </details>
+        <details class="kr-faq-item">
+          <summary>
+            <span class="kr-faq-q">초보자는 어디부터 연습하면 좋을까요?</span>
+            <span class="kr-faq-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="kr-faq-a"><p>첫 화면 🎓 연습 탭의 '▶ 추천 첫 연습 (C–G–Am–F · 72 BPM)'을 눌러 보세요. 코드 4개를 천천히 바꿔 치는 것부터 시작하면 되고, 지루해지면 같은 탭의 🎼 장르별 머니코드 연습기(7장르 × 24종)에서 좋아하는 장르로 바꿔 연습해 보세요.</p></div>
+        </details>
+      </div>
+      <div class="kr-faq-group">
+        <h3 class="kr-faq-cat"><span class="kr-faq-cat-num" aria-hidden="true">03</span>연주 · 카포 · MR</h3>
+        <details class="kr-faq-item">
+          <summary>
+            <span class="kr-faq-q">카포(조옮김)는 언제 쓰나요?</span>
+            <span class="kr-faq-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="kr-faq-a"><p>손가락이 아파서 어려운 코드 폼을 쉽게 바꾸고 싶을 때, 또는 원곡 키가 내 목소리 음역대와 맞지 않을 때 사용합니다. 예를 들어 카포를 2프렛에 끼우고 쉬운 코드 폼으로 치면 실제 소리는 원곡 키보다 반음 2개(한 키) 높아져 내 목소리에 맞추기 쉬워집니다.</p></div>
+        </details>
+        <details class="kr-faq-item">
+          <summary>
+            <span class="kr-faq-q">곡을 고르면 연습·스트록·가사 화면이 같이 바뀌나요?</span>
+            <span class="kr-faq-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="kr-faq-a"><p>네. v12.26.3부터 코드 악보함·가사함·추천 자료실에서 곡을 선택하면 '현재 곡' 바와 진행연습·주법·BPM·가사 헤더가 함께 바뀌도록 유기적으로 동기화됩니다.</p></div>
+        </details>
+        <details class="kr-faq-item">
+          <summary>
+            <span class="kr-faq-q">MR 볼륨과 기타 볼륨을 따로 조절하거나 MR을 내려받을 수 있나요?</span>
+            <span class="kr-faq-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="kr-faq-a"><p>네. 🎸 연주 탭에서 MR 볼륨과 기타 볼륨을 각각 0~100%로 따로 조절할 수 있고, 🎵 MR 보관함에 담은 곡은 곡별 '⬇ 다운' 버튼으로 폰이나 PC에 파일로 저장할 수 있습니다.</p></div>
+        </details>
+      </div>
+      <div class="kr-faq-group">
+        <h3 class="kr-faq-cat"><span class="kr-faq-cat-num" aria-hidden="true">04</span>곡 · AI · 가사 · LRC</h3>
+        <details class="kr-faq-item">
+          <summary>
+            <span class="kr-faq-q">AI 쉬운 곡 만들기·2단계 가사 연출 편집기는 어떻게 쓰나요?</span>
+            <span class="kr-faq-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="kr-faq-a"><p>1단계에서 무료 AI로 가사를 확정한 뒤, 2단계에서 가사를 줄별로 나눠 체크박스 모달로 구간·연출 태그(5분류 25태그)를 고르면 완성 프롬프트가 만들어집니다. 이 프롬프트를 Suno·Udio 같은 AI 음악 도구에 그대로 붙여 넣으면 됩니다.</p></div>
+        </details>
+        <details class="kr-faq-item">
+          <summary>
+            <span class="kr-faq-q">가사 싱크(LRC) [00:10.4] 가사는 어떻게 맞추나요?</span>
+            <span class="kr-faq-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="kr-faq-a"><p>곡이 있는 MP3를 기준으로 전주가 끝나고 첫 보컬이 시작되는 시각을 소수 첫째 자리까지 [00:10.4] 형식으로 적으면, 그 시각을 기준으로 가사가 자동으로 싱크됩니다.</p></div>
+        </details>
+        <details class="kr-faq-item">
+          <summary>
+            <span class="kr-faq-q">허밍 녹음 파일만으로 바로 노래를 만들 수 있나요?</span>
+            <span class="kr-faq-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="kr-faq-a"><p>키타런은 프롬프트를 만들고 연주를 연습하는 웹앱이라, 허밍 녹음 파일로 노래(음원)를 직접 만들지는 않습니다. 허밍 음원을 바탕으로 노래를 만들고 싶다면 오디오 업로드를 지원하는 Suno 같은 AI 음악 도구를 이용해 주세요.</p></div>
+        </details>
+      </div>
+      <div class="kr-faq-group">
+        <h3 class="kr-faq-cat"><span class="kr-faq-cat-num" aria-hidden="true">05</span>강의 · 사용설명서 · MR Maker</h3>
+        <details class="kr-faq-item">
+          <summary>
+            <span class="kr-faq-q">왕초보 강의는 어디서 보나요?</span>
+            <span class="kr-faq-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="kr-faq-a"><p>매주 토요일 유튜브 '왕초보 13주 통기타 완성' 무료 강의가 새 주차로 올라옵니다. 1주차는 https://youtu.be/lE1UfLHPTok 에서 무료로 볼 수 있고, 앱 아래 🎥 왕초보 13주 강의실 카드에서도 바로 볼 수 있습니다.</p></div>
+        </details>
+        <details class="kr-faq-item">
+          <summary>
+            <span class="kr-faq-q">상세 사용설명서 PDF는 무료인가요?</span>
+            <span class="kr-faq-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="kr-faq-a"><p>네. A4 26쪽 PDF인 'KITARUN 사용설명서 상세본'을 https://happy-nuri.kr/kitarun/KITARUN_사용설명서_상세본.pdf 에서 무료로 열람·다운로드할 수 있습니다. 앱 아래 📖 사용설명서 카드에서도 내려받을 수 있습니다.</p></div>
+        </details>
+        <details class="kr-faq-item">
+          <summary>
+            <span class="kr-faq-q">PC용 KITARUN MR Maker 요금은 얼마인가요?</span>
+            <span class="kr-faq-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="kr-faq-a"><p>3회 무료 체험이 제공되고, 베이직 14,900원(얼리버드 9,900원), 프로 24,900원입니다. 1회 결제 후 평생 소장하는 방식이며, 2027년 1월 정식 오픈 예정입니다.</p></div>
+        </details>
+        <details class="kr-faq-item">
+          <summary>
+            <span class="kr-faq-q">제휴·오류 문의나 공지사항은 어디서 확인하나요?</span>
+            <span class="kr-faq-arrow" aria-hidden="true">▾</span>
+          </summary>
+          <div class="kr-faq-a"><p>앱 상단 공지 바와 하단 '공지사항 보기' 버튼에서 공지사항(notices.json)을 확인할 수 있고, 제품 소개와 구매 안내는 링크스토리 https://happynuri.linkstory.co.kr/kitarun 에서 볼 수 있습니다. 오류·제휴 문의는 앱 하단의 카톡 문의, 이메일(happynuri012@gmail.com), 전화(070-8058-8795)로 보내 주세요.</p></div>
+        </details>
+      </div>
+    </section>
 
     <!-- (3-1) 🪙 추천 배너: 금캐기 리워드 앱 (초대 링크) -->
     <a class="kr-promo-banner" href="https://goldmining.onelink.me/mGQ8/5ngpgqvr" target="_blank" rel="noopener noreferrer" aria-label="금캐기 리워드 앱 초대 링크 바로가기">
