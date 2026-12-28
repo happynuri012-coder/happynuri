@@ -83,7 +83,7 @@
       "browserRequirements": "최신 모바일·PC 웹 브라우저 (JavaScript 필요)",
       "inLanguage": "ko-KR",
       "isAccessibleForFree": true,
-      "softwareVersion": "v12.26.7",
+      "softwareVersion": "v12.26.8",
       "image": "https://happy-nuri.kr/kitarun/og-kitarun.png",
       "featureList": [
         "초보자 5탭 흐름: 곡·AI → 연습 → 연주 → 마켓 → 설정",
@@ -5950,7 +5950,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </nav>
       <button type="button" id="footerBackTop" class="kr-top-btn">▲ 맨 위로</button>
       <!-- 🏷️ 버전 배지 — 폰 캐시 여부 1초 확인용 (이 텍스트가 안 보이면 구버전 캐시) -->
-      <p class="kr-footer-ver" id="krFooterVer">v12.26.7</p>
+      <p class="kr-footer-ver" id="krFooterVer">v12.26.8</p>
     </footer>
   </div>
 </section>
@@ -7419,7 +7419,9 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     stepIdx = (stepIdx + 1) % pattern.length;
     if (stepIdx === 0) {
       // 1회 모드: 마지막 마디의 마지막 박까지 연주했으면 자동 정지
-      if (repeatMode === 'once' && barIdx >= chords.length - 1) {
+      // (v12.26.8) 🔗 동시 모드에서 MR이 아직 재생 중이면 1회 모드라도 기타가 먼저 끝나지 않는다 (MR ended 가 함께 정지)
+      const mrStillPlaying = !!(krPlaySyncOn && mrAudio && mrAudio.hasAttribute('src') && !mrAudio.ended);
+      if (repeatMode === 'once' && barIdx >= chords.length - 1 && !mrStillPlaying) {
         finishOncePlayback();
         return;
       }
@@ -7506,10 +7508,19 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       if (autoStrum && !manualGuitarOnly) {
         executeAutoStep(getPattern()[0]);
       }
-      const intervalMs = Math.round((60000 / bpm) / 2);
-      timerId = setInterval(tick, intervalMs);
+      // (v12.26.8) 🕰️ 🔗 동시 모드 + MR 재생 중이면 MR currentTime 을 유일한 시계로 쓰는 마스터 클럭으로 구동
+      clearInterval(timerId);
+      timerId = null;
+      if (krMasterShouldDrive()) {
+        krMasterStart();
+      } else {
+        const intervalMs = Math.round((60000 / bpm) / 2);
+        timerId = setInterval(tick, intervalMs);
+      }
     } else {
       clearInterval(timerId);
+      timerId = null;
+      krMasterStop();
       oncePlaySeq = null;
       btn.textContent = '시작';
       const lpb = document.getElementById('lyricsPlayBtn');
@@ -7524,6 +7535,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   }
 
   function finishOncePlayback() {
+    // (v12.26.8) 🔗 동시 모드에서 MR이 아직 재생 중이면 여기서 끝내지 않는다 — MR ended 가 정지시킨다
+    if (krPlaySyncOn && mrAudio && mrAudio.hasAttribute('src') && !mrAudio.ended) return;
     if (playing) togglePlay(); // 정지 (oncePlaySeq 해제 포함)
     showToast('1회 연주 완료!', 'var(--perfect)', 2200);
   }
@@ -7781,6 +7794,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     currentStyle = e.target.value;
     stepIdx = 0;
     renderBeatSlots();
+    if (krMasterActive) krMasterReanchor();   // (v12.26.8) 🕰️ 마스터 클럭 기준 주법도 함께 갱신
   });
 
   function syncManualSoundUI() {
@@ -7839,8 +7853,12 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     bpm = bpm >= 120 ? 72 : bpm + 8;
     document.getElementById('bpmBtn').textContent = `${bpm}`;
     if (playing) {
-      clearInterval(timerId);
-      timerId = setInterval(tick, Math.round((60000 / bpm) / 2));
+      if (krMasterActive) {
+        krMasterReanchor();   // (v12.26.8) 🕰️ 마스터 클럭은 새 BPM 으로 지금 MR 위치부터 다시 계산 (별도 타이머 없음)
+      } else {
+        clearInterval(timerId);
+        timerId = setInterval(tick, Math.round((60000 / bpm) / 2));
+      }
     }
   });
 
@@ -9126,7 +9144,9 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       return;
     }
     if (krPlaySyncOn && krSyncGuitarStarted) {
-      krSyncSetStatus(`✅ 동시 재생 중 · 지연 ${krSyncFmtOffset(krSyncOffset)}s`, 'on');
+      // (v12.26.8) 🔗 동시 + 1회 모드에서는 기타가 먼저 끝나지 않고 MR이 끝날 때까지 함께 연주한다는 사실을 상태에 그대로 표시
+      const onceNote = repeatMode === 'once' ? ' · MR 끝날 때까지 함께 연주' : '';
+      krSyncSetStatus(`✅ 동시 재생 중 · 지연 ${krSyncFmtOffset(krSyncOffset)}s${onceNote}`, 'on');
       return;
     }
     const first = krSyncLrcFirstTime();
@@ -9377,6 +9397,274 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   });
   krSyncLoadStore();
   krSyncLoadForCurrent();
+
+  // ============================================================
+  // (v12.26.8) 🕰️ 마스터 클럭 — 🔗 동시 모드에서 기타 박자는 오직 MR 의 currentTime 한 곳에서만 계산한다
+  //   · elapsed = mrAudio.currentTime − (저장된 시작 지연 또는 LRC 첫 가사 시각)
+  //   · absStep = Math.floor(elapsed / stepSec), stepSec = (60 / bpm) / 2 (반올림 없음)
+  //   · currentTime 은 곡(매체) 시간이라 playbackRate(0.75~1.15x) 에도 저절로 맞고 누적 오차 0
+  //   · 일시정지·버퍼링 중에는 즉시 동결, seek 는 조용히 스냅(소리 버스트 0)
+  //   · 🔗 동시 + 1회 모드에서도 MR 이 끝날 때까지 코드 진행을 순환 — 기타가 먼저 끝나지 않는다
+  // ============================================================
+  let krMasterActive = false;        // 마스터 클럭이 기타 스텝을 구동 중인지
+  let krMasterRaf = null;            // requestAnimationFrame id
+  let krMasterTimer = null;          // 탭이 숨겨졌을 때만 쓰는 폴백 타이머
+  let krMasterLastStep = 0;          // 마지막으로 적용한 절대 스텝 번호
+  let krMasterBaseTime = 0;          // 스텝 0 의 MR 시각(초) — 보통은 시작 지연(offset)
+  let krMasterBaseStyle = 'calypso'; // 재생 시작 시점의 주법(마디별 주법 계산 기준)
+  let krMasterTicks = 0;             // 실제 구동 횟수 (진단용)
+
+  function krMasterStepSec() { return (60 / bpm) / 2; }
+
+  // 기타 출발 지점(초) — 저장된 시작 지연, 🎤 첫 가사 맞춤 ON 이면 LRC 첫 가사 시각
+  function krMasterEffectiveOffset() {
+    if (krSyncUseLrc) {
+      const first = krSyncLrcFirstTime();
+      if (first !== null && first > 0) return Math.max(0, krSyncClampOffset(first));
+    }
+    return Math.max(0, krSyncClampOffset(krSyncOffset));
+  }
+
+  // 🔗 동시 모드 + MR 음원이 실제 재생 중일 때만 마스터 클럭이 기타를 구동한다
+  function krMasterShouldDrive() {
+    return !!(krPlaySyncOn && mrAudio && mrAudio.hasAttribute('src') && !mrAudio.paused && !mrAudio.ended);
+  }
+
+  function krMasterCancelLoop() {
+    if (krMasterRaf !== null) { try { cancelAnimationFrame(krMasterRaf); } catch (e) {} krMasterRaf = null; }
+    if (krMasterTimer !== null) { try { clearTimeout(krMasterTimer); } catch (e) {} krMasterTimer = null; }
+  }
+
+  function krMasterStop() {
+    krMasterActive = false;
+    krMasterCancelLoop();
+  }
+
+  function krMasterSchedule() {
+    if (!krMasterActive) return;
+    if (document.hidden) {
+      // 백그라운드 탭은 requestAnimationFrame 이 멈추므로 작은 timeout 으로만 대체한다
+      krMasterTimer = setTimeout(krMasterOnFrame, 60);
+    } else {
+      krMasterRaf = requestAnimationFrame(krMasterOnFrame);
+    }
+  }
+
+  function krMasterOnFrame() {
+    krMasterRaf = null;
+    krMasterTimer = null;
+    if (!krMasterActive) return;
+    krMasterTicks += 1;
+    krMasterApplyFromMr();
+    if (krMasterActive) krMasterSchedule();
+  }
+
+  // 마디별 주법(길이)을 누적해 절대 스텝 번호 → { 마디, 스텝, 주법 } 으로 바꾼다
+  function krMasterResolveAbs(absStep) {
+    const chords = getActiveChords();
+    const n = (chords && chords.length) ? chords.length : 1;
+    let style = (krMasterBaseStyle && STYLES[krMasterBaseStyle]) ? krMasterBaseStyle : currentStyle;
+    let rem = Math.max(0, Math.floor(absStep || 0));
+    let barAbs = 0;
+    for (let guard = 0; guard < 100000; guard += 1) {
+      if (currentSong === 'custom' && customChords.length) {
+        const st = getBarStyle(customChords[barAbs % customChords.length]);
+        if (st && STYLES[st]) style = st;   // 마디별 주법이 있으면 그 주법이 이어지는 기존 규칙 그대로
+      }
+      const patLen = STYLES[style].pattern.length;
+      if (rem < patLen) return { barIdx: barAbs % n, step: rem, style };
+      rem -= patLen;
+      barAbs += 1;
+    }
+    return { barIdx: 0, step: 0, style };
+  }
+
+  function krMasterSyncNeckStrip() {
+    if (neckOverlay && neckOverlay.classList.contains('open')) {
+      const nbs = document.getElementById('neckBeatStrip');
+      if (nbs) {
+        const chips = nbs.querySelectorAll('.neck-beat-chip');
+        chips.forEach((c, idx) => c.classList.toggle('now', playing && idx === stepIdx));
+      }
+    }
+  }
+
+  // 절대 스텝 위치로 화면(코드 배지·지판·박자 슬롯·가사 코드·넥 스트립)을 맞춘다 — 소리는 내지 않는다
+  function krMasterSnapTo(absStep) {
+    const chords = getActiveChords();
+    if (!chords || !chords.length) return;
+    const res = krMasterResolveAbs(absStep);
+    stepIdx = res.step;
+    barIdx = res.barIdx;
+    if (res.style && STYLES[res.style] && currentStyle !== res.style) {
+      currentStyle = res.style;
+      const sel = document.getElementById('styleSelect');
+      if (sel) sel.value = res.style;
+    }
+    lastStepAt = performance.now();
+    if (currentSong !== 'free') {
+      const c = chords[barIdx];
+      if (c) {
+        currentChord = c;
+        document.getElementById('chordBadge').textContent = c;
+        const lp = document.getElementById('lyricsChordPill');
+        if (lp) lp.textContent = c;
+        renderFretboard();
+        renderChordGrid();
+        renderCustomProgBar();
+        if (typeof renderNeckBoard === 'function') renderNeckBoard();
+      }
+    }
+    renderBeatSlots();
+    krMasterSyncNeckStrip();
+  }
+
+  // 정확히 +1 스텝 진행 — 그 스텝의 소리를 한 번만 낸다 (기존 tick 과 같은 규칙 · 1회 자동 정지 없음)
+  function krMasterAdvanceStep() {
+    const chords = getActiveChords();
+    if (!chords || !chords.length) return;
+    let pattern = getPattern();
+    stepIdx = (stepIdx + 1) % pattern.length;
+    if (stepIdx === 0) {
+      // 🕰️ (v12.26.8) 🔗 동시 모드에서는 1회 모드라도 여기서 끝내지 않는다 — MR ended 가 멈춘다
+      barIdx = (barIdx + 1) % chords.length;
+      applyBarStyleIfPresent(barIdx);
+      pattern = getPattern();
+      if (currentSong !== 'free') {
+        const nextC = chords[barIdx];
+        currentChord = nextC;
+        document.getElementById('chordBadge').textContent = nextC;
+        const lp = document.getElementById('lyricsChordPill');
+        if (lp) lp.textContent = nextC;
+        renderFretboard();
+        renderChordGrid();
+        renderCustomProgBar();
+        if (typeof renderNeckBoard === 'function') renderNeckBoard();
+      }
+    }
+    lastStepAt = performance.now();
+    renderBeatSlots();
+    krMasterSyncNeckStrip();
+    if (autoStrum && !manualGuitarOnly) {
+      executeAutoStep(pattern[stepIdx]);
+    }
+    // 메트로놈 클릭 — 기존 tick 과 같은 조건·음높이
+    if (!micAppMuted && !micListening && (!autoStrum || manualGuitarOnly) && (stepIdx === 0 || stepIdx === 4)) {
+      const audio = ensureAudio();
+      if (audio) {
+        const osc = audio.createOscillator();
+        const g = audio.createGain();
+        osc.frequency.value = stepIdx === 0 ? 980 : 660;
+        g.gain.setValueAtTime(0.06, audio.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.04);
+        osc.connect(g); g.connect(audio.destination);
+        osc.start(); osc.stop(audio.currentTime + 0.045);
+      }
+    }
+  }
+
+  // MR currentTime 하나만 보고 스텝을 맞춘다 (드리프트 0)
+  function krMasterApplyFromMr() {
+    if (!playing || !mrAudio || !mrAudio.hasAttribute('src')) return;
+    if (mrAudio.paused || mrAudio.ended) return;   // 일시정지·종료 순간 즉시 동결
+    const stepSec = krMasterStepSec();
+    const cur = Number(mrAudio.currentTime);
+    if (!(stepSec > 0) || !Number.isFinite(cur)) return;
+    if (cur < krMasterBaseTime) {
+      // 아직 기타 출발 지점 전(전주 대기) — 소리를 내지 않고 첫 스텝 자리에서 기다린다
+      if (krMasterLastStep !== 0 || stepIdx !== 0 || barIdx !== 0) {
+        krMasterLastStep = 0;
+        krMasterSnapTo(0);
+      }
+      return;
+    }
+    const abs = Math.floor((cur - krMasterBaseTime) / stepSec + 1e-9);
+    if (abs === krMasterLastStep) return;
+    if (abs === krMasterLastStep + 1) {
+      krMasterLastStep = abs;
+      krMasterAdvanceStep();
+      return;
+    }
+    // 앞/뒤로 크게 점프(seek·구간 반복·탭 전환·랙) — 옛 스텝을 몰아서 치지 않고 목표 위치로 조용히 스냅
+    krMasterLastStep = abs;
+    krMasterSnapTo(abs);
+  }
+
+  // seek 직후 즉시 목표 마디·스텝으로 스냅 (소리 버스트 0)
+  function krMasterSnapNow() {
+    if (!krMasterActive) return;
+    const stepSec = krMasterStepSec();
+    const cur = Number(mrAudio.currentTime) || 0;
+    if (!(stepSec > 0)) return;
+    if (cur < krMasterBaseTime) {
+      krMasterLastStep = 0;
+      krMasterSnapTo(0);
+      return;
+    }
+    const abs = Math.max(0, Math.floor((cur - krMasterBaseTime) / stepSec + 1e-9));
+    krMasterLastStep = abs;
+    krMasterSnapTo(abs);
+  }
+
+  // 🔗 동시 모드에서 기타 출발 — MR 시계의 현재 위치에서 스텝 0(첫 코드)부터 출발한다
+  function krMasterStart() {
+    krMasterCancelLoop();
+    krMasterActive = true;
+    krMasterTicks = 0;
+    krMasterBaseStyle = currentStyle;
+    const off = krMasterEffectiveOffset();
+    const cur = Number(mrAudio.currentTime) || 0;
+    krMasterBaseTime = Math.max(off, cur);   // 지연 대기 중 수동 출발이면 지금 위치를 기준으로 삼는다
+    krMasterLastStep = 0;
+    krMasterSchedule();
+  }
+
+  // BPM·주법을 재생 중에 바꾸면 지금 MR 위치를 새 기준(스텝 0)으로 다시 잡는다 (기존 루프는 그대로 이어짐)
+  function krMasterReanchor() {
+    if (!krMasterActive) return;
+    const cur = Number(mrAudio.currentTime) || 0;
+    krMasterBaseTime = cur;
+    krMasterBaseStyle = currentStyle;
+    krMasterLastStep = 0;
+    stepIdx = 0;
+    lastStepAt = performance.now();
+    renderBeatSlots();
+    krMasterSyncNeckStrip();
+  }
+
+  // 🔗 동시 모드를 재생 중에 해제하면 독립 타이머로 끊김 없이 넘긴다 (기존 독립 재생 동작 유지)
+  function krMasterHandoffToStandalone() {
+    if (!krMasterActive) return;
+    krMasterStop();
+    if (playing && timerId === null) {
+      lastStepAt = performance.now();
+      timerId = setInterval(tick, Math.round((60000 / bpm) / 2));
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!krMasterActive) return;
+    krMasterCancelLoop();
+    krMasterSchedule();
+  });
+
+  // 🧪 (v12.26.8) QA·지원용 마스터 클럭 상태 조회 — 상태를 바꾸지 않는다 (audio 는 검증용 참조)
+  window.__krMasterClock = () => ({
+    active: krMasterActive,
+    ticks: krMasterTicks,
+    lastStep: krMasterLastStep,
+    baseTime: krMasterBaseTime,
+    stepSec: krMasterStepSec(),
+    offset: krMasterEffectiveOffset(),
+    barIdx, stepIdx, bpm, repeatMode,
+    syncOn: !!krPlaySyncOn, playing: !!playing, usingTimer: timerId !== null,
+    mrTime: Number(mrAudio.currentTime) || 0,
+    mrPaused: !!mrAudio.paused,
+    mrEnded: !!mrAudio.ended,
+    mrRate: mrAudio.playbackRate,
+    audio: mrAudio
+  });
+
   document.getElementById('mrPlayBtn').addEventListener('click', () => {
     if (!mrAudio.src) {
       showToast(krMrPickNoAudioMsg(), 'var(--good)', 2800);
@@ -9484,10 +9772,16 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     krSyncHandleMrEnded();
     krSyncMrPlayUi();
   });
+  // (v12.26.8) 🕰️ seek(되감기·구간 이동) 즉시 마스터 클럭도 목표 마디·스텝으로 스냅 (옛 스텝 몰아치기 0)
+  mrAudio.addEventListener('seeking', () => {
+    if (krMasterActive) krMasterSnapNow();
+  });
   // (v12.25-h) seek(되감기·구간 이동) 직후에도 가사 줄을 즉시 그 초로 맞춘다
   mrAudio.addEventListener('seeked', () => {
     const ov = document.getElementById('lyricsOverlay');
     if (ov && ov.classList.contains('open') && !lyricsEditing) updateLyricsSync();
+    // (v12.26.8) 🕰️ 마스터 클럭 — seek 후 목표 위치로 조용히 스냅
+    if (krMasterActive) krMasterSnapNow();
     // (v12.26.7) 지연 대기 중 seek — 새 위치 기준으로 오차·중복 없이 다시 평가
     if (krPlaySyncOn && krSyncArmed && !krSyncGuitarStarted) {
       if (krSyncWaiting) { krSyncClearWaitTimer(); krSyncWaitTick(); }
@@ -9558,8 +9852,12 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       bpm = measured;
       document.getElementById('bpmBtn').textContent = `${bpm}`;
       if (playing) {
-        clearInterval(timerId);
-        timerId = setInterval(tick, Math.round((60000 / bpm) / 2));
+        if (krMasterActive) {
+          krMasterReanchor();   // (v12.26.8) 🕰️ 마스터 클럭 — 새 BPM 기준으로 지금 MR 위치부터 다시 계산
+        } else {
+          clearInterval(timerId);
+          timerId = setInterval(tick, Math.round((60000 / bpm) / 2));
+        }
       }
       showToast(`🥁 ${bpm} BPM`, 'var(--perfect)');
     } else {
@@ -9574,6 +9872,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       krSyncCancelPending({ restoreLoop: true });
       krSetPlaySyncUi();
       krSyncUpdateStatus();
+      // (v12.26.8) 🕰️ 재생 중 동시 해제 — 마스터 클럭을 멈추고 기존 독립 타이머로 끊김 없이 넘긴다
+      if (playing) krMasterHandoffToStandalone();
       showToast('🔗 동시 모드 해제 — MR·기타를 따로 재생/정지할 수 있어요', 'var(--good)', 1800);
       return;
     }
@@ -9619,6 +9919,14 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     ensureAudio();
     if (!playing) {
       togglePlay();
+      return;
+    }
+    if (krMasterActive) {
+      // (v12.26.8) 🕰️ 마스터 클럭 중에는 지금 MR 위치를 기준으로 첫 박(step 0)부터 다시 맞춘다 (별도 타이머 없음)
+      krMasterReanchor();
+      renderBeatSlots();
+      if (autoStrum && !manualGuitarOnly) executeAutoStep(getPattern()[0]);
+      showToast('⚡ 1박 싱크!', 'var(--perfect)');
       return;
     }
     clearInterval(timerId);
