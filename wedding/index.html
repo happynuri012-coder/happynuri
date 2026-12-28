@@ -103,6 +103,12 @@ dd{margin:0}
 .pc:has(input:checked){border-color:#d4af37;background:rgba(212,175,55,.08)}
 .pc .check{margin-top:10px}
 .pbar{margin-top:14px;margin-bottom:20px}
+.pager{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center;margin:12px 0 4px}
+.pgbtn{min-width:44px;min-height:44px;padding:0 4px;border-radius:12px;border:1px solid rgba(212,175,55,.35);background:rgba(255,255,255,.04);color:#f5f1e8;font-size:15px;line-height:1}
+.pgbtn[aria-current="page"]{background:linear-gradient(135deg,#e8c96a,#d4af37);border-color:#e8c96a;color:#0f172a;font-weight:700}
+.pgbtn:disabled{opacity:.35;cursor:default}
+.pgnums{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.btn.topbtn{margin:4px 0 24px}
 #pPromptWrap>summary{display:flex;align-items:center;min-height:48px;cursor:pointer;color:#e8c96a;font-weight:700}
 #pPromptWrap>summary::before{content:'▾';margin-right:6px;color:#d4af37}
 #pPromptWrap:not([open])>summary::before{content:'▸'}
@@ -113,7 +119,7 @@ dd{margin:0}
 #pAllTitle{margin:12px 0 4px}
 #pCount{margin:2px 0 4px}
 #pIntro{font-size:13px;margin:0 0 8px}
-#pPromptCard,#pAllTitle,#pCondCard,#pSelCard{scroll-margin-top:140px}
+#pPromptCard,#pAllTitle,#pListHead,#pCondCard,#pSelCard{scroll-margin-top:140px}
 footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 
 </style>
@@ -200,6 +206,7 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
       </div>
     </div>
   </div>
+  <button type="button" class="btn ghost full topbtn" data-top="1">↑ 맨 위로</button>
 </section>
 
 <!-- 탭2 -->
@@ -244,6 +251,7 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
       <p class="disclose">이 링크를 통해 무료초대권을 신청·상담하면 해피누리가 소정의 제휴 수수료를 지급받습니다.</p>
     </div>
   </div>
+  <button type="button" class="btn ghost full topbtn" data-top="1">↑ 맨 위로</button>
 </section>
 
 <!-- 탭3 -->
@@ -267,27 +275,32 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
       <div id="pConcepts" class="concepts" role="group" aria-label="컨셉 선택"></div>
     </div>
 
-    <h2 id="pAllTitle">전체 100선</h2>
-    <p class="count" id="pCount" role="status"></p>
-    <div class="listctl">
-      <div>
-        <label for="pSearch">검색어</label>
-        <input type="search" id="pSearch" maxlength="40" autocomplete="off" placeholder="예: 벚꽃, 야경, 편지">
-      </div>
-      <div>
-        <label for="pSort">정렬</label>
-        <select id="pSort">
-          <option value="concept">컨셉순</option>
-          <option value="rec">추천도순(조건 일치)</option>
-          <option value="budget">예산 낮은 순</option>
-          <option value="prep">준비기간 빠른 순</option>
-          <option value="title">제목 가나다순</option>
-        </select>
+    <div id="pListHead">
+      <h2 id="pAllTitle">전체 100선</h2>
+      <p class="count" id="pCount" role="status"></p>
+      <div class="listctl">
+        <div>
+          <label for="pSearch">검색어</label>
+          <input type="search" id="pSearch" maxlength="40" autocomplete="off" placeholder="예: 벚꽃, 야경, 편지">
+        </div>
+        <div>
+          <label for="pSort">정렬</label>
+          <select id="pSort">
+            <option value="concept">컨셉순</option>
+            <option value="rec">추천도순(조건 일치)</option>
+            <option value="budget">예산 낮은 순</option>
+            <option value="prep">준비기간 빠른 순</option>
+            <option value="title">제목 가나다순</option>
+          </select>
+        </div>
       </div>
     </div>
     <div id="pList"></div>
-    <button type="button" class="btn full" id="pLoadMore">더 보기</button>
-    <button type="button" class="btn ghost full" id="pShowAll">전체 100선 한 번에 보기</button>
+    <nav id="pPager" class="pager" aria-label="프로포즈 목록 페이지 이동" hidden>
+      <button type="button" class="pgbtn" id="pPrev" aria-label="이전 페이지">‹</button>
+      <div class="pgnums" id="pPages"></div>
+      <button type="button" class="pgbtn" id="pNext" aria-label="다음 페이지">›</button>
+    </nav>
 
     <button type="button" class="btn gold full pbar" id="pSummaryBar">선택 0개 · 질문문 만들기 →</button>
 
@@ -336,6 +349,7 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
       </div>
     </div>
   </div>
+  <button type="button" class="btn ghost full topbtn" data-top="1">↑ 맨 위로</button>
 </section>
 
 <!-- 탭4 -->
@@ -372,11 +386,12 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
       </div>
     </div>
   </div>
+  <button type="button" class="btn ghost full topbtn" data-top="1">↑ 맨 위로</button>
 </section>
 </main>
 
 <footer class="wrap">
-  <p>해피누리 웨딩 v1.1 · happy-nuri.kr/wedding · 입력한 내용은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.<br>
+  <p>해피누리 웨딩 v1.2 · happy-nuri.kr/wedding · 입력한 내용은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.<br>
   이 도구는 참고용이며 법적·세무·의학 조언이 아닙니다.</p>
 </footer>
 
@@ -3567,7 +3582,7 @@ document.querySelectorAll('[data-region]').forEach((b) => b.addEventListener('cl
   $('cMeal').value = meal; $('cGift').value = gift; calc();
 }));
 
-/* ---------- 프로포즈 (v1.1: 컨셉 탐색 + 자유 다중 선택 + 상황 체크 → 나만의 AI 질문문) ---------- */
+/* ---------- 프로포즈 (v1.2: 컨셉 탐색 + 자유 다중 선택 + 상황 체크 → 나만의 AI 질문문 + 10개씩 페이지 번호) ---------- */
 const CONCEPTS = ['로맨틱', '감성·추억', '유쾌·이색', '프라이빗·홈', '럭셔리·호텔', '자연·액티비티', '문화·음악·예술', '가족·지인', '시즌·기념일', '가성비·소박'];
 const FIELDS = ['id', 'title', 'origin', 'concept', 'target_gender', 'personality', 'mood', 'budget_tier', 'estimated_cost_krw', 'place_type', 'day_type', 'time_of_day', 'season', 'crowd_level', 'prep_days', 'summary', 'key_point', 'caution', 'plan_b', 'tags'];
 const FNAME = ['번호', '제목', '지역·국가', '컨셉', '성별', '성격', '무드', '예산 구간', '예상 비용', '장소', '평일·주말', '시간대', '계절', '인원', '준비기간', '요약', '성공 포인트', '주의사항', '플랜B', '태그'];
@@ -3594,7 +3609,9 @@ const sel = {};
 [...REQ, ...DET].forEach(([k]) => { sel[k] = new Set(); });
 let conceptNow = '';     // ''이면 전체 100선, 아니면 그 컨셉 10선
 let selectedIds = [];    // 'AI 질문문에 담기'로 담은 id — 선택한 순서, 필터를 바꿔도 누적 유지
-let shown = 10;
+const PAGE_SIZE = 10;    // 페이지당 카드 10개
+let pageNow = 1;         // 현재 페이지(1부터) — 검색·컨셉·필터·정렬 변경 시 1로 리셋
+let totalPagesNow = 1;
 let promptText = '';
 
 function loadData() {
@@ -3716,7 +3733,7 @@ function renderConcepts() {
     b.addEventListener('click', () => {
       conceptNow = conceptNow === value ? '' : value;
       renderConcepts();
-      shown = 10;
+      pageNow = 1;
       renderList();
       renderPrompt();
     });
@@ -3732,8 +3749,12 @@ function renderList() {
   $('pToList').textContent = '↑ 조건에 맞는 목록 보기 (' + all.length + '개)';
   const box = $('pList');
   box.replaceChildren();
+  totalPagesNow = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
+  if (pageNow > totalPagesNow) pageNow = totalPagesNow;
+  if (pageNow < 1) pageNow = 1;
   if (!all.length) box.appendChild(el('p', { class: 'card', text: '조건에 맞는 컨셉이 없어요. 조건을 줄이거나 조건 초기화를 눌러 보세요.' }));
-  for (const c of all.slice(0, shown)) {
+  const start = (pageNow - 1) * PAGE_SIZE;
+  for (const c of all.slice(start, start + PAGE_SIZE)) {
     const dl = el('dl');
     FIELDS.forEach((f, i) => {
       dl.appendChild(el('dt', { text: FNAME[i] }));
@@ -3748,11 +3769,30 @@ function renderList() {
     card.append(b, dl);
     box.appendChild(card);
   }
-  const remain = all.length - shown;
-  $('pLoadMore').hidden = remain <= 0;
-  $('pLoadMore').textContent = '더 보기 (+' + Math.min(10, Math.max(remain, 0)) + '개)';
-  $('pShowAll').hidden = remain <= 0;
-  $('pShowAll').textContent = '전체 보기 (남은 ' + Math.max(remain, 0) + '개 한 번에)';
+  renderPager(all.length);
+}
+
+/* v1.2 페이지 번호(‹ 1 2 … N ›) — 결과가 10개 이하면 페이지네이션 숨김 */
+function renderPager(total) {
+  const nav = $('pPager');
+  const box = $('pPages');
+  if (total <= PAGE_SIZE || totalPagesNow <= 1) { nav.hidden = true; box.replaceChildren(); return; }
+  nav.hidden = false;
+  $('pPrev').disabled = pageNow <= 1;
+  $('pNext').disabled = pageNow >= totalPagesNow;
+  box.replaceChildren();
+  for (let i = 1; i <= totalPagesNow; i++) {
+    const b = el('button', { type: 'button', class: 'pgbtn', 'data-page': String(i), text: String(i) });
+    if (i === pageNow) b.setAttribute('aria-current', 'page');
+    b.addEventListener('click', () => goPage(i));
+    box.appendChild(b);
+  }
+}
+function goPage(n) {
+  if (n < 1 || n > totalPagesNow) return;
+  pageNow = n;
+  renderList();
+  scrollToEl('pListHead', 'smooth');
 }
 
 function buildPrompt() {
@@ -3831,8 +3871,8 @@ function renderPrompt() {
     ? '고른 프로포즈 ' + n + '개 + 내 상황 + 직접입력이 모두 들어간 질문문이에요. 복사해서 ChatGPT·Claude·Gemini에 붙여넣어 보세요.'
     : '위에서 프로포즈 컨셉을 1개 이상 선택해 주세요. 선택 없이 내 상황만으로도 질문문을 만들 수 있어요.';
 }
-function refresh() { shown = 10; renderList(); renderPrompt(); }
-function scrollToEl(id) { const t = $(id); if (t) t.scrollIntoView(); }
+function refresh() { pageNow = 1; renderList(); renderPrompt(); }
+function scrollToEl(id, behavior) { const t = $(id); if (t) t.scrollIntoView(behavior ? { behavior: behavior, block: 'start' } : undefined); }
 
 function initPropose() {
   data = loadData();
@@ -3852,7 +3892,7 @@ function initPropose() {
   });
   $('pSearch').addEventListener('input', refresh);
   $('pOrigin').addEventListener('input', refresh);
-  $('pSort').addEventListener('change', () => { shown = 10; renderList(); });
+  $('pSort').addEventListener('change', () => { pageNow = 1; renderList(); });
   $('pMoreCond').addEventListener('click', () => {
     const d = $('pDetail');
     d.hidden = !d.hidden;
@@ -3867,8 +3907,8 @@ function initPropose() {
     renderConcepts();
     refresh();
   });
-  $('pLoadMore').addEventListener('click', () => { shown += 10; renderList(); });
-  $('pShowAll').addEventListener('click', () => { shown = data.length; renderList(); });
+  $('pPrev').addEventListener('click', () => { if (pageNow > 1) goPage(pageNow - 1); });
+  $('pNext').addEventListener('click', () => { if (pageNow < totalPagesNow) goPage(pageNow + 1); });
   $('pSelClear').addEventListener('click', () => {
     selectedIds = [];
     document.querySelectorAll('#pList input.pickbox').forEach((cb) => { cb.checked = false; });
@@ -3878,7 +3918,7 @@ function initPropose() {
   });
   $('pGoPrompt').addEventListener('click', () => scrollToEl('pPromptCard'));
   $('pSummaryBar').addEventListener('click', () => scrollToEl('pPromptCard'));
-  $('pToList').addEventListener('click', () => scrollToEl('pAllTitle'));
+  $('pToList').addEventListener('click', () => scrollToEl('pListHead', 'smooth'));
   $('pRegen').addEventListener('click', () => { renderPrompt(); flash('pCopyMsg', '질문문을 새로 만들었어요.'); });
   $('pCopy').addEventListener('click', () => {
     copyText(promptText).then((ok) => flash('pCopyMsg', ok ? '복사됐어요! ChatGPT·Claude·Gemini에 붙여넣어 보세요.' : '자동 복사가 안 돼요. 글상자를 길게 눌러 복사해 주세요.'));
@@ -3946,6 +3986,7 @@ function initCalendar() {
   renderMonth();
 }
 
+document.querySelectorAll('[data-top]').forEach((b) => b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' })));
 renderQuestions();
 renderSm();
 calc();
