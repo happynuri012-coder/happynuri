@@ -1,0 +1,3807 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0f172a">
+<title>해피누리 웨딩 — 결미체 · 스드메 · 프로포즈 · 궁합·택일</title>
+<link rel="icon" href="data:,">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+html{background:#0f172a}
+body{min-height:100vh;background:linear-gradient(180deg,#0f172a,#1a2b4c);color:#f5f1e8;font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+*{max-width:100%;min-width:0}
+[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+.top{position:sticky;top:0;z-index:10;background:#0f172a;border-bottom:1px solid rgba(212,175,55,.28);padding:8px 0}
+h1{margin:0;font-size:20px;color:#d4af37}
+.intro{margin:0 0 6px;font-size:13px;color:#b9c2d6}
+h2{font-size:19px;margin:24px 0 10px}
+h3{font-size:16px;margin:4px 0 8px;color:#e8c96a}
+.hero{font-size:24px;color:#e8c96a;line-height:1.4;margin-top:20px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+.tabs button{display:flex;flex-direction:column;align-items:center;min-height:48px;padding:4px 0;font-size:13px;background:rgba(255,255,255,.04);border:1px solid transparent;border-radius:10px;white-space:nowrap}
+.tabs button[aria-selected=true]{border-color:#d4af37;color:#e8c96a;font-weight:700}
+:focus-visible{outline:3px solid #e8c96a;outline-offset:2px}
+.card{background:#16233f;border:1px solid rgba(212,175,55,.28);border-radius:16px;padding:14px;margin:0 0 20px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.muted{color:#b9c2d6;font-size:14px}
+.ok{color:#7bd88f;margin:6px 0;min-height:1.2em}
+.err{color:#ff7b7b}
+.warn,.tip{color:#f2b84b}
+.tip{font-size:14px}
+.center{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 14px;background:#1e2d4f;border:1px solid rgba(212,175,55,.5);border-radius:12px;color:#f5f1e8;text-decoration:none;text-align:center}
+.btn.full{display:flex;width:100%;margin-top:10px}
+.btn.gold{background:linear-gradient(135deg,#e8c96a,#d4af37);color:#0f172a;font-weight:700;border-color:#e8c96a}
+.btn.gold:hover{background:#e8c96a}
+.btn.ghost{background:transparent}
+.btn.big{font-size:19px;min-height:60px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.row>.btn{flex:1 1 130px}
+label,.label{display:block;margin:12px 0 4px;font-size:14px;color:#b9c2d6}
+input[type=text],input[type=search],input[type=number],input[type=date],select,textarea{display:block;width:100%;min-height:48px;padding:10px;background:#0f172a;border:1px solid rgba(212,175,55,.28);border-radius:10px}
+input[type=date]{color-scheme:dark;-webkit-appearance:none;appearance:none}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.seg button,.chip,.months button{min-height:44px;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.28);border-radius:999px;padding:6px 12px}
+[aria-pressed=true]{background:#d4af37!important;color:#0f172a;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-width:44px;font-size:14px}
+.bar{height:10px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#d4af37}
+.ptext{margin:0 0 6px;font-weight:700}
+.areahead{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;min-height:48px;background:none;border:0;padding:0;text-align:left;font-weight:700;color:#e8c96a}
+h3.areah{margin:0}
+.q{border:0;margin:16px 0 0;padding:0}
+.q legend{padding:0;font-weight:700;margin-bottom:6px}
+.opt,.check{display:flex;align-items:center;gap:10px;min-height:48px;margin:6px 0 0;padding:8px 10px;background:rgba(255,255,255,.04);border:1px solid transparent;border-radius:10px;color:#f5f1e8;font-size:15px;cursor:pointer}
+.opt input,.check input{width:20px;height:20px;flex:none;margin:0;accent-color:#d4af37}
+.opt:has(input:checked),.check:has(input:checked){border-color:#d4af37;background:rgba(212,175,55,.14)}
+.grid2,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat{background:rgba(255,255,255,.04);border-radius:12px;padding:10px;text-align:center}
+.stat span{display:block;font-size:13px;color:#b9c2d6}
+.stat b{font-size:19px;color:#e8c96a}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;border:1px solid currentColor;margin-right:6px}
+.same{color:#7bd88f}.near{color:#f2b84b}.far{color:#ff7b7b}.concept{color:#e8c96a}
+.aff{margin-top:16px;text-align:center}
+.affbtn{display:flex;background:linear-gradient(135deg,#e8c96a,#d4af37);color:#0f172a;font-weight:700}
+.affsub{margin:6px 0 0;font-size:13px;color:#b9c2d6}
+.disclose{margin:4px 0 0;font-size:13px;color:#f5f1e8}
+#cardImg{display:block;width:100%;height:auto;margin-top:12px;border-radius:8px;-webkit-touch-callout:default}
+.count{color:#e8c96a;font-weight:700;margin:8px 0}
+.pc h4{margin:6px 0 2px;font-size:17px}
+.pc p{margin:6px 0}
+dl{margin:8px 0 0;font-size:14px}
+dt{color:#e8c96a;margin-top:8px}
+dd{margin:0}
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-bottom:12px}
+.months button{padding:4px 0;font-size:14px}
+.cal{padding-left:6px;padding-right:6px}
+.cal h3,.cal .muted{padding:0 6px}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+#calHead span{font-size:13px;color:#b9c2d6}
+.day{min-height:52px;padding:0;background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.day .num{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:2px solid transparent;font-size:15px}
+.day.son .num{border-color:#d4af37;color:#e8c96a;font-weight:700}
+.day.wk .num{background:#d4af37;color:#0f172a}
+.day small{font-size:9px;color:#e8c96a;white-space:nowrap;line-height:1.2;min-height:11px}
+.day[aria-pressed=true]{background:rgba(255,255,255,.14)!important;color:inherit;border-radius:10px}
+footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>💍 해피누리 웨딩</h1>
+    <p class="intro">결혼 준비, 둘이 웃으면서 하나씩</p>
+    <div class="tabs" role="tablist" aria-label="메뉴">
+      <button type="button" role="tab" id="tab-gm" aria-controls="panel-gm" aria-selected="true"><span aria-hidden="true">💍</span>결미체</button>
+      <button type="button" role="tab" id="tab-sm" aria-controls="panel-sm" aria-selected="false"><span aria-hidden="true">📋</span>스드메</button>
+      <button type="button" role="tab" id="tab-propose" aria-controls="panel-propose" aria-selected="false"><span aria-hidden="true">💐</span>프로포즈</button>
+      <button type="button" role="tab" id="tab-taekil" aria-controls="panel-taekil" aria-selected="false"><span aria-hidden="true">🔮</span>궁합·택일</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<p id="storageWarn" class="card warn" hidden>이 브라우저에서는 저장이 차단돼 있어요. 사용은 되지만 새로고침하면 입력이 사라집니다.</p>
+<noscript><p class="card warn">이 앱은 자바스크립트를 켜야 동작해요.</p></noscript>
+
+<!-- 탭1 -->
+<section id="panel-gm" class="panel" role="tabpanel" aria-labelledby="tab-gm">
+  <h2 class="hero">연애와 결혼은 다르니까, 싸우기 전에 웃으며 맞추는 체크리스트</h2>
+  <div id="gmShared" class="card shared" hidden>
+    <p id="gmSharedMsg"></p>
+    <p id="gmSharedNote" class="muted"></p>
+    <div class="row">
+      <button type="button" class="btn" id="gmToDetail" hidden>상세 50문항으로 바꾸기</button>
+      <button type="button" class="btn" id="gmGoResult" hidden>비교 결과 보기 ↓</button>
+      <button type="button" class="btn ghost" id="gmCloseShared">상대 결과 닫기</button>
+    </div>
+  </div>
+  <div id="gmTopSlot"></div>
+  <div class="seg" role="group" aria-label="문항 수">
+    <button type="button" id="modeSimple" aria-pressed="true">간단 20문항</button>
+    <button type="button" id="modeDetail" aria-pressed="false">상세 50문항</button>
+  </div>
+  <p class="muted">보기 중 지금 내 생각에 가장 가까운 것 하나를 골라 주세요.</p>
+  <div class="card">
+    <p class="ptext" id="gmProgText"></p>
+    <div class="bar" aria-hidden="true"><i id="gmProgBar"></i></div>
+  </div>
+  <div id="gmAreas"></div>
+  <div class="card">
+    <button type="button" class="btn gold full" id="gmShare">상대에게 내 결과 링크 보내기</button>
+    <div id="gmShareBox" hidden>
+      <label for="gmLink">내 결과 링크 (길게 눌러 복사할 수도 있어요)</label>
+      <textarea id="gmLink" readonly rows="3"></textarea>
+      <button type="button" class="btn full" id="gmCopy">링크 복사</button>
+      <p class="ok" id="gmCopyMsg" role="status"></p>
+      <p class="muted">링크에는 고른 답이 담겨 있어요. 보여 주고 싶은 사람에게만 보내세요.</p>
+    </div>
+    <button type="button" class="btn ghost full" id="gmReset">처음부터</button>
+  </div>
+  <div id="gmBottomSlot">
+    <div id="gmCompare" hidden>
+      <h2>둘의 비교 결과</h2>
+      <p class="muted" id="gmScope"></p>
+      <div id="gmSummary"></div>
+      <div id="gmItems"></div>
+      <div class="card">
+        <h3>상견례 전 부부 합의 카드</h3>
+        <label for="name1">이름 1</label>
+        <input type="text" id="name1" maxlength="12" autocomplete="off" placeholder="신랑">
+        <label for="name2">이름 2</label>
+        <input type="text" id="name2" maxlength="12" autocomplete="off" placeholder="신부">
+        <label for="wdate">혼인 날짜 (선택)</label>
+        <input type="date" id="wdate">
+        <button type="button" class="btn gold full" id="makeCard">상견례 전 부부 합의 카드(1장 PNG) 만들기</button>
+        <p class="err" id="cardErr" role="alert"></p>
+        <canvas id="cardCanvas" width="1080" height="1350" hidden aria-label="우리 결혼 합의 카드">우리 결혼 합의 카드</canvas>
+        <div id="cardOut" hidden>
+          <img id="cardImg" alt="우리 결혼 합의 카드 미리보기">
+          <p class="muted">이미지를 길게 눌러 저장하거나 카톡으로 보내세요</p>
+          <button type="button" class="btn full" id="dlCard">PNG 다운로드</button>
+        </div>
+        <div class="aff">
+          <a class="btn affbtn" href="https://replyalba.com/pt/TpAY6JfKK8" target="_blank" rel="sponsored noopener">내 지역 웨딩박람회 무료초대권 확인하기 ↗</a>
+          <p class="affsub">2026~2027 전국 웨딩 박람회 일정·무료초대권</p>
+          <p class="disclose">이 링크를 통해 무료초대권을 신청·상담하면 해피누리가 소정의 제휴 수수료를 지급받습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 탭2 -->
+<section id="panel-sm" class="panel" role="tabpanel" aria-labelledby="tab-sm" hidden>
+  <h2>스드메·웨딩 준비 체크리스트</h2>
+  <p class="tip">예식 6개월 전에 스드메·웨딩홀을 먼저 잡아야 원하는 날짜를 얻습니다.</p>
+  <div class="card">
+    <p class="ptext" id="smProgText"></p>
+    <div class="bar" aria-hidden="true"><i id="smProgBar"></i></div>
+  </div>
+  <div id="smList"></div>
+  <button type="button" class="btn ghost full" id="smReset">전체 해제</button>
+
+  <h2>총예산 &amp; 식대 손익분기 계산기</h2>
+  <div class="card">
+    <p class="label" id="regionLabel">예식 지역 (참고값 채우기)</p>
+    <div class="chips" role="group" aria-labelledby="regionLabel">
+      <button type="button" class="chip" data-region="10,10">서울</button>
+      <button type="button" class="chip" data-region="8,9">수도권</button>
+      <button type="button" class="chip" data-region="6,8">지방</button>
+    </div>
+    <p class="muted">지역별 평균은 참고값이며 실제 견적·축의금과 다릅니다</p>
+    <label for="cGuests">하객 수 (명)</label><input type="number" inputmode="numeric" min="0" id="cGuests" value="200">
+    <label for="cMeal">1인 식대 (만원)</label><input type="number" inputmode="numeric" min="0" step="any" id="cMeal" value="8">
+    <label for="cSdm">스드메 비용 (만원)</label><input type="number" inputmode="numeric" min="0" step="any" id="cSdm" value="500">
+    <label for="cGift2">예단·혼수 비용 (만원)</label><input type="number" inputmode="numeric" min="0" step="any" id="cGift2" value="1000">
+    <label for="cEtc">기타 비용 (만원, 혼주 정장·답례품 등)</label><input type="number" inputmode="numeric" min="0" step="any" id="cEtc" value="100">
+    <label for="cGift">예상 평균 축의금 (만원)</label><input type="number" inputmode="numeric" min="0" step="any" id="cGift" value="10">
+  </div>
+  <div class="card" aria-live="polite">
+    <div class="grid2">
+      <div class="stat"><span>총예산</span><b id="rTotal"></b></div>
+      <div class="stat"><span>예상 회수액</span><b id="rBack"></b></div>
+      <div class="stat"><span>실부담금</span><b id="rNet"></b></div>
+      <div class="stat"><span>본전 하객 수</span><b id="rBreak"></b></div>
+    </div>
+    <p class="muted" id="rMeal"></p>
+    <p class="muted">입력값으로 계산한 참고 수치예요. 실제 정산과 다를 수 있습니다.</p>
+    <div class="aff">
+      <a class="btn affbtn" href="https://replyalba.com/pt/TpAY6JfKK8" target="_blank" rel="sponsored noopener">내 지역 웨딩박람회 무료초대권 확인하기 ↗</a>
+      <p class="affsub">2026~2027 전국 웨딩 박람회 일정·무료초대권</p>
+      <p class="disclose">이 링크를 통해 무료초대권을 신청·상담하면 해피누리가 소정의 제휴 수수료를 지급받습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 탭3 -->
+<section id="panel-propose" class="panel" role="tabpanel" aria-labelledby="tab-propose" hidden>
+  <h2>세계 프로포즈 100선</h2>
+  <p id="pError" class="card err" hidden>데이터를 불러오지 못했어요</p>
+  <div id="pApp">
+    <div class="card">
+      <label for="pSearch">검색어</label>
+      <input type="search" id="pSearch" maxlength="40" autocomplete="off" placeholder="예: 벚꽃, 야경, 편지">
+      <p class="count" id="pCount" role="status"></p>
+      <h3>필수 6항목</h3>
+      <div id="pReq"></div>
+      <button type="button" class="btn ghost full" id="pMoreCond" aria-expanded="false" aria-controls="pDetail">세부 조건 펼치기 ▾</button>
+      <div id="pDetail" hidden>
+        <div id="pDetailChips"></div>
+        <label for="pOrigin">지역·국가</label>
+        <input type="text" id="pOrigin" maxlength="30" autocomplete="off" placeholder="예: 부산, 일본">
+      </div>
+      <label for="pSort">정렬</label>
+      <select id="pSort">
+        <option value="rec">추천순(매칭 점수)</option>
+        <option value="budget">예산 낮은 순</option>
+        <option value="title">제목 가나다순</option>
+        <option value="prep">준비기간 빠른 순</option>
+      </select>
+      <button type="button" class="btn ghost full" id="pReset">필터 초기화</button>
+    </div>
+    <div class="card">
+      <h3>내 사람 맞춤 메모</h3>
+      <label for="memo0">① 상대 취향</label><input type="text" id="memo0" maxlength="200" placeholder="예: 조용한 카페, 바다, 사진 찍기">
+      <label for="memo1">② 추억 장소</label><input type="text" id="memo1" maxlength="200" placeholder="예: 첫 데이트 한 강남역 카페">
+      <label for="memo2">③ 꼭 넣고 싶은 한마디</label><input type="text" id="memo2" maxlength="200" placeholder="예: 고2 때 처음 만난 우리">
+      <label for="memo3">④ 금지 사항</label><input type="text" id="memo3" maxlength="200" placeholder="예: 사람 많은 곳 싫어함, 큰 소리 금지">
+    </div>
+    <h2>조건 매칭 100선 TOP 5 즉시 추천</h2>
+    <p class="muted">해외 컨셉은 국내에서 비슷하게 재현하는 방법도 함께 고려해 보세요.</p>
+    <div id="pTop"></div>
+    <div class="card">
+      <h3>색다른 프로포즈 3안 — AI 질문문</h3>
+      <label for="pPrompt">복사해서 AI에 붙여넣는 질문문</label>
+      <textarea id="pPrompt" readonly rows="12"></textarea>
+      <div class="row">
+        <button type="button" class="btn gold" id="pCopy">원클릭 복사</button>
+        <button type="button" class="btn" id="pRegen">질문문 다시 만들기</button>
+      </div>
+      <p class="ok" id="pCopyMsg" role="status"></p>
+      <p class="muted">붙여넣기 전에 메모 내용에 남에게 알리고 싶지 않은 정보가 없는지 확인하세요.</p>
+      <div class="row">
+        <a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a>
+        <a class="btn ghost" href="https://claude.ai/" target="_blank" rel="noopener">Claude ↗</a>
+        <a class="btn ghost" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a>
+      </div>
+    </div>
+    <h2 id="pAllTitle">전체 100선</h2>
+    <div id="pList"></div>
+    <button type="button" class="btn full" id="pLoadMore">더 보기</button>
+  </div>
+</section>
+
+<!-- 탭4 -->
+<section id="panel-taekil" class="panel" role="tabpanel" aria-labelledby="tab-taekil" hidden>
+  <div class="card center">
+    <p>사주로 보는 우리 궁합 · 해피운세에서 무료로 ↗</p>
+    <a class="btn gold full big" href="https://unse.happy-nuri.kr" target="_blank" rel="noopener">무료 궁합 보기 →</a>
+  </div>
+  <h2>2027년 손 없는 날 · 주말 결혼 길일</h2>
+  <p class="muted">2027년 전용 달력입니다. 손 없는 날은 음력 날짜 끝자리가 9·0인 날이에요.</p>
+  <p class="tip">2027년 설날은 2월 7일(일)이며 설 전날인 2/6(토)이 손 없는 날이자 연휴 첫날입니다. 추석은 9월 14~16일(화~목)입니다.</p>
+  <p id="calError" class="card err" hidden>달력 데이터를 불러오지 못했어요</p>
+  <div id="calApp">
+    <div class="months" id="calMonths" role="group" aria-label="월 선택"></div>
+    <div class="card cal">
+      <h3 id="calTitle"></h3>
+      <div class="calgrid" id="calHead" aria-hidden="true"></div>
+      <div class="calgrid" id="calGrid"></div>
+      <p class="muted">● 테두리: 손 없는 날 · ● 골드 채움(👑): 주말 길일</p>
+    </div>
+    <div class="card" aria-live="polite">
+      <p id="dayInfo">날짜를 눌러 보세요.</p>
+      <button type="button" class="btn full" id="dayCopy" hidden>날짜 정보 복사</button>
+      <p class="ok" id="dayCopyMsg" role="status"></p>
+    </div>
+    <div class="card">
+      <h3>택일 결과</h3>
+      <p>2027년 주말 손 없는 날은 총 17일이에요. 인기 날짜·웨딩홀은 1년 전 마감될 수 있어요.</p>
+      <a class="btn full" href="https://unse.happy-nuri.kr" target="_blank" rel="noopener">해피운세에서 택일 보기 ↗</a>
+      <div class="aff">
+        <a class="btn affbtn" href="https://replyalba.com/pt/TpAY6JfKK8" target="_blank" rel="sponsored noopener">내 지역 웨딩박람회 무료초대권 확인하기 ↗</a>
+        <p class="affsub">2026~2027 전국 웨딩 박람회 일정·무료초대권</p>
+        <p class="disclose">이 링크를 통해 무료초대권을 신청·상담하면 해피누리가 소정의 제휴 수수료를 지급받습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>해피누리 웨딩 v1 · happy-nuri.kr/wedding · 입력한 내용은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.<br>
+  이 도구는 참고용이며 법적·세무·의학 조언이 아닙니다.</p>
+</footer>
+
+<script id="propose-data" type="application/json">
+{
+  "version": "1.0",
+  "count": 100,
+  "generated_for": "해피누리 웨딩 웹앱 v1",
+  "note": "estimated_cost_krw는 한국 기준 예상 비용이며 해외 컨셉은 왕복 항공·숙박을 포함한 대략 범위입니다.",
+  "concepts": [
+    {
+      "id": "P001",
+      "title": "센강 유람선 에펠탑 반지 오픈",
+      "origin": "프랑스 파리",
+      "concept": "로맨틱",
+      "target_gender": "여성용",
+      "personality": "외향·이벤트",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 300만~450만원",
+      "place_type": "여행지",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "공개·다수",
+      "prep_days": "1달+",
+      "summary": "센강 저녁 유람선을 미리 예약하고, 탑승 직전 직원에게 '에펠탑 라이트쇼가 시작될 때 샴페인과 반지를 가져다 달라'고 부탁한다. 에펠탑이 반짝이는 5분 동안 그 자리에서 고백한다.",
+      "key_point": "에펠탑 라이트쇼는 일몰 후 매시 정각 5분간, 현지 시각을 확인해 예약 시간을 맞추기",
+      "caution": "겨울엔 강풍으로 체감온도가 크게 떨어지니 코트·목도리 필수, 배 멀미약을 미리 복용",
+      "plan_b": "비·강풍이면 센강 뷰 레스토랑 창가석으로 바꿔 디저트 접시에 반지를 올려 달라고 부탁",
+      "tags": [
+        "파리",
+        "에펠탑",
+        "유람선",
+        "야경",
+        "해외"
+      ]
+    },
+    {
+      "id": "P002",
+      "title": "줄리엣 발코니 손편지 낭독",
+      "origin": "이탈리아 베로나",
+      "concept": "로맨틱",
+      "target_gender": "여성용",
+      "personality": "내향·조용",
+      "mood": "감동·눈물",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 250만~380만원",
+      "place_type": "여행지",
+      "day_type": "무관",
+      "time_of_day": "낮",
+      "season": "가을",
+      "crowd_level": "공개·다수",
+      "prep_days": "1달+",
+      "summary": "줄리엣의 집 담벼락 편지들을 구경한 뒤, 인근 조용한 광장 카페에 앉아 직접 쓴 손편지를 상대에게 읽어 준다. 마지막 문장을 읽고 반지를 꺼낸다.",
+      "key_point": "편지 마지막 줄을 '같이 살자는 말'로 끝내고, 반지는 문장이 끝나는 순간 주머니에서",
+      "caution": "줄리엣의 집은 오전부터 관광객이 몰리니 이른 아침에 방문, 소매치기 주의",
+      "plan_b": "비가 오면 베로나 아레나 근처 실내 카페로 옮겨 창밖을 보며 편지를 읽는다",
+      "tags": [
+        "베로나",
+        "줄리엣",
+        "손편지",
+        "이탈리아"
+      ]
+    },
+    {
+      "id": "P003",
+      "title": "광안대교 야경 테라스 반지",
+      "origin": "대한민국 부산",
+      "concept": "로맨틱",
+      "target_gender": "여성용",
+      "personality": "무관",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "15만~30만원",
+      "place_type": "야외",
+      "day_type": "무관",
+      "time_of_day": "밤",
+      "season": "여름",
+      "crowd_level": "공개·다수",
+      "prep_days": "1주",
+      "summary": "광안리 해변 카페 테라스의 광안대교 정면 자리를 예약하고, 해가 진 뒤 다리 조명이 켜질 때 반지를 꺼낸다. 카페에 미리 소형 꽃다발과 케이크를 맡겨 두면 타이밍이 깔끔하다.",
+      "key_point": "다리 조명이 켜지는 일몰 직후로 예약 시간을 맞추고 테라스 맨 앞자리를 요청",
+      "caution": "여름 밤 해변은 인파가 많고 바람이 세니 꽃다발은 테이블 아래에 보관",
+      "plan_b": "비·강풍이면 같은 건물 실내 창가석으로 옮겨 창밖 광안대교를 배경으로",
+      "tags": [
+        "부산",
+        "광안리",
+        "야경",
+        "테라스"
+      ]
+    },
+    {
+      "id": "P004",
+      "title": "런던아이 캡슐 노을 반지",
+      "origin": "영국 런던",
+      "concept": "로맨틱",
+      "target_gender": "여성용",
+      "personality": "무관",
+      "mood": "감동·눈물",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 300만~450만원",
+      "place_type": "여행지",
+      "day_type": "무관",
+      "time_of_day": "노을",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1달+",
+      "summary": "런던아이 프라이빗 캡슐을 일몰 30분 전으로 예약해 템스강 노을을 단둘이 본다. 캡슐이 가장 높은 곳에 이르렀을 때 주머니에 넣어 둔 반지를 꺼내 묻는다.",
+      "key_point": "예약 시 '프라이빗 캡슐' 옵션을 확인하고 일몰 시각 30분 전 슬롯을 잡기",
+      "caution": "런던 날씨는 하루에도 여러 번 변하니 우비를 가방에, 캡슐 안에서는 앉은 자리에서 꺼낼 것",
+      "plan_b": "비로 전망이 가리면 캡슐 대신 템스강변 사우스뱅크 산책 후 인근 레스토랑 디저트 타임에",
+      "tags": [
+        "런던",
+        "런던아이",
+        "노을",
+        "프라이빗"
+      ]
+    },
+    {
+      "id": "P005",
+      "title": "지우펀 천등에 쓴 소원 반지",
+      "origin": "대만 지우펀",
+      "concept": "로맨틱",
+      "target_gender": "여성용",
+      "personality": "내향·조용",
+      "mood": "감동·눈물",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 90만~150만원",
+      "place_type": "여행지",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "공개·다수",
+      "prep_days": "2주~1달",
+      "summary": "지우펀 계단길의 천등 판매점에서 '같이 살자'라고 쓴 천등에 두 사람 이름을 적어 밤하늘로 띄운다. 천등이 오르는 동안 반지를 꺼낸다.",
+      "key_point": "천등은 허용된 판매점에서만, 가격과 소원 쓰는 시간을 미리 확인",
+      "caution": "바람이 강한 날은 천등이 넘어질 수 있으니 피하고, 계단길은 미끄럽지 않은 신발로",
+      "plan_b": "비·강풍이면 천등 대신 지우펀 찻집 창가에 앉아 소원 카드를 함께 쓴 뒤 반지",
+      "tags": [
+        "지우펀",
+        "천등",
+        "대만",
+        "야경"
+      ]
+    },
+    {
+      "id": "P006",
+      "title": "방콕 루프탑 스카이바 야경 반지",
+      "origin": "태국 방콕",
+      "concept": "로맨틱",
+      "target_gender": "여성용",
+      "personality": "외향·이벤트",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 150만~250만원",
+      "place_type": "여행지",
+      "day_type": "무관",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "공개·다수",
+      "prep_days": "2주~1달",
+      "summary": "짜오프라야강과 도시 불빛이 보이는 루프탑 스카이바의 창가 자리를 예약한다. 불빛이 가장 화려한 저녁 8시경 칵테일 잔을 내려놓으며 반지를 꺼낸다.",
+      "key_point": "드레스코드(스마트 캐주얼·반바지 금지)와 창가 예약 가능 시간을 미리 확인",
+      "caution": "우기(6~10월)엔 소나기가 잦고 루프탑 바람이 세니 얇은 겉옷과 방수 가방을 챙기기",
+      "plan_b": "소나기가 오면 같은 호텔 로비 라운지 바 창가석으로 옮겨 강뷰를 본다",
+      "tags": [
+        "방콕",
+        "루프탑",
+        "야경",
+        "스카이바"
+      ]
+    },
+    {
+      "id": "P007",
+      "title": "산토리니 테라스 노을 반지",
+      "origin": "그리스 산토리니",
+      "concept": "로맨틱",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "무관",
+      "mood": "감동·눈물",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 400만~600만원",
+      "place_type": "여행지",
+      "day_type": "무관",
+      "time_of_day": "노을",
+      "season": "여름",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1달+",
+      "summary": "산토리니 이아 마을의 노을 정면 테라스가 딸린 숙소를 예약해, 해 질 무렵 단둘이 반지를 주고받는다. 역프로포즈도 어울리는 클래식한 장면이다.",
+      "key_point": "노을 정면 테라스가 있는 숙소를 2~3개월 전 예약(6~9월은 특히 빠름)",
+      "caution": "이아 골목은 노을 시간대에 인파로 막히니 40분 전에 테라스에 올라가 대기",
+      "plan_b": "날이 흐리면 테라스 대신 피르고스텝피니의 조용한 레스토랑 코너 창가 자리에 앉기",
+      "tags": [
+        "산토리니",
+        "노을",
+        "역프로포즈",
+        "숙소"
+      ]
+    },
+    {
+      "id": "P008",
+      "title": "남산 케이블카 야경 반지",
+      "origin": "대한민국 서울",
+      "concept": "로맨틱",
+      "target_gender": "남성용",
+      "personality": "내향·조용",
+      "mood": "담백·심플",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "10만~20만원",
+      "place_type": "야외",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "공개·다수",
+      "prep_days": "1주",
+      "summary": "남산 케이블카를 타고 올라가 N서울타워 아래 팔각정 벤치에서 야경을 보다가 반지를 꺼낸다. 사람이 적은 저녁 9시 이후가 한결 편하다.",
+      "key_point": "주말 밤 9시 이후에 방문하면 팔각정 벤치가 비교적 한산하다",
+      "caution": "산 위는 서울보다 3~5도 춥고 바람이 세니 겉옷 필수, 케이블카 막차 시간 확인",
+      "plan_b": "바람이 세거나 비가 오면 남산타워 내부 전망대 유리창 앞이나 아래층 카페로",
+      "tags": [
+        "서울",
+        "남산",
+        "야경",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P009",
+      "title": "카를교 새벽 안개 속 반지",
+      "origin": "체코 프라하",
+      "concept": "로맨틱",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "무관",
+      "mood": "감동·눈물",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 280만~420만원",
+      "place_type": "여행지",
+      "day_type": "무관",
+      "time_of_day": "낮",
+      "season": "가을",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1달+",
+      "summary": "관광객이 없는 이른 새벽 6시경 카를교를 건너며 안개 낀 프라하성을 배경으로 반지를 꺼낸다. 전날 밤 다리 입구 동상 앞을 미리 확인해 두면 길을 헤매지 않는다.",
+      "key_point": "해 뜨기 30분 전에 카를교에 도착하면 단둘만의 사진도 건질 수 있다",
+      "caution": "새벽은 안개와 추위가 심하고 돌바닥이 미끄러우니 미끄럼 방지 신발",
+      "plan_b": "비·안개가 짙으면 카를교 대신 프라하성 전망 레스토랑의 실내 창가석에서",
+      "tags": [
+        "프라하",
+        "카를교",
+        "새벽",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P010",
+      "title": "첨성대 밤하늘 한복 반지",
+      "origin": "대한민국 경주",
+      "concept": "로맨틱",
+      "target_gender": "여성용",
+      "personality": "무관",
+      "mood": "감동·눈물",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "15만~30만원(한복 대여 포함)",
+      "place_type": "야외",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "가을",
+      "crowd_level": "소수 지인",
+      "prep_days": "2주~1달",
+      "summary": "경주에서 한복을 대여해 입고 첨성대와 동궁과 월지 야간 조명을 돌아다니다, 동궁과 월지 연못 앞에서 반지를 꺼낸다. 한복 대여점에 미리 말해 두면 촬영 기사도 소개받을 수 있다.",
+      "key_point": "동궁과 월지 야간 관람 마감 전에 맞춰 저녁 7시 전후에 도착",
+      "caution": "가을 주말 야간 개장은 사람이 많고 한복은 저녁에 추워지니 얇은 겉옷",
+      "plan_b": "비가 오면 한복 대여를 취소하고 경주 시내 한옥 카페 창가석에서",
+      "tags": [
+        "경주",
+        "한복",
+        "첨성대",
+        "야경"
+      ]
+    },
+    {
+      "id": "P011",
+      "title": "첫 데이트 골목 포토카드 산책",
+      "origin": "대한민국 서울",
+      "concept": "감성·추억",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "내향·조용",
+      "mood": "감동·눈물",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "5만~12만원(포토카드 인쇄·카페 음료 포함)",
+      "place_type": "야외",
+      "day_type": "주말 추천",
+      "time_of_day": "노을",
+      "season": "봄",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "처음 만난 동네의 카페·골목·버스정류장을 순서대로 다시 걸으며, 각 장소에서 그때의 추억을 적은 포토카드를 한 장씩 건넨다. 마지막 장소(첫 고백 장소)에서 반지를 꺼낸다.",
+      "key_point": "포토카드 5~6장을 미리 인쇄해 시간 순서대로 봉투에 넣어 두기",
+      "caution": "첫 만남 장소가 사라졌을 수 있으니 전날 답사해 대체 장소를 정해 둘 것",
+      "plan_b": "비가 오면 실내 카페에서 포토카드를 순서대로 읽어 주고 마지막에 반지",
+      "tags": [
+        "추억",
+        "첫만남",
+        "포토카드",
+        "산책"
+      ]
+    },
+    {
+      "id": "P012",
+      "title": "아라시야마 대나무숲 옛 편지",
+      "origin": "일본 교토",
+      "concept": "감성·추억",
+      "target_gender": "여성용",
+      "personality": "내향·조용",
+      "mood": "감동·눈물",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 180만~280만원",
+      "place_type": "여행지",
+      "day_type": "무관",
+      "time_of_day": "무관",
+      "season": "봄",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1달+",
+      "summary": "아라시야마 대나무숲 입구부터 함께 걸으며, 연애 초기에 주고받았던 메시지를 캡처해 만든 작은 편지집을 꺼내 읽는다. 대나무숲이 끝나는 조용한 강가에서 반지를 건넨다.",
+      "key_point": "관광객이 적은 오전 8시 이전에 입장해 단둘만의 길을 확보",
+      "caution": "대나무숲은 아침 일찍도 사람이 있고 비 오면 미끄러우니 우산과 미끄럼 신발",
+      "plan_b": "비가 오면 아라시야마 대신 교토 시내 전통 찻집 다다미방에서 편지집을 읽는다",
+      "tags": [
+        "교토",
+        "아라시야마",
+        "편지",
+        "일본"
+      ]
+    },
+    {
+      "id": "P013",
+      "title": "브루클린 브리지 여행 포토북",
+      "origin": "미국 뉴욕",
+      "concept": "감성·추억",
+      "target_gender": "남성용",
+      "personality": "외향·이벤트",
+      "mood": "감동·눈물",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 350만~500만원",
+      "place_type": "여행지",
+      "day_type": "무관",
+      "time_of_day": "노을",
+      "season": "가을",
+      "crowd_level": "소수 지인",
+      "prep_days": "1달+",
+      "summary": "함께 찍은 사진 20장을 미니 포토북으로 만들어 브루클린 브리지 산책 끝자락에서 펼쳐 보여 준다. 마지막 페이지에 '다음 장은 우리 결혼식 사진'이라고 적고 반지를 꺼낸다.",
+      "key_point": "포토북 마지막 장을 비워 두고 그 자리에 반지와 손편지를 붙여 넣기",
+      "caution": "브루클린 브리지 보행로는 자전거가 빨리 지나가니 가장자리에서 멈춰 서서",
+      "plan_b": "비·강풍이면 브루클린 브리지 대신 맨해튼 전망 라운지 창가석에서 포토북을 연다",
+      "tags": [
+        "뉴욕",
+        "브루클린브리지",
+        "포토북",
+        "노을"
+      ]
+    },
+    {
+      "id": "P014",
+      "title": "바다열차 창가에서 첫 여행지",
+      "origin": "대한민국 강릉",
+      "concept": "감성·추억",
+      "target_gender": "남성용",
+      "personality": "무관",
+      "mood": "담백·심플",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "15만~30만원",
+      "place_type": "여행지",
+      "day_type": "무관",
+      "time_of_day": "무관",
+      "season": "봄",
+      "crowd_level": "소수 지인",
+      "prep_days": "1주",
+      "summary": "강릉 바다열차를 타고 바다가 창밖으로 흐르는 동안 첫 여행 때 찍은 사진을 넘기며 추억을 이야기한다. 정동진역에 내려 바다를 걸을 때 반지를 꺼낸다.",
+      "key_point": "바다열차는 주말 예약이 빨리 마감되니 2주 전에 좌석을 예매",
+      "caution": "열차 안에서 큰 소리로 고백하면 다른 승객 눈치가 보이니 역에 내려서 말할 것",
+      "plan_b": "열차를 놓치거나 비가 오면 정동진 바다뷰 카페 창가석에서",
+      "tags": [
+        "강릉",
+        "바다열차",
+        "정동진",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P015",
+      "title": "우리 플레이리스트 노래방 고백",
+      "origin": "대한민국 서울",
+      "concept": "감성·추억",
+      "target_gender": "여성용",
+      "personality": "외향·이벤트",
+      "mood": "유쾌·웃음",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "3만~7만원",
+      "place_type": "공연·전시",
+      "day_type": "평일 추천",
+      "time_of_day": "무관",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "연애 기간에 둘이 자주 부른 노래를 번호 순서대로 예약해 노래방에서 한 곡씩 부른다. 마지막 곡 전에 화면에 추억 영상을 띄우거나, 노래가 끝나는 순간 반지를 꺼낸다.",
+      "key_point": "노래방 예약 시스템에 미리 곡을 담아 두고 마지막 곡은 반드시 신청곡으로",
+      "caution": "노래방 조명이 어두워 반지가 안 보일 수 있으니 조명을 밝히고 꺼낼 것",
+      "plan_b": "노래방이 만원이면 집에서 블루투스 스피커와 유튜브 플레이리스트로 같은 순서를",
+      "tags": [
+        "노래방",
+        "플레이리스트",
+        "추억",
+        "실내"
+      ]
+    },
+    {
+      "id": "P016",
+      "title": "라벤더 밭 향수 편지",
+      "origin": "프랑스",
+      "concept": "감성·추억",
+      "target_gender": "여성용",
+      "personality": "무관",
+      "mood": "감동·눈물",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "10만~20만원(입장·기념품 포함)",
+      "place_type": "여행지",
+      "day_type": "무관",
+      "time_of_day": "무관",
+      "season": "여름",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1달+",
+      "summary": "국내 허브랜드의 라벤더 축제가 한창인 6월에 방문해, 첫 데이트 때 산 라벤더 향수를 꺼내며 그날의 이야기를 전한다. 밭 사이 길에서 반지를 건넨다.",
+      "key_point": "라벤더 개화 시기는 6월 중순~7월 중순, 지역 축제 일정을 미리 확인",
+      "caution": "라벤더 밭은 벌이 많고 햇볕이 강하니 모자·자외선 차단제, 벌 알레르기 확인",
+      "plan_b": "개화 시기를 놓쳤거나 비가 오면 인근 카페에서 향수와 편지로",
+      "tags": [
+        "라벤더",
+        "허브",
+        "향수",
+        "프랑스"
+      ]
+    },
+    {
+      "id": "P017",
+      "title": "첫 여행 티켓 추억 상자 열기",
+      "origin": "대한민국 서울",
+      "concept": "감성·추억",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "내향·조용",
+      "mood": "감동·눈물",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "2만~6만원",
+      "place_type": "집",
+      "day_type": "평일 추천",
+      "time_of_day": "무관",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "첫 여행 때의 탑승권·영수증·사진을 넣은 추억 상자를 포장해 거실 테이블에 놓고 함께 열어 본다. 상자 맨 아래에 반지와 '다음 여행지는 신혼여행' 쪽지를 넣어 둔다.",
+      "key_point": "상자 안 물건을 시간 순서대로 정리하고 맨 아래에 반지를 단단히 고정",
+      "caution": "반지가 다른 물건에 묻히지 않게 작은 봉투에 넣고 쪽지와 함께 맨 아래에",
+      "plan_b": "분위기가 어색하거나 식구가 있으면 근처 카페로 상자를 들고 나가서",
+      "tags": [
+        "추억상자",
+        "첫여행",
+        "집",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P018",
+      "title": "호이안 등불 배에 띄운 편지",
+      "origin": "베트남 호이안",
+      "concept": "감성·추억",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "무관",
+      "mood": "감동·눈물",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 150만~250만원",
+      "place_type": "여행지",
+      "day_type": "무관",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "공개·다수",
+      "prep_days": "2주~1달",
+      "summary": "해가 진 뒤 호이안 강에 등불 배를 띄우는 곳에서, 둘이 함께 보낸 첫 여행의 편지를 작은 등불에 붙여 띄운다. 배가 멀어지기 전에 반지를 꺼낸다.",
+      "key_point": "등불 배는 현금만 받는 곳이 많으니 소액 현지 통화를 미리 준비",
+      "caution": "강변 상인 호객이 많으니 가격을 먼저 확인하고 공식 매표소를 이용",
+      "plan_b": "비가 오면 강변 대신 호이안 올드타운의 전통 가옥 카페에서 등불을 켜고",
+      "tags": [
+        "호이안",
+        "등불",
+        "베트남",
+        "추억"
+      ]
+    },
+    {
+      "id": "P019",
+      "title": "해운대 필름카메라 현상 픽업",
+      "origin": "대한민국 부산",
+      "concept": "감성·추억",
+      "target_gender": "남성용",
+      "personality": "내향·조용",
+      "mood": "담백·심플",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "3만~8만원",
+      "place_type": "야외",
+      "day_type": "무관",
+      "time_of_day": "노을",
+      "season": "여름",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "필름 카메라 한 대를 들고 해운대 해변을 걸으며 서로의 사진을 한 롤씩 찍는다. 현상소에 맡긴 뒤 픽업하러 가는 길, 사진이 나오는 순간 반지를 꺼낸다.",
+      "key_point": "필름 현상은 보통 2~3일 걸리니 픽업 날짜를 미리 정해 두기",
+      "caution": "필름 카메라 배터리·필름을 미리 확인하고 바닷바람에 모래가 들어가지 않게",
+      "plan_b": "현상이 늦거나 비가 오면 즉석 카메라(폴라로이드)로 바꿔 카페에서",
+      "tags": [
+        "필름카메라",
+        "해운대",
+        "노을",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P020",
+      "title": "단골집 메뉴판 속 편지",
+      "origin": "대한민국 대구",
+      "concept": "감성·추억",
+      "target_gender": "여성용",
+      "personality": "내향·조용",
+      "mood": "유쾌·웃음",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "5만~12만원(식사·꽃다발 포함)",
+      "place_type": "식당",
+      "day_type": "평일 추천",
+      "time_of_day": "무관",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "둘이 자주 가는 단골 식당에 미리 부탁해 메뉴판 한쪽에 작은 편지를 끼워 달라고 한다. 주문하려고 메뉴판을 펼친 순간 편지와 반지를 발견하게 만든다.",
+      "key_point": "식당 사장님께 미리 양해를 구하고 그날 손님이 적은 시간대에 예약",
+      "caution": "식당이 바쁜 점심·저녁 피크엔 부탁이 거절될 수 있으니 한산한 평일 저녁에",
+      "plan_b": "부탁이 안 되면 메뉴판 대신 직접 쓴 편지를 주문 메모에 끼워 건넨다",
+      "tags": [
+        "단골집",
+        "메뉴판",
+        "편지",
+        "식당"
+      ]
+    },
+    {
+      "id": "P021",
+      "title": "편의점 3코스 한강 미식회",
+      "origin": "대한민국 서울",
+      "concept": "유쾌·이색",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "외향·이벤트",
+      "mood": "유쾌·웃음",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "3만~7만원",
+      "place_type": "야외",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "여름",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "편의점에서 컵라면·삼각김밥·디저트를 사서 한강 돗자리에서 '3코스 미식' 놀이를 한다. 디저트 뚜껑을 열면 반지가 들어 있어 '마지막 코스는 이거야'라고 말한다.",
+      "key_point": "반지는 삼각김밥 포장지에 싸서 미리 사 둔 디저트에 넣어 두기",
+      "caution": "바람에 반지가 굴러가지 않게 뚜껑을 천천히, 한강 돗자리 위치는 밤 9시 전에",
+      "plan_b": "비·강풍이면 편의점 취식 공간이나 집 거실로 옮겨 같은 코스를",
+      "tags": [
+        "편의점",
+        "한강",
+        "유쾌",
+        "가성비"
+      ]
+    },
+    {
+      "id": "P022",
+      "title": "캡슐 뽑기 '프로포즈 인형'",
+      "origin": "일본 도쿄",
+      "concept": "유쾌·이색",
+      "target_gender": "남성용",
+      "personality": "외향·이벤트",
+      "mood": "유쾌·웃음",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "2만~6만원",
+      "place_type": "야외",
+      "day_type": "주말 추천",
+      "time_of_day": "낮",
+      "season": "사계절",
+      "crowd_level": "공개·다수",
+      "prep_days": "1주",
+      "summary": "아키하바라의 캡슐 토이(가챠) 매장에서 직접 만든 커스텀 캡슐을 준비해 둔 뒤, '뭐가 나올지 모르지?' 하며 함께 뽑는다. 캡슐 안에는 반지와 '뽑기 성공' 쪽지가 들어 있다.",
+      "key_point": "공캡슐 50mm에 반지·쿠션·쪽지가 들어가는지 미리 사서 크기를 확인",
+      "caution": "가챠 매장은 환불이 안 되니 캡슐은 미리 만들어 가방에 넣어 둘 것",
+      "plan_b": "가챠 매장이 붐비면 근처 카페 테이블에서 캡슐을 몰래 꺼내 건넨다",
+      "tags": [
+        "도쿄",
+        "가챠",
+        "캡슐",
+        "유쾌"
+      ]
+    },
+    {
+      "id": "P023",
+      "title": "보드게임 카페 '우리 족보' 게임",
+      "origin": "대한민국 서울",
+      "concept": "유쾌·이색",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "외향·이벤트",
+      "mood": "유쾌·웃음",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "2만~5만원",
+      "place_type": "카페",
+      "day_type": "주말 추천",
+      "time_of_day": "무관",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "보드게임 카페에서 직접 만든 '우리 퀴즈 카드' 게임을 한다. 맞히면 한 장씩 넘기고, 마지막 카드 '정답은?'을 뒤집으면 반지 그림과 함께 반지가 나온다.",
+      "key_point": "카드 10장을 미리 인쇄해 게임 카드에 섞어 두고 마지막 카드를 뒤집게 하기",
+      "caution": "보드게임 카페는 2시간 제한이 많으니 게임은 30분 안에 끝나게 구성",
+      "plan_b": "카페가 만원이면 집에서 같은 카드 게임을 하고 마지막에 반지",
+      "tags": [
+        "보드게임",
+        "퀴즈",
+        "게임",
+        "유쾌"
+      ]
+    },
+    {
+      "id": "P024",
+      "title": "복권 '꽝 대신 당첨' 반전",
+      "origin": "대한민국 서울",
+      "concept": "유쾌·이색",
+      "target_gender": "남성용",
+      "personality": "외향·이벤트",
+      "mood": "유쾌·웃음",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "1만~4만원",
+      "place_type": "집",
+      "day_type": "평일 추천",
+      "time_of_day": "무관",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "편의점에서 산 즉석복권을 함께 긁고, '꽝이네'라며 아쉬워하는 순간 진짜 당첨 티켓을 바꿔 건넨다. 당첨 번호 대신 '평생 함께하기'라고 적힌 티켓을 열면 반지가 나온다.",
+      "key_point": "당첨 티켓을 미리 제작해 긁는 척하다 자연스럽게 바꿔 쥐여 주기",
+      "caution": "복권 앞뒤를 헷갈리지 않게 사진을 찍어 두고 바꿔치기 순서를 연습",
+      "plan_b": "복권을 못 사면 손편지 제비뽑기로 같은 놀이를",
+      "tags": [
+        "복권",
+        "이벤트",
+        "집",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P025",
+      "title": "인형뽑기집 '우리 상자' 뽑기",
+      "origin": "대한민국 서울",
+      "concept": "유쾌·이색",
+      "target_gender": "여성용",
+      "personality": "외향·이벤트",
+      "mood": "유쾌·웃음",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "1만~5만원",
+      "place_type": "야외",
+      "day_type": "무관",
+      "time_of_day": "낮",
+      "season": "사계절",
+      "crowd_level": "공개·다수",
+      "prep_days": "당일~3일",
+      "summary": "인형뽑기 집에서 미리 사장님께 부탁해 인형 대신 작은 상자(반지+쪽지)를 뽑기 기계에 넣어 둔다. '이번엔 하나만 더'라며 뽑다가 상자가 나오면 함께 열어 본다.",
+      "key_point": "사장님께 상자 크기를 보여 드리고 집게가 잡을 수 있는 위치에 넣어 달라고 부탁",
+      "caution": "상자가 집게에 안 잡힐 수 있으니 장난감 상자에 고리·솜을 붙여 크기를 조절",
+      "plan_b": "뽑기가 안 되면 사장님께 양해를 구해 직접 꺼내 건네게 할 것",
+      "tags": [
+        "인형뽑기",
+        "유쾌",
+        "이벤트",
+        "상자"
+      ]
+    },
+    {
+      "id": "P026",
+      "title": "라스베이거스 엘비스 채플 세리머니",
+      "origin": "미국 라스베이거스",
+      "concept": "유쾌·이색",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "외향·이벤트",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 350만~550만원",
+      "place_type": "여행지",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "공개·다수",
+      "prep_days": "2주~1달",
+      "summary": "라스베이거스의 엘비스 채플을 예약해, 엘비스 분장 사회자와 함께 결혼식 패러디 세리머니를 하며 반지를 주고받는다. 진짜 결혼식은 나중에 해도 좋다는 농담으로 분위기를 푼다.",
+      "key_point": "채플 예약 시 '프러포즈 패키지'가 있는지 확인하고 진행 순서를 서면으로 전달",
+      "caution": "라스베이거스는 밤 늦게까지 사람이 많고 음주가 잦으니 반지는 방에 단단히 보관",
+      "plan_b": "채플 예약이 안 되면 호텔 룸에서 엘비스 가면과 음악을 준비해 자체 세리머니",
+      "tags": [
+        "라스베이거스",
+        "엘비스",
+        "퍼포먼스",
+        "해외"
+      ]
+    },
+    {
+      "id": "P027",
+      "title": "무인 사진관 네 번째 컷 반지",
+      "origin": "대한민국 서울",
+      "concept": "유쾌·이색",
+      "target_gender": "여성용",
+      "personality": "외향·이벤트",
+      "mood": "유쾌·웃음",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "1만~3만원",
+      "place_type": "공연·전시",
+      "day_type": "주말 추천",
+      "time_of_day": "낮",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "무인 사진관에서 4컷 사진을 찍는다. 세 번째 컷에서 반지를 꺼내 들어 보이고, 네 번째 컷은 두 사람이 손을 맞잡은 사진으로 남긴다.",
+      "key_point": "촬영 전 기계 옆에 반지를 준비하고 3컷 타이밍을 연습",
+      "caution": "무인 사진관은 컷 간격이 짧으니(보통 10초) 반지 꺼내는 동작을 미리 연습",
+      "plan_b": "사진관이 고장 났으면 즉석 카메라로 집에서 같은 4컷 놀이",
+      "tags": [
+        "사진관",
+        "4컷",
+        "유쾌",
+        "기록"
+      ]
+    },
+    {
+      "id": "P028",
+      "title": "배달 치킨 상자 '특별 사이드'",
+      "origin": "대한민국 서울",
+      "concept": "유쾌·이색",
+      "target_gender": "남성용",
+      "personality": "외향·이벤트",
+      "mood": "유쾌·웃음",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "2만~5만원",
+      "place_type": "집",
+      "day_type": "평일 추천",
+      "time_of_day": "무관",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "둘이 좋아하는 치킨을 주문하고, 배달 기사님께 미리 양해를 구해 상자 위에 '특별 손님' 봉투를 얹어 달라고 한다. 치킨을 열다 봉투를 발견하면 '특별 사이드'라며 반지를 꺼낸다.",
+      "key_point": "주문 메모에 '봉투를 직접 전달해 달라'고 적고 기사님께 전화로 한 번 더 확인",
+      "caution": "치킨 기름이 반지 봉투에 묻지 않게 봉투를 따로 포장해 부탁할 것",
+      "plan_b": "배달이 늦거나 부탁이 안 되면 음식이 온 뒤 직접 봉투를 상자 옆에 놓는다",
+      "tags": [
+        "배달",
+        "치킨",
+        "집",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P029",
+      "title": "영국식 펍 퀴즈 나이트 마지막 문제",
+      "origin": "영국",
+      "concept": "유쾌·이색",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "무관",
+      "mood": "유쾌·웃음",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "10만~25만원(2인 식음료 포함)",
+      "place_type": "식당",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "공개·다수",
+      "prep_days": "1주",
+      "summary": "서울의 영국식 펍에서 열리는 퀴즈 나이트(Pub Quiz)에 참가해 팀으로 문제를 풀다가, 마지막 문제의 정답을 'Will you marry me?'로 적어 제출한다. 진행자가 정답을 읽어 주면 반지를 꺼낸다.",
+      "key_point": "펍 측에 미리 '마지막 문제를 프로포즈로 꾸밀 수 있는지' 문의하고 진행자와 호흡을 맞추기",
+      "caution": "펍 퀴즈는 팀이 있어야 자연스러우니 친구 몇 명과 팀을 이룰 것",
+      "plan_b": "퀴즈가 없는 날이면 펍 테이블에서 직접 만든 미니 퀴즈 카드로",
+      "tags": [
+        "펍퀴즈",
+        "영국",
+        "식당",
+        "유쾌"
+      ]
+    },
+    {
+      "id": "P030",
+      "title": "다트판 '우리 미래' 칸 맞히기",
+      "origin": "미국",
+      "concept": "유쾌·이색",
+      "target_gender": "여성용",
+      "personality": "외향·이벤트",
+      "mood": "유쾌·웃음",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "2만~5만원",
+      "place_type": "집",
+      "day_type": "주말 추천",
+      "time_of_day": "낮",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "집 거실에 과녁판을 붙이고 다트를 던져 '우리 미래' 칸에 맞히게 한다. 맞힌 칸 뒤에 숨겨 둔 봉투에 반지와 손편지가 들어 있다.",
+      "key_point": "자석 다트를 써서 벽지가 상하지 않게 할 것",
+      "caution": "다트가 벽을 긁을 수 있으니 판 뒤에 두꺼운 종이를 대고 반지는 아이 손 닿지 않는 곳에",
+      "plan_b": "다트를 못 사면 종이 뽑기 상자(제비뽑기)로 대신",
+      "tags": [
+        "다트",
+        "뽑기",
+        "집",
+        "유쾌"
+      ]
+    },
+    {
+      "id": "P031",
+      "title": "집에서 3코스 홈파티 요리",
+      "origin": "대한민국 서울",
+      "concept": "프라이빗·홈",
+      "target_gender": "여성용",
+      "personality": "내향·조용",
+      "mood": "감동·눈물",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "5만~10만원",
+      "place_type": "집",
+      "day_type": "무관",
+      "time_of_day": "무관",
+      "season": "겨울",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "상대가 좋아하는 음식을 3코스로 직접 요리해 디저트 접시에 반지를 올려 내온다. 미리 식탁에 캔들 조명과 꽃 한 송이를 준비해 두면 분위기가 산다.",
+      "key_point": "디저트 접시는 반지가 굴러가지 않는 넓은 접시에, 반지는 냅킨 위에 올리기",
+      "caution": "요리 중 반지를 잃지 않게 손님 상 위에는 꺼내지 말고 디저트를 마지막에",
+      "plan_b": "요리가 실패하면 배달 음식으로 바꾸고 디저트만 직접 만들기",
+      "tags": [
+        "홈파티",
+        "요리",
+        "집",
+        "3코스"
+      ]
+    },
+    {
+      "id": "P032",
+      "title": "집 단독 영화관·영상 편지",
+      "origin": "대한민국 서울",
+      "concept": "프라이빗·홈",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "내향·조용",
+      "mood": "감동·눈물",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "1만~4만원",
+      "place_type": "집",
+      "day_type": "평일 추천",
+      "time_of_day": "무관",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "거실을 암막 커튼과 빔프로젝터(또는 TV)로 영화관처럼 꾸미고, 둘이 찍은 사진으로 만든 3분 영상을 상영한다. 영상 마지막 자막 '지금 옆을 봐' 뒤에 반지를 꺼낸다.",
+      "key_point": "영상은 폰으로 미리 만들어 저장해 두고 재생이 끊기지 않게 미리 확인",
+      "caution": "TV에 영상이 안 나오는 경우가 있으니 USB와 비공개 업로드 두 가지로 준비",
+      "plan_b": "영상이 재생되지 않으면 사진 슬라이드쇼로 바꿔 보여 주고 반지",
+      "tags": [
+        "영상편지",
+        "집",
+        "영화관",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P033",
+      "title": "배쓰밤 속 반지 봉투",
+      "origin": "대한민국 서울",
+      "concept": "프라이빗·홈",
+      "target_gender": "여성용",
+      "personality": "내향·조용",
+      "mood": "감동·눈물",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "2만~5만원",
+      "place_type": "집",
+      "day_type": "무관",
+      "time_of_day": "무관",
+      "season": "겨울",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "집 욕실을 캔들·배쓰밤으로 꾸미고, 큰 배쓰밤 안에 반지가 든 방수 봉투를 넣어 함께 입욕한다. 배쓰밤이 녹으며 봉투가 떠오르면 건져서 열어 준다.",
+      "key_point": "배수구 마개를 먼저 막고, 반지 봉투는 배쓰밤보다 큰 방수팩에 넣어 둘 것",
+      "caution": "반지가 배수구로 빠질 수 있으니 물을 빼기 전에 반드시 건질 것",
+      "plan_b": "배쓰밤이 잘 안 녹거나 욕조가 없으면 손 씻는 대야에 띄워 같은 연출",
+      "tags": [
+        "배쓰밤",
+        "욕실",
+        "집",
+        "프라이빗"
+      ]
+    },
+    {
+      "id": "P034",
+      "title": "베란다 텐트 집캠핑",
+      "origin": "대한민국 서울",
+      "concept": "프라이빗·홈",
+      "target_gender": "남성용",
+      "personality": "내향·조용",
+      "mood": "담백·심플",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "10만~25만원",
+      "place_type": "집",
+      "day_type": "무관",
+      "time_of_day": "밤",
+      "season": "가을",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "거실이나 베란다에 작은 텐트를 치고 조명·담요·캠핑 간식을 세팅해 '집 캠핑'을 한다. 캠핑 랜턴 불빛 아래에서 반지를 꺼낸다.",
+      "key_point": "텐트 안 조명은 따뜻한 색(2200K) 랜턴으로, 담요는 두 겹 준비",
+      "caution": "베란다에서 난로·화로는 절대 금지(일산화탄소), 실내 텐트는 통풍 확인",
+      "plan_b": "날이 춥거나 베란다가 좁으면 거실 소파에 담요로 만든 '포근한 둥지'로",
+      "tags": [
+        "집캠핑",
+        "텐트",
+        "조명",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P035",
+      "title": "반려동물 목줄 '물고 온 봉투'",
+      "origin": "대한민국 서울",
+      "concept": "프라이빗·홈",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "내향·조용",
+      "mood": "유쾌·웃음",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "2만~6만원",
+      "place_type": "집",
+      "day_type": "평일 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "반려동물 목줄에 작은 리본으로 반지 봉투를 매달아 둔다. 산책에서 돌아온 순간 '얘가 뭘 물고 왔네'라며 함께 목줄을 풀어 본다.",
+      "key_point": "반려동물이 봉투를 물고 삼키지 않게 짧은 산책 후 바로 풀어 줄 것",
+      "caution": "반려동물이 작은 물건을 삼킬 수 있으니 목줄에 단단히 고정하고 계속 지켜볼 것",
+      "plan_b": "반려동물이 없거나 사고 위험이 있으면 현관 신발장 위에 봉투를 놓고 '택배 왔어'로",
+      "tags": [
+        "반려동물",
+        "목줄",
+        "집",
+        "유쾌"
+      ]
+    },
+    {
+      "id": "P036",
+      "title": "집 안 보물지도 쪽지 찾기",
+      "origin": "대한민국 서울",
+      "concept": "프라이빗·홈",
+      "target_gender": "여성용",
+      "personality": "외향·이벤트",
+      "mood": "유쾌·웃음",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "2만~5만원",
+      "place_type": "집",
+      "day_type": "주말 추천",
+      "time_of_day": "무관",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "집 안 곳곳(현관→냉장고→책상→화분→침실)에 쪽지를 숨겨 두고 '보물지도'를 따라가게 한다. 마지막 쪽지에 반지와 '보물은 나야' 문구를 넣는다.",
+      "key_point": "쪽지 5~6장을 동선 순서대로 번호를 매기고 마지막에 반지를 숨길 것",
+      "caution": "쪽지를 치우다 잊지 않게 다 쓴 뒤 반지와 함께 회수, 반려동물이 있으면 높은 곳에",
+      "plan_b": "집이 좁으면 쪽지 수를 3장으로 줄이고 마지막 장소를 침실로",
+      "tags": [
+        "보물지도",
+        "쪽지",
+        "집",
+        "이벤트"
+      ]
+    },
+    {
+      "id": "P037",
+      "title": "겨울밤 온돌·핫초코 일기",
+      "origin": "대한민국 서울",
+      "concept": "프라이빗·홈",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "내향·조용",
+      "mood": "담백·심플",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "1만~3만원",
+      "place_type": "집",
+      "day_type": "평일 추천",
+      "time_of_day": "무관",
+      "season": "겨울",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "추운 겨울 밤, 따뜻한 핫초코 두 잔을 만들고 담요에 앉아 올해 둘이 함께한 일기를 함께 읽는다. 일기 마지막 페이지에 반지를 테이프로 붙여 둔다.",
+      "key_point": "일기 마지막 페이지에 반지가 떨어지지 않게 작은 봉투에 넣어 붙이기",
+      "caution": "음료를 쏟지 않게 테이블 위에, 반지는 차가운 바닥에 떨어지지 않게 주의",
+      "plan_b": "집에서 분위기가 안 나면 집 앞 카페나 책방 카펫 자리로 옮겨서",
+      "tags": [
+        "겨울",
+        "핫초코",
+        "일기",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P038",
+      "title": "스웨덴식 모닝커피 반지",
+      "origin": "스웨덴",
+      "concept": "프라이빗·홈",
+      "target_gender": "남성용",
+      "personality": "내향·조용",
+      "mood": "담백·심플",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "0~2만원",
+      "place_type": "집",
+      "day_type": "평일 추천",
+      "time_of_day": "낮",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "상대가 일어나기 전에 모닝커피를 내려 침대 옆에 두고, 커피 잔 옆에 작은 접시와 반지를 놓는다. 눈을 뜨자마자 '오늘 아침부터 결혼 어때?'라고 말한다.",
+      "key_point": "커피가 식지 않게 상대가 일어나는 시간 5분 전에 내리기",
+      "caution": "잠든 상대를 놀라게 하지 않게 부드럽게 깨우고, 반지는 접시 위에 안전하게",
+      "plan_b": "아침에 시간이 없으면 저녁 식탁에서 같은 세팅으로",
+      "tags": [
+        "아침",
+        "모닝커피",
+        "집",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P039",
+      "title": "프랑스식 와인·재즈·슬로댄스",
+      "origin": "프랑스",
+      "concept": "프라이빗·홈",
+      "target_gender": "여성용",
+      "personality": "내향·조용",
+      "mood": "감동·눈물",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "10만~20만원",
+      "place_type": "집",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "가을",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "집에서 재즈 레코드(또는 플레이리스트)를 틀고 와인 한 잔과 함께 춤을 춘다. 노래가 끝나는 순간 반지를 꺼내 무릎을 꿇는다.",
+      "key_point": "와인은 상대가 좋아하는 한 병만 준비해 과음을 피하고, 음악 볼륨은 대화가 되게",
+      "caution": "와인잔을 들고 있다가 반지를 꺼내면 흘리기 쉬우니 잔은 테이블에 내려놓을 것",
+      "plan_b": "레코드판·와인이 없으면 좋아하는 드라마 배경음악과 따뜻한 차로",
+      "tags": [
+        "재즈",
+        "와인",
+        "집",
+        "춤"
+      ]
+    },
+    {
+      "id": "P040",
+      "title": "첫집 도어락 '우리 집' 문패",
+      "origin": "대한민국 서울",
+      "concept": "프라이빗·홈",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "내향·조용",
+      "mood": "감동·눈물",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "10만~25만원",
+      "place_type": "집",
+      "day_type": "평일 추천",
+      "time_of_day": "무관",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "2주~1달",
+      "summary": "신혼집(또는 첫 집) 열쇠를 받은 날 저녁, 도어락 비밀번호를 상대 생일+결혼식 날짜로 바꿔 두고 '우리 집 비밀번호야'라며 함께 문을 연다. 현관에 반지와 '우리 집' 문패를 걸어 둔다.",
+      "key_point": "도어락 비밀번호 변경 방법을 미리 확인하고 새 비밀번호를 꼭 메모",
+      "caution": "대문·도어락을 잠가 두면 둘 다 못 들어가니 문 닫기 전에 비밀번호 확인",
+      "plan_b": "아직 집이 없으면 상대가 사는 집 현관에 '우리 집' 문패와 반지를 걸어 둔다",
+      "tags": [
+        "첫집",
+        "도어락",
+        "현관",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P041",
+      "title": "호텔 스위트룸 꽃잎·샴페인 세팅",
+      "origin": "대한민국 서울",
+      "concept": "럭셔리·호텔",
+      "target_gender": "여성용",
+      "personality": "무관",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "30~100만원",
+      "estimated_cost_krw": "40만~80만원",
+      "place_type": "호텔",
+      "day_type": "무관",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "2주~1달",
+      "summary": "서울 시내 5성급 호텔 스위트룸을 예약하고, 체크인 전 호텔에 '꽃잎·샴페인·케이크 세팅'을 부탁한다. 저녁 식사 후 방으로 돌아왔을 때 촛불과 꽃다발 사이에 반지를 놓아 둔다.",
+      "key_point": "호텔 컨시어지에 체크인 2~3시간 전 세팅 부탁을 전화로 재확인",
+      "caution": "호텔 시설을 훼손하지 않게 촛불은 LED 캔들로, 꽃잎은 호텔 허가 후",
+      "plan_b": "세팅이 안 되면 룸서비스 디저트 접시에 반지를 올려 달라고 부탁",
+      "tags": [
+        "호텔",
+        "스위트",
+        "꽃잎",
+        "샴페인"
+      ]
+    },
+    {
+      "id": "P042",
+      "title": "인터라켄 알프스 발코니 반지",
+      "origin": "스위스 인터라켄",
+      "concept": "럭셔리·호텔",
+      "target_gender": "여성용",
+      "personality": "내향·조용",
+      "mood": "감동·눈물",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 450만~650만원",
+      "place_type": "호텔",
+      "day_type": "주말 추천",
+      "time_of_day": "낮",
+      "season": "여름",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1달+",
+      "summary": "알프스 산맥이 보이는 인터라켄 호텔 발코니에서 아침 커피를 마시다가 반지를 꺼낸다. 스위스 여행의 하이라이트가 될 순간이니 방은 산 뷰 발코니로 예약한다.",
+      "key_point": "발코니에서 산이 정면으로 보이는 산뷰 객실을 2~3개월 전 예약",
+      "caution": "산 위는 아침에도 쌀쌀하니 후드·겉옷을 준비하고 발코니 난간에 기대지 말 것",
+      "plan_b": "날이 흐려 산이 안 보이면 호텔 라운지 창가석에서 따뜻한 초콜릿과 함께",
+      "tags": [
+        "스위스",
+        "인터라켄",
+        "알프스",
+        "발코니"
+      ]
+    },
+    {
+      "id": "P043",
+      "title": "몰디브 워터빌라 별빛 반지",
+      "origin": "몰디브",
+      "concept": "럭셔리·호텔",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "내향·조용",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 600만~900만원",
+      "place_type": "호텔",
+      "day_type": "평일 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1달+",
+      "summary": "물 위에 떠 있는 워터빌라의 수상 발코니에서 별빛과 바다 소리를 배경으로 반지를 건넨다. 리조트에 미리 부탁해 발코니에 샴페인과 촛불 세팅을 받을 수 있다.",
+      "key_point": "리조트 측에 '프로포즈 세팅'을 이메일로 미리 부탁하고 비용·환불 조건 확인",
+      "caution": "소중한 반지를 물속에 떨어뜨리면 회수 불가하니 발코니 난간 안쪽에서만 꺼낼 것",
+      "plan_b": "비·강풍이면 수상 발코니 대신 리조트 실내 레스토랑 창가석으로",
+      "tags": [
+        "몰디브",
+        "워터빌라",
+        "별빛",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P044",
+      "title": "제주 독채 풀빌라 노을",
+      "origin": "대한민국 제주",
+      "concept": "럭셔리·호텔",
+      "target_gender": "남성용",
+      "personality": "무관",
+      "mood": "담백·심플",
+      "budget_tier": "30~100만원",
+      "estimated_cost_krw": "60만~100만원(1박)",
+      "place_type": "호텔",
+      "day_type": "무관",
+      "time_of_day": "노을",
+      "season": "여름",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "2주~1달",
+      "summary": "제주 독채 풀빌라를 하루 예약해 개인 수영장 옆 선베드에 꽃과 반지를 세팅한다. 해 질 무렵 수영장에 비친 노을을 보며 두 사람만의 시간을 보내다 고백한다.",
+      "key_point": "풀빌라 수영장 수온과 난방이 되는 시기인지 예약 전에 확인",
+      "caution": "성수기 풀빌라는 한 달 전 마감되니 예약금·취소 규정을 먼저 확인",
+      "plan_b": "날이 추우면 야외 수영장 대신 실내 자쿠지나 거실 창밖 정원을 배경으로",
+      "tags": [
+        "제주",
+        "풀빌라",
+        "노을",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P045",
+      "title": "아말피 해안 테라스 디너",
+      "origin": "이탈리아 아말피",
+      "concept": "럭셔리·호텔",
+      "target_gender": "여성용",
+      "personality": "무관",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 400만~600만원",
+      "place_type": "호텔",
+      "day_type": "주말 추천",
+      "time_of_day": "노을",
+      "season": "여름",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "2주~1달",
+      "summary": "아말피 해안 절벽에 있는 호텔 테라스 레스토랑의 노을 정면 자리를 예약한다. 파스타 코스 사이 디저트가 나올 때 반지를 접시 옆에 놓아 달라고 미리 부탁한다.",
+      "key_point": "예약 시 '테라스 첫 줄, 노을 뷰'를 요청하고 프로포즈를 미리 말해 두기",
+      "caution": "여름 성수기엔 예약이 수주 전 마감, 해안 도로 차량 정체로 시간을 넉넉히",
+      "plan_b": "비가 오면 테라스 대신 호텔 실내 창가 자리로 옮겨진다고 미리 확인",
+      "tags": [
+        "아말피",
+        "테라스",
+        "노을",
+        "디너"
+      ]
+    },
+    {
+      "id": "P046",
+      "title": "한강 뷰 호텔 디저트 메시지",
+      "origin": "대한민국 서울",
+      "concept": "럭셔리·호텔",
+      "target_gender": "여성용",
+      "personality": "외향·이벤트",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "30~100만원",
+      "estimated_cost_krw": "30만~60만원",
+      "place_type": "호텔",
+      "day_type": "평일 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "한강이 보이는 호텔 레스토랑 창가 자리를 예약해 코스 요리를 먹는다. 디저트 접시에 초콜릿으로 'Will you marry me?'를 써 달라고 예약 메모에 남긴다.",
+      "key_point": "예약할 때 디저트 메시지 문구를 정확히 적고 영문 철자를 확인",
+      "caution": "영문 메시지는 철자 오류가 잦으니 담당자와 전화로 한 번 더 확인",
+      "plan_b": "호텔 예약이 안 되면 한강 뷰 루프탑 바나 레스토랑으로 대체",
+      "tags": [
+        "호텔",
+        "한강뷰",
+        "코스",
+        "디저트"
+      ]
+    },
+    {
+      "id": "P047",
+      "title": "마리나베이 샌즈 인피니티풀 노을",
+      "origin": "싱가포르",
+      "concept": "럭셔리·호텔",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "외향·이벤트",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 200만~350만원",
+      "place_type": "호텔",
+      "day_type": "평일 추천",
+      "time_of_day": "노을",
+      "season": "사계절",
+      "crowd_level": "공개·다수",
+      "prep_days": "1달+",
+      "summary": "마리나베이 샌즈의 인피니티 풀에서 해 질 녘 싱가포르 스카이라인을 보다 반지를 꺼낸다. 룸키가 있어야 입장할 수 있으니 호텔 투숙을 전제로 예약한다.",
+      "key_point": "인피니티풀은 투숙객 전용이니 호텔 예약 필수, 일몰 30분 전에 입장",
+      "caution": "수영 중 반지를 잃지 않게 풀 밖 라운지 의자에서만 꺼낼 것",
+      "plan_b": "비·번개로 풀이 닫히면 호텔 룸 발코니나 스카이바에서",
+      "tags": [
+        "싱가포르",
+        "마리나베이샌즈",
+        "인피니티풀",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P048",
+      "title": "리조트 비치 일출 반지",
+      "origin": "일본",
+      "concept": "럭셔리·호텔",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "무관",
+      "mood": "감동·눈물",
+      "budget_tier": "30~100만원",
+      "estimated_cost_krw": "50만~90만원(1박 포함)",
+      "place_type": "호텔",
+      "day_type": "평일 추천",
+      "time_of_day": "낮",
+      "season": "여름",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "2주~1달",
+      "summary": "제주 리조트의 프라이빗 비치에서 해가 뜨는 순간을 함께 본다. 리조트에 미리 부탁해 비치 선베드에 꽃과 과일, 반지를 세팅해 둔다.",
+      "key_point": "일출 시각을 확인하고 30분 전에 비치로 이동, 리조트 조식 시간보다 먼저",
+      "caution": "리조트 비치는 예약제일 수 있으니 투숙객 이용 가능 여부를 미리 확인",
+      "plan_b": "비·강풍이면 리조트 실내 아침 뷔페 창가석에서 바다를 보며",
+      "tags": [
+        "리조트",
+        "일출",
+        "제주",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P049",
+      "title": "버즈 칼리파 스카이 라운지 노을",
+      "origin": "아랍에미리트 두바이",
+      "concept": "럭셔리·호텔",
+      "target_gender": "여성용",
+      "personality": "무관",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 300만~500만원",
+      "place_type": "여행지",
+      "day_type": "주말 추천",
+      "time_of_day": "노을",
+      "season": "겨울",
+      "crowd_level": "공개·다수",
+      "prep_days": "2주~1달",
+      "summary": "세계 최고층 버즈 칼리파의 스카이 라운지에서 해 질 녘 사막과 도시가 붉게 물드는 순간 반지를 꺼낸다. 라운지 예약 시 창가 테이블을 요청한다.",
+      "key_point": "일몰 시간대 티켓은 조기 매진되니 공식 홈페이지에서 2주 전 예약",
+      "caution": "두바이는 겨울이라도 낮에는 더우니 얇은 옷과 실내 냉방용 겉옷, 반지는 가방에 단단히",
+      "plan_b": "티켓을 못 구하면 두바이 마리나 크루즈 디너로 대체",
+      "tags": [
+        "두바이",
+        "버즈칼리파",
+        "노을",
+        "전망대"
+      ]
+    },
+    {
+      "id": "P050",
+      "title": "푸켓 풀빌라 야간 수영 반지",
+      "origin": "태국 푸켓",
+      "concept": "럭셔리·호텔",
+      "target_gender": "남성용",
+      "personality": "외향·이벤트",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 200만~350만원",
+      "place_type": "호텔",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "겨울",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1달+",
+      "summary": "푸켓의 인피니티 풀이 있는 풀빌라를 예약해, 밤에 수영하다 풀 가장자리에 놓아 둔 트레이의 반지를 건넨다. 리조트 측에 미리 요청해 트레이에 촛불을 올려 둘 수 있다.",
+      "key_point": "풀빌라 체크인 시 직원에게 '저녁 8시 트레이 세팅'을 미리 부탁",
+      "caution": "야간 수영은 미끄러지기 쉬우니 풀 주변 물기를 잘 닦고, 수영 중 반지는 보관",
+      "plan_b": "비·우기(5~10월)면 실내 자쿠지나 리조트 레스토랑 창가석에서",
+      "tags": [
+        "푸켓",
+        "풀빌라",
+        "야간수영",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P051",
+      "title": "아이슬란드 오로라 밤하늘 반지",
+      "origin": "아이슬란드",
+      "concept": "자연·액티비티",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "무관",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 350만~550만원",
+      "place_type": "야외",
+      "day_type": "무관",
+      "time_of_day": "밤",
+      "season": "겨울",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1달+",
+      "summary": "9월~3월 아이슬란드 오로라 투어를 예약해, 오로라가 하늘을 채우는 순간 반지를 꺼낸다. 투어 가이드에게 미리 말해 사진 촬영과 자리 확보를 부탁한다.",
+      "key_point": "오로라 예보(Kp 지수)가 높은 날과 달 없는 밤을 골라 투어를 예약",
+      "caution": "영하 10~20도까지 내려가니 방한복·핫팩·장갑 필수, 반지는 손이 얼기 전에",
+      "plan_b": "오로라가 안 보이면 온천(블루라군·스카이라군)에서 별을 보며 반지",
+      "tags": [
+        "아이슬란드",
+        "오로라",
+        "겨울",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P052",
+      "title": "개썰매 캠프 모닥불 반지",
+      "origin": "노르웨이",
+      "concept": "자연·액티비티",
+      "target_gender": "여성용",
+      "personality": "외향·이벤트",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "30~100만원",
+      "estimated_cost_krw": "30만~60만원",
+      "place_type": "여행지",
+      "day_type": "무관",
+      "time_of_day": "밤",
+      "season": "겨울",
+      "crowd_level": "소수 지인",
+      "prep_days": "1주",
+      "summary": "강원도 개썰매 체험장에서 개썰매를 타고 숲속 캠프에서 모닥불을 피운다. 가이드가 잠시 자리를 비워 준 틈에 불빛 아래에서 반지를 꺼낸다.",
+      "key_point": "개썰매 투어 예약 시 '모닥불 캠프 포함'과 방한 장비 대여 여부 확인",
+      "caution": "장시간 야외 활동으로 동상 위험이 있으니 방한 장비를 이중으로 챙길 것",
+      "plan_b": "날씨가 풀리지 않거나 비가 오면 실내 캠프장 온돌방에서",
+      "tags": [
+        "개썰매",
+        "모닥불",
+        "겨울",
+        "노르웨이"
+      ]
+    },
+    {
+      "id": "P053",
+      "title": "퀸스타운 개인 온천 노을",
+      "origin": "뉴질랜드 퀸스타운",
+      "concept": "자연·액티비티",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "무관",
+      "mood": "감동·눈물",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 400만~600만원",
+      "place_type": "여행지",
+      "day_type": "무관",
+      "time_of_day": "노을",
+      "season": "겨울",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1달+",
+      "summary": "퀸스타운의 개인 온천(Onsen Hot Pools)을 예약해 호수와 산을 보며 노천탕에 몸을 담근다. 해 질 무렵 탕 옆 나무 트레이에 올려 둔 반지를 건넨다.",
+      "key_point": "온천은 해 질 녘 슬롯이 인기라 2~4주 전 예약, 개인 룸 옵션 확인",
+      "caution": "온천 물에 반지를 빠뜨리면 찾기 힘드니 봉투에 넣어 트레이에 보관",
+      "plan_b": "슬롯이 없거나 비가 오면 퀸스타운 호수 유람선(증기선 TSS Earnslaw)으로",
+      "tags": [
+        "뉴질랜드",
+        "퀸스타운",
+        "온천",
+        "노을"
+      ]
+    },
+    {
+      "id": "P054",
+      "title": "대관령 글램핑 별빛 캠프파이어",
+      "origin": "대한민국 강원",
+      "concept": "자연·액티비티",
+      "target_gender": "남성용",
+      "personality": "내향·조용",
+      "mood": "담백·심플",
+      "budget_tier": "30~100만원",
+      "estimated_cost_krw": "30만~60만원",
+      "place_type": "야외",
+      "day_type": "무관",
+      "time_of_day": "밤",
+      "season": "가을",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "대관령 글램핑장에서 밤하늘 별을 보며 캠프파이어를 한다. 불꽃이 잦아드는 순간 반지를 꺼내고, 미리 준비한 마시멜로로 분위기를 마무리한다.",
+      "key_point": "글램핑장에 미리 연락해 캠프파이어·별 관측 명소를 안내받기",
+      "caution": "산간 밤 기온이 크게 떨어지니 두꺼운 겉옷, 캠프파이어는 반드시 지정 화로에서",
+      "plan_b": "비·강풍이면 글램핑 내부 난로 옆에서 따뜻한 차와 함께",
+      "tags": [
+        "대관령",
+        "글램핑",
+        "별빛",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P055",
+      "title": "성산일출봉 일출 정상 반지",
+      "origin": "대한민국 제주",
+      "concept": "자연·액티비티",
+      "target_gender": "남성용",
+      "personality": "외향·이벤트",
+      "mood": "감동·눈물",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "15만~30만원",
+      "place_type": "야외",
+      "day_type": "무관",
+      "time_of_day": "낮",
+      "season": "봄",
+      "crowd_level": "소수 지인",
+      "prep_days": "1주",
+      "summary": "성산일출봉에 새벽 5시 전 도착해 정상에서 해가 떠오르는 순간 반지를 꺼낸다. 미리 좋은 자리를 잡고, 반지는 바람에 날리지 않게 손에 단단히 쥐고 있을 것.",
+      "key_point": "일출 시각 1시간 전 입장해 정상 앞쪽 자리를 잡고 바람을 등진다",
+      "caution": "정상은 바람이 매우 세고 계단이 가파르니 운동화·바람막이 필수, 일출 시간 확인",
+      "plan_b": "흐려서 일출이 안 보이면 성산 포구 카페에서 바다를 보며",
+      "tags": [
+        "제주",
+        "성산일출봉",
+        "일출",
+        "이벤트"
+      ]
+    },
+    {
+      "id": "P056",
+      "title": "케이블카 산정 전망대 노을",
+      "origin": "캐나다",
+      "concept": "자연·액티비티",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "무관",
+      "mood": "감동·눈물",
+      "budget_tier": "30~100만원",
+      "estimated_cost_krw": "30만~60만원(리프트·1박)",
+      "place_type": "여행지",
+      "day_type": "주말 추천",
+      "time_of_day": "노을",
+      "season": "겨울",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "국내 산악 케이블카를 타고 정상 전망대에 올라, 도시 불빛과 노을을 보며 반지를 꺼낸다. 겨울엔 눈 덮인 풍경이 배경이 된다.",
+      "key_point": "케이블카 운행 마감 시간과 일몰 시각을 확인해 '노을 시간대'에 탑승",
+      "caution": "정상은 영하권이라 방한복·장갑 필수, 눈길에서 미끄러지지 않게",
+      "plan_b": "날씨가 흐리면 정상 대신 산책로나 전망 카페에서",
+      "tags": [
+        "케이블카",
+        "전망대",
+        "노을",
+        "캐나다"
+      ]
+    },
+    {
+      "id": "P057",
+      "title": "패러글라이딩 하늘 고백",
+      "origin": "대한민국 강원",
+      "concept": "자연·액티비티",
+      "target_gender": "남성용",
+      "personality": "외향·이벤트",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "30~100만원",
+      "estimated_cost_krw": "30만~50만원",
+      "place_type": "여행지",
+      "day_type": "무관",
+      "time_of_day": "낮",
+      "season": "가을",
+      "crowd_level": "소수 지인",
+      "prep_days": "2주~1달",
+      "summary": "패러글라이딩 체험을 예약해 하늘 위에서 함께 날아간다. 착륙 직전 파일럿에게 미리 부탁해 헬멧 카메라로 찍히는 순간 반지를 꺼내 보인다.",
+      "key_point": "체험 업체에 '프로포즈 촬영'을 미리 말해 파일럿이 착륙 장소에서 대기하게",
+      "caution": "멀미·고소 공포증 여부를 미리 확인하고 반지는 잃어버리지 않게 지퍼 주머니에",
+      "plan_b": "비·강풍으로 비행이 취소되면 같은 업체의 전망 카페에서 영상으로",
+      "tags": [
+        "패러글라이딩",
+        "하늘",
+        "모험",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P058",
+      "title": "서핑 레슨 후 해변 노을 반지",
+      "origin": "호주",
+      "concept": "자연·액티비티",
+      "target_gender": "여성용",
+      "personality": "무관",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "30~100만원",
+      "estimated_cost_krw": "30만~60만원",
+      "place_type": "야외",
+      "day_type": "주말 추천",
+      "time_of_day": "노을",
+      "season": "여름",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "제주 중문·양양의 서핑 레슨을 받고, 파도에서 나와 해변에 앉아 노을을 보며 반지를 꺼낸다. 강사에게 미리 말해 서핑 보드에 'Will you marry me?' 스티커를 붙여 둘 수 있다.",
+      "key_point": "서핑 레슨 업체에 프로포즈 스티커·촬영을 미리 부탁",
+      "caution": "해변 자외선·이안류 주의, 반지는 방수 주머니에 넣어 두고 해변에서만 꺼낼 것",
+      "plan_b": "파도가 높거나 비가 오면 해변 대신 해안 전망 카페에서",
+      "tags": [
+        "서핑",
+        "해변",
+        "호주",
+        "노을"
+      ]
+    },
+    {
+      "id": "P059",
+      "title": "마사이마라 사파리 지프 위 반지",
+      "origin": "케냐",
+      "concept": "자연·액티비티",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "외향·이벤트",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 500만~800만원",
+      "place_type": "여행지",
+      "day_type": "평일 추천",
+      "time_of_day": "노을",
+      "season": "여름",
+      "crowd_level": "소수 지인",
+      "prep_days": "1달+",
+      "summary": "마사이마라 사바나에서 지프 사파리를 하다가 해 질 녘 기린·사자가 지나가는 순간 반지를 꺼낸다. 사파리 가이드에게 미리 말해 '선셋 스팟'에서 차를 멈추게 한다.",
+      "key_point": "사파리 일정 중 '선셋 드라이브'가 있는 날을 골라 가이드와 신호를 정해 둘 것",
+      "caution": "사파리는 차량 밖으로 나오면 위험하니 차 안에서만, 반지는 바람에 날리지 않게",
+      "plan_b": "사파리 일정이 안 맞으면 롯지 저녁 식사 테이블에서",
+      "tags": [
+        "케냐",
+        "사파리",
+        "노을",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P060",
+      "title": "제주 스킨스쿠버 수중 방수카드",
+      "origin": "대한민국 제주",
+      "concept": "자연·액티비티",
+      "target_gender": "남성용",
+      "personality": "외향·이벤트",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "30~100만원",
+      "estimated_cost_krw": "30만~60만원",
+      "place_type": "여행지",
+      "day_type": "평일 추천",
+      "time_of_day": "낮",
+      "season": "여름",
+      "crowd_level": "소수 지인",
+      "prep_days": "2주~1달",
+      "summary": "제주 스킨스쿠버 투어에서 수심 5m 안팎에서 방수 카드에 '결혼해 줄래?'라고 써서 보여 준다. 강사가 건네는 방수 케이스 속 반지를 꺼낸다.",
+      "key_point": "스킨스쿠버 업체와 함께 방수 카드·반지 케이스·수중 촬영을 미리 준비",
+      "caution": "수압에 반지함이 열리지 않게 단단히 잠그고, 귀·비염 등 컨디션을 확인할 것",
+      "plan_b": "입수가 어렵거나 컨디션이 안 좋으면 수조 카페·해변에서 방수 카드로 같은 연출",
+      "tags": [
+        "제주",
+        "스킨스쿠버",
+        "수중",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P061",
+      "title": "뮤지컬 커튼콜 뒤 로비 포스터",
+      "origin": "대한민국 서울",
+      "concept": "문화·음악·예술",
+      "target_gender": "여성용",
+      "personality": "외향·이벤트",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "30~100만원",
+      "estimated_cost_krw": "30만~60만원",
+      "place_type": "공연·전시",
+      "day_type": "무관",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "공개·다수",
+      "prep_days": "2주~1달",
+      "summary": "두 사람이 좋아하는 뮤지컬을 예약해 관람하고, 커튼콜이 끝난 뒤 극장 로비의 포스터 앞에서 반지를 꺼낸다. 공연 측에 미리 부탁해 사인회가 있으면 함께 활용한다.",
+      "key_point": "좋은 좌석(중앙 1~2열)은 1~2달 전 예매, 공연 후 로비 동선 확인",
+      "caution": "공연장 로비는 관객이 몰리니 커튼콜 직후 바로 나와 포스터 옆 자리를 잡을 것",
+      "plan_b": "로비가 너무 붐비면 극장 근처 카페나 식당으로 자리를 옮겨서",
+      "tags": [
+        "뮤지컬",
+        "공연",
+        "로비",
+        "서프라이즈"
+      ]
+    },
+    {
+      "id": "P062",
+      "title": "반 고흐 특별전 해바라기 앞",
+      "origin": "네덜란드",
+      "concept": "문화·음악·예술",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "무관",
+      "mood": "감동·눈물",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "10만~25만원",
+      "place_type": "공연·전시",
+      "day_type": "평일 추천",
+      "time_of_day": "낮",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "반 고흐 특별전이 열리는 미술관에서 《해바라기》 앞에 서서, 노란 꽃 한 송이를 건네며 반지를 꺼낸다. 미술관은 큰 소리와 음식 반입이 금지되므로 조용히 속삭인다.",
+      "key_point": "전시는 온라인 예약제이니 시간 지정 티켓을 미리 예매",
+      "caution": "미술관 내 촬영·꽃 반입 규정을 확인하고 관람객이 많은 시간대는 피하기",
+      "plan_b": "티켓을 못 구하면 미술관 정원이나 인근 카페에서",
+      "tags": [
+        "미술관",
+        "반고흐",
+        "전시",
+        "네덜란드"
+      ]
+    },
+    {
+      "id": "P063",
+      "title": "재즈바 신청곡 라이브 고백",
+      "origin": "대한민국 서울",
+      "concept": "문화·음악·예술",
+      "target_gender": "여성용",
+      "personality": "외향·이벤트",
+      "mood": "감동·눈물",
+      "budget_tier": "30~100만원",
+      "estimated_cost_krw": "30만~50만원",
+      "place_type": "공연·전시",
+      "day_type": "무관",
+      "time_of_day": "무관",
+      "season": "가을",
+      "crowd_level": "소수 지인",
+      "prep_days": "2주~1달",
+      "summary": "서울 재즈 바의 라이브 공연을 예약하고, 연주자에게 미리 부탁해 '신청곡'으로 두 사람의 애창곡을 연주하게 한다. 노래가 끝나는 박수 속에서 반지를 꺼낸다.",
+      "key_point": "재즈 바에 '신청곡 프로포즈' 가능 여부와 곡 목록을 미리 확인",
+      "caution": "재즈 바는 공연 중 대화·조명이 제한되니 곡 사이 간격에 꺼낼 것",
+      "plan_b": "라이브가 없는 날이면 LP 바에서 같은 곡을 틀어 달라고 부탁",
+      "tags": [
+        "재즈바",
+        "신청곡",
+        "라이브",
+        "감동"
+      ]
+    },
+    {
+      "id": "P064",
+      "title": "미디어아트 몰입형 공간 반지",
+      "origin": "대한민국 서울",
+      "concept": "문화·음악·예술",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "외향·이벤트",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "10만~25만원",
+      "place_type": "공연·전시",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "겨울",
+      "crowd_level": "소수 지인",
+      "prep_days": "1주",
+      "summary": "미디어아트 전시의 몰입형 공간에서 별·꽃·바다 영상이 화면을 채우는 순간 반지를 꺼낸다. 전시장 내 프로포즈 가능 여부와 촬영 규정을 미리 확인한다.",
+      "key_point": "전시장에 '프로포즈 촬영·반지 반입' 가능 여부를 미리 문의",
+      "caution": "전시장 조명이 어둡고 사람이 많으니 반지를 떨어뜨리지 않게 주머니에",
+      "plan_b": "전시장 부탁이 안 되면 전시 후 야외 미디어월 앞에서",
+      "tags": [
+        "미디어아트",
+        "전시",
+        "몰입형",
+        "서프라이즈"
+      ]
+    },
+    {
+      "id": "P065",
+      "title": "오페라극장 막간 로비 반지",
+      "origin": "오스트리아",
+      "concept": "문화·음악·예술",
+      "target_gender": "여성용",
+      "personality": "무관",
+      "mood": "감동·눈물",
+      "budget_tier": "30~100만원",
+      "estimated_cost_krw": "30만~60만원",
+      "place_type": "공연·전시",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "겨울",
+      "crowd_level": "공개·다수",
+      "prep_days": "1달+",
+      "summary": "예술의전당·국립극장에서 오페라를 관람하고, 막간 로비의 샹들리에 아래에서 반지를 꺼낸다. 드레스코드에 맞는 정장·드레스로 입고 오면 완벽하다.",
+      "key_point": "오페라 공식 티켓을 1달 전 예매하고 드레스코드(정장)를 확인",
+      "caution": "오페라는 3시간 이상 걸리고 막간 휴식이 짧으니 로비 인파와 시간을 고려",
+      "plan_b": "공연 티켓이 없으면 인근 음악당 로비에서",
+      "tags": [
+        "오페라",
+        "클래식",
+        "극장",
+        "오스트리아"
+      ]
+    },
+    {
+      "id": "P066",
+      "title": "홍대 버스킹 신청곡 연결",
+      "origin": "대한민국 서울",
+      "concept": "문화·음악·예술",
+      "target_gender": "남성용",
+      "personality": "외향·이벤트",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "10만~20만원",
+      "place_type": "야외",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "봄",
+      "crowd_level": "공개·다수",
+      "prep_days": "1주",
+      "summary": "홍대·대학로 버스커에게 미리 사례비를 드리고, 둘이 좋아하는 노래를 신청곡으로 부탁한다. 노래가 끝나는 순간 버스커가 마이크로 '지금 말해 보세요'라고 연결해 준다.",
+      "key_point": "버스커의 일정·곡 목록을 미리 확인하고 사례비는 공연 후에 정중히",
+      "caution": "거리 공연은 사람이 몰려 민망할 수 있으니 상대가 인파를 싫어하면 피할 것",
+      "plan_b": "버스커가 없거나 비가 오면 실내 카페의 즉석 신청곡으로",
+      "tags": [
+        "버스킹",
+        "신청곡",
+        "홍대",
+        "서프라이즈"
+      ]
+    },
+    {
+      "id": "P067",
+      "title": "우리 사진 10점 미니 사진전",
+      "origin": "대한민국 서울",
+      "concept": "문화·음악·예술",
+      "target_gender": "여성용",
+      "personality": "무관",
+      "mood": "감동·눈물",
+      "budget_tier": "30~100만원",
+      "estimated_cost_krw": "30만~50만원",
+      "place_type": "공연·전시",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "소수 지인",
+      "prep_days": "2주~1달",
+      "summary": "작은 갤러리(또는 카페 벽면)에 둘이 찍은 사진 10점을 액자로 걸어 1주일 미니 사진전을 연다. 오프닝 날짜를 상대에게만 알려 주고, 그날 마지막 사진 앞에서 반지를 꺼낸다.",
+      "key_point": "카페·갤러리에 전시 기간과 액자 걸이를 미리 부탁하고 사진 인화·액자 크기 확인",
+      "caution": "전시 비용과 철거 날짜를 정해 두고 사진 속 다른 사람 얼굴이 보이지 않게",
+      "plan_b": "갤러리를 못 구하면 집 거실 벽에 사진을 걸어 '집 사진전'으로",
+      "tags": [
+        "사진전",
+        "갤러리",
+        "추억",
+        "감동"
+      ]
+    },
+    {
+      "id": "P068",
+      "title": "영화관 대관 추억 영상 상영",
+      "origin": "대한민국 서울",
+      "concept": "문화·음악·예술",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "외향·이벤트",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "10만~25만원",
+      "place_type": "공연·전시",
+      "day_type": "평일 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "작은 영화관 대관(또는 이벤트 상영)을 예약해 둘이 찍은 영상을 큰 화면으로 상영한다. 영상 마지막 장면에 '이제 고백할게' 자막과 함께 조명을 비추게 한다.",
+      "key_point": "영화관에 개인 영상 상영 가능 여부와 상영 시간·음향 규격을 확인",
+      "caution": "영상 파일 코덱·해상도가 안 맞으면 재생이 안 되니 미리 상영 테스트",
+      "plan_b": "대관이 안 되면 집 빔프로젝터나 펍의 스크린 대여로",
+      "tags": [
+        "영화관",
+        "영상",
+        "대관",
+        "서프라이즈"
+      ]
+    },
+    {
+      "id": "P069",
+      "title": "리스본 책방 책갈피 속 반지",
+      "origin": "포르투갈 리스본",
+      "concept": "문화·음악·예술",
+      "target_gender": "남성용",
+      "personality": "무관",
+      "mood": "담백·심플",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 280만~420만원",
+      "place_type": "카페",
+      "day_type": "평일 추천",
+      "time_of_day": "낮",
+      "season": "가을",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1달+",
+      "summary": "리스본의 오래된 서점에서 상대가 좋아하는 시집 한 권을 사서 한 구절을 함께 읽는다. 그 구절이 적힌 책갈피를 뒤집으면 반지가 끼워져 있다.",
+      "key_point": "서점에 미리 '프로포즈용 책갈피'를 맡겨 두고 상대가 책을 펼칠 때 나오게",
+      "caution": "책갈피를 다른 손님이 가져가지 않게 책 안쪽에 단단히 끼워 둘 것",
+      "plan_b": "서점이 문을 닫았으면 숙소에서 좋아하는 책을 골라 같은 연출",
+      "tags": [
+        "리스본",
+        "서점",
+        "시집",
+        "책갈피"
+      ]
+    },
+    {
+      "id": "P070",
+      "title": "플라멩코 타블라오 공연 후",
+      "origin": "스페인",
+      "concept": "문화·음악·예술",
+      "target_gender": "여성용",
+      "personality": "무관",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "30~100만원",
+      "estimated_cost_krw": "30만~50만원(디너 포함)",
+      "place_type": "공연·전시",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "소수 지인",
+      "prep_days": "2주~1달",
+      "summary": "스페인식 플라멩코 타블라오(공연장)를 예약해 뜨거운 공연을 본다. 박수와 환호가 끝난 뒤 공연장 앞 골목의 조명 아래에서 반지를 꺼낸다.",
+      "key_point": "타블라오는 좌석이 좁고 공연 중 촬영 금지인 경우가 많으니 공연 후에",
+      "caution": "공연장 근처는 밤에 사람이 많으니 가방은 앞으로, 귀중품 주의",
+      "plan_b": "공연 예약이 안 되면 광장의 거리 플라멩코 공연을 본 뒤",
+      "tags": [
+        "플라멩코",
+        "공연",
+        "스페인",
+        "화려"
+      ]
+    },
+    {
+      "id": "P071",
+      "title": "양가 부모님 허락 뒤 가족 식사",
+      "origin": "대한민국 서울",
+      "concept": "가족·지인",
+      "target_gender": "여성용",
+      "personality": "외향·이벤트",
+      "mood": "감동·눈물",
+      "budget_tier": "30~100만원",
+      "estimated_cost_krw": "30만~60만원",
+      "place_type": "식당",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "소수 지인",
+      "prep_days": "2주~1달",
+      "summary": "상대 부모님께 미리 허락을 받아 두고, 양가가 함께하는 조촐한 저녁 식사 자리에서 마지막에 반지를 꺼낸다. 부모님께 편지 한 장을 함께 드리면 자리가 부드러워진다.",
+      "key_point": "식사 자리에서 고백할 거라고 사전에 양가에 미리 말해 두고 분위기를 맞춘다",
+      "caution": "부모님 앞 부담을 느낄 수 있으니 상대가 원하는 방식인지 먼저 확인",
+      "plan_b": "가족 식사가 부담스러우면 부모님께만 미리 인사드리고 둘만의 자리에서",
+      "tags": [
+        "양가",
+        "부모님",
+        "가족식사",
+        "허락"
+      ]
+    },
+    {
+      "id": "P072",
+      "title": "친구들 서프라이즈 파티",
+      "origin": "대한민국 서울",
+      "concept": "가족·지인",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "외향·이벤트",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "30~100만원",
+      "estimated_cost_krw": "30만~70만원",
+      "place_type": "식당",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "소수 지인",
+      "prep_days": "2주~1달",
+      "summary": "상대의 생일·승진 축하 파티인 척 친구들을 모은 뒤, 마지막 순간에 반지를 꺼낸다. 친구들에게 미리 알려 두고 '축하 영상'을 함께 띄우게 한다.",
+      "key_point": "상대가 사람 많은 자리를 좋아하는지 반드시 확인하고, 진행은 친구에게 맡긴다",
+      "caution": "파티 중 술이 과해지면 반지 분실 위험이 있으니 반지는 진행자에게 맡겨 두기",
+      "plan_b": "상대가 부담스러워하면 친구들은 영상으로만 참여하고 둘만의 식사로",
+      "tags": [
+        "서프라이즈파티",
+        "친구들",
+        "축하",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P073",
+      "title": "절친 편지 릴레이",
+      "origin": "대한민국 서울",
+      "concept": "가족·지인",
+      "target_gender": "남성용",
+      "personality": "내향·조용",
+      "mood": "감동·눈물",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "2만~5만원",
+      "place_type": "카페",
+      "day_type": "주말 추천",
+      "time_of_day": "낮",
+      "season": "사계절",
+      "crowd_level": "소수 지인",
+      "prep_days": "1주",
+      "summary": "상대의 절친 3~4명에게 미리 '한 줄 편지'를 받아 모은다. 약속한 카페에서 친구들이 시간차로 도착해 한 명씩 반지를 건네고, 마지막에 직접 고백한다.",
+      "key_point": "친구들에게 시간 약속과 편지 형식을 미리 정해 주고 동선을 확인",
+      "caution": "시간이 겹쳐 한꺼번에 들어오면 어색하니 친구마다 5분 간격으로 도착 시간을 지정",
+      "plan_b": "친구가 못 오면 편지를 메시지로 받아 카드로 만들어",
+      "tags": [
+        "절친",
+        "편지릴레이",
+        "카페",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P074",
+      "title": "퇴근길 꽃 배달 깜짝",
+      "origin": "대한민국 서울",
+      "concept": "가족·지인",
+      "target_gender": "여성용",
+      "personality": "외향·이벤트",
+      "mood": "유쾌·웃음",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "10만~25만원",
+      "place_type": "야외",
+      "day_type": "평일 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "소수 지인",
+      "prep_days": "1주",
+      "summary": "상대가 퇴근하는 시간에 꽃 배달과 함께 반지가 든 작은 선물을 보낸다. 동료들이 미리 알고 '오늘 뭐 있어?'라고 해 두면 상대가 자연스럽게 밖으로 나와 두 사람이 만난다.",
+      "key_point": "꽃 배달 시간과 퇴근 시간을 맞추고 동료에게는 '깜짝'임을 미리 알려 두기",
+      "caution": "직장에 미리 알리면 부담될 수 있으니 상대가 사적인 일을 직장에 알려도 괜찮은지 확인",
+      "plan_b": "직장에 알리기 어려우면 집 앞 편의점에서 꽃다발을 직접 건네기",
+      "tags": [
+        "퇴근길",
+        "꽃배달",
+        "동료",
+        "유쾌"
+      ]
+    },
+    {
+      "id": "P075",
+      "title": "어르신과 가족사진 촬영",
+      "origin": "대한민국 서울",
+      "concept": "가족·지인",
+      "target_gender": "남성용",
+      "personality": "내향·조용",
+      "mood": "감동·눈물",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "10만~25만원",
+      "place_type": "집",
+      "day_type": "주말 추천",
+      "time_of_day": "무관",
+      "season": "사계절",
+      "crowd_level": "소수 지인",
+      "prep_days": "1주",
+      "summary": "상대의 할머니·할아버지(또는 부모님)를 모시고 가족사진을 찍는 날을 만든다. 사진 촬영이 끝나고 어르신들께 반지를 보여 드리며 '이 사람과 결혼하겠습니다'라고 직접 묻는다.",
+      "key_point": "어르신 댁에 미리 인사드리고 사진관 예약 시간을 여유 있게",
+      "caution": "어르신 건강·이동 불편을 고려해 긴 일정은 피하고 식사 약속을 함께",
+      "plan_b": "어르신이 외출이 어려우면 댁에서 가족사진을 찍고 반지를 꺼낸다",
+      "tags": [
+        "가족사진",
+        "어르신",
+        "허락",
+        "감동"
+      ]
+    },
+    {
+      "id": "P076",
+      "title": "가족·친구 응원 영상 편지",
+      "origin": "대한민국 서울",
+      "concept": "가족·지인",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "외향·이벤트",
+      "mood": "감동·눈물",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "10만~20만원",
+      "place_type": "카페",
+      "day_type": "주말 추천",
+      "time_of_day": "무관",
+      "season": "사계절",
+      "crowd_level": "소수 지인",
+      "prep_days": "1주",
+      "summary": "상대의 가족·친구 5~8명에게 '결혼 응원 한 마디' 영상을 받아 하나로 편집한다. 카페나 집에서 상대에게 재생해 보여 주고, 영상이 끝나는 순간 반지를 꺼낸다.",
+      "key_point": "영상은 세로·가로가 섞이지 않게 통일하고 자막 오타를 꼭 확인",
+      "caution": "지인에게 미리 알리면 들통이 날 수 있으니 상대와 겹치지 않는 사람만 섭외",
+      "plan_b": "영상이 안 되면 지인들의 손편지를 모아 스크랩북을 만들어",
+      "tags": [
+        "응원영상",
+        "가족",
+        "친구들",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P077",
+      "title": "부모님 허락 편지 전달",
+      "origin": "대한민국 서울",
+      "concept": "가족·지인",
+      "target_gender": "남성용",
+      "personality": "내향·조용",
+      "mood": "담백·심플",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "2만~6만원",
+      "place_type": "야외",
+      "day_type": "주말 추천",
+      "time_of_day": "무관",
+      "season": "사계절",
+      "crowd_level": "소수 지인",
+      "prep_days": "1주",
+      "summary": "상대 부모님 댁을 찾아가기 전, 정중한 '결혼 허락 편지'를 직접 손으로 써서 봉투에 넣는다. 댁에서 인사를 드린 뒤 상대와 함께 나와 동네 카페에서 반지를 꺼낸다.",
+      "key_point": "허락 편지는 형식적이어도 손글씨로, 댁 방문 전에 상대에게 미리 시간을 확인",
+      "caution": "부모님이 갑자기 설득하거나 분위기가 어색해질 수 있으니 둘의 결정을 먼저 명확히",
+      "plan_b": "방문이 어려우면 편지를 등기로 보내고 둘만의 자리에서 반지",
+      "tags": [
+        "허락편지",
+        "부모님",
+        "인사",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P078",
+      "title": "이자카야 4인 식사 '친구가 비켜 준 틈'",
+      "origin": "일본",
+      "concept": "가족·지인",
+      "target_gender": "여성용",
+      "personality": "내향·조용",
+      "mood": "담백·심플",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "10만~25만원",
+      "place_type": "식당",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "소수 지인",
+      "prep_days": "1주",
+      "summary": "서울의 일본식 이자카야에서 절친 부부와 4인 식사를 하다, 친구가 자리를 비켜 준 틈에 반지를 꺼낸다. 친구에게 미리 부탁해 '중간에 자리를 비켜 달라'고 해 둔다.",
+      "key_point": "친구에게 미리 '자리 비켜 주기'를 부탁하고 좌석은 4인 테이블로 예약",
+      "caution": "이자카야는 좁고 시끄러우니 조용한 구석 자리를 예약, 친구가 농담을 과하게 하지 않게",
+      "plan_b": "친구들이 못 오면 집 근처 조용한 식당에서 둘만의 저녁으로",
+      "tags": [
+        "이자카야",
+        "4인식사",
+        "일본",
+        "절친"
+      ]
+    },
+    {
+      "id": "P079",
+      "title": "조카와 함께 가족 나들이",
+      "origin": "대한민국 부산",
+      "concept": "가족·지인",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "내향·조용",
+      "mood": "유쾌·웃음",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "5만~12만원(입장료·간식 포함)",
+      "place_type": "야외",
+      "day_type": "주말 추천",
+      "time_of_day": "낮",
+      "season": "봄",
+      "crowd_level": "소수 지인",
+      "prep_days": "1주",
+      "summary": "조카나 어린 가족과 함께 공원·놀이공원 나들이를 간다. 아이들이 뛰어놀 때 잠시 둘만 벤치에 앉은 틈, 장난감 대신 반지를 꺼낸다.",
+      "key_point": "아이들이 안전하게 놀 수 있는 공간을 고르고 보호자 동의를 미리 받기",
+      "caution": "아이들이 반지를 만지려 하거나 떨어뜨릴 수 있으니 아이 손에 닿지 않게",
+      "plan_b": "아이들이 피곤해하거나 비가 오면 공원 대신 집 근처 키즈카페 부모 자리에서",
+      "tags": [
+        "조카",
+        "가족나들이",
+        "공원",
+        "유쾌"
+      ]
+    },
+    {
+      "id": "P080",
+      "title": "회식인 척 몰래카메라 반전",
+      "origin": "대한민국 서울",
+      "concept": "가족·지인",
+      "target_gender": "남성용",
+      "personality": "외향·이벤트",
+      "mood": "유쾌·웃음",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "10만~20만원",
+      "place_type": "식당",
+      "day_type": "평일 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "소수 지인",
+      "prep_days": "2주~1달",
+      "summary": "상대에게 '오늘 회식·모임이 있다'고 말하고 친구들을 식당에 모은다. 몰래카메라처럼 시작했다가 '사실 오늘 프로포즈야'라고 말하고 반지를 꺼낸다.",
+      "key_point": "상대가 몰래카메라를 좋아하는지 확인하고, 친구들에게 최소 인원만 참여하게",
+      "caution": "상대가 당황하거나 화낼 수 있으니 너무 오래 속이지 말고 5분 안에 밝힐 것",
+      "plan_b": "몰래카메라가 부담스러우면 친구들과의 저녁 식사 중 자연스럽게 반지로",
+      "tags": [
+        "몰래카메라",
+        "친구들",
+        "식당",
+        "유쾌"
+      ]
+    },
+    {
+      "id": "P081",
+      "title": "크리스마스 마켓 글뤼바인 잔",
+      "origin": "독일",
+      "concept": "시즌·기념일",
+      "target_gender": "남성용",
+      "personality": "외향·이벤트",
+      "mood": "화려·서프라이즈",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "8만~15만원",
+      "place_type": "야외",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "겨울",
+      "crowd_level": "공개·다수",
+      "prep_days": "1주",
+      "summary": "서울·수도권의 크리스마스 마켓에서 글뤼바인(따뜻한 와인)을 한 잔씩 들고 조명 아래를 거닐다. 잔을 내려놓는 순간 반지를 꺼낸다.",
+      "key_point": "개장 기간(11월 말~12월 말)과 추운 날씨를 고려해 방한 준비",
+      "caution": "마켓은 사람이 많고 잔을 들고 다니니 반지는 잔을 내려놓고",
+      "plan_b": "너무 추우면 마켓 대신 근처 카페 창가에서 따뜻한 음료와 함께",
+      "tags": [
+        "크리스마스마켓",
+        "글뤼바인",
+        "겨울",
+        "독일"
+      ]
+    },
+    {
+      "id": "P082",
+      "title": "새해 첫 해돋이 간절곶",
+      "origin": "대한민국 울산",
+      "concept": "시즌·기념일",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "무관",
+      "mood": "감동·눈물",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "10만~25만원",
+      "place_type": "야외",
+      "day_type": "주말 추천",
+      "time_of_day": "낮",
+      "season": "겨울",
+      "crowd_level": "공개·다수",
+      "prep_days": "1주",
+      "summary": "1월 1일 새해 첫 해돋이 명소(간절곶·호미곶 등)에서 해가 떠오르는 순간 반지를 꺼낸다. 인파를 피해 한적한 전망 지점을 전날 확인해 둔다.",
+      "key_point": "해돋이 시각 40분 전에 도착해 바람을 막는 곳에 자리 잡기",
+      "caution": "새해 첫날 해돋이 명소는 인파로 주차·교통이 막히니 대중교통 이용",
+      "plan_b": "날이 흐리거나 너무 추우면 첫날 카페에서 올해 계획을 적으며 반지",
+      "tags": [
+        "새해",
+        "해돋이",
+        "겨울",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P083",
+      "title": "벚꽃 아래 하나미 피크닉",
+      "origin": "일본",
+      "concept": "시즌·기념일",
+      "target_gender": "여성용",
+      "personality": "내향·조용",
+      "mood": "감동·눈물",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "8만~15만원(돗자리·도시락·케이크)",
+      "place_type": "야외",
+      "day_type": "무관",
+      "time_of_day": "낮",
+      "season": "봄",
+      "crowd_level": "공개·다수",
+      "prep_days": "당일~3일",
+      "summary": "벚꽃이 만개한 공원에 돗자리를 펴고 일본식 하나미(꽃놀이)처럼 도시락을 나눈다. 꽃잎이 흩날리는 순간 반지를 꺼낸다.",
+      "key_point": "벚꽃 개화 시기(3월 말~4월 중순)를 확인하고 평일 오전에 자리를 잡기",
+      "caution": "주말 하나미는 인파가 극심하고 꽃가루 알레르기 주의",
+      "plan_b": "비·꽃샘추위면 공원 대신 근처 카페 창가에서 벚꽃 뷰를 보며",
+      "tags": [
+        "벚꽃",
+        "하나미",
+        "꽃놀이",
+        "일본"
+      ]
+    },
+    {
+      "id": "P084",
+      "title": "기념일 12봉투 편지",
+      "origin": "대한민국 서울",
+      "concept": "시즌·기념일",
+      "target_gender": "남성용",
+      "personality": "내향·조용",
+      "mood": "담백·심플",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "2만~5만원",
+      "place_type": "집",
+      "day_type": "평일 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "연애 기념일 아침, 상대에게 '매달 한 통씩 열어'라며 12개의 편지 봉투를 선물한다. 이번 달 봉투를 먼저 열게 하면 반지가 들어 있다.",
+      "key_point": "봉투마다 달(1~12월)을 적고 지금 달 봉투에 반지를 넣어 둘 것",
+      "caution": "봉투가 섞여 반지가 다른 달 봉투에 들어가지 않게 순서를 확인",
+      "plan_b": "봉투를 못 만들면 예약 메시지로 매달 한 통씩 받게 하기",
+      "tags": [
+        "기념일",
+        "편지봉투",
+        "생일",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P085",
+      "title": "1000일 타임캡슐 편지",
+      "origin": "대한민국 서울",
+      "concept": "시즌·기념일",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "내향·조용",
+      "mood": "감동·눈물",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "1만~4만원",
+      "place_type": "집",
+      "day_type": "주말 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "1주",
+      "summary": "1000일(또는 1주년) 기념으로 둘이 편지를 써서 타임캡슐에 넣는다. 상대가 쓴 편지를 넣으려는 순간, 미리 넣어 둔 반지 봉투를 함께 발견한다.",
+      "key_point": "타임캡슐은 작은 철제·유리 상자로, 반지는 방수팩에 넣어 보관",
+      "caution": "땅에 묻으면 나중에 못 찾을 수 있으니 집 수납장 '기억 상자'로 보관",
+      "plan_b": "야외에서 묻기가 어렵거나 비가 오면 집에서 상자를 열고 반지",
+      "tags": [
+        "1000일",
+        "타임캡슐",
+        "기념일",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P086",
+      "title": "설날 세뱃돈 봉투 반지",
+      "origin": "대한민국 서울",
+      "concept": "시즌·기념일",
+      "target_gender": "여성용",
+      "personality": "내향·조용",
+      "mood": "유쾌·웃음",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "2만~5만원",
+      "place_type": "집",
+      "day_type": "평일 추천",
+      "time_of_day": "낮",
+      "season": "겨울",
+      "crowd_level": "소수 지인",
+      "prep_days": "1주",
+      "summary": "설날 상대에게 '세뱃돈'이라고 작은 봉투를 건넨다. 봉투 안에 든 건 용돈이 아니라 반지와 '평생 세뱃돈 줄게'라는 쪽지다.",
+      "key_point": "봉투는 넉넉한 크기로 준비하고 반지가 빠지지 않게 테이프로 고정",
+      "caution": "가족이 많은 자리에서는 민망할 수 있으니 조용한 방이나 둘만 있을 때 열게",
+      "plan_b": "설날이 지났으면 생일에 '세뱃돈' 대신 '생일 선물'로",
+      "tags": [
+        "설날",
+        "세뱃돈",
+        "한복",
+        "유쾌"
+      ]
+    },
+    {
+      "id": "P087",
+      "title": "항저우 시후 중추절 보름달",
+      "origin": "중국 항저우",
+      "concept": "시즌·기념일",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "내향·조용",
+      "mood": "감동·눈물",
+      "budget_tier": "100만원+",
+      "estimated_cost_krw": "항공 포함 100만~180만원",
+      "place_type": "야외",
+      "day_type": "무관",
+      "time_of_day": "밤",
+      "season": "가을",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "2주~1달",
+      "summary": "중추절(추석) 보름달이 뜨는 밤, 항저우 시후 호숫가에 앉아 월병과 차를 나누며 달을 본다. 달이 호수에 비치는 순간 반지를 꺼낸다.",
+      "key_point": "중추절 연휴는 관광객이 많으니 호숫가 한적한 북산 쪽 자리를 미리 확인",
+      "caution": "연휴 기간 항공·호텔이 급등하고 시후 주변이 붐비니 한 달 전 예약",
+      "plan_b": "달이 구름에 가리거나 비가 오면 호숫가 찻집 창가에서 월병과 함께",
+      "tags": [
+        "항저우",
+        "시후",
+        "중추절",
+        "보름달"
+      ]
+    },
+    {
+      "id": "P088",
+      "title": "벨기에 초콜릿 상자 속 반지",
+      "origin": "벨기에",
+      "concept": "시즌·기념일",
+      "target_gender": "남성용",
+      "personality": "외향·이벤트",
+      "mood": "유쾌·웃음",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "10만~20만원",
+      "place_type": "카페",
+      "day_type": "평일 추천",
+      "time_of_day": "밤",
+      "season": "겨울",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "벨기에식 수제 초콜릿 명가에서 초콜릿 상자를 산다. 상자를 열며 가운데에 숨겨 둔 반지 상자를 '이 초콜릿은 못 먹어'라고 건넨다.",
+      "key_point": "초콜릿 매장에 '반지 상자를 넣을 칸'을 미리 부탁해 크기에 맞게",
+      "caution": "초콜릿이 녹지 않게 서늘한 곳에 보관하고 상자 뚜껑을 거꾸로 들지 말 것",
+      "plan_b": "초콜릿 매장이 닫았으면 집에서 초콜릿과 함께",
+      "tags": [
+        "초콜릿",
+        "벨기에",
+        "디저트",
+        "유쾌"
+      ]
+    },
+    {
+      "id": "P089",
+      "title": "하늘공원 억새·단풍 노을",
+      "origin": "대한민국 서울",
+      "concept": "시즌·기념일",
+      "target_gender": "남성용",
+      "personality": "내향·조용",
+      "mood": "감동·눈물",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "2만~6만원",
+      "place_type": "야외",
+      "day_type": "평일 추천",
+      "time_of_day": "노을",
+      "season": "가을",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "하늘공원 억새축제나 단풍 명소를 평일 오후에 찾아간다. 해 질 무렵 억새와 단풍이 황금빛으로 물드는 순간 반지를 꺼낸다.",
+      "key_point": "억새·단풍 절정 시기와 일몰 시각을 확인하고 평일 오후 4시경 방문",
+      "caution": "가을 축제 주말은 인파가 많고 바람이 세니 모자·겉옷 준비",
+      "plan_b": "비·강풍이면 같은 공원 전망 카페 창가에서 단풍을 보며",
+      "tags": [
+        "가을",
+        "억새",
+        "단풍",
+        "노을"
+      ]
+    },
+    {
+      "id": "P090",
+      "title": "기념일 자정 0시 문자 반지",
+      "origin": "대한민국 서울",
+      "concept": "시즌·기념일",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "내향·조용",
+      "mood": "담백·심플",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "0~3만원",
+      "place_type": "집",
+      "day_type": "평일 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "기념일 자정 0시에 맞춰 상대에게 '오늘 0시부터 우리 2년 차'라고 문자를 보낸다. 옆에 앉아 있는 상대에게 '이제 0시 됐어'라며 반지를 꺼낸다.",
+      "key_point": "폰 시계를 미리 맞춰 자정 0시 정각에 문자와 반지를 동시에",
+      "caution": "문자가 0시 1분에 가면 어색하니 예약 문자 기능을 쓰거나 10초 전부터 준비",
+      "plan_b": "문자를 못 보내면 0시 정각에 타이머 소리와 함께 말로",
+      "tags": [
+        "기념일",
+        "자정",
+        "문자",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P091",
+      "title": "동네 산책 '평생 걷자' 벤치",
+      "origin": "대한민국 서울",
+      "concept": "가성비·소박",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "내향·조용",
+      "mood": "담백·심플",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "0~3만원",
+      "place_type": "야외",
+      "day_type": "평일 추천",
+      "time_of_day": "노을",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "둘이 자주 걷는 동네 산책로를 해 질 무렵 함께 걷다가, 평소 쉬던 벤치에 앉아 반지를 꺼낸다. 거창한 준비 없이도 마음이 담기는 가장 소박한 방식이다.",
+      "key_point": "상대가 지치지 않게 평소 좋아하는 짧은 코스로, 반지는 주머니에 편하게",
+      "caution": "비 오는 날엔 미끄러우니 우산을 챙기고, 반지를 잃지 않게 주머니를 확인",
+      "plan_b": "비가 오면 같은 산책로 대신 집 앞 카페에서 따뜻한 음료와 함께",
+      "tags": [
+        "산책",
+        "동네",
+        "담백",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P092",
+      "title": "레트로 게임 '한 판 이기면 상품'",
+      "origin": "일본",
+      "concept": "가성비·소박",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "내향·조용",
+      "mood": "유쾌·웃음",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "0~3만원",
+      "place_type": "집",
+      "day_type": "평일 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "집에서 오래된 게임기(또는 스마트폰 게임)로 대결을 해서 진 사람이 벌칙을 받기로 한다. 상대가 이기면 '상품'으로 반지가 든 작은 케이스를 건넨다.",
+      "key_point": "상대가 이길 수 있게 난이도를 조절하고 반지는 상품 상자에 넣어 둘 것",
+      "caution": "게임에 너무 열중하다 분위기가 깨지지 않게 한 판으로 끝낼 것",
+      "plan_b": "게임기가 없으면 보드게임·카드게임으로 같은 벌칙 놀이",
+      "tags": [
+        "레트로게임",
+        "집",
+        "유쾌",
+        "가성비"
+      ]
+    },
+    {
+      "id": "P093",
+      "title": "프랑스식 한강 돗자리 피크닉",
+      "origin": "프랑스",
+      "concept": "가성비·소박",
+      "target_gender": "여성용",
+      "personality": "내향·조용",
+      "mood": "담백·심플",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "2만~5만원",
+      "place_type": "야외",
+      "day_type": "주말 추천",
+      "time_of_day": "낮",
+      "season": "봄",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "한강 공원 돗자리 위에 바게트·치즈·과일 도시락을 차리고 소소한 피크닉을 한다. 디저트를 먹기 전에 '소원은 내가 이룰게'라며 반지를 꺼낸다.",
+      "key_point": "돗자리·보냉백·물티슈를 미리 챙기고 그늘이 있는 나무 밑을 잡기",
+      "caution": "야외 도시락은 벌·개미가 많으니 음식은 뚜껑을 덮어 두고 반지에 벌이 앉지 않게",
+      "plan_b": "비·강풍이면 공원 대신 집 거실 돗자리 피크닉으로",
+      "tags": [
+        "피크닉",
+        "도시락",
+        "한강",
+        "담백"
+      ]
+    },
+    {
+      "id": "P094",
+      "title": "야식 한 잔 '앞으로 이런 밤도'",
+      "origin": "대한민국 서울",
+      "concept": "가성비·소박",
+      "target_gender": "남성용",
+      "personality": "내향·조용",
+      "mood": "담백·심플",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "1만~3만원",
+      "place_type": "집",
+      "day_type": "평일 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "둘이 자주 먹는 배달 야식이나 편의점 안주로 늦은 밤 한 잔을 한다. 술잔을 내려놓은 순간 '앞으로 이런 밤도 같이 보내자'라며 반지를 꺼낸다.",
+      "key_point": "과음을 피하고 상대가 좋아하는 안주 한 가지를 꼭 넣기",
+      "caution": "술기운에 반지를 잃어버리지 않게 그릇·컵을 치운 식탁 위에서 꺼낼 것",
+      "plan_b": "술을 안 마시면 따뜻한 차와 야식으로 같은 분위기",
+      "tags": [
+        "야식",
+        "한잔",
+        "집",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P095",
+      "title": "차 안 우리 노래 강변 주차장",
+      "origin": "대한민국 서울",
+      "concept": "가성비·소박",
+      "target_gender": "남성용",
+      "personality": "내향·조용",
+      "mood": "담백·심플",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "0~3만원",
+      "place_type": "차",
+      "day_type": "평일 추천",
+      "time_of_day": "밤",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "퇴근길에 상대를 태우고 차를 한적한 강변 주차장에 세워, 차 안에서 둘의 플레이리스트를 들으며 이야기를 나눈다. 노래가 끝나는 순간 글러브박스에서 반지를 꺼낸다.",
+      "key_point": "차를 세울 곳은 주차가 가능하고 소음이 적은 강변·공원 주차장으로 미리 확인",
+      "caution": "시동을 켠 채 오래 있지 말고 환기, 반지는 글러브박스에 안전하게",
+      "plan_b": "차가 없거나 주차가 어려우면 동네 카페 주차 후 카페에서",
+      "tags": [
+        "드라이브",
+        "차",
+        "밤",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P096",
+      "title": "호주식 주말 브런치 접시",
+      "origin": "호주",
+      "concept": "가성비·소박",
+      "target_gender": "여성용",
+      "personality": "내향·조용",
+      "mood": "담백·심플",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "2만~5만원",
+      "place_type": "집",
+      "day_type": "주말 추천",
+      "time_of_day": "낮",
+      "season": "사계절",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "주말 아침 늦게 일어나 상대가 좋아하는 브런치(토스트·에그·과일)를 접시에 예쁘게 담는다. 과일 옆의 작은 소스 접시에 반지를 올려 건넨다.",
+      "key_point": "반지는 음식 위가 아니라 접시 가장자리의 작은 소스 접시에 올려",
+      "caution": "반지가 음식에 묻거나 삼켜지지 않게 소스 접시·냅킨 위에 안전하게",
+      "plan_b": "주말에 바쁘면 평일 저녁 간단한 토스트로 같은 세팅",
+      "tags": [
+        "브런치",
+        "주말",
+        "집",
+        "담백"
+      ]
+    },
+    {
+      "id": "P097",
+      "title": "꽃 한 송이 포장 속 손편지",
+      "origin": "네덜란드",
+      "concept": "가성비·소박",
+      "target_gender": "남성용",
+      "personality": "내향·조용",
+      "mood": "담백·심플",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "1만~4만원",
+      "place_type": "야외",
+      "day_type": "평일 추천",
+      "time_of_day": "낮",
+      "season": "봄",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "동네 꽃집에서 상대가 좋아하는 꽃 한 송이를 사고, 포장지 안에 손편지를 끼워 달라고 부탁한다. 약속 장소에서 꽃을 건넨 뒤 편지를 읽으며 반지를 꺼낸다.",
+      "key_point": "꽃집에 '편지 봉투를 함께 포장'해 달라고 부탁하고 꽃은 상대가 좋아하는 색으로",
+      "caution": "꽃가루·가시가 있는 꽃은 피하고, 편지 봉투가 젖지 않게 포장 확인",
+      "plan_b": "꽃집이 문을 닫았으면 편의점 꽃 한 송이나 직접 쓴 편지만으로",
+      "tags": [
+        "꽃한송이",
+        "손편지",
+        "가성비",
+        "역프로포즈"
+      ]
+    },
+    {
+      "id": "P098",
+      "title": "네덜란드식 자전거 나들이",
+      "origin": "네덜란드",
+      "concept": "가성비·소박",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "외향·이벤트",
+      "mood": "담백·심플",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "1만~3만원",
+      "place_type": "야외",
+      "day_type": "주말 추천",
+      "time_of_day": "노을",
+      "season": "봄",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "한강 공원에서 공유 자전거를 빌려 함께 라이딩을 한다. 노을이 질 무렵 잠시 벤치에 멈춰 물을 마시다 반지를 꺼낸다.",
+      "key_point": "공유 자전거는 대여 시간이 정해져 있으니 반납 시간을 넉넉히 잡고 안전모 착용",
+      "caution": "자전거를 타다 넘어지면 반지가 상할 수 있으니 라이딩 후 벤치에서만 꺼낼 것",
+      "plan_b": "비·강풍이면 자전거 대신 한강 산책로 우산 산책으로",
+      "tags": [
+        "자전거",
+        "한강",
+        "산책",
+        "가성비"
+      ]
+    },
+    {
+      "id": "P099",
+      "title": "전통시장 함께 장보기",
+      "origin": "대한민국 서울",
+      "concept": "가성비·소박",
+      "target_gender": "남성용",
+      "personality": "외향·이벤트",
+      "mood": "유쾌·웃음",
+      "budget_tier": "10~30만원",
+      "estimated_cost_krw": "5만~12만원(장보기·분식·과일 포함)",
+      "place_type": "야외",
+      "day_type": "주말 추천",
+      "time_of_day": "무관",
+      "season": "사계절",
+      "crowd_level": "공개·다수",
+      "prep_days": "당일~3일",
+      "summary": "전통시장에서 함께 저녁거리를 장 보고, 시장 안 작은 분식집에서 국수 한 그릇을 먹는다. 마지막에 시장에서 산 과일 봉지 속에 숨겨 둔 반지 상자를 꺼내 준다.",
+      "key_point": "반지 상자는 과일 봉지 맨 아래에 작은 비닐을 덧대어 넣어 무게로 뭉개지지 않게",
+      "caution": "시장은 사람과 물이 많아 미끄러우니 반지는 과일을 다 꺼낸 뒤에",
+      "plan_b": "시장이 문을 닫았거나 비가 오면 동네 마트 장 보기로 대신",
+      "tags": [
+        "전통시장",
+        "장보기",
+        "유쾌",
+        "소박"
+      ]
+    },
+    {
+      "id": "P100",
+      "title": "옥상 야식 '두 사람의 조명'",
+      "origin": "대한민국 서울",
+      "concept": "가성비·소박",
+      "target_gender": "공통(역프로포즈 포함)",
+      "personality": "내향·조용",
+      "mood": "담백·심플",
+      "budget_tier": "0~10만원",
+      "estimated_cost_krw": "1만~4만원",
+      "place_type": "집",
+      "day_type": "평일 추천",
+      "time_of_day": "밤",
+      "season": "여름",
+      "crowd_level": "단둘이(프라이빗)",
+      "prep_days": "당일~3일",
+      "summary": "집 베란다나 옥상에 작은 테이블과 의자를 놓고 야식을 먹으며 야경을 본다. 별이 보이지 않아도 두 사람의 조명 하나로 분위기가 충분하다.",
+      "key_point": "옥상은 안전난간과 문 잠금 상태를 확인하고 미리 소등 시간을 확인",
+      "caution": "옥상은 밤에 어둡고 바닥이 미끄러울 수 있으니 작은 랜턴 준비",
+      "plan_b": "옥상 출입이 안 되면 창가 테이블로 자리를 옮겨 같은 야식을",
+      "tags": [
+        "옥상",
+        "야식",
+        "집",
+        "역프로포즈"
+      ]
+    }
+  ]
+}
+</script>
+<script>
+(function () {
+'use strict';
+
+/* ---------- 공통 ---------- */
+const $ = (id) => document.getElementById(id);
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const k in props || {}) {
+    if (k === 'class') n.className = props[k];
+    else if (k === 'text') n.textContent = props[k];
+    else n.setAttribute(k, props[k]);
+  }
+  for (const c of kids) if (c != null) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  return n;
+}
+const PREFIX = 'hn_wedding_v1_';
+const mem = {};
+function storageBlocked() { $('storageWarn').hidden = false; }
+function load(key, fallback) {
+  try {
+    const v = window.localStorage.getItem(PREFIX + key);
+    return v === null ? fallback : JSON.parse(v);
+  } catch (e) {
+    if (e && e.name === 'SecurityError') storageBlocked();
+    return key in mem ? mem[key] : fallback;
+  }
+}
+function save(key, value) {
+  mem[key] = value;
+  try { window.localStorage.setItem(PREFIX + key, JSON.stringify(value)); }
+  catch (e) { storageBlocked(); }
+}
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+function copyText(text) {
+  function fallback() {
+    const t = el('textarea', { readonly: '', 'aria-hidden': 'true' });
+    t.value = text;
+    t.style.position = 'fixed'; t.style.opacity = '0'; t.style.top = '0';
+    document.body.appendChild(t);
+    t.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    t.remove();
+    return ok;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(() => true, fallback);
+  }
+  return Promise.resolve(fallback());
+}
+const timers = {};
+function flash(id, msg) {
+  $(id).textContent = msg;
+  clearTimeout(timers[id]);
+  timers[id] = setTimeout(() => { $(id).textContent = ''; }, 2800);
+}
+
+/* ---------- 탭 ---------- */
+const TABS = ['gm', 'sm', 'propose', 'taekil'];
+let partner = null;      // 상대 답 (배열 50) — 저장하지 않음
+let partnerCode = '';
+function showTab(name) {
+  for (const t of TABS) {
+    const on = t === name;
+    $('tab-' + t).setAttribute('aria-selected', String(on));
+    $('tab-' + t).tabIndex = on ? 0 : -1;
+    $('panel-' + t).hidden = !on;
+  }
+}
+function route() {
+  const h = location.hash.slice(1);
+  if (h.startsWith('gm=')) { showTab('gm'); openShared(h.slice(3)); return; }
+  showTab(TABS.includes(h) ? h : 'gm');
+}
+function goTab(t) {
+  const target = (t === 'gm' && partner) ? 'gm=' + partnerCode : t;
+  if (location.hash.slice(1) === target) route(); else location.hash = target;
+}
+TABS.forEach((t, i) => {
+  $('tab-' + t).addEventListener('click', () => goTab(t));
+  $('tab-' + t).addEventListener('keydown', (e) => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const nx = TABS[(i + d + 4) % 4];
+    goTab(nx); $('tab-' + nx).focus();
+  });
+});
+
+/* ---------- 결미체 ---------- */
+const AREAS = ['돈·통장·빚·비상금', '양가·명절·경조사', '집안일·수면·소비·생활습관', '자녀·맞벌이·미래계획', '갈등 해결·개인 자유·취미'];
+const Q = [["결혼 후 통장은 어떻게 관리할까?","각자 통장 + 생활비만 공동으로","공동통장 하나에 모으고 용돈은 각자","수입 전부 합쳐서 함께 관리","결혼 후 다시 상의해서 정한다"],["각자 용돈은 월 얼마가 적당할까?","20만원 이하","20~50만원","50~100만원","정하지 않고 각자 알아서"],["결혼 전 빚·대출은 미리 공개할까?","전부 미리 공개한다","큰 빚만 말한다","결혼 후에 자연스럽게","굳이 말하지 않는다"],["비상금은 어느 정도 모아 둘까?","100만원 이하","100~500만원","500~1,000만원","1,000만원 이상"],["명절·추석에 양가 방문은 어떻게 할까?","양가 번갈아 간다","각자 부모님 댁에 간다","한곳에 모여 함께 보낸다","부모님과 상의해서 정한다"],["양가 부모님께 연락은 얼마나 자주 드릴까?","매주 안부 연락","한 달에 1~2번","필요할 때만","상대가 알아서 챙긴다"],["경조사비는 어느 선에서 맞출까?","5만~10만원","10만~30만원","30만~50만원","부모님 기준에 맞춘다"],["부모님과의 갈등은 누가 나설까?","각자 자기 부모를 담당한다","함께 나선다","상대에게 맡긴다","그때그때 상의한다"],["집안일 분담은 어떻게 할까?","반반 나눠서 한다","잘하는 사람이 주로 한다","요일별로 나눈다","필요하면 도우미를 쓴다"],["청소·정리 기준은 어느 정도가 좋을까?","매일 깔끔하게","주 2~3회","주말에 몰아서","적당히 편한 대로"],["수면 시간·불 끄는 시간은?","일찍 자고 일찍 일어난다","12시 전후로 잔다","늦게 자는 편이다","각자 다른 방에서 잔다"],["식비·쇼핑 지출은 어떻게 할까?","계획을 세워 지출한다","큰 것만 상의한다","각자 알아서 쓴다","앱으로 기록하며 관리한다"],["자녀 계획은?","1~2년 안에","2~3년 후에","원할 때 갖는다","아직 모르겠다"],["맞벌이·외벌이 계획은?","둘 다 맞벌이","한 명은 외벌이","육아휴직 후 다시 정한다","그때 상황에 따라"],["육아 분담은 어떻게 할까?","부부가 반반","(조)부모님 도움을 받는다","한 명이 주로 맡는다","상의해서 정한다"],["주거·이사 계획은?","전세로 시작한다","매매를 목표로 한다","부모님 근처에 산다","도시 이동도 고려한다"],["싸울 때 해결 방식은?","바로 이야기해서 푼다","시간을 두고 다시 이야기한다","타임아웃(30분) 규칙을 정한다","웃으며 넘긴다"],["개인 취미·친구 모임은?","자유롭게 가진다","사전에 공유한다","주 1회 정도로 정한다","가능하면 함께한다"],["휴대폰·SNS 비밀은?","서로 공개해도 괜찮다","물어보면 보여 준다","비밀은 각자의 몫","서로 믿고 안 본다"],["결혼 후 가장 바라는 점은?","함께하는 시간","안정된 생활","서로에 대한 존중","솔직한 소통"],["공동 지출(월세·공과금·관리비)은 어떻게 나눌까?","수입 비율에 따라","반반","한 명이 부담","공동통장에서"],["100만원 이상 큰 지출은?","미리 상의한다","쓰고 알려 준다","각자 자유","50만원 이상은 상의"],["월 저축 목표는?","50만원","100만원","200만원 이상","상황에 따라"],["카드·현금 사용 내역은?","서로 공유한다","각자 쓴다","큰 항목만 공유","앱으로 기록"],["주식·코인 등 투자는?","함께 상의해서","각자 소액만","하지 않는다","수익 나면 알려 준다"],["비상금·모임비는 서로에게 공개할까?","전부 공개","공개 안 함","필요할 때 공개","큰 것만 공개"],["명절에 며느리·사위 역할은?","전통대로 돕는다","부부가 반반","부모님과 상의","각자 편하게"],["양가 부모님 생신·기념일 챙기기는?","같이 챙긴다","각자 자기 부모만","선물만 보낸다","상의해서 정한다"],["부모님과의 여행·모임 빈도는?","자주(한 달에 한 번)","분기에 한 번","1년에 1~2번","상황에 따라"],["양가에 대한 경제적 지원은?","정기적으로","큰일이 있을 때만","하지 않는다","상의해서 정한다"],["시댁·처가와의 관계는?","적당히 거리를 둔다","가깝게 지낸다","친구처럼 편하게","상대에게 맡긴다"],["명절 스트레스는 어떻게 풀까?","미리 약속을 정해 둔다","번갈아 가며 줄인다","짧게 다녀온다","솔직하게 이야기한다"],["반려동물을 기를까?","함께 기른다","한 명이 주로 돌본다","나중에 생각한다","기르지 않는다"],["흡연·음주 습관은?","둘 다 안 한다","적당히 즐긴다","특별한 날만","각자 알아서"],["냉난방 온도는?","여름 26℃·겨울 22℃","조금 서늘하게","조금 따뜻하게","각자 맞는 방에서"],["주말 계획은?","가족과 함께","각자 자유롭게","둘만의 데이트","섞어서 정한다"],["요리·배달·외식 비율은?","집밥 위주","반반","외식·배달 위주","그때그때"],["생활비·가계부 관리는?","함께 공유","한 명이 관리","앱으로 기록","월말에 정산"],["자녀 이름·교육관은?","자유롭게 키운다","규율 있게 키운다","함께 정한다","상의해서 정한다"],["육아휴직은?","둘 다 쓴다","한 명이 쓴다","(조)부모님 도움","그때 상의"],["노후 준비는?","연금·저축","투자","아직 생각 안 함","함께 계획"],["이직·승진·이사 같은 큰 결정은?","항상 상의","큰 것만 상의","결정 후 알림","각자 결정"],["5년 후 우리 모습은?","아이와 가정","커리어 성장","내 집 마련","세계 여행"],["장기 여행·유학 계획은?","함께 간다","한 명만 간다","나중에 생각","없다"],["사과는 누가 먼저?","각자 하고 싶을 때","늦더라도 반드시","방법을 정해 둔다","시간이 지나면"],["싸운 뒤 화해 규칙은?","그날 안에 푼다","다음 날까지","손편지로","시간을 충분히"],["혼자만의 시간은?","주말 하루","매일 1시간","필요할 때","각자 자유"],["친구 문제·비밀은?","공유한다","필요할 때만","비밀로 둔다","서로 믿는다"],["어려울 때 도움은?","무조건 우선","상의해서","가능한 만큼","각자 해결"],["결혼 후 가장 바꾸고 싶은 점은?","시간 관리","소통","생활 습관","없음"]];
+const qid = (n) => 'Q' + String(n).padStart(2, '0');
+const areaOf = (n) => n <= 20 ? Math.floor((n - 1) / 4) : Math.floor((n - 21) / 6);
+const idsIn = (area, detail) => {
+  const out = [];
+  for (let n = 1; n <= (detail ? 50 : 20); n++) if (areaOf(n) === area) out.push(n);
+  return out;
+};
+let mode = load('gm_mode', 'simple') === 'detail' ? 'detail' : 'simple';
+let answers = {};
+(function () {
+  const s = load('gm_answers', {});
+  if (isObj(s)) for (let n = 1; n <= 50; n++) {
+    const v = s[qid(n)];
+    if (Number.isInteger(v) && v >= 1 && v <= 4) answers[qid(n)] = v;
+  }
+})();
+const open = [true, false, false, false, false];
+const areaCounters = [];
+
+function renderQuestions() {
+  const detail = mode === 'detail';
+  $('modeSimple').setAttribute('aria-pressed', String(!detail));
+  $('modeDetail').setAttribute('aria-pressed', String(detail));
+  const box = $('gmAreas');
+  box.replaceChildren();
+  areaCounters.length = 0;
+  AREAS.forEach((name, a) => {
+    const count = el('span', {});
+    areaCounters.push(count);
+    const body = el('div', { id: 'area-body-' + a });
+    const title = '①②③④⑤'[a] + ' ' + name;
+    let head;
+    if (detail) {
+      const arrow = el('span', { 'aria-hidden': 'true', text: open[a] ? '▴' : '▾' });
+      head = el('button', { type: 'button', class: 'areahead', 'aria-expanded': String(open[a]), 'aria-controls': body.id },
+        el('span', { text: title }), el('span', {}, count, ' ', arrow));
+      body.hidden = !open[a];
+      head.addEventListener('click', () => {
+        open[a] = !open[a];
+        body.hidden = !open[a];
+        head.setAttribute('aria-expanded', String(open[a]));
+        arrow.textContent = open[a] ? '▴' : '▾';
+      });
+    } else {
+      head = el('div', { class: 'areahead' }, el('span', { text: title }), count);
+    }
+    for (const n of idsIn(a, detail)) {
+      const [text, ...opts] = Q[n - 1];
+      const fs = el('fieldset', { class: 'q', 'data-q': qid(n) }, el('legend', { text: qid(n) + '. ' + text }));
+      opts.forEach((o, i) => {
+        const input = el('input', { type: 'radio', name: qid(n), value: String(i + 1) });
+        input.checked = answers[qid(n)] === i + 1;
+        input.addEventListener('change', () => {
+          answers[qid(n)] = i + 1;
+          save('gm_answers', answers);
+          updateProgress(); hideShare(); renderCompare();
+        });
+        fs.appendChild(el('label', { class: 'opt' }, input, el('span', { text: 'ABCD'[i] + '. ' + o })));
+      });
+      body.appendChild(fs);
+    }
+    box.appendChild(el('div', { class: 'card area' }, el('h3', { class: 'areah' }, head), body));
+  });
+  updateProgress();
+}
+function updateProgress() {
+  const detail = mode === 'detail';
+  let done = 0;
+  AREAS.forEach((_, a) => {
+    const ids = idsIn(a, detail);
+    const d = ids.filter((n) => answers[qid(n)]).length;
+    done += d;
+    areaCounters[a].textContent = d + '/' + ids.length;
+  });
+  const total = detail ? 50 : 20;
+  $('gmProgText').textContent = '전체 진행률 ' + done + '/' + total;
+  $('gmProgBar').style.width = (done / total * 100) + '%';
+}
+function setMode(m) {
+  mode = m;
+  save('gm_mode', m);
+  renderQuestions(); hideShare(); renderCompare(); sharedNotes();
+}
+$('modeSimple').addEventListener('click', () => setMode('simple'));
+$('modeDetail').addEventListener('click', () => setMode('detail'));
+$('gmReset').addEventListener('click', () => {
+  if (!window.confirm('고른 답을 모두 지우고 처음부터 할까요?')) return;
+  answers = {};
+  save('gm_answers', answers);
+  renderQuestions(); hideShare(); renderCompare();
+});
+
+/* 공유 링크 */
+function encodeAnswers(ans, m) {
+  let s = '';
+  for (let n = 1; n <= 50; n++) s += String((m === 'simple' && n > 20) ? 0 : (ans[qid(n)] || 0));
+  const bytes = new TextEncoder().encode(s);
+  return btoa(String.fromCharCode(...bytes)).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+}
+function decodeAnswers(code) {
+  if (typeof code !== 'string' || code.length > 100 || !/^[A-Za-z0-9_-]+$/.test(code)) return null;
+  try {
+    const bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
+    const s = new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+    return /^[0-4]{50}$/.test(s) ? Array.from(s, Number) : null;
+  } catch (e) { return null; }
+}
+function hideShare() { $('gmShareBox').hidden = true; $('gmCopyMsg').textContent = ''; }
+$('gmShare').addEventListener('click', () => {
+  const base = location.protocol === 'file:' ? 'https://happy-nuri.kr/wedding/' : location.origin + location.pathname;
+  $('gmLink').value = base + '#gm=' + encodeAnswers(answers, mode);
+  $('gmShareBox').hidden = false;
+});
+$('gmCopy').addEventListener('click', () => {
+  copyText($('gmLink').value).then((ok) => {
+    $('gmCopyMsg').textContent = ok ? '링크가 복사됐어요! 카톡으로 보내 보세요' : '자동 복사가 안 돼요. 위 링크를 길게 눌러 복사해 주세요.';
+  });
+});
+
+/* 비교 */
+function openShared(code) {
+  const dec = decodeAnswers(code);
+  $('gmShared').hidden = false;
+  if (!dec || !dec.some(Boolean)) {
+    partner = null; partnerCode = '';
+    $('gmSharedMsg').textContent = '링크가 올바르지 않거나 답이 비어 있어요. 상대에게 다시 받아 주세요.';
+    $('gmSharedNote').textContent = '';
+    $('gmGoResult').hidden = true; $('gmToDetail').hidden = true;
+    renderCompare();
+    return;
+  }
+  if (partnerCode !== code) {
+    partner = dec; partnerCode = code;
+    const has = scopeIds().some((n) => answers[qid(n)] && partner[n - 1]);
+    $(has ? 'gmTopSlot' : 'gmBottomSlot').appendChild($('gmCompare'));
+  }
+  sharedNotes(); renderCompare();
+}
+function partnerDetail() { return !!partner && partner.slice(20).some(Boolean); }
+function scopeIds() {
+  const n = (mode === 'detail' && partnerDetail()) ? 50 : 20;
+  return Array.from({ length: n }, (_, i) => i + 1);
+}
+function sharedNotes() {
+  if (!partner) return;
+  $('gmSharedMsg').textContent = '상대가 보낸 체크리스트가 도착했어요. 내 생각을 고르면 둘의 비교 결과가 나와요.';
+  const mismatch = (mode === 'detail') !== partnerDetail();
+  $('gmSharedNote').textContent = !mismatch ? '' : partnerDetail()
+    ? '상대는 상세 50문항으로 답했어요. 지금은 공통 20문항 기준 비교예요.'
+    : '상대는 간단 20문항으로 답했어요. 공통 20문항 기준 비교예요.';
+  $('gmToDetail').hidden = !(partnerDetail() && mode === 'simple');
+}
+$('gmToDetail').addEventListener('click', () => setMode('detail'));
+$('gmGoResult').addEventListener('click', () => $('gmCompare').scrollIntoView());
+$('gmCloseShared').addEventListener('click', () => {
+  partner = null; partnerCode = '';
+  $('gmShared').hidden = true;
+  renderCompare();
+  location.hash = 'gm';
+});
+
+function classify(a, b) {
+  if (!a || !b) return 'none';
+  const d = Math.abs(a - b);
+  return d === 0 ? 'same' : d === 1 ? 'near' : 'far';
+}
+const LABEL = { same: '일치', near: '조금 다름', far: '대화 꼭 필요' };
+function compare() {
+  const rows = scopeIds().map((n) => {
+    const me = answers[qid(n)] || 0, you = partner[n - 1];
+    return { n, me, you, k: classify(me, you), area: areaOf(n) };
+  });
+  const c = { same: 0, near: 0, far: 0, none: 0 };
+  rows.forEach((r) => c[r.k]++);
+  const judged = c.same + c.near + c.far;
+  return { rows, c, judged, rate: judged ? Math.round(c.same / judged * 100) : 0 };
+}
+function stat(label, value, cls) {
+  return el('div', { class: 'stat' }, el('span', { text: label }), el('b', { class: cls || '', text: String(value) }));
+}
+function renderCompare() {
+  $('cardOut').hidden = true; $('cardErr').textContent = '';
+  const res = partner ? compare() : null;
+  const show = !!res && res.judged > 0;
+  $('gmCompare').hidden = !show;
+  $('gmGoResult').hidden = !show;
+  if (!show) return;
+  $('gmScope').textContent = (res.rows.length === 20 ? '공통 20문항 기준 비교' : '상세 50문항 기준 비교') + ' · 미응답 ' + res.c.none + '개는 비교에서 제외';
+  const sum = $('gmSummary');
+  sum.replaceChildren(el('div', { class: 'card', id: 'sumCard' },
+    el('div', { class: 'grid3' }, stat('일치', res.c.same, 'same'), stat('조금 다름', res.c.near, 'near'), stat('대화 꼭 필요', res.c.far, 'far')),
+    el('p', { class: 'ptext center', text: '전체 일치율 ' + res.rate + '%' })));
+  const areaCard = el('div', { class: 'card' }, el('h3', { text: '영역별 요약' }));
+  AREAS.forEach((name, a) => {
+    const rs = res.rows.filter((r) => r.area === a);
+    const count = (k) => rs.filter((r) => r.k === k).length;
+    const bar = el('i');
+    bar.style.width = (rs.length ? count('same') / rs.length * 100 : 0) + '%';
+    areaCard.appendChild(el('p', { class: 'muted', text: name + ' — 일치 ' + count('same') + ' · 조금 다름 ' + count('near') + ' · 대화 꼭 필요 ' + count('far') + ' · 미응답 ' + count('none') }));
+    areaCard.appendChild(el('div', { class: 'bar', 'aria-hidden': 'true' }, bar));
+  });
+  sum.appendChild(areaCard);
+  const order = { far: 0, near: 1, same: 2 };
+  const items = $('gmItems');
+  items.replaceChildren();
+  res.rows.filter((r) => r.k !== 'none').sort((x, y) => order[x.k] - order[y.k] || x.n - y.n).forEach((r) => {
+    const q = Q[r.n - 1];
+    items.appendChild(el('div', { class: 'card cmp', 'data-kind': r.k },
+      el('span', { class: 'badge ' + r.k, text: LABEL[r.k] }),
+      el('p', { class: 'ptext', text: qid(r.n) + ' · ' + q[0] }),
+      el('p', { text: '내 선택: ' + 'ABCD'[r.me - 1] + '. ' + q[r.me] }),
+      el('p', { text: '상대 선택: ' + 'ABCD'[r.you - 1] + '. ' + q[r.you] })));
+  });
+}
+
+/* ---------- 합의 카드 ---------- */
+const FONT = "system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif";
+let cardBlob = null, cardName = '';
+function wrapLines(ctx, text, maxW, maxLines) {
+  const lines = [];
+  let line = '';
+  const words = text.split(' ');
+  const push = () => { lines.push(line); line = ''; };
+  for (const w of words) {
+    const t = line ? line + ' ' + w : w;
+    if (ctx.measureText(t).width <= maxW) { line = t; continue; }
+    if (line) push();
+    for (const ch of Array.from(w)) {
+      if (ctx.measureText(line + ch).width > maxW) push();
+      line += ch;
+    }
+  }
+  if (line) lines.push(line);
+  if (lines.length > maxLines) {
+    let last = lines[maxLines - 1];
+    while (last && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+    lines.length = maxLines - 1;
+    lines.push(last + '…');
+  }
+  return lines;
+}
+function write(ctx, text, x, y, o) {
+  ctx.font = (o.weight || 400) + ' ' + o.size + 'px ' + FONT;
+  ctx.fillStyle = o.color;
+  ctx.textAlign = o.align || 'center';
+  const lines = wrapLines(ctx, text, o.maxW || 900, o.lines || 1);
+  lines.forEach((l, i) => ctx.fillText(l, x, y + i * (o.size + 10), o.maxW || 900));
+  return y + lines.length * (o.size + 10);
+}
+const cleanName = (v) => Array.from(v.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, '').trim()).slice(0, 12).join('');
+function drawCard(res) {
+  const cv = $('cardCanvas'), ctx = cv.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 0, 1350);
+  g.addColorStop(0, '#0f172a'); g.addColorStop(1, '#1a2b4c');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.strokeStyle = '#d4af37';
+  ctx.lineWidth = 6; ctx.strokeRect(30, 30, 1020, 1290);
+  ctx.lineWidth = 2; ctx.strokeRect(46, 46, 988, 1258);
+  ctx.textBaseline = 'alphabetic';
+  write(ctx, 'OUR MARRIAGE AGREEMENT CARD', 540, 116, { size: 28, color: '#d4af37', weight: 700 });
+  write(ctx, '우리의 결혼 준비, 이렇게 맞췄어요', 540, 184, { size: 44, color: '#f5f1e8', weight: 700 });
+  const n1 = cleanName($('name1').value), n2 = cleanName($('name2').value);
+  const names = (n1 || n2) ? (n1 || '신랑') + ' & ' + (n2 || '신부') : '신랑 & 신부';
+  let nameSize = 40;
+  for (; nameSize > 28; nameSize -= 2) {
+    ctx.font = '700 ' + nameSize + 'px ' + FONT;
+    if (ctx.measureText(names).width <= 900) break;
+  }
+  write(ctx, names, 540, 256, { size: nameSize, color: '#e8c96a', weight: 700 });
+  const dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec($('wdate').value);
+  const now = new Date();
+  const p = (x) => String(x).padStart(2, '0');
+  const ymd = dm ? [dm[1], dm[2], dm[3]] : [String(now.getFullYear()), p(now.getMonth() + 1), p(now.getDate())];
+  write(ctx, ymd.join('.'), 540, 306, { size: 30, color: '#b9c2d6' });
+  AREAS.forEach((name, a) => {
+    const top = 340 + a * 165;
+    ctx.fillStyle = 'rgba(255,255,255,0.05)';
+    ctx.fillRect(80, top, 920, 152);
+    const rs = res.rows.filter((r) => r.area === a);
+    const same = rs.find((r) => r.k === 'same'), near = rs.find((r) => r.k === 'near'), far = rs.find((r) => r.k === 'far');
+    let tag = '', q = '', body = '아직 비교한 문항이 없어요';
+    if (same) { tag = '일치'; q = Q[same.n - 1][0]; body = Q[same.n - 1][same.me]; }
+    else if (near) { tag = '조금 다름'; q = Q[near.n - 1][0]; body = Q[near.n - 1][near.me] + ' / ' + Q[near.n - 1][near.you]; }
+    else if (far) { tag = '첫 대화 주제'; q = Q[far.n - 1][0]; body = '둘이 이야기 나눠 보기'; }
+    write(ctx, name + (tag ? ' · ' + tag : ''), 108, top + 42, { size: 30, color: '#d4af37', weight: 700, align: 'left', maxW: 860 });
+    if (q) write(ctx, q, 108, top + 82, { size: 28, color: '#b9c2d6', align: 'left', maxW: 860 });
+    write(ctx, body, 108, top + (q ? 126 : 96), { size: 32, color: '#f5f1e8', weight: 700, align: 'left', maxW: 860 });
+  });
+  ctx.fillStyle = 'rgba(212,175,55,0.16)';
+  ctx.fillRect(80, 1180, 920, 64);
+  write(ctx, '일치 ' + res.c.same + ' · 조금 다름 ' + res.c.near + ' · 대화 꼭 필요 ' + res.c.far, 540, 1223, { size: 32, color: '#f5f1e8', weight: 700 });
+  write(ctx, '해피누리 웨딩 · happy-nuri.kr/wedding', 540, 1288, { size: 28, color: '#b9c2d6' });
+  cardName = '우리결혼합의카드_' + ymd.join('') + '.png';
+  return cv;
+}
+const CARD_FAIL = '저장에 실패했어요. 다시 시도해 주세요';
+$('makeCard').addEventListener('click', () => {
+  if (!partner) return;
+  $('cardErr').textContent = ''; cardBlob = null;
+  try {
+    const cv = drawCard(compare());
+    cv.toBlob((blob) => {
+      if (!blob) { $('cardErr').textContent = CARD_FAIL; return; }
+      cardBlob = blob;
+      $('cardImg').src = cv.toDataURL('image/png');
+      $('cardOut').hidden = false;
+    }, 'image/png');
+  } catch (e) { $('cardErr').textContent = CARD_FAIL; }
+});
+['name1', 'name2', 'wdate'].forEach((id) => $(id).addEventListener('input', () => { $('cardOut').hidden = true; }));
+$('dlCard').addEventListener('click', () => {
+  if (!cardBlob) { $('cardErr').textContent = CARD_FAIL; return; }
+  const url = URL.createObjectURL(cardBlob);
+  const a = el('a', { href: url, download: cardName });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+/* ---------- 스드메 ---------- */
+const SM = [["D-12~10개월 · 시작",["웨딩홀 후보 3곳 투어","웨딩홀·대관 계약","예식 날짜·시간 확정","스드메(스튜디오·드레스·메이크업) 업체 비교","스드메 계약·일정 확정","신혼여행 후보지·예산 정하기"]],["D-8~6개월 · 계약",["스튜디오 촬영일 확정","드레스 1차 가봉(3벌로 압축)","메이크업·헤어 리허설 예약","청첩장(모바일·종이) 시안","혼수·가전 리스트 작성","예단·이바지 범위 양가 협의","신혼집 계약·입주일 확인"]],["D-4~2개월 · 준비",["청첩장 발주·발송","본식 드레스 최종 가봉","본식 헤어·메이크업 확정","식순·사회자·축가 섭외","답례품·감사 인사 준비","신혼여행 항공·숙소 예약","혼수·가전 구매·배송일 지정","예단·이바지 전달","양가 상견례·예식 세부 협의","상견례 합의 카드 공유"]],["D-1개월~당일 · 마무리",["최종 하객 수·식대 확정","좌석표·테이블 배치","반지·예물 최종 확인","예식장 리허설(동선·음향)","드레스·턱시도·소품 가방 싸기","신혼여행 캐리어·환전","당일 진행표·담당자 연락처 저장","혼주 정장·헤어 예약","사회자·축사 원고 최종 확인","음향·영상(식전 영상) 파일 점검","주차 안내·셔틀 안내 문구","감사 인사(부모님·도우미) 정리","예식 후 정산(잔금·팁) 확인"]]];
+let checks = {};
+(function () {
+  const s = load('sm_checks', {});
+  if (isObj(s)) for (let i = 1; i <= 36; i++) if (s[i] === true) checks[i] = true;
+})();
+function smProgress() {
+  const n = Object.keys(checks).length;
+  $('smProgText').textContent = Math.round(n / 36 * 100) + '% · ' + n + '/36 완료';
+  $('smProgBar').style.width = (n / 36 * 100) + '%';
+}
+function renderSm() {
+  const box = $('smList');
+  box.replaceChildren();
+  let no = 0;
+  for (const [title, items] of SM) {
+    const card = el('div', { class: 'card' }, el('h3', { text: title }));
+    for (const text of items) {
+      const id = ++no;
+      const input = el('input', { type: 'checkbox', id: 'sm' + id });
+      input.checked = !!checks[id];
+      input.addEventListener('change', () => {
+        if (input.checked) checks[id] = true; else delete checks[id];
+        save('sm_checks', checks); smProgress();
+      });
+      card.appendChild(el('label', { class: 'check', for: 'sm' + id }, input, el('span', { text: id + '. ' + text })));
+    }
+    box.appendChild(card);
+  }
+  smProgress();
+}
+$('smReset').addEventListener('click', () => {
+  if (!window.confirm('체크를 모두 해제할까요?')) return;
+  checks = {}; save('sm_checks', checks); renderSm();
+});
+
+/* ---------- 계산기 (원 단위 정수 계산) ---------- */
+function num(id) {
+  const v = Number($(id).value);
+  return Number.isFinite(v) && v > 0 ? Math.min(v, 1e7) : 0;
+}
+const man = (won) => (won / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 4 }) + '만원';
+function calc() {
+  const guests = Math.floor(num('cGuests'));
+  const w = (id) => Math.round(num(id) * 10000);
+  const meal = w('cMeal'), gift = w('cGift');
+  const fixed = w('cSdm') + w('cGift2') + w('cEtc');
+  const mealTotal = guests * meal;
+  const total = fixed + mealTotal;
+  const back = guests * gift;
+  const net = total - back;
+  $('rTotal').textContent = man(total);
+  $('rBack').textContent = man(back);
+  $('rNet').textContent = net < 0 ? '축의금으로 회수돼요 (+' + man(-net) + ')' : man(net);
+  $('rBreak').textContent = gift - meal > 0 ? Math.ceil(fixed / (gift - meal)).toLocaleString('ko-KR') + '명' : '축의금이 식대보다 낮아 본전 하객 수를 계산할 수 없어요';
+  $('rBreak').style.fontSize = gift - meal > 0 ? '' : '14px';
+  $('rMeal').textContent = '식대 총액 ' + man(mealTotal);
+}
+['cGuests', 'cMeal', 'cSdm', 'cGift2', 'cEtc', 'cGift'].forEach((id) => $(id).addEventListener('input', calc));
+document.querySelectorAll('[data-region]').forEach((b) => b.addEventListener('click', () => {
+  const [meal, gift] = b.getAttribute('data-region').split(',');
+  $('cMeal').value = meal; $('cGift').value = gift; calc();
+}));
+
+/* ---------- 프로포즈 ---------- */
+const CONCEPTS = ['로맨틱', '감성·추억', '유쾌·이색', '프라이빗·홈', '럭셔리·호텔', '자연·액티비티', '문화·음악·예술', '가족·지인', '시즌·기념일', '가성비·소박'];
+const FIELDS = ['id', 'title', 'origin', 'concept', 'target_gender', 'personality', 'mood', 'budget_tier', 'estimated_cost_krw', 'place_type', 'day_type', 'time_of_day', 'season', 'crowd_level', 'prep_days', 'summary', 'key_point', 'caution', 'plan_b', 'tags'];
+const FNAME = ['번호', '제목', '지역·국가', '컨셉', '성별', '성격', '무드', '예산 구간', '예상 비용', '장소', '평일·주말', '시간대', '계절', '인원', '준비기간', '요약', '성공 포인트', '주의사항', '플랜B', '태그'];
+const BUDGET = ['0~10만원', '10~30만원', '30~100만원', '100만원+'];
+const PREP = ['당일~3일', '1주', '2주~1달', '1달+'];
+const same = (arr) => arr.map((v) => [v, v]);
+const REQ = [
+  ['concept', '컨셉', same(CONCEPTS)],
+  ['target_gender', '성별', [['여성용', '여성용'], ['남성용', '남성용'], ['공통(역프로포즈 포함)', '공통(역프로포즈 포함)']]],
+  ['budget_tier', '예산', same(BUDGET)],
+  ['place_type', '장소', same(['집', '차', '카페', '식당', '야외', '여행지', '호텔', '공연·전시'])],
+  ['day_type', '평일·주말', same(['평일 추천', '주말 추천', '무관'])],
+  ['time_of_day', '시간대', same(['낮', '노을', '밤', '무관'])]
+];
+const DET = [
+  ['season', '계절', same(['봄', '여름', '가을', '겨울', '사계절'])],
+  ['personality', '성격', same(['내향·조용', '외향·이벤트', '무관'])],
+  ['mood', '무드', same(['감동·눈물', '유쾌·웃음', '담백·심플', '화려·서프라이즈'])],
+  ['crowd_level', '인원', same(['단둘이(프라이빗)', '소수 지인', '공개·다수'])],
+  ['prep_days', '준비기간', same(PREP)]
+];
+let data = null;
+const sel = {};
+[...REQ, ...DET].forEach(([k]) => { sel[k] = new Set(); });
+const excluded = new Set();
+let shown = 20;
+
+function loadData() {
+  try {
+    const j = JSON.parse($('propose-data').textContent);
+    const list = j.concepts;
+    if (!Array.isArray(list) || list.length !== 100) throw new Error('count');
+    for (const c of list) for (const f of FIELDS) if (f === 'tags' ? !Array.isArray(c[f]) : typeof c[f] !== 'string' || !c[f]) throw new Error('field');
+    for (const cat of CONCEPTS) if (list.filter((c) => c.concept === cat).length !== 10) throw new Error('category');
+    return list;
+  } catch (e) { return null; }
+}
+/* 선택값에 '무관'이 있으면 그 필드는 모두 허용 */
+const fieldMatch = (c, k) => sel[k].has('무관') || sel[k].has(c[k]);
+const query = () => $('pSearch').value.trim().toLowerCase();
+const originQ = () => $('pOrigin').value.trim().toLowerCase();
+const searchHit = (c, q) => [c.title, c.origin, c.summary, c.tags.join(' '), c.key_point].some((t) => t.toLowerCase().includes(q));
+const passes = (c) => {
+  for (const k in sel) if (sel[k].size && !fieldMatch(c, k)) return false;
+  if (originQ() && !c.origin.toLowerCase().includes(originQ())) return false;
+  return !query() || searchHit(c, query());
+};
+function score(c) {
+  let s = 0;
+  for (const [k] of REQ) if (sel[k].size && fieldMatch(c, k)) s += 30;
+  for (const [k] of DET) if (sel[k].size && fieldMatch(c, k)) s += 10;
+  if (originQ() && c.origin.toLowerCase().includes(originQ())) s += 10;
+  if (query() && searchHit(c, query())) s += 20;
+  return s;
+}
+const byScore = (a, b) => score(b) - score(a) || a.id.localeCompare(b.id);
+const SORTS = {
+  rec: byScore,
+  budget: (a, b) => BUDGET.indexOf(a.budget_tier) - BUDGET.indexOf(b.budget_tier) || a.id.localeCompare(b.id),
+  title: (a, b) => a.title.localeCompare(b.title, 'ko'),
+  prep: (a, b) => PREP.indexOf(a.prep_days) - PREP.indexOf(b.prep_days) || a.id.localeCompare(b.id)
+};
+const anyFilter = () => Object.values(sel).some((s) => s.size) || !!query() || !!originQ();
+const top5 = () => data.filter((c) => !anyFilter() || score(c) > 0).sort(byScore).slice(0, 5);
+
+function chipGroup(box, [key, name, values]) {
+  const chips = el('div', { class: 'chips', role: 'group', 'aria-label': name });
+  for (const [value, text] of values) {
+    const b = el('button', { type: 'button', class: 'chip', 'aria-pressed': 'false', 'data-f': key, 'data-v': value, text });
+    b.addEventListener('click', () => {
+      if (sel[key].has(value)) sel[key].delete(value); else sel[key].add(value);
+      b.setAttribute('aria-pressed', String(sel[key].has(value)));
+      refresh();
+    });
+    chips.appendChild(b);
+  }
+  box.appendChild(el('p', { class: 'label', text: name }));
+  box.appendChild(chips);
+}
+const icons = (c) => '📍 ' + c.place_type + ' · 🕒 ' + c.time_of_day + ' · 🗓 ' + c.season + ' · 👥 ' + c.crowd_level;
+function toggle(labelOpen, labelClosed, body) {
+  const b = el('button', { type: 'button', class: 'btn ghost full', 'aria-expanded': 'false', text: labelClosed });
+  body.hidden = true;
+  b.addEventListener('click', () => {
+    body.hidden = !body.hidden;
+    b.setAttribute('aria-expanded', String(!body.hidden));
+    b.textContent = body.hidden ? labelClosed : labelOpen;
+  });
+  return b;
+}
+function cardHead(c) {
+  return [
+    el('span', { class: 'badge concept', text: c.concept }),
+    el('h4', { text: c.title }),
+    el('p', { class: 'muted', text: c.origin + ' · ' + c.budget_tier + ' · ' + c.estimated_cost_krw }),
+    el('p', { class: 'muted', text: icons(c) }),
+    el('p', { text: c.summary })
+  ];
+}
+function renderTop() {
+  const box = $('pTop');
+  box.replaceChildren();
+  const list = top5();
+  if (!list.length) box.appendChild(el('p', { class: 'card', text: '조건에 맞는 컨셉이 없어요. 필터를 줄여 보세요.' }));
+  for (const c of list) {
+    const more = el('div', {},
+      el('p', { text: '✅ 성공 포인트: ' + c.key_point }),
+      el('p', { text: '⚠️ 주의: ' + c.caution }),
+      el('p', { text: '🔁 플랜B: ' + c.plan_b }),
+      el('p', { class: 'muted', text: '#' + c.tags.join(' #') + ' · 준비기간 ' + c.prep_days }));
+    const cb = el('input', { type: 'checkbox' });
+    cb.checked = !excluded.has(c.id);
+    cb.addEventListener('change', () => {
+      if (cb.checked) excluded.delete(c.id); else excluded.add(c.id);
+      renderPrompt();
+    });
+    box.appendChild(el('article', { class: 'card pc', 'data-id': c.id },
+      passes(c) ? null : el('span', { class: 'badge near', text: '일부 조건만 일치' }),
+      ...cardHead(c), toggle('접기', '더 보기', more), more,
+      el('label', { class: 'check' }, cb, el('span', { text: '이 컨셉을 AI 질문문에 넣기' }))));
+  }
+}
+function renderList() {
+  const all = data.filter(passes).sort(SORTS[$('pSort').value] || byScore);
+  $('pCount').textContent = all.length + '개 결과';
+  $('pAllTitle').textContent = '전체 100선 · ' + all.length + '개 결과';
+  const box = $('pList');
+  box.replaceChildren();
+  if (!all.length) box.appendChild(el('p', { class: 'card', text: '조건에 맞는 컨셉이 없어요. 필터를 줄여 보세요.' }));
+  for (const c of all.slice(0, shown)) {
+    const dl = el('dl');
+    FIELDS.forEach((f, i) => {
+      dl.appendChild(el('dt', { text: FNAME[i] }));
+      dl.appendChild(el('dd', { text: f === 'tags' ? c[f].join(', ') : c[f] }));
+    });
+    const card = el('article', { class: 'card pc', 'data-id': c.id }, ...cardHead(c));
+    const b = toggle('상세 접기', '상세 보기', dl);
+    card.append(b, dl);
+    card.addEventListener('click', (e) => { if (!e.target.closest('button, dl')) b.click(); });
+    box.appendChild(card);
+  }
+  $('pLoadMore').hidden = all.length <= shown;
+}
+function buildPrompt() {
+  const pick = (k, empty) => [...sel[k]].join(', ') || empty || '상관없음';
+  const who = { '여성용': '여성에게 하는 프로포즈', '남성용': '남성에게 하는 프로포즈', '공통(역프로포즈 포함)': '성별 공통(역프로포즈 포함)' };
+  const memo = [0, 1, 2, 3].map((i) => $('memo' + i).value.trim() || '없음');
+  const refs = top5().filter((c) => !excluded.has(c.id));
+  const lines = [
+    '너는 한국 예약·가격 현실을 잘 아는 프로포즈 플래너야.',
+    '',
+    '[상황 요약]',
+    '- 누구에게: ' + ([...sel.target_gender].map((g) => who[g]).join(', ') || '선택 안 함'),
+    '- 상대 성격: ' + pick('personality'),
+    '- 인원: ' + pick('crowd_level'),
+    '- 예산 범위: ' + pick('budget_tier'),
+    '- 희망 요일/시간대: ' + pick('day_type') + ' / ' + pick('time_of_day'),
+    '- 계절: ' + pick('season'),
+    '- 준비기간: ' + pick('prep_days'),
+    '- 원하는 컨셉: ' + pick('concept'),
+    '- 원하는 장소: ' + pick('place_type') + (originQ() ? ' / 지역: ' + $('pOrigin').value.trim() : ''),
+    '- 무드: ' + pick('mood'),
+    '- 현실 제약: 예산 범위를 넘기지 말 것, 평일·주말의 혼잡도를 고려할 것, 날씨가 나쁠 때의 플랜B를 반드시 넣을 것',
+    '',
+    '[직접 입력]',
+    '- 상대 취향: ' + memo[0],
+    '- 추억 장소: ' + memo[1],
+    '- 꼭 넣고 싶은 한마디: ' + memo[2],
+    '- 금지 사항: ' + memo[3],
+    '',
+    '[참고 자료]',
+    '아래는 참고용이야. 그대로 베끼지 말고 내 조건에 맞게 변형해 줘.'
+  ];
+  if (!refs.length) lines.push('(참고 컨셉 없음)');
+  refs.forEach((c, i) => lines.push((i + 1) + '. ' + c.title + ' (' + c.origin + ')', '   - 요약: ' + c.summary, '   - 성공 포인트: ' + c.key_point, '   - 주의: ' + c.caution, '   - 플랜B: ' + c.plan_b));
+  lines.push('',
+    '[요청]',
+    "위 조건과 현실 제약을 모두 반영해 **색다른 프로포즈 3안**을 제안해 줘. 각 안은 다음을 반드시 포함해: (a) 한 줄 컨셉 이름 (b) 실행 순서·타임라인(분 단위) (c) 예상 비용 총액과 항목별 내역(원/만원) (d) 장소와 예약 방법 (e) 준비물 체크리스트 (f) 비·악천후·예약 실패 시 플랜B (g) 성공 포인트 1줄 (h) 주의사항 1줄 (i) 내가 적은 '금지 사항'을 피했는지 확인.",
+    '',
+    '[톤·형식]',
+    '과장 없이 한국 기준 현실 가격·예약으로, 각 안 250~350자, 번호로 구분.');
+  return lines.join('\n');
+}
+function renderPrompt() { $('pPrompt').value = buildPrompt(); }
+function refresh() { shown = 20; renderTop(); renderList(); renderPrompt(); }
+
+function initPropose() {
+  data = loadData();
+  if (!data) { $('pError').hidden = false; $('pApp').hidden = true; return; }
+  REQ.forEach((g) => chipGroup($('pReq'), g));
+  DET.forEach((g) => chipGroup($('pDetailChips'), g));
+  const memo = load('propose_memo', []);
+  [0, 1, 2, 3].forEach((i) => {
+    const input = $('memo' + i);
+    if (Array.isArray(memo) && typeof memo[i] === 'string') input.value = memo[i].slice(0, 200);
+    input.addEventListener('input', () => {
+      save('propose_memo', [0, 1, 2, 3].map((j) => $('memo' + j).value));
+      renderPrompt();
+    });
+  });
+  $('pSearch').addEventListener('input', refresh);
+  $('pOrigin').addEventListener('input', refresh);
+  $('pSort').addEventListener('change', () => { shown = 20; renderList(); });
+  $('pMoreCond').addEventListener('click', () => {
+    const d = $('pDetail');
+    d.hidden = !d.hidden;
+    $('pMoreCond').setAttribute('aria-expanded', String(!d.hidden));
+    $('pMoreCond').textContent = d.hidden ? '세부 조건 펼치기 ▾' : '세부 조건 접기 ▴';
+  });
+  $('pReset').addEventListener('click', () => {
+    Object.values(sel).forEach((s) => s.clear());
+    excluded.clear();
+    $('pSearch').value = ''; $('pOrigin').value = ''; $('pSort').value = 'rec';
+    document.querySelectorAll('#panel-propose .chip').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    refresh();
+  });
+  $('pLoadMore').addEventListener('click', () => { shown += 20; renderList(); });
+  $('pRegen').addEventListener('click', () => { renderPrompt(); flash('pCopyMsg', '질문문을 새로 만들었어요.'); });
+  $('pCopy').addEventListener('click', () => {
+    copyText($('pPrompt').value).then((ok) => flash('pCopyMsg', ok ? '복사됐어요! ChatGPT·Claude·Gemini에 붙여넣어 보세요.' : '자동 복사가 안 돼요. 글상자를 길게 눌러 복사해 주세요.'));
+  });
+  refresh();
+}
+
+/* ---------- 택일 ---------- */
+/* [날짜, 요일(0=일), 음력 월, 음력 일, 주말] */
+const SON = [["2027-01-06",3,11,29,false],["2027-01-07",4,11,30,false],["2027-01-16",6,12,9,true],["2027-01-17",0,12,10,true],["2027-01-26",2,12,19,false],["2027-01-27",3,12,20,false],["2027-02-05",5,12,29,false],["2027-02-06",6,12,30,true],["2027-02-15",1,1,9,false],["2027-02-16",2,1,10,false],["2027-02-25",4,1,19,false],["2027-02-26",5,1,20,false],["2027-03-07",0,1,29,true],["2027-03-16",2,2,9,false],["2027-03-17",3,2,10,false],["2027-03-26",5,2,19,false],["2027-03-27",6,2,20,true],["2027-04-05",1,2,29,false],["2027-04-06",2,2,30,false],["2027-04-15",4,3,9,false],["2027-04-16",5,3,10,false],["2027-04-25",0,3,19,true],["2027-04-26",1,3,20,false],["2027-05-05",3,3,29,false],["2027-05-14",5,4,9,false],["2027-05-15",6,4,10,true],["2027-05-24",1,4,19,false],["2027-05-25",2,4,20,false],["2027-06-03",4,4,29,false],["2027-06-04",5,4,30,false],["2027-06-13",0,5,9,true],["2027-06-14",1,5,10,false],["2027-06-23",3,5,19,false],["2027-06-24",4,5,20,false],["2027-07-03",6,5,29,true],["2027-07-12",1,6,9,false],["2027-07-13",2,6,10,false],["2027-07-22",4,6,19,false],["2027-07-23",5,6,20,false],["2027-08-01",0,6,29,true],["2027-08-10",2,7,9,false],["2027-08-11",3,7,10,false],["2027-08-20",5,7,19,false],["2027-08-21",6,7,20,true],["2027-08-30",1,7,29,false],["2027-08-31",2,7,30,false],["2027-09-09",4,8,9,false],["2027-09-10",5,8,10,false],["2027-09-19",0,8,19,true],["2027-09-20",1,8,20,false],["2027-09-29",3,8,29,false],["2027-10-08",5,9,9,false],["2027-10-09",6,9,10,true],["2027-10-18",1,9,19,false],["2027-10-19",2,9,20,false],["2027-10-28",4,9,29,false],["2027-11-06",6,10,9,true],["2027-11-07",0,10,10,true],["2027-11-16",2,10,19,false],["2027-11-17",3,10,20,false],["2027-11-26",5,10,29,false],["2027-11-27",6,10,30,true],["2027-12-06",1,11,9,false],["2027-12-07",2,11,10,false],["2027-12-16",4,11,19,false],["2027-12-17",5,11,20,false],["2027-12-26",0,11,29,true],["2027-12-27",1,11,30,false]];
+const WD = '일월화수목금토';
+const pad = (n) => String(n).padStart(2, '0');
+const sonMap = new Map(SON.map((r) => [r[0], r]));
+let month = 1, picked = '', pickedText = '';
+function validCalendar() {
+  return sonMap.size === 68 && SON.filter((r) => r[4]).length === 17 && SON.every((r) => {
+    const d = new Date(r[0] + 'T00:00:00Z').getUTCDay();
+    return d === r[1] && r[4] === (d === 0 || d === 6) && [9, 10, 19, 20, 29, 30].includes(r[3]);
+  });
+}
+function renderMonth() {
+  $('calTitle').textContent = '2027년 ' + month + '월';
+  [...$('calMonths').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i + 1 === month)));
+  const grid = $('calGrid');
+  grid.replaceChildren();
+  const first = new Date(Date.UTC(2027, month - 1, 1)).getUTCDay();
+  const last = new Date(Date.UTC(2027, month, 0)).getUTCDate();
+  for (let i = 0; i < first; i++) grid.appendChild(el('span'));
+  for (let d = 1; d <= last; d++) {
+    const key = '2027-' + pad(month) + '-' + pad(d);
+    const r = sonMap.get(key);
+    const label = month + '월 ' + d + '일' + (r ? (r[4] ? ' 손 없는 날, 주말 길일' : ' 손 없는 날') : '');
+    const b = el('button', { type: 'button', class: 'day' + (r ? ' son' : '') + (r && r[4] ? ' wk' : ''), 'data-date': key, 'aria-label': label, 'aria-pressed': String(picked === key) },
+      el('span', { class: 'num', text: String(d) }), el('small', { text: r && r[4] ? '👑주말길일' : '' }));
+    b.addEventListener('click', () => pickDay(key));
+    grid.appendChild(b);
+  }
+}
+function pickDay(key) {
+  picked = key;
+  const [y, m, d] = key.split('-').map(Number);
+  const dow = WD[new Date(key + 'T00:00:00Z').getUTCDay()];
+  const r = sonMap.get(key);
+  const head = y + '년 ' + m + '월 ' + d + '일(' + dow + ')';
+  pickedText = r ? head + ' · 음력 ' + r[2] + '월 ' + r[3] + '일 · ' + (r[4] ? '손 없는 날(주말 길일)' : '손 없는 날(평일)') : head + ' · 손 없는 날이 아니에요';
+  $('dayInfo').textContent = pickedText;
+  $('dayCopy').hidden = false;
+  $('dayCopyMsg').textContent = '';
+  [...$('calGrid').querySelectorAll('.day')].forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-date') === key)));
+}
+function initCalendar() {
+  if (!validCalendar()) { $('calError').hidden = false; $('calApp').hidden = true; return; }
+  for (let m = 1; m <= 12; m++) {
+    const b = el('button', { type: 'button', text: m + '월' });
+    b.addEventListener('click', () => { month = m; renderMonth(); });
+    $('calMonths').appendChild(b);
+  }
+  [...WD].forEach((w) => $('calHead').appendChild(el('span', { text: w })));
+  const now = new Date();
+  if (now.getFullYear() === 2027) month = now.getMonth() + 1;
+  $('dayCopy').addEventListener('click', () => {
+    copyText(pickedText).then((ok) => flash('dayCopyMsg', ok ? '복사됐어요!' : '자동 복사가 안 돼요. 글자를 길게 눌러 복사해 주세요.'));
+  });
+  renderMonth();
+}
+
+renderQuestions();
+renderSm();
+calc();
+initPropose();
+initCalendar();
+window.addEventListener('hashchange', route);
+route();
+})();
+
+</script>
+</body>
+</html>
