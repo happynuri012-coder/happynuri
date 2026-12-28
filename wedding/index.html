@@ -39,6 +39,7 @@ button{cursor:pointer}
 .btn.gold{background:linear-gradient(135deg,#e8c96a,#d4af37);color:#0f172a;font-weight:700;border-color:#e8c96a}
 .btn.gold:hover{background:#e8c96a}
 .btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:default}
 .btn.big{font-size:19px;min-height:60px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .row>.btn{flex:1 1 130px}
@@ -90,6 +91,29 @@ dd{margin:0}
 .day.wk .num{background:#d4af37;color:#0f172a}
 .day small{font-size:9px;color:#e8c96a;white-space:nowrap;line-height:1.2;min-height:11px}
 .day[aria-pressed=true]{background:rgba(255,255,255,.14)!important;color:inherit;border-radius:10px}
+.concepts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.concepts .chip{width:100%;padding:6px 2px;font-size:13px}
+.listctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.listctl label{margin-top:4px}
+.picks{display:flex;flex-wrap:wrap;gap:6px}
+.picks:empty{display:none}
+.pick{display:inline-flex;align-items:center;max-width:100%;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.55);border-radius:12px;padding:0 0 0 10px;font-size:14px;color:#f5f1e8}
+.pick span{overflow-wrap:anywhere}
+.pickx{min-width:44px;min-height:44px;flex:none;background:none;border:0;color:#e8c96a;font-size:20px;line-height:1;padding:0}
+.pc:has(input:checked){border-color:#d4af37;background:rgba(212,175,55,.08)}
+.pc .check{margin-top:10px}
+.pbar{margin-top:14px;margin-bottom:20px}
+#pPromptWrap>summary{display:flex;align-items:center;min-height:48px;cursor:pointer;color:#e8c96a;font-weight:700}
+#pPromptWrap>summary::before{content:'▾';margin-right:6px;color:#d4af37}
+#pPromptWrap:not([open])>summary::before{content:'▸'}
+.promptbox{margin:8px 0 0;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;background:#0f172a;border:1px solid rgba(212,175,55,.28);border-radius:10px;font:inherit;font-size:14px;line-height:1.6;color:#f5f1e8;max-height:none;overflow:visible}
+.selcard h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.selcard h3 .count{margin:0}
+#pSelEmpty{margin:4px 0 0}
+#pAllTitle{margin:12px 0 4px}
+#pCount{margin:2px 0 4px}
+#pIntro{font-size:13px;margin:0 0 8px}
+#pPromptCard,#pAllTitle,#pCondCard,#pSelCard{scroll-margin-top:140px}
 footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 
 </style>
@@ -225,13 +249,51 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
 <!-- 탭3 -->
 <section id="panel-propose" class="panel" role="tabpanel" aria-labelledby="tab-propose" hidden>
   <h2>세계 프로포즈 100선</h2>
+  <p class="muted" id="pIntro">컨셉으로 골라 구경하고, 마음에 드는 프로포즈를 <b>1개든 여러 개든</b> 담아 AI에게 물어보세요.</p>
   <p id="pError" class="card err" hidden>데이터를 불러오지 못했어요</p>
   <div id="pApp">
+    <div class="card selcard" id="pSelCard">
+      <h3>🧺 선택한 프로포즈 <span class="count" id="pSelCount">0개</span></h3>
+      <div id="pSelChips" class="picks"></div>
+      <p id="pSelEmpty" class="muted">목록의 <b>AI 질문문에 담기</b>로 1개든 여러 개든 담아 보세요. 다른 컨셉으로 옮겨도 담은 것은 그대로 남아 있어요.</p>
+      <div class="row" id="pSelRow" hidden>
+        <button type="button" class="btn" id="pSelClear" disabled>선택 전체 비우기</button>
+        <button type="button" class="btn gold" id="pGoPrompt">AI 질문문으로 이동 ↓</button>
+      </div>
+    </div>
+
     <div class="card">
-      <label for="pSearch">검색어</label>
-      <input type="search" id="pSearch" maxlength="40" autocomplete="off" placeholder="예: 벚꽃, 야경, 편지">
-      <p class="count" id="pCount" role="status"></p>
-      <h3>필수 6항목</h3>
+      <h3>1️⃣ 컨셉으로 골라 보기</h3>
+      <div id="pConcepts" class="concepts" role="group" aria-label="컨셉 선택"></div>
+    </div>
+
+    <h2 id="pAllTitle">전체 100선</h2>
+    <p class="count" id="pCount" role="status"></p>
+    <div class="listctl">
+      <div>
+        <label for="pSearch">검색어</label>
+        <input type="search" id="pSearch" maxlength="40" autocomplete="off" placeholder="예: 벚꽃, 야경, 편지">
+      </div>
+      <div>
+        <label for="pSort">정렬</label>
+        <select id="pSort">
+          <option value="concept">컨셉순</option>
+          <option value="rec">추천도순(조건 일치)</option>
+          <option value="budget">예산 낮은 순</option>
+          <option value="prep">준비기간 빠른 순</option>
+          <option value="title">제목 가나다순</option>
+        </select>
+      </div>
+    </div>
+    <div id="pList"></div>
+    <button type="button" class="btn full" id="pLoadMore">더 보기</button>
+    <button type="button" class="btn ghost full" id="pShowAll">전체 100선 한 번에 보기</button>
+
+    <button type="button" class="btn gold full pbar" id="pSummaryBar">선택 0개 · 질문문 만들기 →</button>
+
+    <div class="card" id="pCondCard">
+      <h3>2️⃣ 내 상황 체크 <span class="muted">(선택)</span></h3>
+      <p class="muted">체크한 조건은 위 목록을 조건에 맞게 걸러 주고, AI 질문문에도 함께 들어가요. 아무것도 고르지 않아도 괜찮아요.</p>
       <div id="pReq"></div>
       <button type="button" class="btn ghost full" id="pMoreCond" aria-expanded="false" aria-controls="pDetail">세부 조건 펼치기 ▾</button>
       <div id="pDetail" hidden>
@@ -239,29 +301,28 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
         <label for="pOrigin">지역·국가</label>
         <input type="text" id="pOrigin" maxlength="30" autocomplete="off" placeholder="예: 부산, 일본">
       </div>
-      <label for="pSort">정렬</label>
-      <select id="pSort">
-        <option value="rec">추천순(매칭 점수)</option>
-        <option value="budget">예산 낮은 순</option>
-        <option value="title">제목 가나다순</option>
-        <option value="prep">준비기간 빠른 순</option>
-      </select>
-      <button type="button" class="btn ghost full" id="pReset">필터 초기화</button>
+      <div class="row">
+        <button type="button" class="btn ghost" id="pReset">조건 초기화</button>
+        <button type="button" class="btn" id="pToList">↑ 조건에 맞는 목록 보기</button>
+      </div>
     </div>
+
     <div class="card">
-      <h3>내 사람 맞춤 메모</h3>
+      <h3>3️⃣ 직접 입력 <span class="muted">(AI 질문문에 들어가요)</span></h3>
       <label for="memo0">① 상대 취향</label><input type="text" id="memo0" maxlength="200" placeholder="예: 조용한 카페, 바다, 사진 찍기">
       <label for="memo1">② 추억 장소</label><input type="text" id="memo1" maxlength="200" placeholder="예: 첫 데이트 한 강남역 카페">
       <label for="memo2">③ 꼭 넣고 싶은 한마디</label><input type="text" id="memo2" maxlength="200" placeholder="예: 고2 때 처음 만난 우리">
       <label for="memo3">④ 금지 사항</label><input type="text" id="memo3" maxlength="200" placeholder="예: 사람 많은 곳 싫어함, 큰 소리 금지">
     </div>
-    <h2>조건 매칭 100선 TOP 5 즉시 추천</h2>
-    <p class="muted">해외 컨셉은 국내에서 비슷하게 재현하는 방법도 함께 고려해 보세요.</p>
-    <div id="pTop"></div>
-    <div class="card">
-      <h3>색다른 프로포즈 3안 — AI 질문문</h3>
-      <label for="pPrompt">복사해서 AI에 붙여넣는 질문문</label>
-      <textarea id="pPrompt" readonly rows="12"></textarea>
+
+    <div class="card" id="pPromptCard">
+      <h3>💌 나만의 프로포즈 AI 질문문</h3>
+      <p class="tip" id="pPromptGuide">위에서 프로포즈 컨셉을 1개 이상 선택해 주세요. 선택 없이 내 상황만으로도 질문문을 만들 수 있어요.</p>
+      <p class="count" id="pPromptMeta"></p>
+      <details id="pPromptWrap" open>
+        <summary id="pPromptSummary">질문문 펼쳐 보기 · 접기</summary>
+        <pre id="pPrompt" class="promptbox" tabindex="0" aria-label="복사해서 AI에 붙여넣는 AI 질문문"></pre>
+      </details>
       <div class="row">
         <button type="button" class="btn gold" id="pCopy">원클릭 복사</button>
         <button type="button" class="btn" id="pRegen">질문문 다시 만들기</button>
@@ -274,9 +335,6 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
         <a class="btn ghost" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a>
       </div>
     </div>
-    <h2 id="pAllTitle">전체 100선</h2>
-    <div id="pList"></div>
-    <button type="button" class="btn full" id="pLoadMore">더 보기</button>
   </div>
 </section>
 
@@ -318,7 +376,7 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
 </main>
 
 <footer class="wrap">
-  <p>해피누리 웨딩 v1 · happy-nuri.kr/wedding · 입력한 내용은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.<br>
+  <p>해피누리 웨딩 v1.1 · happy-nuri.kr/wedding · 입력한 내용은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.<br>
   이 도구는 참고용이며 법적·세무·의학 조언이 아닙니다.</p>
 </footer>
 
@@ -3509,19 +3567,19 @@ document.querySelectorAll('[data-region]').forEach((b) => b.addEventListener('cl
   $('cMeal').value = meal; $('cGift').value = gift; calc();
 }));
 
-/* ---------- 프로포즈 ---------- */
+/* ---------- 프로포즈 (v1.1: 컨셉 탐색 + 자유 다중 선택 + 상황 체크 → 나만의 AI 질문문) ---------- */
 const CONCEPTS = ['로맨틱', '감성·추억', '유쾌·이색', '프라이빗·홈', '럭셔리·호텔', '자연·액티비티', '문화·음악·예술', '가족·지인', '시즌·기념일', '가성비·소박'];
 const FIELDS = ['id', 'title', 'origin', 'concept', 'target_gender', 'personality', 'mood', 'budget_tier', 'estimated_cost_krw', 'place_type', 'day_type', 'time_of_day', 'season', 'crowd_level', 'prep_days', 'summary', 'key_point', 'caution', 'plan_b', 'tags'];
 const FNAME = ['번호', '제목', '지역·국가', '컨셉', '성별', '성격', '무드', '예산 구간', '예상 비용', '장소', '평일·주말', '시간대', '계절', '인원', '준비기간', '요약', '성공 포인트', '주의사항', '플랜B', '태그'];
 const BUDGET = ['0~10만원', '10~30만원', '30~100만원', '100만원+'];
 const PREP = ['당일~3일', '1주', '2주~1달', '1달+'];
 const same = (arr) => arr.map((v) => [v, v]);
+/* 'concept'는 위 컨셉 칩으로 따로 고르므로 내 상황 체크(REQ)에서는 뺐다 */
 const REQ = [
-  ['concept', '컨셉', same(CONCEPTS)],
-  ['target_gender', '성별', [['여성용', '여성용'], ['남성용', '남성용'], ['공통(역프로포즈 포함)', '공통(역프로포즈 포함)']]],
+  ['target_gender', '누구에게 (성별)', [['여성용', '여성용'], ['남성용', '남성용'], ['공통(역프로포즈 포함)', '공통(역프로포즈 포함)']]],
   ['budget_tier', '예산', same(BUDGET)],
   ['place_type', '장소', same(['집', '차', '카페', '식당', '야외', '여행지', '호텔', '공연·전시'])],
-  ['day_type', '평일·주말', same(['평일 추천', '주말 추천', '무관'])],
+  ['day_type', '요일', same(['평일 추천', '주말 추천', '무관'])],
   ['time_of_day', '시간대', same(['낮', '노을', '밤', '무관'])]
 ];
 const DET = [
@@ -3534,8 +3592,10 @@ const DET = [
 let data = null;
 const sel = {};
 [...REQ, ...DET].forEach(([k]) => { sel[k] = new Set(); });
-const excluded = new Set();
-let shown = 20;
+let conceptNow = '';     // ''이면 전체 100선, 아니면 그 컨셉 10선
+let selectedIds = [];    // 'AI 질문문에 담기'로 담은 id — 선택한 순서, 필터를 바꿔도 누적 유지
+let shown = 10;
+let promptText = '';
 
 function loadData() {
   try {
@@ -3552,7 +3612,9 @@ const fieldMatch = (c, k) => sel[k].has('무관') || sel[k].has(c[k]);
 const query = () => $('pSearch').value.trim().toLowerCase();
 const originQ = () => $('pOrigin').value.trim().toLowerCase();
 const searchHit = (c, q) => [c.title, c.origin, c.summary, c.tags.join(' '), c.key_point].some((t) => t.toLowerCase().includes(q));
+const condActive = () => Object.values(sel).some((s) => s.size) || !!originQ();
 const passes = (c) => {
+  if (conceptNow && c.concept !== conceptNow) return false;
   for (const k in sel) if (sel[k].size && !fieldMatch(c, k)) return false;
   if (originQ() && !c.origin.toLowerCase().includes(originQ())) return false;
   return !query() || searchHit(c, query());
@@ -3565,15 +3627,14 @@ function score(c) {
   if (query() && searchHit(c, query())) s += 20;
   return s;
 }
-const byScore = (a, b) => score(b) - score(a) || a.id.localeCompare(b.id);
+const byId = (a, b) => a.id.localeCompare(b.id);
 const SORTS = {
-  rec: byScore,
-  budget: (a, b) => BUDGET.indexOf(a.budget_tier) - BUDGET.indexOf(b.budget_tier) || a.id.localeCompare(b.id),
-  title: (a, b) => a.title.localeCompare(b.title, 'ko'),
-  prep: (a, b) => PREP.indexOf(a.prep_days) - PREP.indexOf(b.prep_days) || a.id.localeCompare(b.id)
+  concept: (a, b) => CONCEPTS.indexOf(a.concept) - CONCEPTS.indexOf(b.concept) || byId(a, b),
+  rec: (a, b) => score(b) - score(a) || byId(a, b),
+  budget: (a, b) => BUDGET.indexOf(a.budget_tier) - BUDGET.indexOf(b.budget_tier) || byId(a, b),
+  prep: (a, b) => PREP.indexOf(a.prep_days) - PREP.indexOf(b.prep_days) || byId(a, b),
+  title: (a, b) => a.title.localeCompare(b.title, 'ko')
 };
-const anyFilter = () => Object.values(sel).some((s) => s.size) || !!query() || !!originQ();
-const top5 = () => data.filter((c) => !anyFilter() || score(c) > 0).sort(byScore).slice(0, 5);
 
 function chipGroup(box, [key, name, values]) {
   const chips = el('div', { class: 'chips', role: 'group', 'aria-label': name });
@@ -3609,59 +3670,119 @@ function cardHead(c) {
     el('p', { text: c.summary })
   ];
 }
-function renderTop() {
-  const box = $('pTop');
+
+/* --- 선택(장바구니) 관리 --- */
+function saveSelection() { save('propose_selected', selectedIds.slice()); }
+function validIds(arr) {
+  if (!Array.isArray(arr)) return [];
+  const out = [];
+  for (const id of arr) if (typeof id === 'string' && !out.includes(id) && data.some((c) => c.id === id)) out.push(id);
+  return out;
+}
+function setSelected(id, on) {
+  const has = selectedIds.includes(id);
+  if (on && !has) selectedIds.push(id);
+  if (!on && has) selectedIds = selectedIds.filter((v) => v !== id);
+  const cb = document.querySelector('#pList input.pickbox[data-id="' + id + '"]');
+  if (cb) cb.checked = on;
+  saveSelection();
+  renderSelection();
+  renderPrompt();
+}
+function renderSelection() {
+  const box = $('pSelChips');
   box.replaceChildren();
-  const list = top5();
-  if (!list.length) box.appendChild(el('p', { class: 'card', text: '조건에 맞는 컨셉이 없어요. 필터를 줄여 보세요.' }));
-  for (const c of list) {
-    const more = el('div', {},
-      el('p', { text: '✅ 성공 포인트: ' + c.key_point }),
-      el('p', { text: '⚠️ 주의: ' + c.caution }),
-      el('p', { text: '🔁 플랜B: ' + c.plan_b }),
-      el('p', { class: 'muted', text: '#' + c.tags.join(' #') + ' · 준비기간 ' + c.prep_days }));
-    const cb = el('input', { type: 'checkbox' });
-    cb.checked = !excluded.has(c.id);
-    cb.addEventListener('change', () => {
-      if (cb.checked) excluded.delete(c.id); else excluded.add(c.id);
+  selectedIds.forEach((id, i) => {
+    const c = data.find((x) => x.id === id);
+    if (!c) return;
+    const x = el('button', { type: 'button', class: 'pickx', 'aria-label': c.title + ' 선택 해제', 'data-x': id, text: '×' });
+    x.addEventListener('click', () => setSelected(id, false));
+    box.appendChild(el('span', { class: 'pick', 'data-id': id }, el('span', { text: (i + 1) + '. ' + c.title }), x));
+  });
+  const n = selectedIds.length;
+  $('pSelCount').textContent = n + '개';
+  $('pSelEmpty').hidden = n > 0;
+  $('pSelRow').hidden = n === 0;
+  $('pSelClear').disabled = n === 0;
+  $('pSummaryBar').textContent = '선택 ' + n + '개 · 질문문 만들기 →';
+}
+
+function renderConcepts() {
+  const box = $('pConcepts');
+  box.replaceChildren();
+  const opts = [['', '전체 100선']].concat(CONCEPTS.map((c) => [c, c]));
+  for (const [value, text] of opts) {
+    const b = el('button', { type: 'button', class: 'chip', 'aria-pressed': String(conceptNow === value), 'data-c': value, text });
+    b.addEventListener('click', () => {
+      conceptNow = conceptNow === value ? '' : value;
+      renderConcepts();
+      shown = 10;
+      renderList();
       renderPrompt();
     });
-    box.appendChild(el('article', { class: 'card pc', 'data-id': c.id },
-      passes(c) ? null : el('span', { class: 'badge near', text: '일부 조건만 일치' }),
-      ...cardHead(c), toggle('접기', '더 보기', more), more,
-      el('label', { class: 'check' }, cb, el('span', { text: '이 컨셉을 AI 질문문에 넣기' }))));
+    box.appendChild(b);
   }
 }
+
 function renderList() {
-  const all = data.filter(passes).sort(SORTS[$('pSort').value] || byScore);
-  $('pCount').textContent = all.length + '개 결과';
-  $('pAllTitle').textContent = '전체 100선 · ' + all.length + '개 결과';
+  const sortFn = SORTS[$('pSort').value] || SORTS.concept;
+  const all = data.filter(passes).sort(sortFn);
+  $('pAllTitle').textContent = (conceptNow || '전체 100선') + ' · ' + all.length + '개';
+  $('pCount').textContent = all.length + '개 결과' + (condActive() ? ' · 내 상황 조건 반영' : ' · 조건 없음');
+  $('pToList').textContent = '↑ 조건에 맞는 목록 보기 (' + all.length + '개)';
   const box = $('pList');
   box.replaceChildren();
-  if (!all.length) box.appendChild(el('p', { class: 'card', text: '조건에 맞는 컨셉이 없어요. 필터를 줄여 보세요.' }));
+  if (!all.length) box.appendChild(el('p', { class: 'card', text: '조건에 맞는 컨셉이 없어요. 조건을 줄이거나 조건 초기화를 눌러 보세요.' }));
   for (const c of all.slice(0, shown)) {
     const dl = el('dl');
     FIELDS.forEach((f, i) => {
       dl.appendChild(el('dt', { text: FNAME[i] }));
       dl.appendChild(el('dd', { text: f === 'tags' ? c[f].join(', ') : c[f] }));
     });
-    const card = el('article', { class: 'card pc', 'data-id': c.id }, ...cardHead(c));
-    const b = toggle('상세 접기', '상세 보기', dl);
+    const cb = el('input', { type: 'checkbox', class: 'pickbox', id: 'pick-' + c.id, 'data-id': c.id });
+    cb.checked = selectedIds.includes(c.id);
+    cb.addEventListener('change', () => setSelected(c.id, cb.checked));
+    const card = el('article', { class: 'card pc', 'data-id': c.id }, ...cardHead(c),
+      el('label', { class: 'check', for: 'pick-' + c.id }, cb, el('span', { text: 'AI 질문문에 담기' })));
+    const b = toggle('상세 접기', '상세 보기 (성공 포인트·주의·플랜B)', dl);
     card.append(b, dl);
-    card.addEventListener('click', (e) => { if (!e.target.closest('button, dl')) b.click(); });
     box.appendChild(card);
   }
-  $('pLoadMore').hidden = all.length <= shown;
+  const remain = all.length - shown;
+  $('pLoadMore').hidden = remain <= 0;
+  $('pLoadMore').textContent = '더 보기 (+' + Math.min(10, Math.max(remain, 0)) + '개)';
+  $('pShowAll').hidden = remain <= 0;
+  $('pShowAll').textContent = '전체 보기 (남은 ' + Math.max(remain, 0) + '개 한 번에)';
 }
+
 function buildPrompt() {
   const pick = (k, empty) => [...sel[k]].join(', ') || empty || '상관없음';
   const who = { '여성용': '여성에게 하는 프로포즈', '남성용': '남성에게 하는 프로포즈', '공통(역프로포즈 포함)': '성별 공통(역프로포즈 포함)' };
   const memo = [0, 1, 2, 3].map((i) => $('memo' + i).value.trim() || '없음');
-  const refs = top5().filter((c) => !excluded.has(c.id));
+  const picked = selectedIds.map((id) => data.find((c) => c.id === id)).filter(Boolean);
   const lines = [
     '너는 한국 예약·가격 현실을 잘 아는 프로포즈 플래너야.',
+    '아래에서 내가 직접 고른 프로포즈 컨셉과 내 상황·조건·직접입력을 모두 종합해서, 질문자인 나에게만 맞는 프로포즈 방법을 제안해 줘.',
     '',
-    '[상황 요약]',
+    '[내가 고른 프로포즈 ' + picked.length + '개]'
+  ];
+  if (!picked.length) lines.push('- 아직 고른 프로포즈가 없어. 내 상황과 직접입력만으로 제안해 줘.');
+  picked.forEach((c, i) => {
+    lines.push(
+      (i + 1) + '. ' + c.title,
+      '   - 국가·지역: ' + c.origin,
+      '   - 컨셉: ' + c.concept,
+      '   - 예산: ' + c.budget_tier + ' · 예상 ' + c.estimated_cost_krw,
+      '   - 장소·시간대: ' + c.place_type + ' · ' + c.time_of_day + ' · ' + c.season + ' · ' + c.crowd_level + ' · 준비기간 ' + c.prep_days,
+      '   - 요약: ' + c.summary,
+      '   - 성공 포인트: ' + c.key_point,
+      '   - 주의: ' + c.caution,
+      '   - 플랜B: ' + c.plan_b
+    );
+  });
+  lines.push(
+    '',
+    '[내 상황·조건 체크]',
     '- 누구에게: ' + ([...sel.target_gender].map((g) => who[g]).join(', ') || '선택 안 함'),
     '- 상대 성격: ' + pick('personality'),
     '- 인원: ' + pick('crowd_level'),
@@ -3669,9 +3790,9 @@ function buildPrompt() {
     '- 희망 요일/시간대: ' + pick('day_type') + ' / ' + pick('time_of_day'),
     '- 계절: ' + pick('season'),
     '- 준비기간: ' + pick('prep_days'),
-    '- 원하는 컨셉: ' + pick('concept'),
     '- 원하는 장소: ' + pick('place_type') + (originQ() ? ' / 지역: ' + $('pOrigin').value.trim() : ''),
     '- 무드: ' + pick('mood'),
+    '- 둘러본 컨셉: ' + (conceptNow || '전체'),
     '- 현실 제약: 예산 범위를 넘기지 말 것, 평일·주말의 혼잡도를 고려할 것, 날씨가 나쁠 때의 플랜B를 반드시 넣을 것',
     '',
     '[직접 입력]',
@@ -3680,25 +3801,44 @@ function buildPrompt() {
     '- 꼭 넣고 싶은 한마디: ' + memo[2],
     '- 금지 사항: ' + memo[3],
     '',
-    '[참고 자료]',
-    '아래는 참고용이야. 그대로 베끼지 말고 내 조건에 맞게 변형해 줘.'
-  ];
-  if (!refs.length) lines.push('(참고 컨셉 없음)');
-  refs.forEach((c, i) => lines.push((i + 1) + '. ' + c.title + ' (' + c.origin + ')', '   - 요약: ' + c.summary, '   - 성공 포인트: ' + c.key_point, '   - 주의: ' + c.caution, '   - 플랜B: ' + c.plan_b));
-  lines.push('',
-    '[요청]',
-    "위 조건과 현실 제약을 모두 반영해 **색다른 프로포즈 3안**을 제안해 줘. 각 안은 다음을 반드시 포함해: (a) 한 줄 컨셉 이름 (b) 실행 순서·타임라인(분 단위) (c) 예상 비용 총액과 항목별 내역(원/만원) (d) 장소와 예약 방법 (e) 준비물 체크리스트 (f) 비·악천후·예약 실패 시 플랜B (g) 성공 포인트 1줄 (h) 주의사항 1줄 (i) 내가 적은 '금지 사항'을 피했는지 확인.",
+    '[요청]'
+  );
+  if (picked.length) {
+    lines.push(
+      '위에서 고른 프로포즈 ' + picked.length + '개와 내 상황·조건을 모두 파악해서 **나만의 프로포즈 방법**을 제안해 줘.',
+      '- 고른 아이디어 ' + picked.length + '개 각각에 대해, 성공 포인트는 살리고 주의사항·플랜B는 반영해 내 상황에 맞게 변형한 활용안을 하나씩 제안해 줘. (어느 아이디어에서 왔는지 번호로 표시)',
+      '- 내 상황에 맞게 고른 아이디어들을 조합하거나 변형한 질문자만의 새 안도 1개 이상 제안해 줘.',
+      '- 마지막에 내 상황에서 가장 성공 가능성이 높은 최종 1안을 골라 그 이유를 알려 줘.'
+    );
+  } else {
+    lines.push('내 상황·조건과 직접입력만으로 **질문자만의 프로포즈 방법** 3안을 제안해 줘.');
+  }
+  lines.push(
+    '- 각 안에는 (a) 한 줄 컨셉 이름 (b) 실행 순서·타임라인(분 단위) (c) 예상 비용 총액과 항목별 내역(원/만원) (d) 장소와 예약 방법 (e) 준비물 체크리스트 (f) 비·악천후·예약 실패 시 플랜B (g) 성공 포인트 1줄 (h) 주의사항 1줄 (i) 내가 적은 금지 사항을 피했는지 확인이 반드시 포함돼야 해.',
     '',
     '[톤·형식]',
-    '과장 없이 한국 기준 현실 가격·예약으로, 각 안 250~350자, 번호로 구분.');
+    '과장 없이 한국 기준 현실 가격·예약으로, 각 안 250~350자, 번호로 구분.'
+  );
   return lines.join('\n');
 }
-function renderPrompt() { $('pPrompt').value = buildPrompt(); }
-function refresh() { shown = 20; renderTop(); renderList(); renderPrompt(); }
+function renderPrompt() {
+  promptText = buildPrompt();
+  $('pPrompt').textContent = promptText;
+  const n = selectedIds.length;
+  $('pPromptMeta').textContent = '고른 프로포즈 ' + n + '개 · ' + promptText.length.toLocaleString('en-US') + '자';
+  $('pPromptSummary').textContent = '질문문 펼쳐 보기 · 접기';
+  $('pPromptGuide').textContent = n
+    ? '고른 프로포즈 ' + n + '개 + 내 상황 + 직접입력이 모두 들어간 질문문이에요. 복사해서 ChatGPT·Claude·Gemini에 붙여넣어 보세요.'
+    : '위에서 프로포즈 컨셉을 1개 이상 선택해 주세요. 선택 없이 내 상황만으로도 질문문을 만들 수 있어요.';
+}
+function refresh() { shown = 10; renderList(); renderPrompt(); }
+function scrollToEl(id) { const t = $(id); if (t) t.scrollIntoView(); }
 
 function initPropose() {
   data = loadData();
   if (!data) { $('pError').hidden = false; $('pApp').hidden = true; return; }
+  selectedIds = validIds(load('propose_selected', []));
+  renderConcepts();
   REQ.forEach((g) => chipGroup($('pReq'), g));
   DET.forEach((g) => chipGroup($('pDetailChips'), g));
   const memo = load('propose_memo', []);
@@ -3712,7 +3852,7 @@ function initPropose() {
   });
   $('pSearch').addEventListener('input', refresh);
   $('pOrigin').addEventListener('input', refresh);
-  $('pSort').addEventListener('change', () => { shown = 20; renderList(); });
+  $('pSort').addEventListener('change', () => { shown = 10; renderList(); });
   $('pMoreCond').addEventListener('click', () => {
     const d = $('pDetail');
     d.hidden = !d.hidden;
@@ -3721,17 +3861,30 @@ function initPropose() {
   });
   $('pReset').addEventListener('click', () => {
     Object.values(sel).forEach((s) => s.clear());
-    excluded.clear();
-    $('pSearch').value = ''; $('pOrigin').value = ''; $('pSort').value = 'rec';
-    document.querySelectorAll('#panel-propose .chip').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    conceptNow = '';
+    $('pSearch').value = ''; $('pOrigin').value = ''; $('pSort').value = 'concept';
+    document.querySelectorAll('#pReq .chip, #pDetailChips .chip').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    renderConcepts();
     refresh();
   });
-  $('pLoadMore').addEventListener('click', () => { shown += 20; renderList(); });
+  $('pLoadMore').addEventListener('click', () => { shown += 10; renderList(); });
+  $('pShowAll').addEventListener('click', () => { shown = data.length; renderList(); });
+  $('pSelClear').addEventListener('click', () => {
+    selectedIds = [];
+    document.querySelectorAll('#pList input.pickbox').forEach((cb) => { cb.checked = false; });
+    saveSelection();
+    renderSelection();
+    renderPrompt();
+  });
+  $('pGoPrompt').addEventListener('click', () => scrollToEl('pPromptCard'));
+  $('pSummaryBar').addEventListener('click', () => scrollToEl('pPromptCard'));
+  $('pToList').addEventListener('click', () => scrollToEl('pAllTitle'));
   $('pRegen').addEventListener('click', () => { renderPrompt(); flash('pCopyMsg', '질문문을 새로 만들었어요.'); });
   $('pCopy').addEventListener('click', () => {
-    copyText($('pPrompt').value).then((ok) => flash('pCopyMsg', ok ? '복사됐어요! ChatGPT·Claude·Gemini에 붙여넣어 보세요.' : '자동 복사가 안 돼요. 글상자를 길게 눌러 복사해 주세요.'));
+    copyText(promptText).then((ok) => flash('pCopyMsg', ok ? '복사됐어요! ChatGPT·Claude·Gemini에 붙여넣어 보세요.' : '자동 복사가 안 돼요. 글상자를 길게 눌러 복사해 주세요.'));
   });
   refresh();
+  renderSelection();
 }
 
 /* ---------- 택일 ---------- */
