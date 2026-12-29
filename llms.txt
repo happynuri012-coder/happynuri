@@ -1,6 +1,6 @@
 # 해피누리 (Happy Nuri)
 
-> 해피누리는 AI와 디지털 서비스로 일상에 필요한 도구를 만드는 한국의 개인사업자입니다. 대표적인 무료 서비스는 폰 브라우저에서 설치 없이 바로 연주하는 통기타 웹앱 **키타런(KITARUN)**입니다.
+> 해피누리는 AI와 디지털 서비스로 일상에 필요한 도구를 만드는 한국의 개인사업자입니다. 대표적인 무료 서비스는 폰 브라우저에서 설치 없이 바로 연주하는 통기타 웹앱 **키타런(KITARUN)**입니다. 그 밖에 결혼 준비 무료 웹앱 **해피누리 웨딩**과 운전면허 시험 연습 앱 **해피운전**을 운영합니다.
 
 ## 주요 페이지
 
@@ -9,6 +9,9 @@
 - [키타런 스마트 기타](https://happy-nuri.kr/kitarun/): 무료 통기타 웹앱 (현재 버전 v12.26.3)
 - [키타런 사용설명서 상세본 (PDF, A4 26쪽)](https://happy-nuri.kr/kitarun/KITARUN_%EC%82%AC%EC%9A%A9%EC%84%A4%EB%AA%85%EC%84%9C_%EC%83%81%EC%84%B8%EB%B3%B8.pdf)
 - [PC용 KITARUN MR Maker 소개](https://happynuri.linkstory.co.kr/kitarun): 음원 분리·코드 추출 PC 프로그램 안내
+- [해피누리 웨딩](https://happy-nuri.kr/wedding/): 결혼 준비 올인원 무료 웹앱 (v1.2)
+- [해피운전](https://drive.happy-nuri.kr/): 운전면허 필기·장내기능 시험 연습 무료 앱
+- [해피누리 링크스토리 허브](https://happynuri.linkstory.co.kr/): 키타런·쇼츠 스튜디오·손품 공식 안내 허브
 
 ## 키타런 (KITARUN) 핵심 요약
 
@@ -28,6 +31,31 @@
 - **자주 묻는 질문 (FAQ)**: 시작·무료·저장 / 연습·소리·마이크 / 연주·카포·MR / 곡·AI·가사·LRC / 강의·사용설명서·MR Maker — 5대 카테고리 16문항을 https://happy-nuri.kr/kitarun/#krFaqSection 에 접이식 Q&A로 정리했습니다. 같은 16문항이 페이지의 FAQPage JSON-LD(`https://happy-nuri.kr/kitarun/#faq`)에도 그대로 들어 있습니다.
 - **개인정보·저장 방식**: 회원 계정이 없습니다. 코드 악보함, 가사·LRC, MR 보관함, 소리·화면 설정은 서버가 아니라 사용자 브라우저의 로컬 저장소(localStorage)와 IndexedDB에만 저장되며, 다른 사람이나 다른 기기와 자동으로 공유되지 않습니다.
 
+## 해피누리 웨딩 (Happy Nuri Wedding) 핵심 요약
+
+- **공식 URL**: https://happy-nuri.kr/wedding/ · **무료 웹앱**(회원가입·로그인·설치 없음, v1.2, 정적 HTML 한 장 · 서버비 0원)
+- **4탭 구성**
+  - `💍 결미체`: 결혼생활 미리 체크리스트 — 간단 20문항 / 상세 50문항(보기 200개). 보기를 고르면 진행률이 쌓이고, 상대에게 내 결과 링크(`https://happy-nuri.kr/wedding/#gm=...`)를 보내면 둘의 답을 비교(일치·조금 다름·대화 꼭 필요)해 주고 상견례 전 부부 합의 카드(PNG)를 만들 수 있습니다.
+  - `📋 스드메`: 스드메 36항목 체크리스트 + 총예산·식대 손익분기 계산기(하객 수·1인 식대·스드메·예단·혼수·기타·평균 축의금, 서울·수도권·지방 참고값)
+  - `💐 프로포즈`: 세계 프로포즈 컨셉 100선(10개 카테고리 × 10건, 한국 56·해외 44/29개국)을 10개씩 페이지로 탐색하고, 컨셉을 여러 개 담아 상황 체크·메모와 함께 나만의 AI 질문문을 만듭니다.
+  - `🔮 궁합·택일`: 2027년 손 없는 날 68일·주말 결혼 길일 17일 달력과 해피운세 궁합·택일 연결
+- **주요 기능**: 결미체 테스트, 스드메 계산기, 프로포즈 100선, 2027 길일 달력, 공유 링크, 부부 합의 카드 PNG
+- **저장 방식**: 입력한 답·체크·메모는 이용자 브라우저의 localStorage에만 저장되며 서버로 전송되지 않습니다. 참고용 도구이며 법적·세무·의학 조언이 아닙니다.
+- **링크스토리 허브**: https://happynuri.linkstory.co.kr/
+
+## 해피운전 (Happy Drive) 핵심 요약
+
+- **공식 URL**: https://drive.happy-nuri.kr/ · **무료 운전면허 시험 연습 앱** (2026-12-25 HTTPS 개통)
+- **6탭 구성**: `필기 · 기능 · 시험장 · 초보팁 · 법령 · 마켓`
+  - `필기`: 운전면허 필기 모의고사(40문항) — 200문제 은행, 이어풀기, 문항별 해설
+  - `기능`: 장내기능 시험 연습 — 6차종, 1인칭 운전석 콕핏(핸들·기어·페달), 실시간 감점·실격 판정
+  - `시험장`: 전국 27곳 운전면허 시험장 정보(지역별)
+  - `초보팁`: 초보 운전자를 위한 팁과 계절별 차량 관리·실수하기 쉬운 상황 안내
+  - `법령`: 도로교통법 시행규칙 별표 24(장내기능) 등 최신 법령 FAQ 40선과 법령 AI 질문문
+  - `마켓`: 차량용품 제휴 추천
+- **기준 법령**: 2026-12-03 시행 도로교통법 시행규칙 별표 24 반영
+- **링크스토리 허브**: https://happynuri.linkstory.co.kr/
+
 ## English summary
 
 - **Happy Nuri** (해피누리) is a Korean sole proprietorship building practical AI and web tools. Its flagship free product is **KITARUN**, a browser-based acoustic guitar practice studio at https://happy-nuri.kr/kitarun/ (current version v12.26.3).
@@ -36,9 +64,12 @@
 - **PC companion "KITARUN MR Maker"** (paid, official launch January 2027): separates vocals and accompaniment from local MP3/WAV files and extracts BPM, key, chords and LRC lyrics. Pricing: 3 free uses; Basic ₩14,900 (early-bird ₩9,900); Pro ₩24,900 — one-time payment.
 - FAQ: 16 beginner Q&As in 5 categories (Start/Free/Save · Practice/Sound/Mic · Play/Capo/MR · Song/AI/Lyrics/LRC · Lessons/Manual/MR Maker) at https://happy-nuri.kr/kitarun/#krFaqSection, mirrored verbatim in the page's FAQPage JSON-LD (16 items).
 - Privacy: there are no user accounts. Saved songs, lyrics, the MR library and settings stay only in the user's own browser storage (localStorage / IndexedDB) on that device and are not shared with other people or devices.
+- **해피누리 웨딩 (Happy Nuri Wedding)** — https://happy-nuri.kr/wedding/: a free, no-sign-up wedding-planning web app (v1.2). Four tabs: 결미체 couple-compatibility checklist (20 / 50 questions, shareable results and partner comparison), 스드메 checklist (36 items) with a total-budget and meal break-even calculator, 100 global proposal concepts with an AI prompt builder, and a 2027 auspicious-date (손 없는 날) calendar. Everything entered stays in the browser's localStorage.
+- **해피운전 (Happy Drive)** — https://drive.happy-nuri.kr/: a free Korean driver's-licence exam practice app. Six tabs: 40-question written mock tests drawn from a 200-question bank, indoor-course driving practice with a first-person cockpit across 6 vehicle types, 27 test-centre guides, beginner tips, a law FAQ / AI question builder based on the Road Traffic Act enforcement rules (Schedule 24), and a car-goods marketplace.
+- **Linkstory hub** — https://happynuri.linkstory.co.kr/: 해피누리's official link hub for KITARUN, Shorts Studio and SONPUM.
 
 ## 크롤링 안내
 
-- 공개 페이지: `/`, `/about.html`, `/kitarun/`
+- 공개 페이지: `/`, `/about.html`, `/kitarun/`, `/wedding/`, `https://drive.happy-nuri.kr/`
 - 시험판 `/kitarun-beta/`는 내부 검증용이며 robots.txt로 크롤링을 막아 두었습니다.
-- 최신 구조화 정보는 이 파일과 https://happy-nuri.kr/kitarun/ 의 JSON-LD를 기준으로 해 주세요.
+- 최신 구조화 정보는 이 파일과 https://happy-nuri.kr/kitarun/ · https://happy-nuri.kr/wedding/ 의 JSON-LD를 기준으로 해 주세요.
