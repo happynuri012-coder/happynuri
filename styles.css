@@ -272,3 +272,11 @@ html.js .page-hero .container>:nth-child(2){animation-delay:.15s}html.js .page-h
 @media(max-width:900px){.greeting-player{grid-template-columns:190px 1fr;gap:20px;padding:18px}}
 @media(max-width:700px){.greeting-player{grid-template-columns:1fr;justify-items:center;text-align:center;padding:20px 18px;gap:18px}.greeting-media{width:min(232px,70%)}.greeting-player .greeting-kicker{justify-content:center}.greeting-player .greeting-message{max-width:none}.greeting-sound-btn{width:100%;max-width:320px}.greeting-player .greeting-hint{text-align:center}}
 @media(prefers-reduced-motion:reduce){.greeting-sound-btn{transition:none}}
+
+/* 해피누리 자매사이트 모음(/family/) 링크 */
+.service-family-link{color:#8a6a12;font-weight:700;border-bottom:1px solid rgba(212,175,55,.75);white-space:nowrap}
+.service-family-link:hover{color:var(--navy)}
+.service-family-link span{color:var(--cyan);margin-left:3px}
+.footer-family-link{color:#f0d782;font-size:11px;font-weight:700;white-space:nowrap}
+.footer-family-link:hover{color:#fff;text-decoration:underline}
+.footer-family-link span{margin-left:4px}
