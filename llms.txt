@@ -10,7 +10,7 @@
 - [키타런 스마트 기타](https://happy-nuri.kr/kitarun/): 무료 통기타 코드·연습·AI 곡 만들기 웹앱 (현재 버전 v12.26.9)
 - [키타런 사용설명서 상세본 (PDF, A4 26쪽)](https://happy-nuri.kr/kitarun/KITARUN_%EC%82%AC%EC%9A%A9%EC%84%A4%EB%AA%85%EC%84%9C_%EC%83%81%EC%84%B8%EB%B3%B8.pdf)
 - [PC용 KITARUN MR Maker 소개](https://happynuri.linkstory.co.kr/kitarun): 음원 분리·코드 추출 PC 프로그램 안내
-- [혼전필수체크](https://happy-nuri.kr/wedding/): 결혼 전 체크리스트·스드메 계산기·프로포즈 100선·스토킹 위험 신호 자가 점검 무료 웹앱 (v1.3)
+- [혼전필수체크](https://happy-nuri.kr/wedding/): 결혼 전 체크리스트·스드메 계산기·프로포즈 100선·스토킹 피해 자가 점검(한국여성인권진흥원 공식 13문항 체크리스트 참고) 무료 웹앱 (v1.4)
 - [운전면허도우미](https://drive.happy-nuri.kr/): 운전면허 필기·장내기능·T자 주차 무료 연습 앱
 - [해피누리 링크스토리 허브](https://happynuri.linkstory.co.kr/): 키타런·쇼츠 스튜디오·손품 공식 안내 허브
 
@@ -34,13 +34,13 @@
 
 ## 혼전필수체크 (Honjeon Pilsu Check) 핵심 요약
 
-- **공식 URL**: https://happy-nuri.kr/wedding/ · **무료 웹앱**(회원가입·로그인·설치 없음, v1.3, 정적 HTML 한 장 · 서버비 0원)
+- **공식 URL**: https://happy-nuri.kr/wedding/ · **무료 웹앱**(회원가입·로그인·설치 없음, v1.4, 정적 HTML 한 장 · 서버비 0원)
 - **5탭 구성**
   - `💍 결미체`: 결혼생활 미리 체크리스트 — 간단 20문항 / 상세 50문항(보기 200개). 보기를 고르면 진행률이 쌓이고, 상대에게 내 결과 링크(`https://happy-nuri.kr/wedding/#gm=...`)를 보내면 둘의 답을 비교(일치·조금 다름·대화 꼭 필요)해 주고 상견례 전 부부 합의 카드(PNG)를 만들 수 있습니다.
   - `📋 스드메`: 스드메 36항목 체크리스트 + 총예산·식대 손익분기 계산기(하객 수·1인 식대·스드메·예단·혼수·기타·평균 축의금, 서울·수도권·지방 참고값)
   - `💐 프로포즈`: 세계 프로포즈 컨셉 100선(10개 카테고리 × 10건, 한국 56·해외 44/29개국)을 10개씩 페이지로 탐색하고, 컨셉을 여러 개 담아 상황 체크·메모와 함께 나만의 AI 질문문을 만듭니다.
   - `🔮 궁합·택일`: 2027년 손 없는 날 68일·주말 결혼 길일 17일 달력과 해피운세 궁합·택일 연결
-  - `🛡️ 안전점검`: 스토킹 위험 신호 자가 점검 — 「스토킹범죄의 처벌 등에 관한 법률」 제2조의 스토킹행위 유형을 참고한 14문항(없음·가끔·반복)과 3단계 결과(낮은 수준·주의 필요·높은 위험 신호), 빠른 닫기(메인으로)·초기화, 긴급 시 112·1366·132 안내. 의학적·법적 진단이 아닌 참고용이며 답변은 서버 전송·기기 저장 없이 화면 안에서만 계산됩니다.
+  - `🛡️ 안전점검`: 스토킹 피해 자가 점검 — 한국여성인권진흥원(여성가족부 산하) 「스토킹 피해 진단 도구(체크리스트)·해설서」(대국민용)의 공식 13문항 체크리스트를 참고해 요약·재구성했습니다. A 스토킹 행위 1~9번 · B 스토킹 범죄 가능성 10번[중요] · C 스토킹 위험성 11~13번[중요] 구조이고, 문항마다 해당됨/해당 없음 이진 선택과 접이식 「설명 보기」 해설(예시·용어)이 있습니다. 결과는 점수제가 아니라 4가지 신호 상태(체크된 항목 없음 / 스토킹 행위 해당 가능성 / 스토킹 범죄 가능성 높음 / 긴급 위험 신호 — 즉시 도움 요청 권장)로 안내합니다. 공식 지원 안내(여성긴급전화 1366, 여성폭력 사이버 상담 women1366.kr·카카오톡 채널 women1366, 112, 대한법률구조공단 132, 긴급피난처·법률·의료·보호·긴급주거 지원), 빠른 닫기(메인으로)·초기화. 의학적·법적 진단이 아닌 참고용이며 답변은 서버 전송·기기 저장 없이 화면 안에서만 계산됩니다.
 - **주요 기능**: 결미체 테스트, 스드메 계산기, 프로포즈 100선, 2027 길일 달력, 스토킹 위험 신호 자가 점검, 공유 링크, 부부 합의 카드 PNG
 - **저장 방식**: 결미체·스드메·프로포즈의 입력은 이용자 브라우저의 localStorage에만 저장되며 서버로 전송되지 않습니다. 안전점검 답변은 어디에도 저장하지 않습니다. 참고용 도구이며 법적·세무·의학 조언이 아닙니다.
 - **링크스토리 허브**: https://happynuri.linkstory.co.kr/
@@ -66,7 +66,7 @@
 - **PC companion "KITARUN MR Maker"** (paid, official launch January 2027): separates vocals and accompaniment from local MP3/WAV files and extracts BPM, key, chords and LRC lyrics. Pricing: 3 free uses; Basic ₩14,900 (early-bird ₩9,900); Pro ₩24,900 — one-time payment.
 - FAQ: 16 beginner Q&As in 5 categories (Start/Free/Save · Practice/Sound/Mic · Play/Capo/MR · Song/AI/Lyrics/LRC · Lessons/Manual/MR Maker) at https://happy-nuri.kr/kitarun/#krFaqSection, mirrored verbatim in the page's FAQPage JSON-LD (16 items).
 - Privacy: there are no user accounts. Saved songs, lyrics, the MR library and settings stay only in the user's own browser storage (localStorage / IndexedDB) on that device and are not shared with other people or devices.
-- **혼전필수체크 (Honjeon Pilsu Check)** — https://happy-nuri.kr/wedding/: a free, no-sign-up pre-marriage checklist web app (v1.3). Five tabs: 결미체 couple-compatibility checklist (20 / 50 questions, shareable results and partner comparison), 스드메 checklist (36 items) with a total-budget and meal break-even calculator, 100 global proposal concepts with an AI prompt builder, a 2027 auspicious-date (손 없는 날) calendar, and a stalking risk-sign self-check (14 items; reference only, not a legal or medical diagnosis; 112 / 1366 / 132 guidance; answers are never stored). Wedding-tab inputs stay in the browser's localStorage.
+- **혼전필수체크 (Honjeon Pilsu Check)** — https://happy-nuri.kr/wedding/: a free, no-sign-up pre-marriage checklist web app (v1.4). Five tabs: 결미체 couple-compatibility checklist (20 / 50 questions, shareable results and partner comparison), 스드메 checklist (36 items) with a total-budget and meal break-even calculator, 100 global proposal concepts with an AI prompt builder, a 2027 auspicious-date (손 없는 날) calendar, and a stalking-victim self-check based on the Korean Women's Human Rights Institute's official 13-item checklist (3 categories, per-item explanations, four non-diagnostic signal states; reference only, not a legal or medical diagnosis; 112 / 1366 / 132 guidance; answers are never stored). Wedding-tab inputs stay in the browser's localStorage.
 - **운전면허도우미 (Driver's License Helper)** — https://drive.happy-nuri.kr/: a free Korean driver's-licence exam practice app. Six tabs: 40-question written mock tests drawn from a 200-question bank, indoor-course driving practice with a first-person cockpit across 6 vehicle types, 27 test-centre guides, beginner tips, a law FAQ / AI question builder based on the Road Traffic Act enforcement rules (Schedule 24), and a car-goods marketplace.
 - **Family sites directory** — https://happy-nuri.kr/family/: one page listing all seven official Happy Nuri sites (해피누리 홈, 해피운세, 해피로또, 키타런, 혼전필수체크, 운전면허도우미, 링크스토리).
 - **Linkstory hub** — https://happynuri.linkstory.co.kr/: 해피누리's official link hub for KITARUN, Shorts Studio and SONPUM.
