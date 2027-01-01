@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self'; media-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'self' https://t1.kakaocdn.net https://t1.daumcdn.net; media-src 'self'; img-src 'self' data: https://*.kakaocdn.net https://*.daumcdn.net https://*.kakao.com; frame-src https://*.kakao.com https://*.daum.net https://*.kakaocdn.net https://*.daumcdn.net; connect-src https://*.kakao.com https://*.daum.net https://*.kakaocdn.net https://*.daumcdn.net; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#0f172a">
 <title>혼전필수체크 — 결혼 전 체크리스트 · 스드메 계산기 · 프로포즈 · 스토킹 위험 자가 점검</title>
 <meta name="description" content="혼전필수체크 — 결혼 전 체크리스트(결미체 20·50문항), 스드메 비용 계산기, 세계 프로포즈 100선, 2027 손 없는 날, 스토킹 위험 신호 자가 점검까지 한 번에. 회원가입·설치 없이 무료로 쓰는 웹앱.">
@@ -243,6 +243,12 @@ dd{margin:0}
 #pIntro{font-size:13px;margin:0 0 8px}
 #pPromptCard,#pAllTitle,#pListHead,#pCondCard,#pSelCard{scroll-margin-top:140px}
 footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+
+/* 카카오 애드핏 하단 배너 (푸터 위 · 안전점검 탭 위 아님) */
+.adfit{margin:4px auto 0;text-align:center}
+.adfit-label{margin:0 0 4px;font-size:11px;letter-spacing:.12em;color:#8fa1ba;line-height:1.4}
+.adfit-box{display:flex;align-items:center;justify-content:center;min-height:100px;max-width:100%;overflow:hidden}
+.adfit-box ins.kakao_ad_area{max-width:100%!important;margin:0 auto}
 
 /* 안전점검 (스토킹 피해 자가 점검 · 공식 체크리스트 13문항) */
 #panel-safety h2 small{display:block;font-size:13px;font-weight:400;color:#b9c2d6;margin-top:2px}
@@ -593,6 +599,18 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
   <button type="button" class="btn ghost full topbtn" data-top="1">↑ 맨 위로</button>
 </section>
 </main>
+
+<!-- 카카오 애드핏 광고 (하단 전용 · 안전점검 탭 위에는 배치하지 않음) -->
+<aside class="wrap adfit" aria-label="광고">
+  <p class="adfit-label">광고 · AD</p>
+  <div class="adfit-box">
+    <ins class="kakao_ad_area" style="display:none;"
+    data-ad-unit = "DAN-9EZEqVqxfIr7NoxA"
+    data-ad-width = "320"
+    data-ad-height = "100"></ins>
+    <script type="text/javascript" src="https://t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+  </div>
+</aside>
 
 <footer class="wrap">
   <p>혼전필수체크 v1.4 · happy-nuri.kr/wedding · 결미체·스드메·프로포즈 입력은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 안전점검 답변은 저장되지 않고 화면을 닫으면 사라집니다.<br>
