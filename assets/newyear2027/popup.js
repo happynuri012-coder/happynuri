@@ -1,89 +1,247 @@
 /* ============================================================================
- * 해피누리 2027 새해 인사 팝업 — 독립형 스크립트 (외부 라이브러리 0)
+ * 해피누리 공용 동영상 팝업 — assets/videos.json 중앙 제어 (독립형 · 외부 라이브러리 0)
  * ----------------------------------------------------------------------------
- * · 노출 기간 : 2027-01-01 00:00:00 (KST) ~ 2027-02-01 00:00:00 (KST)
- *               → 2027-02-01 00:00:00 KST 부터는 자동으로 뜨지 않습니다.
- * · 닫기     : 닫기 버튼 · 우상단 × · ESC 키 · 어두운 배경(백드롭) 클릭
- * · 7일 숨김 : '일주일 동안 보지 않기' 체크 → localStorage
- *               happynuri_ny2027_hide_until = (지금 + 7일) 타임스탬프(ms)
- * · 영상     : 자동 재생 없음. controls · playsinline · preload="metadata" · poster
- * · 파일 위치: 이 스크립트와 같은 폴더의
- *               happynuri_2027_newyear_synced_16x9_light.mp4 / poster.jpg 를 씁니다.
- *               (스크립트 주소 기준 상대 경로 — 어느 사이트·경로에 놓아도 동작)
- * · 다른 페이지 코드와 충돌하지 않도록 모든 class/id 는 hny27- 접두사,
- *   localStorage 키는 happynuri_ny2027_ 접두사만 사용합니다.
+ * · 설정 파일 : ../videos.json (assets/videos.json) 을 fetch(cache: 'no-store') 로 읽음
+ *               → 페이지 HTML 을 고치지 않고 videos.json 만 수정하면 팝업이 바뀜
+ * · 노출 대상 : videos[].pages 에 현재 페이지(kitarun | wedding)가 들어 있고
+ *               enabled:true · type:popup · 지금 시각이 start ~ end(KST) 안이며
+ *               사용자가 7일 숨김을 켜지 않은 첫 번째 항목 1개만
+ * · 영상 종류 : source_type "mp4"    → <video controls playsinline preload="metadata"> (자동 재생 없음)
+ *               source_type "youtube" → https://www.youtube-nocookie.com/embed/{id}?rel=0 <iframe>
+ *               (watch / youtu.be / shorts / embed / live 주소 모두 id 자동 파싱)
+ * · 닫기      : 닫기 버튼 · 우상단 × · ESC 키 · 어두운 배경(백드롭) 클릭
+ * · 7일 숨김  : hide_7days:true 일 때만 '일주일 동안 보지 않기' 체크 표시.
+ *               저장 키 — id 가 ny2027 이면 기존 호환 'happynuri_ny2027_hide_until',
+ *               그 외 새 id 는 'happynuri_vid_hide_{id}'  (값 = 지금 + 7일 타임스탬프 ms)
+ * · 미디어 경로: src / poster 는 이 스크립트와 같은 폴더(assets/newyear2027/) 기준.
+ *               '/' 로 시작하는 사이트 경로나 https:// URL 도 그대로 사용 가능.
+ * · 안전장치  : videos.json fetch 실패(오프라인·일시 오류·형식 오류) 시 내장 기본값
+ *               (ny2027 새해 인사, videos.json 과 같은 내용)으로 조용히 대체. 콘솔 오류 0.
+ * · 격리      : 다른 페이지 코드와 충돌하지 않도록 class/id 는 hny27- 접두사만 사용.
  * ========================================================================== */
 (function () {
   'use strict';
 
-  if (window.__happynuriNy2027Popup) return;
-  window.__happynuriNy2027Popup = true;
+  if (window.__happynuriVideosPopup) return;
+  window.__happynuriVideosPopup = true;
+  window.__happynuriNy2027Popup = true; /* 구버전 플래그 호환 */
 
-  /* ---- 설정 ------------------------------------------------------------- */
-  var START_MS = Date.parse('2027-01-01T00:00:00+09:00');
-  var END_MS = Date.parse('2027-02-01T00:00:00+09:00');
-  var HIDE_KEY = 'happynuri_ny2027_hide_until';
+  /* ---- 상수 ------------------------------------------------------------- */
   var HIDE_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
-  var VIDEO_FILE = 'happynuri_2027_newyear_synced_16x9_light.mp4';
-  var POSTER_FILE = 'poster.jpg';
-  var TITLE_TEXT = '🎊 2027년 새해 인사 · 해피누리';
+  var HIDE_KEY_PREFIX = 'happynuri_vid_hide_';
+  var LEGACY_HIDE_KEYS = { ny2027: 'happynuri_ny2027_hide_until' };
 
-  /* ---- 지금 시각이 노출 기간인지 / 7일 숨김 상태인지 ---------------------- */
-  function isInWindow() {
-    var now = Date.now();
-    return now >= START_MS && now < END_MS;
+  /* fetch 실패 시에만 쓰는 내장 기본값 — assets/videos.json 의 ny2027 항목과 같은 내용 */
+  var FALLBACK_VIDEOS = [
+    {
+      id: 'ny2027',
+      enabled: true,
+      type: 'popup',
+      pages: ['kitarun', 'wedding'],
+      start: '2027-01-01T00:00:00+09:00',
+      end: '2027-02-01T00:00:00+09:00',
+      source_type: 'mp4',
+      src: 'happynuri_2027_newyear_synced_16x9_light.mp4',
+      poster: 'poster.jpg',
+      title: '🎊 2027년 새해 인사 · 해피누리',
+      desc: '2027 정미년, 새해 복 많이 받으세요. 해피누리가 늘 함께하겠습니다.',
+      hide_7days: true,
+      eyebrow: 'HAPPY NURI · 2027'
+    }
+  ];
+
+  /* ---- 스크립트 위치 · 설정 파일 주소 ------------------------------------ */
+  var SCRIPT_EL = document.currentScript;
+  if (!SCRIPT_EL) {
+    var _list = document.querySelectorAll('script[src]');
+    for (var _i = _list.length - 1; _i >= 0; _i--) {
+      var _s = _list[_i].getAttribute('src') || '';
+      if (/newyear2027\/popup\.js/.test(_s)) { SCRIPT_EL = _list[_i]; break; }
+    }
   }
 
-  function isHiddenByUser() {
+  var mediaBase = null;
+  var jsonUrl = null;
+  if (SCRIPT_EL && SCRIPT_EL.src) {
     try {
-      var raw = window.localStorage.getItem(HIDE_KEY);
+      mediaBase = new URL('./', SCRIPT_EL.src).href;
+      jsonUrl = new URL('../videos.json', SCRIPT_EL.src).href;
+    } catch (e) {
+      var _src = String(SCRIPT_EL.src).replace(/[?#].*$/, '');
+      mediaBase = _src.replace(/[^/]*$/, '');
+      jsonUrl = mediaBase + '../videos.json';
+    }
+  }
+  if (!jsonUrl) return;
+
+  /* ---- 현재 페이지 이름 --------------------------------------------------- */
+  function detectPage() {
+    try {
+      if (window.HAPPYNURI_VIDEOS_PAGE) return String(window.HAPPYNURI_VIDEOS_PAGE);
+    } catch (e) { /* 무시 */ }
+    if (SCRIPT_EL) {
+      var dp = SCRIPT_EL.getAttribute('data-page');
+      if (dp) return dp;
+    }
+    var path = '/';
+    try { path = location.pathname || '/'; } catch (e) { return ''; }
+    var segs = path.split('/').filter(function (x) { return !!x; });
+    if (!segs.length) return 'home';
+    var first = segs[0].replace(/\.html?$/i, '');
+    return first || 'home';
+  }
+
+  /* ---- 유틸 --------------------------------------------------------------- */
+  function escHtml(s) {
+    return String(s === null || typeof s === 'undefined' ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* start/end: 비었으면 null(제한 없음), 잘못된 날짜면 NaN(항목 무효) */
+  function parseBound(v) {
+    if (v === null || typeof v === 'undefined') return null;
+    if (typeof v === 'string' && v.trim() === '') return null;
+    var t = Date.parse(String(v));
+    return isFinite(t) ? t : NaN;
+  }
+
+  function parseYouTubeId(url) {
+    if (!url) return null;
+    var u = String(url).trim();
+    if (/^[A-Za-z0-9_-]{11}$/.test(u)) return u;
+    var m = u.match(/(?:youtube\.com|youtube-nocookie\.com)\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/)([A-Za-z0-9_-]{11})/);
+    if (m) return m[1];
+    m = u.match(/youtu\.be\/([A-Za-z0-9_-]{11})/);
+    if (m) return m[1];
+    try {
+      var parsed = new URL(u, location.href);
+      var v = parsed.searchParams.get('v');
+      if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+      var seg = parsed.pathname.split('/').filter(function (x) { return !!x; });
+      if (seg.length >= 2 && ['shorts', 'embed', 'live', 'v'].indexOf(seg[0]) >= 0 && /^[A-Za-z0-9_-]{11}$/.test(seg[1])) return seg[1];
+      if (/(^|\.)youtu\.be$/.test(parsed.hostname) && seg.length >= 1 && /^[A-Za-z0-9_-]{11}$/.test(seg[0])) return seg[0];
+    } catch (e) { /* 무시 */ }
+    return null;
+  }
+
+  function hideKeyFor(id) {
+    return Object.prototype.hasOwnProperty.call(LEGACY_HIDE_KEYS, id) ? LEGACY_HIDE_KEYS[id] : HIDE_KEY_PREFIX + id;
+  }
+
+  function isHiddenByUser(id, now) {
+    try {
+      var raw = window.localStorage.getItem(hideKeyFor(id));
       if (!raw) return false;
       var until = parseInt(raw, 10);
-      return isFinite(until) && until > Date.now();
+      return isFinite(until) && until > now;
     } catch (e) {
       return false;
     }
   }
 
-  function saveHideUntil() {
+  function saveHideUntil(key) {
     try {
-      window.localStorage.setItem(HIDE_KEY, String(Date.now() + HIDE_DURATION_MS));
+      window.localStorage.setItem(key, String(Date.now() + HIDE_DURATION_MS));
     } catch (e) { /* 저장소를 못 쓰는 브라우저는 조용히 무시 */ }
   }
 
-  function clearHideUntil() {
+  function clearHideUntil(key) {
     try {
-      window.localStorage.removeItem(HIDE_KEY);
+      window.localStorage.removeItem(key);
     } catch (e) { /* 무시 */ }
   }
 
-  /* ---- 스크립트 위치 기준 미디어 주소 ------------------------------------ */
-  function resolveMediaBase() {
-    var script = document.currentScript;
-    if (!script) {
-      var list = document.querySelectorAll('script[src]');
-      for (var i = list.length - 1; i >= 0; i--) {
-        var s = list[i].getAttribute('src') || '';
-        if (/newyear2027\/popup\.js/.test(s)) { script = list[i]; break; }
-      }
-    }
-    if (!script) return null;
-    try {
-      return new URL('./', script.src).href;
-    } catch (e) {
-      var src = script.src || '';
-      return src.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
-    }
+  function resolveAsset(ref) {
+    if (!ref) return null;
+    var s = String(ref).trim();
+    if (!s) return null;
+    if (/^(https?:)?\/\//i.test(s) || /^data:/i.test(s)) return s;
+    if (s.charAt(0) === '/') return s;
+    try { return new URL(s, mediaBase).href; } catch (e) { return mediaBase + s; }
   }
 
-  /* ---- 노출 조건을 만족하지 않으면 아무것도 하지 않음 --------------------- */
-  if (!isInWindow()) return;
-  if (isHiddenByUser()) return;
+  /* ---- 노출 조건 ---------------------------------------------------------- */
+  function isEligible(item, page, now) {
+    if (!item || typeof item !== 'object') return false;
+    if (item.enabled !== true) return false;
+    if (!item.id || typeof item.id !== 'string') return false;
+    if ((item.type || 'popup') !== 'popup') return false;
 
-  var mediaBase = resolveMediaBase();
-  if (!mediaBase) return;
-  var videoUrl = mediaBase + VIDEO_FILE;
-  var posterUrl = mediaBase + POSTER_FILE;
+    var pages = item.pages;
+    if (Array.isArray(pages)) {
+      if (pages.indexOf('all') < 0 && pages.indexOf(page) < 0) return false;
+    } else if (typeof pages === 'string') {
+      if (pages !== 'all' && pages !== page) return false;
+    } else {
+      return false;
+    }
+
+    var start = parseBound(item.start);
+    var end = parseBound(item.end);
+    if (start !== null && !isFinite(start)) return false;
+    if (end !== null && !isFinite(end)) return false;
+    if (start !== null && now < start) return false;
+    if (end !== null && now >= end) return false;
+
+    var st = String(item.source_type || 'mp4').toLowerCase();
+    if (st === 'youtube') {
+      if (!parseYouTubeId(item.youtube_url || item.src)) return false;
+    } else if (st === 'mp4') {
+      if (!item.src) return false;
+    } else {
+      return false;
+    }
+
+    if (isHiddenByUser(item.id, now)) return false;
+    return true;
+  }
+
+  function buildMedia(item) {
+    var st = String(item.source_type || 'mp4').toLowerCase();
+    if (st === 'youtube') {
+      var yid = parseYouTubeId(item.youtube_url || item.src);
+      if (!yid) return null;
+      return {
+        kind: 'youtube',
+        youtubeId: yid,
+        embedUrl: 'https://www.youtube-nocookie.com/embed/' + yid + '?rel=0'
+      };
+    }
+    if (st === 'mp4') {
+      var v = resolveAsset(item.src);
+      if (!v) return null;
+      return { kind: 'mp4', videoUrl: v, posterUrl: item.poster ? resolveAsset(item.poster) : null };
+    }
+    return null;
+  }
+
+  /* ---- videos.json 읽기 --------------------------------------------------- */
+  function normalizeList(data) {
+    if (Array.isArray(data)) return data;
+    if (data && typeof data === 'object' && Array.isArray(data.videos)) return data.videos;
+    return null;
+  }
+
+  function loadVideos() {
+    if (typeof window.fetch !== 'function') return Promise.resolve(FALLBACK_VIDEOS.slice());
+    var p;
+    try {
+      p = window.fetch(jsonUrl, { cache: 'no-store', credentials: 'same-origin' });
+    } catch (e) {
+      return Promise.resolve(FALLBACK_VIDEOS.slice());
+    }
+    return Promise.resolve(p).then(function (res) {
+      if (!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : 0));
+      return res.json();
+    }).then(function (data) {
+      var list = normalizeList(data);
+      if (!list) throw new Error('videos.json 형식 오류');
+      return list;
+    }).catch(function () {
+      return FALLBACK_VIDEOS.slice();
+    });
+  }
 
   /* ---- 스타일 (모두 hny27- 접두사로 격리) --------------------------------- */
   var CSS = [
@@ -115,9 +273,11 @@
     '.hny27-video-wrap{position:relative;width:100%;aspect-ratio:16/9;max-height:60dvh;border-radius:14px;overflow:hidden;',
     'background:#000;border:1px solid rgba(224,180,83,.42);box-shadow:0 8px 24px rgba(0,0,0,.45);}',
     '.hny27-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block;}',
+    '.hny27-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000;}',
     '.hny27-sub{margin:11px 2px 0;font-size:clamp(12.5px,3.5vw,14px);line-height:1.5;color:#cfdcee;font-weight:600;text-align:center;}',
     '.hny27-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;',
     'border-top:1px dashed rgba(224,180,83,.30);}',
+    '.hny27-foot.is-single{justify-content:flex-end;}',
     '.hny27-check{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:2px 4px 2px 0;margin:0;cursor:pointer;',
     'user-select:none;-webkit-user-select:none;color:#e8eef7;font-size:13.5px;font-weight:700;line-height:1.3;-webkit-tap-highlight-color:transparent;}',
     '.hny27-box{position:relative;width:22px;height:22px;flex:0 0 auto;display:inline-block;}',
@@ -148,38 +308,60 @@
   ].join('');
 
   /* ---- DOM 구성 ---------------------------------------------------------- */
-  function escAttr(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
+  function buildHtml(item, media) {
+    var title = escHtml(item.title || '해피누리');
+    var descRaw = item.desc ? String(item.desc) : '';
+    var eyebrow = escHtml(item.eyebrow || 'HAPPY NURI');
+    var hide7 = item.hide_7days !== false;
+    var xAria = escHtml((item.title || '동영상') + ' 팝업 닫기');
 
-  var HTML = [
-    '<div class="hny27-card" id="hny27Card" role="dialog" aria-modal="true" aria-labelledby="hny27Title" aria-describedby="hny27Sub" tabindex="-1">',
-    '  <div class="hny27-head">',
-    '    <div class="hny27-head-text">',
-    '      <p class="hny27-eyebrow">HAPPY NURI · 2027</p>',
-    '      <h2 class="hny27-title" id="hny27Title">' + escAttr(TITLE_TEXT) + '</h2>',
-    '    </div>',
-    '    <button type="button" class="hny27-x" id="hny27X" aria-label="새해 인사 팝업 닫기" title="닫기">×</button>',
-    '  </div>',
-    '  <div class="hny27-video-wrap">',
-    '    <video class="hny27-video" id="hny27Video" controls playsinline webkit-playsinline preload="metadata" poster="' + escAttr(posterUrl) + '" aria-label="해피누리 2027년 새해 인사 영상">',
-    '      <source src="' + escAttr(videoUrl) + '" type="video/mp4">',
-    '      브라우저가 영상을 표시할 수 없습니다. <a href="' + escAttr(videoUrl) + '" target="_blank" rel="noopener">영상 열기</a>',
-    '    </video>',
-    '  </div>',
-    '  <p class="hny27-sub" id="hny27Sub">2027 정미년, 새해 복 많이 받으세요. 해피누리가 늘 함께하겠습니다.</p>',
-    '  <div class="hny27-foot">',
-    '    <label class="hny27-check" for="hny27Never">',
-    '      <span class="hny27-box">',
-    '        <input type="checkbox" id="hny27Never" class="hny27-checkbox">',
-    '        <span class="hny27-box-ui" aria-hidden="true"></span>',
-    '      </span>',
-    '      <span class="hny27-check-label">일주일 동안 보지 않기</span>',
-    '    </label>',
-    '    <button type="button" class="hny27-close" id="hny27Close">닫기</button>',
-    '  </div>',
-    '</div>'
-  ].join('\n');
+    var mediaHtml;
+    if (media.kind === 'youtube') {
+      mediaHtml = '<iframe class="hny27-frame" id="hny27Frame" src="' + escHtml(media.embedUrl) + '" title="' + title + '"'
+        + ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"'
+        + ' referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    } else {
+      var posterAttr = media.posterUrl ? ' poster="' + escHtml(media.posterUrl) + '"' : '';
+      mediaHtml = '<video class="hny27-video" id="hny27Video" controls playsinline webkit-playsinline preload="metadata"' + posterAttr
+        + ' aria-label="' + title + '">'
+        + '<source src="' + escHtml(media.videoUrl) + '" type="video/mp4">'
+        + '브라우저가 영상을 표시할 수 없습니다. <a href="' + escHtml(media.videoUrl) + '" target="_blank" rel="noopener">영상 열기</a>'
+        + '</video>';
+    }
+
+    var descAttr = descRaw ? ' aria-describedby="hny27Sub"' : '';
+    var descHtml = descRaw ? '  <p class="hny27-sub" id="hny27Sub">' + escHtml(descRaw) + '</p>' : '';
+    var checkHtml = hide7
+      ? ['    <label class="hny27-check" for="hny27Never">',
+         '      <span class="hny27-box">',
+         '        <input type="checkbox" id="hny27Never" class="hny27-checkbox">',
+         '        <span class="hny27-box-ui" aria-hidden="true"></span>',
+         '      </span>',
+         '      <span class="hny27-check-label">일주일 동안 보지 않기</span>',
+         '    </label>'].join('\n')
+      : '';
+    var footClass = hide7 ? 'hny27-foot' : 'hny27-foot is-single';
+
+    return [
+      '<div class="hny27-card" id="hny27Card" role="dialog" aria-modal="true" aria-labelledby="hny27Title"' + descAttr + ' tabindex="-1">',
+      '  <div class="hny27-head">',
+      '    <div class="hny27-head-text">',
+      '      <p class="hny27-eyebrow">' + eyebrow + '</p>',
+      '      <h2 class="hny27-title" id="hny27Title">' + title + '</h2>',
+      '    </div>',
+      '    <button type="button" class="hny27-x" id="hny27X" aria-label="' + xAria + '" title="닫기">×</button>',
+      '  </div>',
+      '  <div class="hny27-video-wrap">',
+      mediaHtml,
+      '  </div>',
+      descHtml,
+      '  <div class="' + footClass + '">',
+      checkHtml,
+      '    <button type="button" class="hny27-close" id="hny27Close">닫기</button>',
+      '  </div>',
+      '</div>'
+    ].filter(function (x) { return x !== ''; }).join('\n');
+  }
 
   var overlay = null;
   var card = null;
@@ -188,6 +370,8 @@
   var prevBodyOverflow = null;
   var prevActiveEl = null;
   var closed = false;
+  var activeHideKey = null;
+  var activeHide7 = false;
 
   function onKeydown(e) {
     if (closed) return;
@@ -199,7 +383,7 @@
       return;
     }
     if (key === 'Tab' && card) {
-      var nodes = card.querySelectorAll('button, input, video, a[href]');
+      var nodes = card.querySelectorAll('button, input, video, iframe, a[href]');
       var list = [];
       for (var i = 0; i < nodes.length; i++) {
         if (!nodes[i].disabled) list.push(nodes[i]);
@@ -226,14 +410,12 @@
 
     try { if (video) video.pause(); } catch (e) {}
     try {
-      if (checkbox && checkbox.checked) saveHideUntil();
+      if (checkbox && checkbox.checked && activeHide7) saveHideUntil(activeHideKey);
     } catch (e) {}
 
     document.removeEventListener('keydown', onKeydown, true);
 
-    if (overlay) {
-      overlay.classList.remove('is-open');
-    }
+    if (overlay) overlay.classList.remove('is-open');
 
     try {
       if (document.body) document.body.style.overflow = prevBodyOverflow === null ? '' : prevBodyOverflow;
@@ -248,7 +430,7 @@
     } catch (e) {}
   }
 
-  function mount() {
+  function mount(item, media) {
     if (document.getElementById('hny27Overlay')) return;
 
     // 스타일 1회 주입
@@ -259,13 +441,18 @@
       (document.head || document.documentElement).appendChild(style);
     }
 
+    activeHideKey = hideKeyFor(item.id);
+    activeHide7 = item.hide_7days !== false;
+
     prevActiveEl = document.activeElement;
     prevBodyOverflow = document.body ? document.body.style.overflow : '';
 
     overlay = document.createElement('div');
     overlay.className = 'hny27-overlay';
     overlay.id = 'hny27Overlay';
-    overlay.innerHTML = HTML;
+    overlay.setAttribute('data-video-id', item.id);
+    overlay.setAttribute('data-source-type', media.kind);
+    overlay.innerHTML = buildHtml(item, media);
     document.body.appendChild(overlay);
 
     card = document.getElementById('hny27Card');
@@ -289,13 +476,15 @@
     });
 
     // '일주일 동안 보지 않기' — 체크하는 즉시 저장, 해제하면 취소
-    checkbox.addEventListener('change', function () {
-      if (checkbox.checked) saveHideUntil();
-      else clearHideUntil();
-    });
+    if (checkbox) {
+      checkbox.addEventListener('change', function () {
+        if (checkbox.checked) saveHideUntil(activeHideKey);
+        else clearHideUntil(activeHideKey);
+      });
+    }
 
-    // 영상: 자동 재생 안 함. 열기 전에 이미 재생 중이면 건드리지 않음.
-    try { video.pause(); } catch (e) {}
+    // 영상: 자동 재생 안 함.
+    try { if (video) video.pause(); } catch (e) {}
 
     document.addEventListener('keydown', onKeydown, true);
 
@@ -309,9 +498,35 @@
     try { card.focus({ preventScroll: true }); } catch (e) { try { card.focus(); } catch (e2) {} }
   }
 
-  if (document.body) {
-    mount();
-  } else {
-    document.addEventListener('DOMContentLoaded', mount);
+  function ready(fn) {
+    if (document.body && document.readyState !== 'loading') { fn(); return; }
+    if (document.body) { fn(); return; }
+    document.addEventListener('DOMContentLoaded', fn);
   }
+
+  function start() {
+    var page = detectPage();
+    if (!page) return;
+    loadVideos().then(function (list) {
+      if (!Array.isArray(list)) return;
+      var now = Date.now();
+      var pick = null;
+      for (var i = 0; i < list.length; i++) {
+        if (isEligible(list[i], page, now)) { pick = list[i]; break; }
+      }
+      if (!pick) return;
+      var media = buildMedia(pick);
+      if (!media) return;
+      ready(function () { mount(pick, media); });
+    });
+  }
+
+  /* 테스트·점검용 최소 공개 API (동작에는 영향 없음) */
+  window.HappynuriVideos = {
+    parseYouTubeId: parseYouTubeId,
+    hideKeyFor: hideKeyFor,
+    jsonUrl: jsonUrl
+  };
+
+  start();
 })();

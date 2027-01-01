@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "updated": "2027-01-01T14:00:00+09:00",
+  "_doc": {
+    "about": "해피누리 공용 동영상 중앙 제어 — 키타런(/kitarun/), 혼전필수체크(/wedding/)의 assets/newyear2027/popup.js 가 이 파일을 읽습니다. 이 파일만 고쳐 커밋·푸시하면 팝업 내용·기간·노출 페이지가 바뀝니다.",
+    "videos": "위에서부터 처음 조건에 맞는 항목 1개만 노출됩니다. (여러 항목 중복 노출 없음)",
+    "fields": {
+      "id": "고유 id (영문·숫자·하이픈). 7일 숨김 저장 키: ny2027 은 기존 호환 happynuri_ny2027_hide_until, 그 외는 happynuri_vid_hide_{id}",
+      "enabled": "true=켜짐, false=완전히 끔",
+      "type": "popup (현재 지원하는 유일한 값)",
+      "pages": "노출 페이지 배열: \"kitarun\" | \"wedding\" (\"all\" 은 둘 다)",
+      "start": "노출 시작 시각 ISO 8601 (+09:00 KST). 비우면 시작 제한 없음",
+      "end": "노출 종료 시각 ISO 8601 (+09:00 KST). 이 시각부터 안 뜸. 비우면 종료 제한 없음",
+      "source_type": "\"mp4\" 또는 \"youtube\"",
+      "src": "mp4: 영상 파일 경로 — assets/newyear2027/ 기준 상대 경로(예: poster.jpg) 또는 /로 시작하는 사이트 경로·https URL",
+      "youtube_url": "source_type 이 youtube 일 때: youtube.com/watch?v=... / youtu.be/... / youtube.com/shorts/... / embed/... / live/... 모두 자동 변환 (https://www.youtube-nocookie.com/embed/{id}?rel=0)",
+      "poster": "mp4 포스터 이미지 경로 — src 와 같은 기준 (선택)",
+      "title": "팝업 제목",
+      "desc": "팝업 설명 문구 (선택)",
+      "hide_7days": "true=‘일주일 동안 보지 않기’ 체크박스 표시, false=숨김(닫기만)",
+      "eyebrow": "제목 위 작은 영문 머리말 (선택, 기본 HAPPY NURI)"
+    }
+  },
+  "videos": [
+    {
+      "id": "ny2027",
+      "enabled": true,
+      "type": "popup",
+      "pages": ["kitarun", "wedding"],
+      "start": "2027-01-01T00:00:00+09:00",
+      "end": "2027-02-01T00:00:00+09:00",
+      "source_type": "mp4",
+      "src": "happynuri_2027_newyear_synced_16x9_light.mp4",
+      "poster": "poster.jpg",
+      "title": "🎊 2027년 새해 인사 · 해피누리",
+      "desc": "2027 정미년, 새해 복 많이 받으세요. 해피누리가 늘 함께하겠습니다.",
+      "hide_7days": true,
+      "eyebrow": "HAPPY NURI · 2027"
+    }
+  ]
+}
