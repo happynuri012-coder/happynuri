@@ -208,7 +208,7 @@
           "name": "왕초보 강의는 어디서 보나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "매주 토요일 유튜브 '왕초보 13주 통기타 완성' 무료 강의가 새 주차로 올라옵니다. 1주차는 https://youtu.be/lE1UfLHPTok , 2주차는 https://youtu.be/l1AAF2XdCCc 에서 무료로 볼 수 있고, 앱 아래 🎥 왕초보 13주 강의실 카드에서도 바로 볼 수 있습니다."
+            "text": "매주 토요일 유튜브 '왕초보 13주 통기타 완성' 무료 강의가 새 주차로 올라옵니다. 1주차는 https://youtu.be/lE1UfLHPTok , 2주차는 https://youtu.be/l1AAF2XdCCc 에서 무료로 볼 수 있고, 앱 아래 🎥 왕초보 시작부터 싱어송라이터까지 카드에서도 바로 볼 수 있습니다."
           }
         },
         {
@@ -3691,7 +3691,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-tuner-foot { text-align: center; font-size: 9.5px; line-height: 1.5; color: #7e93ae; word-break: keep-all; }
 .kr-tuner-foot b { color: #c9d6e8; font-weight: 800; }
 
-/* ===== 🎥 왕초보 13주 강의실 카드 (#krLectureCard · v12.25-l) — 딥 네이비 + 골드, 기본 닫힘 ===== */
+/* ===== 🎥 왕초보 시작부터 싱어송라이터까지 카드 (#krLectureCard · 2027-01-02) — 딥 네이비 + 골드, 기본 닫힘 ===== */
 #krLectureCard {
   border-color: rgba(251, 191, 36, 0.55);
   background:
@@ -3739,6 +3739,46 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-lecture-link:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
 #krLectureCard .kr-lecture-meta { font-size: 11.5px; line-height: 1.6; color: #9fb0c8; }
 #krLectureCard .kr-lecture-meta b { color: #fde6b3; }
+/* 🎸 2027 로드맵 — 3기(초급·중급·싱어송라이터) + 상시 주 1곡 커리큘럼 소개 (딥 네이비 + 골드) */
+.kr-lecture-curriculum {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 10px 11px;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  background: rgba(7, 20, 38, 0.6);
+}
+.kr-lecture-curriculum-head { margin: 0 0 1px; font-size: 12.5px; font-weight: 800; line-height: 1.45; color: #fde6b3; }
+.kr-lecture-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 7px 9px 8px;
+  border-radius: 9px;
+  border: 1px solid rgba(201, 164, 73, 0.32);
+  background: linear-gradient(135deg, rgba(19, 44, 85, 0.72) 0%, rgba(7, 20, 38, 0.72) 100%);
+}
+.kr-lecture-tier.is-now { border-color: rgba(251, 191, 36, 0.68); background: linear-gradient(135deg, rgba(251, 191, 36, 0.15) 0%, rgba(7, 20, 38, 0.72) 100%); }
+.kr-lecture-tier-top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
+.kr-lecture-tier-name { font-size: 12.5px; font-weight: 800; line-height: 1.4; color: #ffffff; letter-spacing: -0.1px; }
+.kr-lecture-tier-term {
+  flex: 0 0 auto;
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.12);
+  color: #fde6b3;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+.kr-lecture-tier.is-now .kr-lecture-tier-term { border-color: #fde68a; background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%); color: #0b1626; }
+.kr-lecture-tier-desc { margin: 0; font-size: 11.5px; font-weight: 600; line-height: 1.55; color: #c7d6ee; }
+.kr-lecture-tier-always { border-style: dashed; }
+.kr-lecture-videos-head { margin: 3px 0 -3px; font-size: 12px; font-weight: 800; line-height: 1.45; color: #fde6b3; }
 /* 공지 모달 안 강의 링크 버튼 (notices.json의 link·linkLabel이 있을 때만) */
 .kr-notice-link {
   align-self: flex-start;
@@ -4902,7 +4942,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
             <span class="kr-faq-q">왕초보 강의는 어디서 보나요?</span>
             <span class="kr-faq-arrow" aria-hidden="true">▾</span>
           </summary>
-          <div class="kr-faq-a"><p>매주 토요일 유튜브 '왕초보 13주 통기타 완성' 무료 강의가 새 주차로 올라옵니다. 1주차는 https://youtu.be/lE1UfLHPTok , 2주차는 https://youtu.be/l1AAF2XdCCc 에서 무료로 볼 수 있고, 앱 아래 🎥 왕초보 13주 강의실 카드에서도 바로 볼 수 있습니다.</p></div>
+          <div class="kr-faq-a"><p>매주 토요일 유튜브 '왕초보 13주 통기타 완성' 무료 강의가 새 주차로 올라옵니다. 1주차는 https://youtu.be/lE1UfLHPTok , 2주차는 https://youtu.be/l1AAF2XdCCc 에서 무료로 볼 수 있고, 앱 아래 🎥 왕초보 시작부터 싱어송라이터까지 카드에서도 바로 볼 수 있습니다.</p></div>
         </details>
         <details class="kr-faq-item">
           <summary>
@@ -5717,17 +5757,37 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </details>
     </article>
 
-    <!-- (1-1) 🎥 왕초보 13주 강의실 — 2주차·1주차 YouTube 임베드 · 접이식 아코디언 (기본 닫힘 · v12.25-l / 2주차 2027-01-02) -->
+    <!-- (1-1) 🎥 왕초보 시작부터 싱어송라이터까지 — 3기(초급·중급·싱어송라이터)+상시 주 1곡 커리큘럼 소개 → 그 밑에 2주차·1주차 YouTube 임베드 · 접이식 아코디언 (기본 닫힘 · 2027-01-02) -->
     <details class="kr-footer-card kr-acc-card" id="krLectureCard">
       <summary>
         <span class="kr-acc-sum-body">
           <span class="kr-card-badge">매주 토요일 · 무료 강의</span>
-          <span class="kr-acc-title">🎥 왕초보 13주 강의실</span>
-          <span class="kr-acc-sub">2주차 오픈 · 키타런 화면 정복, 6줄 번호와 이름 (8:30)</span>
+          <span class="kr-acc-title">🎥 왕초보 시작부터 싱어송라이터까지</span>
+          <span class="kr-acc-sub">초급·중급·싱어송라이터 39주 + 주 1곡 · 2주차 오픈 (8:30)</span>
         </span>
         <span class="kr-acc-arrow" aria-hidden="true">▾</span>
       </summary>
       <div class="kr-acc-body">
+        <div class="kr-lecture-curriculum" id="krLectureCurriculum">
+          <p class="kr-lecture-curriculum-head">🎸 2027 키타런 무료 강의 로드맵 — 왕초보에서 싱어송라이터까지</p>
+          <div class="kr-lecture-tier is-now">
+            <div class="kr-lecture-tier-top"><span class="kr-lecture-tier-name">1기 · 초급 13주</span><span class="kr-lecture-tier-term">진행 중 · 1~3월</span></div>
+            <p class="kr-lecture-tier-desc">통기타 기초 · 6줄 · 기본 8코드 · 주법 · 카포 · 완곡 졸업</p>
+          </div>
+          <div class="kr-lecture-tier">
+            <div class="kr-lecture-tier-top"><span class="kr-lecture-tier-name">2기 · 중급 13주</span><span class="kr-lecture-tier-term">4~6월 예정</span></div>
+            <p class="kr-lecture-tier-desc">바레 · 텐션 코드 · 쓰리핑거 · 5도권 이조 · 청음 · 하모니카</p>
+          </div>
+          <div class="kr-lecture-tier">
+            <div class="kr-lecture-tier-top"><span class="kr-lecture-tier-name">3기 · 싱어송라이터 &amp; AI 편곡 13주</span><span class="kr-lecture-tier-term">7~9월 예정</span></div>
+            <p class="kr-lecture-tier-desc">머니코드 작곡 · AI 프롬프트 · MR Maker · 라이브 완성</p>
+          </div>
+          <div class="kr-lecture-tier kr-lecture-tier-always">
+            <div class="kr-lecture-tier-top"><span class="kr-lecture-tier-name">상시 · 주 1곡 코드·주법 마스터</span><span class="kr-lecture-tier-term">10월~</span></div>
+            <p class="kr-lecture-tier-desc">쉬운 코드 · 카포 · 주법 패턴 중심 (저작권 안전)</p>
+          </div>
+        </div>
+        <p class="kr-lecture-videos-head">🎬 지금 바로 보는 무료 강의</p>
         <p class="kr-lecture-intro"><b>2주차</b> 왕초보 13주 통기타 완성 — 키타런 화면 정복, 6줄 번호와 이름, 그리고 첫 소리 (8:30)</p>
         <div class="kr-lecture-video">
           <iframe id="krLectureIframeW2" src="https://www.youtube.com/embed/l1AAF2XdCCc" title="왕초보 13주 통기타 완성 2주차 | 키타런 화면 정복, 6줄 번호와 이름" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
