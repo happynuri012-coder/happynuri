@@ -208,7 +208,7 @@
           "name": "왕초보 강의는 어디서 보나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "매주 토요일 유튜브 '왕초보 13주 통기타 완성' 무료 강의가 새 주차로 올라옵니다. 1주차는 https://youtu.be/lE1UfLHPTok 에서 무료로 볼 수 있고, 앱 아래 🎥 왕초보 13주 강의실 카드에서도 바로 볼 수 있습니다."
+            "text": "매주 토요일 유튜브 '왕초보 13주 통기타 완성' 무료 강의가 새 주차로 올라옵니다. 1주차는 https://youtu.be/lE1UfLHPTok , 2주차는 https://youtu.be/l1AAF2XdCCc 에서 무료로 볼 수 있고, 앱 아래 🎥 왕초보 13주 강의실 카드에서도 바로 볼 수 있습니다."
           }
         },
         {
@@ -3738,6 +3738,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
 .kr-lecture-link:active { transform: scale(0.985); }
 .kr-lecture-link:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
 #krLectureCard .kr-lecture-meta { font-size: 11.5px; line-height: 1.6; color: #9fb0c8; }
+#krLectureCard .kr-lecture-meta b { color: #fde6b3; }
 /* 공지 모달 안 강의 링크 버튼 (notices.json의 link·linkLabel이 있을 때만) */
 .kr-notice-link {
   align-self: flex-start;
@@ -4901,7 +4902,7 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
             <span class="kr-faq-q">왕초보 강의는 어디서 보나요?</span>
             <span class="kr-faq-arrow" aria-hidden="true">▾</span>
           </summary>
-          <div class="kr-faq-a"><p>매주 토요일 유튜브 '왕초보 13주 통기타 완성' 무료 강의가 새 주차로 올라옵니다. 1주차는 https://youtu.be/lE1UfLHPTok 에서 무료로 볼 수 있고, 앱 아래 🎥 왕초보 13주 강의실 카드에서도 바로 볼 수 있습니다.</p></div>
+          <div class="kr-faq-a"><p>매주 토요일 유튜브 '왕초보 13주 통기타 완성' 무료 강의가 새 주차로 올라옵니다. 1주차는 https://youtu.be/lE1UfLHPTok , 2주차는 https://youtu.be/l1AAF2XdCCc 에서 무료로 볼 수 있고, 앱 아래 🎥 왕초보 13주 강의실 카드에서도 바로 볼 수 있습니다.</p></div>
         </details>
         <details class="kr-faq-item">
           <summary>
@@ -5716,22 +5717,27 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
       </details>
     </article>
 
-    <!-- (1-1) 🎥 왕초보 13주 강의실 — 1주차 YouTube 임베드 · 접이식 아코디언 (기본 닫힘 · v12.25-l) -->
+    <!-- (1-1) 🎥 왕초보 13주 강의실 — 2주차·1주차 YouTube 임베드 · 접이식 아코디언 (기본 닫힘 · v12.25-l / 2주차 2027-01-02) -->
     <details class="kr-footer-card kr-acc-card" id="krLectureCard">
       <summary>
         <span class="kr-acc-sum-body">
           <span class="kr-card-badge">매주 토요일 · 무료 강의</span>
           <span class="kr-acc-title">🎥 왕초보 13주 강의실</span>
-          <span class="kr-acc-sub">1주차 오픈 · 부위 명칭·용어·필수 악세사리 6종 (9:25)</span>
+          <span class="kr-acc-sub">2주차 오픈 · 키타런 화면 정복, 6줄 번호와 이름 (8:30)</span>
         </span>
         <span class="kr-acc-arrow" aria-hidden="true">▾</span>
       </summary>
       <div class="kr-acc-body">
-        <p class="kr-lecture-intro"><b>1주차</b> 왕초보 13주 통기타 완성 — 헤드부터 브릿지까지 부위 명칭·용어·필수 악세사리 6종 총정리</p>
+        <p class="kr-lecture-intro"><b>2주차</b> 왕초보 13주 통기타 완성 — 키타런 화면 정복, 6줄 번호와 이름, 그리고 첫 소리 (8:30)</p>
+        <div class="kr-lecture-video">
+          <iframe id="krLectureIframeW2" src="https://www.youtube.com/embed/l1AAF2XdCCc" title="왕초보 13주 통기타 완성 2주차 | 키타런 화면 정복, 6줄 번호와 이름" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <a class="kr-lecture-link" id="krLectureWatchLinkW2" href="https://youtu.be/l1AAF2XdCCc" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 2주차 보기 →</a>
+        <p class="kr-lecture-meta"><b>1주차</b> 왕초보 13주 통기타 완성 — 헤드부터 브릿지까지 부위 명칭·용어·필수 악세사리 6종 총정리 (9:25)</p>
         <div class="kr-lecture-video">
           <iframe id="krLectureIframe" src="https://www.youtube.com/embed/lE1UfLHPTok" title="왕초보 13주 통기타 완성 1주차 | 헤드부터 브릿지까지 부위 명칭·용어·필수 악세사리 6종 총정리" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-        <a class="kr-lecture-link" id="krLectureWatchLink" href="https://youtu.be/lE1UfLHPTok" target="_blank" rel="noopener noreferrer">유튜브에서 보기 →</a>
+        <a class="kr-lecture-link" id="krLectureWatchLink" href="https://youtu.be/lE1UfLHPTok" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 1주차 보기 →</a>
         <p class="kr-lecture-meta">매주 토요일 새 주차 강의가 이곳에 차례로 올라옵니다. (전체 13주 과정)</p>
       </div>
     </details>
