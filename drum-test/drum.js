@@ -172,6 +172,8 @@
   var diffIntroBtn, diffBasicBtn, diffFullBtn, diffNote, bars4Btn, bars8Btn, syncSlider, syncVal;
   var countInEl, judgeFlash, gameRings, resultOverlay, resGrade, resSub, resScore, resPerfect, resGood, resMiss, resCombo, resBest, retryBtn, nextBeatBtn, resCloseBtn;
   var diffBadge, gameHelpBtn, helpOverlay, helpCard, helpCloseBtn, helpOkBtn, helpNeverChk;
+  var hudSpeedBtn, hudSpeedVal, hudSpeedMul, gameSpeedBlock, gameBpmVal, gameSpeedMult, gameBpmSlider, gameBpmDown, gameBpmUp, gameSpeedNote;
+  var speedSlowBtn, speedNormBtn, speedFastBtn;
   var lastHelpFocus = null;
   var hcellEls = [], cellEls = [], rowEls = [], padEls = {}, chipEls = {}, pieceEls = {};
 
@@ -842,7 +844,8 @@
         if (ctx) nextTime = Math.max(nextTime, ctx.currentTime + 0.05);
       }
     }
-    if (state.autoBpm || state.mode === 'game') setBpm(p.bpm);
+    if (state.mode === 'game') setBpm(G.mult ? speedTargetFor(p, G.mult) : p.bpm);   // v3.2: 배속 선택을 새 비트에도 유지
+    else if (state.autoBpm) setBpm(p.bpm);
     paintPattern();
     paintChips();
     paintCats();
@@ -892,6 +895,7 @@
 
   // ───────────────────────── BPM · TAP · 권장 BPM ─────────────────────────
   function setBpm(v) {
+    if (gameLocked()) return;               // v3.2: 게임 플레이 중에는 속도를 바꿀 수 없어요
     v = Math.round(Number(v));
     if (!isFinite(v)) return;
     v = Math.max(60, Math.min(160, v));
@@ -900,7 +904,97 @@
     bpmValue.textContent = String(v);
     var pct = ((v - 60) / (160 - 60)) * 100;
     bpmSlider.style.setProperty('--pct', pct.toFixed(1) + '%');
+    paintSpeedUI();
     updateApplyBtn();
+  }
+
+  // ── v3.2: 🎮 리듬 게임 속도 조절 (원터치 배속 칩 · BPM 슬라이더 · HUD 속도 배지) ──
+  function gameLocked() {
+    return state.mode === 'game' && (G.phase === 'countin' || G.phase === 'play');
+  }
+  function clampBpm(v) {
+    v = Math.round(Number(v));
+    if (!isFinite(v)) v = 84;
+    return Math.max(60, Math.min(160, v));
+  }
+  function speedTargetFor(p, mult) {
+    return clampBpm((p ? p.bpm : state.bpm) * mult);
+  }
+  function multLabel(r) { return '×' + (Math.round(r * 100) / 100).toFixed(2); }
+  function multForBpm(p, bpm) {
+    if (!p) return null;
+    var ms = [0.75, 1, 1.25];
+    for (var i = 0; i < ms.length; i++) if (speedTargetFor(p, ms[i]) === bpm) return ms[i];
+    return null;
+  }
+  function paintSpeedUI() {
+    if (!gameBpmVal) return;
+    var p = getPreset(state.preset);
+    var locked = gameLocked();
+    var base = p ? p.bpm : state.bpm;
+    var pct = ((state.bpm - 60) / (160 - 60)) * 100;
+    gameBpmSlider.value = String(state.bpm);
+    gameBpmSlider.style.setProperty('--pct', pct.toFixed(1) + '%');
+    gameBpmVal.textContent = String(state.bpm);
+    var ratio = base ? (state.bpm / base) : 1;
+    if (gameSpeedMult) {
+      gameSpeedMult.textContent = multLabel(ratio);
+      gameSpeedMult.classList.toggle('on', !!(p && Math.abs(ratio - 1) > 0.004));
+    }
+    [[speedSlowBtn, 0.75], [speedNormBtn, 1], [speedFastBtn, 1.25]].forEach(function (pair) {
+      var btn = pair[0]; if (!btn) return;
+      var on = !!(p && state.bpm === speedTargetFor(p, pair[1]));
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.disabled = locked || !p;
+    });
+    gameBpmSlider.disabled = locked;
+    if (gameBpmDown) gameBpmDown.disabled = locked;
+    if (gameBpmUp) gameBpmUp.disabled = locked;
+    if (gameSpeedBlock) gameSpeedBlock.classList.toggle('locked', locked);
+    if (gameSpeedNote) {
+      if (locked) gameSpeedNote.textContent = '🔒 게임 중에는 속도를 바꿀 수 없어요 — ⏹ 그만하기 후 조절';
+      else if (p) gameSpeedNote.textContent = '권장 ' + p.bpm + ' BPM 기준 · 🐢 ' + speedTargetFor(p, 0.75) + ' · ● ' + speedTargetFor(p, 1) + ' · 🐇 ' + speedTargetFor(p, 1.25);
+      else gameSpeedNote.textContent = '드럼 비트를 고르면 권장 BPM 기준 배속이 바로 적용돼요';
+    }
+    if (hudSpeedVal) hudSpeedVal.textContent = state.bpm + ' BPM';
+    if (hudSpeedMul) hudSpeedMul.textContent = multLabel(ratio);
+    if (hudSpeedBtn) {
+      hudSpeedBtn.disabled = locked;
+      hudSpeedBtn.classList.toggle('locked', locked);
+      hudSpeedBtn.setAttribute('aria-label', locked
+        ? '게임 중에는 속도를 바꿀 수 없어요 (' + state.bpm + ' BPM)'
+        : '게임 속도 ' + state.bpm + ' BPM — 눌러서 조절');
+    }
+  }
+  function applySpeedMult(mult) {
+    if (gameLocked()) { toast('게임 중에는 속도를 바꿀 수 없어요'); return; }
+    var p = getPreset(state.preset);
+    if (!p) { toast('먼저 드럼 비트를 골라 주세요'); return; }
+    G.mult = mult;
+    setBpm(speedTargetFor(p, mult));
+    var label = mult === 0.75 ? '🐢 느리게 0.75×' : (mult === 1.25 ? '🐇 빠르게 1.25×' : '보통 1.0×');
+    toast('속도 ' + label + ' · ' + state.bpm + ' BPM');
+  }
+  function setGameBpm(v) {
+    if (gameLocked()) { toast('게임 중에는 속도를 바꿀 수 없어요'); return; }
+    setBpm(v);
+    G.mult = multForBpm(getPreset(state.preset), state.bpm);
+    paintSpeedUI();
+  }
+  function jumpToSpeed() {
+    if (gameLocked()) return;
+    if (gameSpeedBlock) {
+      try { gameSpeedBlock.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { gameSpeedBlock.scrollIntoView(); }
+      gameSpeedBlock.classList.remove('pulse');
+      void gameSpeedBlock.offsetWidth;
+      gameSpeedBlock.classList.add('pulse');
+      setTimeout(function () { gameSpeedBlock.classList.remove('pulse'); }, 1600);
+    }
+    setTimeout(function () {
+      if (gameBpmSlider && !gameBpmSlider.disabled) { try { gameBpmSlider.focus({ preventScroll: true }); } catch (e) {} }
+    }, 450);
+    toast('속도 조절 — 🐢 느리게 · 보통 · 🐇 빠르게 또는 슬라이더로 바꿔요');
   }
 
   function updateApplyBtn() {
@@ -1224,7 +1318,7 @@
     if (state.mode === 'game') {
       var p = getPreset(state.preset);
       if (p) {
-        var ch = chartFor(p, G.diff, p.bpm, G.bars);
+        var ch = chartFor(p, G.diff, state.bpm, G.bars);
         txt += ' · 이 비트 노트 ' + ch.notes.length + '개';
       }
     }
@@ -1315,6 +1409,7 @@
     clearRings();
     updateHud();
     updateGameButtons();
+    paintSpeedUI();               // v3.2: 정지·대기 시 속도 조절 다시 활성
   }
 
   function startGame() {
@@ -1327,7 +1422,7 @@
     var p = getPreset(state.preset);
     if (!p) { selectPreset('eight'); p = getPreset('eight'); }
     if (!p) return;
-    setBpm(p.bpm);                       // 게임은 비트의 권장 BPM으로 진행
+    // v3.2: state.bpm(설정 카드의 속도 · 배속 칩 · 슬라이더) 그대로 진행 — 시작할 때 권장 BPM으로 덮어쓰지 않음
     if (gRaf) { cancelAnimationFrame(gRaf); gRaf = null; }
     killVoices();
     G.syncSec = G.syncMs / 1000;
@@ -1358,6 +1453,7 @@
     updateGameInfo();
     updateHud();
     updateGameButtons();
+    paintSpeedUI();               // v3.2: 플레이 중 속도 조절 잠금(disabled)
     if (!gRaf) gRaf = requestAnimationFrame(gameLoop);
   }
 
@@ -1395,6 +1491,7 @@
     };
     updateHud();
     updateGameButtons();
+    paintSpeedUI();               // v3.2: 게임 끝(result) → 속도 조절 다시 활성
     paintGrades();
     showResult(G.result);
   }
@@ -1543,7 +1640,7 @@
       if (drumHint) drumHint.textContent = '골드 링이 겹치는 순간 두드려요!';
       if (kitHint) kitHint.textContent = '골드 링이 북·심벌 위로 수축해요 · 링이 겹치는 순간 톡 치면 PERFECT! (반주 트랙은 자동으로 울려요)';
       var p = getPreset(state.preset);
-      if (p) setBpm(p.bpm);
+      if (p) setBpm(G.mult ? speedTargetFor(p, G.mult) : p.bpm);
       resetGameIdle();
       updateGameInfo();
       paintGrades();
@@ -1577,6 +1674,7 @@
     }
     return {
       phase: G.phase, diff: G.diff, bars: G.bars, syncMs: G.syncMs,
+      bpm: state.bpm, mult: G.mult, locked: gameLocked(),
       score: G.score, combo: G.combo, maxCombo: G.maxCombo,
       perfect: G.perfect, good: G.good, miss: G.miss, judged: G.judged, total: G.total,
       accuracy: Math.round(accuracyNow() * 10) / 10, curBar: G.curBar,
@@ -1585,16 +1683,18 @@
       next: next, lastJudge: G.lastJudge, result: G.result, records: Object.assign({}, G.records)
     };
   }
-  function chartInfo(presetId, diffId, bars) {
+  function chartInfo(presetId, diffId, bars, bpmOpt) {
     var p = getPreset(presetId) || getPreset('eight');
-    var chart = chartFor(p, getDiff(diffId).id, p.bpm, bars || 4);
+    var useBpm = clampBpm(bpmOpt || p.bpm);
+    var chart = chartFor(p, getDiff(diffId).id, useBpm, bars || 4);
     var counts = {}, bcounts = {};
     chart.notes.forEach(function (n) { counts[n.inst] = (counts[n.inst] || 0) + 1; });
     chart.back.forEach(function (n) { bcounts[n.inst] = (bcounts[n.inst] || 0) + 1; });
     return {
-      preset: p.id, diff: getDiff(diffId).id, bars: bars || 4, bpm: p.bpm, len: chart.len,
+      preset: p.id, diff: getDiff(diffId).id, bars: bars || 4, bpm: useBpm, presetBpm: p.bpm, len: chart.len,
       barDur: chart.barDur, total: chart.notes.length, counts: counts,
-      backTotal: chart.back.length, backCounts: bcounts, notes: chart.notes
+      backTotal: chart.back.length, backCounts: bcounts, notes: chart.notes,
+      back: chart.back.map(function (n) { return { inst: n.inst, bar: n.bar, step: n.step, t: n.t }; })
     };
   }
 
@@ -1731,6 +1831,15 @@
     resCloseBtn.addEventListener('click', function () { closeResult(); });
     resultOverlay.addEventListener('click', function (e) { if (e.target === resultOverlay) closeResult(); });
 
+    // ── v3.2: 게임 속도 조절 (배속 칩 · BPM 슬라이더 · −/+ · HUD 속도 배지) ──
+    if (speedSlowBtn) speedSlowBtn.addEventListener('click', function () { applySpeedMult(0.75); });
+    if (speedNormBtn) speedNormBtn.addEventListener('click', function () { applySpeedMult(1); });
+    if (speedFastBtn) speedFastBtn.addEventListener('click', function () { applySpeedMult(1.25); });
+    if (gameBpmSlider) gameBpmSlider.addEventListener('input', function () { setGameBpm(gameBpmSlider.value); });
+    if (gameBpmDown) gameBpmDown.addEventListener('click', function () { setGameBpm(state.bpm - 1); });
+    if (gameBpmUp) gameBpmUp.addEventListener('click', function () { setGameBpm(state.bpm + 1); });
+    if (hudSpeedBtn) hudSpeedBtn.addEventListener('click', function () { jumpToSpeed(); });
+
     // ── v3.1: ❓ 게임 방법 버튼 · 모달 ──
     if (gameHelpBtn) gameHelpBtn.addEventListener('click', function () { ensureCtx(); openHelp(); });
     if (helpCloseBtn) helpCloseBtn.addEventListener('click', function () { closeHelp(false); });
@@ -1802,6 +1911,25 @@
       mode: state.mode,
       badge: diffBadge ? diffBadge.textContent : null,
       help: { open: helpOpen(), seen: helpSeen(), neverChk: helpNeverChk ? !!helpNeverChk.checked : null },
+      speed: {
+        bpm: state.bpm, mult: G.mult, locked: gameLocked(),
+        hudText: hudSpeedVal ? hudSpeedVal.textContent : null,
+        hudMul: hudSpeedMul ? hudSpeedMul.textContent : null,
+        hudBtnDisabled: hudSpeedBtn ? hudSpeedBtn.disabled : null,
+        sliderVal: gameBpmSlider ? gameBpmSlider.value : null,
+        sliderMin: gameBpmSlider ? gameBpmSlider.min : null,
+        sliderMax: gameBpmSlider ? gameBpmSlider.max : null,
+        sliderDisabled: gameBpmSlider ? gameBpmSlider.disabled : null,
+        downDisabled: gameBpmDown ? gameBpmDown.disabled : null,
+        upDisabled: gameBpmUp ? gameBpmUp.disabled : null,
+        blockLocked: gameSpeedBlock ? gameSpeedBlock.classList.contains('locked') : null,
+        chips: [speedSlowBtn, speedNormBtn, speedFastBtn].map(function (b) {
+          return b ? { id: b.id, active: b.classList.contains('active'), pressed: b.getAttribute('aria-pressed'), disabled: b.disabled } : null;
+        }),
+        valText: gameBpmVal ? gameBpmVal.textContent : null,
+        multText: gameSpeedMult ? gameSpeedMult.textContent : null,
+        note: gameSpeedNote ? gameSpeedNote.textContent : null
+      },
       pieces: TRACKS.map(function (id) {
         var el = pieceEls[id];
         var art = el ? el.querySelector('.art') : null;
@@ -1848,6 +1976,10 @@
     diffBadge = $('diffBadge'); gameHelpBtn = $('gameHelpBtn');
     helpOverlay = $('helpOverlay'); helpCard = $('helpCard'); helpCloseBtn = $('helpCloseBtn');
     helpOkBtn = $('helpOkBtn'); helpNeverChk = $('helpNeverChk');
+    hudSpeedBtn = $('hudSpeedBtn'); hudSpeedVal = $('hudSpeedVal'); hudSpeedMul = $('hudSpeedMul');
+    gameSpeedBlock = $('gameSpeedBlock'); gameBpmVal = $('gameBpmVal'); gameSpeedMult = $('gameSpeedMult');
+    gameBpmSlider = $('gameBpmSlider'); gameBpmDown = $('gameBpmDown'); gameBpmUp = $('gameBpmUp'); gameSpeedNote = $('gameSpeedNote');
+    speedSlowBtn = $('speedSlowBtn'); speedNormBtn = $('speedNormBtn'); speedFastBtn = $('speedFastBtn');
 
     ['crash', 'ride', 'htom', 'ltom', 'hho', 'hhc', 'snare', 'rim', 'kick'].forEach(function (id) {
       pieceEls[id] = document.getElementById('pc-' + id);
@@ -1871,6 +2003,7 @@
     selectPreset('eight');
     updateTransportUI();
     paintDiffBadge();
+    paintSpeedUI();
 
     window.__drumTest = {
       snapshot: snapshot,
