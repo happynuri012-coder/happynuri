@@ -1177,3 +1177,151 @@ body.mode-game .kit-hint{ font-size:10px; margin-top:3px; }
 }
 .gs-speed-note{ margin:0; font-size:10.5px; font-weight:600; color:var(--dim); line-height:1.4; letter-spacing:-.01em; }
 .gs-speed.locked .gs-speed-note{ color:#FFB86B; font-weight:700; }
+
+/* ═════════════════════════════════════════════════════════════════
+   v3.3 — 양엄지 버튼 · 난이도별 판정 완화 · 메트로놈 클릭 · 한 화면 자동 맞춤
+   ═════════════════════════════════════════════════════════════════ */
+
+/* 게임 모드: 헤더·섹션 제목·키트 안내 숨기고 드럼 카드를 화면 높이에 딱 맞춰 탑뷰를 자동 축소 */
+body.mode-game .hero{ display:none; }
+body.mode-game .wrap{ padding-top:10px; padding-bottom:0; }
+body.mode-game .mode-switch{ margin-bottom:8px; }
+body.mode-game .drums .sec-head{ display:none; }
+body.mode-game .kit-hint{ display:none; }
+body.mode-game .drums{
+  display:flex; flex-direction:column;
+  height:calc(100vh - 66px);
+  height:calc(100dvh - 66px);
+  margin-bottom:0;
+  padding:10px 10px 8px;
+  min-height:0;
+}
+body.mode-game #gameHud{ flex:0 0 auto; }
+body.mode-game #topPane:not([hidden]){ display:flex; flex-direction:column; flex:1 1 auto; min-height:0; }
+body.mode-game .kit-stage{ flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; }
+body.mode-game .kit-svg{ width:100%; height:100%; max-width:none; min-height:0; }
+body.mode-game #padPane[hidden]{ display:none; }
+
+/* ───────── HUD 보조 토글 칩 (🎮 엄지 버튼 · 🥁 메트로놈) ───────── */
+.hud-toggles{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.toggle-chip{
+  height:34px; min-width:0; padding:0 6px;
+  border-radius:10px; border:1px solid #2A4270;
+  background:#162846; color:#C9D7EE;
+  font-family:inherit; font-size:12px; font-weight:800; letter-spacing:-.02em;
+  white-space:nowrap; cursor:pointer; touch-action:manipulation;
+  display:flex; align-items:center; justify-content:center; gap:4px;
+  transition:transform .06s ease, background .14s ease, opacity .15s ease;
+}
+.toggle-chip b{ font-size:11.5px; font-weight:900; color:var(--dim); font-variant-numeric:tabular-nums; }
+.toggle-chip.on{
+  border-color:rgba(229,193,88,.75); color:#FFE9A6; background:rgba(229,193,88,.14);
+  box-shadow:inset 0 0 0 1px rgba(229,193,88,.12);
+}
+.toggle-chip.on b{ color:var(--gold-hi); }
+.toggle-chip:active:not(:disabled){ transform:scale(.97); }
+.toggle-chip:disabled{ opacity:.48; cursor:default; }
+
+/* ───────── 양엄지 버튼 (탑뷰 바로 아래 · 입문 2개 / 초급 3개) ───────── */
+.thumb-pad{ display:grid; gap:8px; margin-top:6px; flex:0 0 auto; }
+.thumb-pad[hidden]{ display:none; }
+.thumb-pad.cols-2{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.thumb-pad.cols-3{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; }
+
+.th-btn{
+  position:relative; z-index:0; min-width:0; height:84px; padding:0 6px;
+  border-radius:20px; border:2px solid rgba(229,193,88,.55);
+  background:linear-gradient(180deg,#1D335A 0%,#12213F 100%);
+  color:#FFFFFF; font-family:inherit;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  cursor:pointer; touch-action:manipulation;
+  user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+  box-shadow:0 4px 0 #081226, 0 8px 16px rgba(2,6,16,.45);
+  transition:transform .05s ease, background .07s ease, box-shadow .07s ease;
+}
+.th-btn[hidden]{ display:none; }
+.th-btn .th-key{ font-size:10px; font-weight:800; letter-spacing:.02em; color:var(--muted); line-height:1.1; }
+.th-btn .th-main{ display:flex; align-items:center; justify-content:center; gap:5px; line-height:1.1; }
+.th-btn .th-ic{ font-style:normal; font-size:17px; line-height:1; }
+.th-btn .th-name{ font-size:20px; font-weight:900; letter-spacing:-.02em; white-space:nowrap; }
+.thumb-pad.cols-3 .th-name{ font-size:18px; }
+.th-snare{ border-color:rgba(226,235,250,.78); }
+.th-snare .th-name{ color:#F2F6FF; }
+.th-hihat{ border-color:rgba(120,186,255,.78); }
+.th-hihat .th-name{ color:#BFE0FF; }
+.th-kick{ border-color:rgba(245,217,126,.88); }
+.th-kick .th-name{ color:var(--gold-hi); }
+
+.th-btn.down{ transform:translateY(3px) scale(.985); box-shadow:0 1px 0 #081226, 0 4px 10px rgba(2,6,16,.5); }
+.th-snare.down{ background:linear-gradient(180deg,#FFFFFF,#C9D6EE); border-color:#FFFFFF; box-shadow:0 0 0 2px rgba(255,255,255,.45), 0 0 22px rgba(220,235,255,.6); }
+.th-hihat.down{ background:linear-gradient(180deg,#CFE8FF,#6FB2F0); border-color:#E6F4FF; box-shadow:0 0 22px rgba(110,178,240,.6); }
+.th-kick.down{ background:linear-gradient(180deg,#FBE7A6,var(--gold) 55%,var(--gold-lo)); border-color:var(--gold-hi); box-shadow:0 0 0 2px rgba(245,217,126,.55), 0 0 24px rgba(229,193,88,.6); }
+.th-btn.down .th-key, .th-btn.down .th-name{ color:#1C1503; }
+
+/* 예고 링/타이밍 표시: 위쪽 탑뷰와 동시에 버튼 테두리에도 점선 타깃 + 수축 링 */
+.th-target{
+  position:absolute; inset:0; border-radius:18px;
+  border:3px dashed #FFD866; opacity:0; pointer-events:none;
+  transition:opacity .12s ease;
+  filter:drop-shadow(0 0 4px rgba(229,193,88,.8));
+}
+.th-ring{
+  position:absolute; inset:0; border-radius:18px;
+  border:5px solid #FFF6D8; opacity:0; pointer-events:none;
+  box-shadow:0 0 12px rgba(245,217,126,.95), inset 0 0 10px rgba(245,217,126,.55);
+  will-change:transform,opacity;
+  transition:opacity .1s ease;
+}
+.th-btn.due{ z-index:2; }
+.th-btn.due .th-target{ opacity:.95; }
+.th-btn.due .th-ring{ opacity:1; }
+.th-btn.snap .th-ring{ border-color:#FFFFFF; border-width:6px; box-shadow:0 0 20px rgba(255,238,170,1), inset 0 0 14px rgba(255,246,216,.85); }
+.th-btn.snap .th-target{ opacity:1; border-color:#FFF6D8; }
+.th-btn.jhit{ animation:thHit .24s ease-out; }
+@keyframes thHit{
+  0%{ box-shadow:0 0 0 0 rgba(245,217,126,.85); }
+  100%{ box-shadow:0 0 0 14px rgba(245,217,126,0); }
+}
+
+.thumb-note{
+  margin:6px 2px 0; flex:0 0 auto; text-align:center;
+  font-size:11.5px; font-weight:700; color:var(--muted); line-height:1.35;
+}
+.thumb-note[hidden]{ display:none; }
+
+/* ───────── ❓ 게임 방법 3단계: 난이도별 판정 범위 표 ───────── */
+.hs-judges{ display:flex; flex-direction:column; gap:4px; margin-top:6px; }
+.hj-row{ display:flex; align-items:center; gap:4px; padding:2px 6px; border-radius:8px; border:1px solid transparent; }
+.hj-row em{ font-style:normal; flex:0 0 40px; font-size:10.5px; font-weight:800; color:var(--dim); }
+.hj-row .pill-perfect, .hj-row .pill-good{ font-size:10px; padding:1px 5px; }
+.hj-row.cur{ background:rgba(229,193,88,.12); border-color:rgba(229,193,88,.5); }
+.hj-row.cur em{ color:var(--gold-hi); }
+
+/* ───────── 좁은 화면(≤370px) v3.3 보정 ───────── */
+@media (max-width:370px){
+  body.mode-game .drums{ padding:9px 9px 7px; }
+  .toggle-chip{ height:32px; font-size:11px; }
+  .th-btn{ height:72px; border-radius:16px; }
+  .th-btn .th-key{ font-size:9.5px; }
+  .th-btn .th-name{ font-size:18px; }
+  .thumb-pad.cols-3 .th-name{ font-size:16px; }
+  .thumb-pad{ gap:6px; margin-top:5px; }
+  .th-target, .th-ring{ border-radius:14px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .th-btn.jhit{ animation:none; }
+  .th-ring{ transition:none; }
+}
+
+/* 게임 방법 모달: 판정 표가 늘어난 만큼 높이를 살짝 조여 390 화면에 스크롤 없이 들어오게 */
+.help-card{ padding-top:12px; padding-bottom:6px; }
+.help-steps{ gap:7px; }
+.help-step{ padding:7px 9px 7px 8px; }
+.hs-demo svg{ max-width:228px; }
+.help-ok{ margin-top:8px; }
+
+/* 양엄지 버튼이 떠 있을 때는 토스트가 버튼을 가리지 않고 바로 위에 뜨게 */
+body.mode-game.has-thumbs #toast{ bottom:104px; }
+@media (max-width:370px){
+  body.mode-game.has-thumbs #toast{ bottom:94px; }
+}

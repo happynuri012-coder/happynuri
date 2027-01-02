@@ -169,6 +169,11 @@
         <button id="gameStartBtn" class="btn-gstart" type="button">▶ 시작</button>
         <button id="gameStopBtn" class="btn-gstop" type="button" disabled>⏹ 그만하기</button>
       </div>
+      <!-- v3.3: 게임 보조 토글 (양엄지 버튼 · 메트로놈 클릭) -->
+      <div class="hud-toggles" role="group" aria-label="게임 보조 토글">
+        <button id="thumbToggle" class="toggle-chip on" type="button" aria-pressed="true" aria-label="양엄지 버튼 켜짐 — 누르면 끄기">🎮 엄지 버튼 <b>ON</b></button>
+        <button id="metroToggle" class="toggle-chip on" type="button" aria-pressed="true" aria-label="메트로놈 켜짐 — 누르면 끄기">🥁 메트로놈 <b>ON</b></button>
+      </div>
     </div>
 
     <div class="view-switch" id="viewSwitch" role="group" aria-label="드럼 보기 방식">
@@ -339,6 +344,29 @@
     <div id="padPane" class="pane" hidden>
       <div id="padGrid" class="pad-grid"></div>
     </div>
+
+    <!-- v3.3: 양엄지 버튼 (게임 모드 · 입문 2개 / 초급 3개 / 풀세트는 탑뷰 직접) -->
+    <div id="thumbPad" class="thumb-pad cols-2" role="group" aria-label="양엄지 버튼" hidden>
+      <button id="thSnare" class="th-btn th-snare" type="button" data-group="snare" data-inst="snare" aria-label="왼엄지 스네어 버튼 — 누르면 스네어 소리와 판정">
+        <span class="th-target" aria-hidden="true"></span>
+        <span class="th-ring" aria-hidden="true"></span>
+        <span class="th-key">왼엄지</span>
+        <span class="th-main"><i class="th-ic" aria-hidden="true">⚪</i><strong class="th-name">스네어</strong></span>
+      </button>
+      <button id="thHihat" class="th-btn th-hihat" type="button" data-group="hh" data-inst="hhc" aria-label="가운데 하이햇 버튼 — 누르면 하이햇 소리와 판정" hidden>
+        <span class="th-target" aria-hidden="true"></span>
+        <span class="th-ring" aria-hidden="true"></span>
+        <span class="th-key">가운데</span>
+        <span class="th-main"><i class="th-ic" aria-hidden="true">🔵</i><strong class="th-name">하이햇</strong></span>
+      </button>
+      <button id="thKick" class="th-btn th-kick" type="button" data-group="kick" data-inst="kick" aria-label="오른엄지 킥 버튼 — 누르면 킥 소리와 판정">
+        <span class="th-target" aria-hidden="true"></span>
+        <span class="th-ring" aria-hidden="true"></span>
+        <span class="th-key">오른엄지</span>
+        <span class="th-main"><i class="th-ic" aria-hidden="true">🟡</i><strong class="th-name">킥</strong></span>
+      </button>
+    </div>
+    <p id="thumbNote" class="thumb-note" hidden>풀세트는 위 탑뷰 드럼 세트를 직접 두드려요!</p>
   </section>
 
   </div>
@@ -384,7 +412,7 @@
         <span class="hs-num">1</span>
         <div class="hs-body">
           <p class="hs-head">입문 난이도는 <b>킥 · 스네어 2개만</b> 쳐요</p>
-          <p class="hs-desc">나머지 피스는 <b>자동 반주</b>로 울려요. 흐리게 보이는 피스는 안 쳐도 돼요! (스네어 테두리 림샷도 스네어예요)</p>
+          <p class="hs-desc">나머지 피스는 <b>자동 반주</b>로 울려요. 흐리게 보이는 피스는 안 쳐도 돼요! (스네어 테두리 림샷도 스네어예요) 입문·초급은 <b>아래 양엄지 버튼</b>으로 쳐도 돼요!</p>
           <div class="hs-chips">
             <span class="hs-chip-row"><em>입문</em><i class="ch-on">킥</i><i class="ch-on">스네어</i><i class="ch-auto">나머지 자동</i></span>
             <span class="hs-chip-row"><em>초급</em><i class="ch-on">킥</i><i class="ch-on">스네어</i><i class="ch-on">하이햇</i><i class="ch-auto">심벌·탐 자동</i></span>
@@ -430,7 +458,13 @@
         <span class="hs-num">3</span>
         <div class="hs-body">
           <p class="hs-head">틀려도 괜찮아요! <b>4마디 완주</b>하면 <b>S·A·B·C</b> 등급</p>
-          <p class="hs-desc"><i class="pill-perfect">PERFECT ±85ms</i> <i class="pill-good">GOOD ±170ms</i> 안에 치면 점수! 놓친 노트는 MISS로 넘어가요.</p>
+          <div class="hs-desc">난이도마다 판정 범위가 달라요(초보일수록 넉넉!). 안에 치면 점수, 놓친 노트는 MISS로 넘어가요.
+            <div class="hs-judges" id="helpJudges">
+              <div class="hj-row" data-diff="intro"><em>입문</em><i class="pill-perfect">PERFECT ±150ms</i><i class="pill-good">GOOD ±280ms</i></div>
+              <div class="hj-row" data-diff="basic"><em>초급</em><i class="pill-perfect">PERFECT ±120ms</i><i class="pill-good">GOOD ±220ms</i></div>
+              <div class="hj-row" data-diff="full"><em>풀세트</em><i class="pill-perfect">PERFECT ±85ms</i><i class="pill-good">GOOD ±170ms</i></div>
+            </div>
+          </div>
           <div class="hs-grades">
             <span class="hg g-S">S</span><span class="hg g-A">A</span><span class="hg g-B">B</span><span class="hg g-C">C</span>
             <span class="hg-note">정확도 90 / 80 / 65% 이상</span>

@@ -1,10 +1,12 @@
-/* 🥁 키타런 드럼 랩 v3 (테스트) — drum.js
-   독립 테스트용 드럼 머신 v3. 기존 kitarun/ 과는 완전히 분리된 화면(drum-test/)에서만 동작한다.
+/* 🥁 키타런 드럼 랩 v3.3 (테스트) — drum.js
+   독립 테스트용 드럼 머신 v3.3. 기존 kitarun/ 과는 완전히 분리된 화면(drum-test/)에서만 동작한다.
    · (v2 그대로) 탑뷰(Top-down) SVG 드럼 세트 + 패드 보기 전환
    · (v2 그대로) 카테고리 4개 · 드럼 비트 18종 · 1클릭 필인 · 실드럼 샘플 9종 · 16/12스텝 리듬판
    · (v3 신규) 🎮 리듬 게임(탑뷰 따라 치기): 18종 비트 자동 채보 · 난이도 3단계(입문/초급/풀세트)
      · 4/8마디 · 4·3·2·1 카운트인 · 예고 링 수축 · PERFECT/GOOD/MISS · 콤보/점수/정확도/등급
      · localStorage 최고 기록(18비트×3난이도)·싱크 보정(-150~+150ms)
+   · (v3.3 신규) 양엄지 버튼(입문 왼스네어/오른킥 · 초급 스네어/하이햇/킥 · 탑뷰 동시 점등·예고 링) ·
+     난이도별 판정 완화(입문 ±150/280ms · 초급 ±120/220ms · 풀세트 ±85/170ms) · 메트로놈 클릭 ON/OFF
    · 샘플을 못 불러오면 같은 이름의 합성 드럼으로 대체 재생 */
 (function () {
   'use strict';
@@ -174,6 +176,7 @@
   var diffBadge, gameHelpBtn, helpOverlay, helpCard, helpCloseBtn, helpOkBtn, helpNeverChk;
   var hudSpeedBtn, hudSpeedVal, hudSpeedMul, gameSpeedBlock, gameBpmVal, gameSpeedMult, gameBpmSlider, gameBpmDown, gameBpmUp, gameSpeedNote;
   var speedSlowBtn, speedNormBtn, speedFastBtn;
+  var thumbPad, thumbNote, thumbToggle, metroToggle, helpJudges;
   var lastHelpFocus = null;
   var hcellEls = [], cellEls = [], rowEls = [], padEls = {}, chipEls = {}, pieceEls = {};
 
@@ -195,6 +198,8 @@
     view: 'top',
     mode: 'free',
     autoBpm: true,
+    thumb: true,
+    metro: true,
     fillArmed: false,
     fillBar: -1,
     fillCrashBar: -1,
@@ -1071,17 +1076,31 @@
 
   // ═════════════════════ v3 · 🎮 리듬 게임 (탑뷰 따라 치기) ═════════════════════
   var DIFFS = [
-    { id: 'intro', name: '입문',   tracks: ['kick', 'snare', 'rim'],                     badge: '입문: 킥 · 스네어 2개만 치면 돼요!', note: '입문 — 킥 + 스네어(림샷)만 내가 치고, 나머지는 반주로 들려요.' },
-    { id: 'basic', name: '초급',   tracks: ['kick', 'snare', 'rim', 'hhc', 'hho'],        badge: '초급: 킥 · 스네어 · 하이햇', note: '초급 — 킥 + 스네어(림샷) + 닫힘/열림 하이햇까지 내가 쳐요.' },
-    { id: 'full',  name: '풀세트', tracks: TRACKS.slice(),                               badge: '풀세트: 모든 북·심벌', note: '풀세트 — 선택한 비트의 모든 트랙(심벌·탐 포함)을 내가 쳐요.' }
+    { id: 'intro', name: '입문',   tracks: ['kick', 'snare', 'rim'],                     badge: '입문: 킥 · 스네어 2개만 치면 돼요!', note: '입문 — 킥 + 스네어(림샷)만 내가 치고, 나머지는 반주로 들려요. 아래 양엄지 버튼으로도 칠 수 있어요! · 판정 PERFECT ±150ms · GOOD ±280ms' },
+    { id: 'basic', name: '초급',   tracks: ['kick', 'snare', 'rim', 'hhc', 'hho'],        badge: '초급: 킥 · 스네어 · 하이햇', note: '초급 — 킥 + 스네어(림샷) + 닫힘/열림 하이햇까지 내가 쳐요. · 판정 PERFECT ±120ms · GOOD ±220ms' },
+    { id: 'full',  name: '풀세트', tracks: TRACKS.slice(),                               badge: '풀세트: 모든 북·심벌', note: '풀세트 — 선택한 비트의 모든 트랙(심벌·탐 포함)을 내가 쳐요. 위 탑뷰 드럼 세트를 직접 두드려요! · 판정 PERFECT ±85ms · GOOD ±170ms' }
   ];
-  var G_PERFECT = 0.085;   // ±85ms
-  var G_GOOD = 0.170;      // ±170ms
+  // v3.3: 난이도별 초보 친화 판정 — 입문 ±150/280ms · 초급 ±120/220ms · 풀세트 ±85/170ms
+  var DIFF_JUDGE = {
+    intro: { perfect: 0.150, good: 0.280 },
+    basic: { perfect: 0.120, good: 0.220 },
+    full:  { perfect: 0.085, good: 0.170 }
+  };
+  function judgeWin() { return DIFF_JUDGE[G.diff] || DIFF_JUDGE.full; }
   var G_P_SCORE = 100;
   var G_G_SCORE = 60;
   var LS_RECORDS = 'kitarun_drum_v3_records';
   var LS_SYNC = 'kitarun_drum_v3_sync';
   var LS_HELP = 'kitarun_drum_v3_help_seen';
+  var LS_THUMB = 'kitarun_drum_v3_thumb_mode';
+  var LS_METRO = 'kitarun_drum_v3_metro';
+  // v3.3: 양엄지 버튼 정의 — 버튼 하나가 여러 트랙(스네어+림샷 / 닫힘+열림 하이햇)을 함께 판정한다
+  var THUMB_BTNS = [
+    { id: 'thSnare', group: 'snare', inst: 'snare', insts: ['snare', 'rim'], el: null, ring: null, active: false, wasDue: false, scale: 0, remMs: null },
+    { id: 'thHihat', group: 'hh',    inst: 'hhc',   insts: ['hhc', 'hho'],   el: null, ring: null, active: false, wasDue: false, scale: 0, remMs: null },
+    { id: 'thKick',  group: 'kick',  inst: 'kick',  insts: ['kick'],         el: null, ring: null, active: false, wasDue: false, scale: 0, remMs: null }
+  ];
+  var THUMB_DEFS = { intro: ['snare', 'kick'], basic: ['snare', 'hh', 'kick'], full: [] };
   // 반주(자동) 피스에 붙는 [자동] 태그 위치 (탑뷰 SVG viewBox 400×530 · 태그 중심 좌표)
   var AUTO_TAG_POS = {
     crash: [82, 137], ride: [308, 150], htom: [146, 202], ltom: [254, 211],
@@ -1107,9 +1126,10 @@
     notes: [], back: [], backPtr: 0,
     total: 0, judged: 0, perfect: 0, good: 0, miss: 0, score: 0, combo: 0, maxCombo: 0,
     curBar: 0, countNum: -1, lastJudge: null, result: null,
-    records: {}
+    records: {}, metroScheduled: 0
   };
   var gRaf = null;
+  var metroVoices = [];
 
   function getDiff(id) {
     for (var i = 0; i < DIFFS.length; i++) if (DIFFS[i].id === id) return DIFFS[i];
@@ -1151,6 +1171,21 @@
   }
   function saveSync() {
     try { localStorage.setItem(LS_SYNC, String(G.syncMs)); } catch (e) {}
+  }
+  // v3.3: 양엄지 버튼 · 메트로놈 환경설정 (둘 다 기본 ON)
+  function loadPrefs() {
+    try {
+      var t = localStorage.getItem(LS_THUMB);
+      state.thumb = (t === null || t === undefined) ? true : (t === '1');
+      var m = localStorage.getItem(LS_METRO);
+      state.metro = (m === null || m === undefined) ? true : (m === '1');
+    } catch (e) { state.thumb = true; state.metro = true; }
+  }
+  function savePrefs() {
+    try {
+      localStorage.setItem(LS_THUMB, state.thumb ? '1' : '0');
+      localStorage.setItem(LS_METRO, state.metro ? '1' : '0');
+    } catch (e) {}
   }
   function paintSync() {
     if (!syncSlider || !syncVal) return;
@@ -1262,11 +1297,12 @@
   }
   function updateRings(now) {
     var ahead = G.beatDur;
+    var win = judgeWin();
     for (var i = 0; i < G.notes.length; i++) {
       var n = G.notes[i];
       if (!n.el || n.judged) continue;
       var dt = n.at - now;
-      if (dt <= ahead && dt >= -0.09) {
+      if (dt <= ahead && dt >= -win.good) {
         if (!n.shown) { n.shown = true; n.el.classList.add('show'); }
         var frac = Math.max(0, Math.min(1, dt / ahead));
         var s = 1 + 0.55 * frac;          // 1박 전 1.55배 → 겹치는 순간 1.0배
@@ -1346,26 +1382,216 @@
     updateHud(true);
   }
   function processMisses(now) {
+    var win = judgeWin();
     for (var i = 0; i < G.notes.length; i++) {
       var n = G.notes[i];
       if (n.judged) continue;
-      if (now > n.at + G_GOOD) judge(n, 'MISS', now);
+      if (now > n.at + win.good) judge(n, 'MISS', now);
     }
   }
-  // 탑뷰 피스 터치 → 그 순간 가장 가까운 내 노트를 판정 (벌점 없는 빈 터치는 그냥 소리만)
-  function gameTap(id) {
+  // 탑뷰 피스 터치·양엄지 버튼 → 그 순간 가장 가까운 내 노트를 판정 (벌점 없는 빈 터치는 그냥 소리만)
+  function gameTapGroup(insts, hitInst) {
     if (G.phase !== 'play' || !ctx) return;
+    var win = judgeWin();
     var now = ctx.currentTime;
     var best = null, bestAbs = 1e9;
     for (var i = 0; i < G.notes.length; i++) {
       var n = G.notes[i];
-      if (n.judged || n.inst !== id) continue;
-      if (n.at - now > G_GOOD) continue;
+      if (n.judged || insts.indexOf(n.inst) < 0) continue;
+      if (n.at - now > win.good) continue;
       var ab = Math.abs(now - n.at);
-      if (ab <= G_GOOD && ab < bestAbs) { best = n; bestAbs = ab; }
+      if (ab <= win.good && ab < bestAbs) { best = n; bestAbs = ab; }
     }
     if (!best) return;
-    judge(best, bestAbs <= G_PERFECT ? 'PERFECT' : 'GOOD', now);
+    judge(best, bestAbs <= win.perfect ? 'PERFECT' : 'GOOD', now);
+    if (hitInst && best.inst !== hitInst) flashInstrument(best.inst, 300);
+  }
+  function gameTap(id) { gameTapGroup([id], id); }
+
+  // ── v3.3: 양엄지 버튼 ──
+  function thumbVisible() {
+    return state.mode === 'game' && state.thumb && G.diff !== 'full';
+  }
+  function resetThumbRings() {
+    THUMB_BTNS.forEach(function (b) {
+      b.active = false; b.wasDue = false; b.scale = 0; b.remMs = null;
+      if (!b.el) return;
+      b.el.classList.remove('due', 'snap', 'down');
+      if (b.ring) b.ring.style.transform = '';
+    });
+  }
+  function paintThumbPad() {
+    var game = state.mode === 'game';
+    var show = thumbVisible();
+    var group = THUMB_DEFS[G.diff] || [];
+    if (thumbPad) {
+      thumbPad.hidden = !show;
+      thumbPad.classList.toggle('cols-2', group.length === 2);
+      thumbPad.classList.toggle('cols-3', group.length === 3);
+    }
+    document.body.classList.toggle('has-thumbs', !!show);
+    THUMB_BTNS.forEach(function (b) {
+      var on = show && group.indexOf(b.group) >= 0;
+      if (b.el) {
+        b.el.hidden = !on;
+        if (!on) { b.el.classList.remove('due', 'snap', 'down'); if (b.ring) b.ring.style.transform = ''; b.active = false; b.wasDue = false; }
+      }
+    });
+    if (thumbNote) {
+      var showNote = game && !show;
+      thumbNote.hidden = !showNote;
+      if (showNote) {
+        thumbNote.textContent = (G.diff === 'full')
+          ? '풀세트는 위 탑뷰 드럼 세트를 직접 두드려요!'
+          : '🎮 엄지 버튼 OFF — 위 탑뷰 드럼 세트를 직접 두드려요!';
+      }
+    }
+    if (thumbToggle) {
+      var locked = gameLocked();
+      thumbToggle.disabled = locked;
+      thumbToggle.classList.toggle('on', state.thumb);
+      thumbToggle.setAttribute('aria-pressed', state.thumb ? 'true' : 'false');
+      var bb = thumbToggle.querySelector('b');
+      if (bb) bb.textContent = state.thumb ? 'ON' : 'OFF';
+      thumbToggle.setAttribute('aria-label', (state.thumb ? '엄지 버튼 켜짐 — 누르면 끄기' : '엄지 버튼 꺼짐 — 누르면 켜기') + (locked ? ' (게임 중에는 그만하기 후)' : ''));
+    }
+  }
+  function setThumb(on) {
+    if (gameLocked()) { toast('게임 중에는 바꿀 수 없어요 — ⏹ 그만하기 후 조절'); return; }
+    state.thumb = !!on;
+    savePrefs();
+    paintThumbPad();
+    toast(state.thumb ? '🎮 엄지 버튼 ON — 아래 큰 버튼으로 쳐요!' : '🎮 엄지 버튼 OFF — 위 탑뷰 드럼 세트를 직접 두드려요');
+  }
+  function thumbHit(def) {
+    if (!def || !BY_ID[def.inst]) return;
+    ensureCtx();
+    trigger(def.inst, undefined, 1);
+    flashInstrument(def.inst, 300);
+    var el = def.el;
+    if (el) {
+      el.classList.remove('jhit');
+      void el.offsetWidth;
+      el.classList.add('jhit');
+      clearTimeout(hitTimers['t:' + def.id]);
+      hitTimers['t:' + def.id] = setTimeout(function () { el.classList.remove('jhit'); }, 250);
+    }
+    if (state.mode === 'game') gameTapGroup(def.insts, def.inst);
+    if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
+  }
+  // 양엄지 버튼 테두리에도 탑뷰와 같은 예고 링(점선 타깃 + 수축 링)을 동시에 표시
+  function updateThumbRings(now) {
+    if (!thumbVisible()) return;
+    var win = judgeWin();
+    var ahead = G.beatDur;
+    for (var bi = 0; bi < THUMB_BTNS.length; bi++) {
+      var b = THUMB_BTNS[bi];
+      if (!b.el || b.el.hidden) continue;
+      var best = null;
+      for (var i = 0; i < G.notes.length; i++) {
+        var n = G.notes[i];
+        if (n.judged) continue;
+        if (b.insts.indexOf(n.inst) < 0) continue;
+        best = n; break;   // G.notes 는 시간순 → 이 버튼이 칠 다음 노트
+      }
+      if (!best) {
+        b.el.classList.remove('due', 'snap');
+        if (b.ring) b.ring.style.transform = '';
+        b.wasDue = false; b.active = false; b.scale = 0; b.remMs = null;
+        continue;
+      }
+      var dt = best.at - now;
+      if (dt <= ahead && dt >= -win.good) {
+        if (!b.wasDue) { b.wasDue = true; b.el.classList.add('due'); }
+        var frac = Math.max(0, Math.min(1, dt / ahead));
+        var s = 1 + 0.30 * frac;
+        b.scale = Math.round(s * 1000) / 1000;
+        b.remMs = Math.round(dt * 1000);
+        if (b.ring) b.ring.style.transform = 'scale(' + s.toFixed(3) + ')';
+        b.el.classList.toggle('snap', dt <= 0.022);
+        b.active = true;
+      } else {
+        b.el.classList.remove('due', 'snap');
+        if (b.ring) b.ring.style.transform = '';
+        b.wasDue = false; b.active = false; b.scale = 0; b.remMs = null;
+      }
+    }
+  }
+
+  // ── v3.3: 메트로놈 클릭 가이드음 (1박 높게 · 2·3·4박 부드럽게, 아주 은은한 볼륨) ──
+  function metroClick(when, accent) {
+    if (!ctx) return;
+    var t = Math.max(when, ctx.currentTime);
+    var osc = ctx.createOscillator();
+    var g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(accent ? 1397 : 880, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(accent ? 0.15 : 0.08, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (accent ? 0.06 : 0.045));
+    osc.connect(g); g.connect(master);
+    try { osc.start(t); } catch (e) { return; }
+    try { osc.stop(t + 0.09); } catch (e) {}
+    var v = { osc: osc, gain: g, when: when };
+    metroVoices.push(v);
+    G.metroScheduled = (G.metroScheduled || 0) + 1;
+    osc.onended = function () { var i = metroVoices.indexOf(v); if (i >= 0) metroVoices.splice(i, 1); };
+  }
+  function killMetro() {
+    if (!ctx) { metroVoices = []; return; }
+    var now = ctx.currentTime;
+    metroVoices.slice().forEach(function (v) {
+      try {
+        v.gain.gain.cancelScheduledValues(now);
+        v.gain.gain.setValueAtTime(0.0001, now);
+        v.osc.stop(now + 0.02);
+      } catch (e) {}
+    });
+    metroVoices = [];
+  }
+  function scheduleMetroFrom(k0) {
+    if (!state.metro || !ctx) return;
+    if (G.phase !== 'countin' && G.phase !== 'play') return;
+    var p = getPreset(state.preset);
+    var bpb = p ? (p.beats || 4) : 4;
+    var total = 4 + G.bars * bpb;
+    var start = Math.max(0, k0 || 0);
+    for (var k = start; k < total; k++) {
+      var accent = (k < 4) ? (k === 0) : (((k - 4) % bpb) === 0);   // 1박은 높고 선명, 2·3·4박은 부드럽게
+      metroClick(G.tStart + k * G.beatDur, accent);
+    }
+  }
+  function setMetro(on) {
+    state.metro = !!on;
+    savePrefs();
+    if (!state.metro) {
+      killMetro();
+      toast('🥁 메트로놈 OFF');
+    } else {
+      if ((G.phase === 'countin' || G.phase === 'play') && ctx) {
+        var k = Math.max(0, Math.ceil((ctx.currentTime - G.tStart) / G.beatDur));
+        scheduleMetroFrom(k);
+      }
+      toast('🥁 메트로놈 ON — 박마다 딸깍 소리로 박자를 알려줘요');
+    }
+    paintToggles();
+  }
+  function paintToggles() {
+    if (metroToggle) {
+      metroToggle.classList.toggle('on', state.metro);
+      metroToggle.setAttribute('aria-pressed', state.metro ? 'true' : 'false');
+      var mb = metroToggle.querySelector('b');
+      if (mb) mb.textContent = state.metro ? 'ON' : 'OFF';
+      metroToggle.setAttribute('aria-label', state.metro ? '메트로놈 켜짐 — 누르면 끄기' : '메트로놈 꺼짐 — 누르면 켜기');
+    }
+    paintThumbPad();
+  }
+  function paintHelpJudges() {
+    if (!helpJudges) return;
+    var rows = helpJudges.querySelectorAll('.hj-row');
+    for (var i = 0; i < rows.length; i++) {
+      rows[i].classList.toggle('cur', rows[i].getAttribute('data-diff') === G.diff);
+    }
   }
 
   function showCount(n) {
@@ -1389,6 +1615,7 @@
       var bar = Math.min(G.bars, Math.floor((now - G.t0) / G.barDur) + 1);
       if (bar !== G.curBar) { G.curBar = bar; updateHud(); }
       updateRings(now);
+      updateThumbRings(now);
       processMisses(now);
       while (G.backPtr < G.back.length && G.back[G.backPtr].time <= now) {
         flashInstrument(G.back[G.backPtr].inst, 130);
@@ -1407,9 +1634,13 @@
     G.curBar = 0; G.countNum = -1; G.lastJudge = null; G.result = null;
     if (countInEl) countInEl.hidden = true;
     clearRings();
+    killMetro();
+    G.metroScheduled = 0;
+    resetThumbRings();
     updateHud();
     updateGameButtons();
     paintSpeedUI();               // v3.2: 정지·대기 시 속도 조절 다시 활성
+    paintToggles();               // v3.3: 양엄지 버튼 · 메트로놈 토글 상태
   }
 
   function startGame() {
@@ -1450,10 +1681,14 @@
     if (countInEl) { countInEl.hidden = false; countInEl.innerHTML = ''; }
     G.countNum = -1;
     showCount(4);                 // 시작하자마자 "4"부터 크게 표시
+    resetThumbRings();
+    G.metroScheduled = 0;
+    scheduleMetroFrom(0);         // v3.3: 카운트인·플레이 정박마다 은은한 메트로놈 클릭
     updateGameInfo();
     updateHud();
     updateGameButtons();
     paintSpeedUI();               // v3.2: 플레이 중 속도 조절 잠금(disabled)
+    paintToggles();               // v3.3: 플레이 중 엄지 버튼 토글 잠금 · 메트로놈 토글은 유지
     if (!gRaf) gRaf = requestAnimationFrame(gameLoop);
   }
 
@@ -1492,6 +1727,9 @@
     updateHud();
     updateGameButtons();
     paintSpeedUI();               // v3.2: 게임 끝(result) → 속도 조절 다시 활성
+    killMetro();
+    resetThumbRings();
+    paintToggles();
     paintGrades();
     showResult(G.result);
   }
@@ -1532,6 +1770,7 @@
     if (G.phase === 'result') { G.phase = 'idle'; updateGameButtons(); }
     lastHelpFocus = document.activeElement;
     if (helpNeverChk) helpNeverChk.checked = true;
+    paintHelpJudges();
     helpOverlay.hidden = false;
     try { if (helpOkBtn) helpOkBtn.focus({ preventScroll: true }); } catch (e) {}
   }
@@ -1589,6 +1828,8 @@
     updateGameInfo();
     paintGrades();
     paintDiffBadge();
+    paintThumbPad();
+    paintHelpJudges();
   }
   function setBars(n) {
     if (G.phase === 'countin' || G.phase === 'play') { toast('게임 중에는 마디 수를 바꿀 수 없어요'); return; }
@@ -1646,6 +1887,7 @@
       paintGrades();
       paintDiffBadge();
       updateGameButtons();
+      paintToggles();
       if (!helpSeen()) openHelp();      // 처음 🎮 리듬 게임에 들어올 때 딱 1회 자동 안내
     } else {
       stopGame(true);
@@ -1657,6 +1899,7 @@
       paintActivePieces();
       if (kitHint) kitHint.textContent = kitHintOrig;
       setView(state.view);
+      paintToggles();
     }
     paintMode();
   }
@@ -1680,7 +1923,25 @@
       accuracy: Math.round(accuracyNow() * 10) / 10, curBar: G.curBar,
       now: Math.round(now * 1000) / 1000, tStart: G.tStart, t0: G.t0, tEnd: G.tEnd,
       beatDur: G.beatDur, barDur: G.barDur, countNum: G.countNum, rings: rings,
-      next: next, lastJudge: G.lastJudge, result: G.result, records: Object.assign({}, G.records)
+      next: next, lastJudge: G.lastJudge, result: G.result, records: Object.assign({}, G.records),
+      win: { perfectMs: Math.round(judgeWin().perfect * 1000), goodMs: Math.round(judgeWin().good * 1000) },
+      metro: { on: state.metro, scheduled: G.metroScheduled || 0, active: metroVoices.length },
+      thumb: {
+        on: state.thumb, visible: thumbPad ? !thumbPad.hidden : false,
+        cols: thumbPad ? (thumbPad.classList.contains('cols-3') ? 3 : 2) : 0,
+        note: (thumbNote && !thumbNote.hidden) ? thumbNote.textContent : null,
+        buttons: THUMB_BTNS.map(function (b) {
+          var el = b.el; var r = el ? el.getBoundingClientRect() : null;
+          return {
+            id: b.id, group: b.group, inst: b.inst, insts: b.insts.slice(),
+            hidden: el ? el.hidden : true,
+            due: el ? el.classList.contains('due') : false,
+            snap: el ? el.classList.contains('snap') : false,
+            active: !!b.active, scale: b.scale || 0, remMs: (b.remMs == null ? null : b.remMs),
+            rect: r ? { w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), bottom: Math.round(r.bottom) } : null
+          };
+        })
+      }
     };
   }
   function chartInfo(presetId, diffId, bars, bpmOpt) {
@@ -1850,6 +2111,38 @@
       if (e.key === 'Escape' && helpOpen()) { e.preventDefault(); closeHelp(false); }
     });
 
+    // ── v3.3: 양엄지 버튼 · 메트로놈 토글 ──
+    THUMB_BTNS.forEach(function (b) {
+      if (!b.el) return;
+      var bEl = b.el;
+      var lastKeyThumb = 0;
+      bEl.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.preventDefault();
+        bEl.classList.add('down');
+        thumbHit(b);
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+        bEl.addEventListener(ev, function () { bEl.classList.remove('down'); });
+      });
+      bEl.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+        e.preventDefault();
+        lastKeyThumb = Date.now();
+        bEl.classList.add('down');
+        thumbHit(b);
+      });
+      bEl.addEventListener('keyup', function () { bEl.classList.remove('down'); });
+      bEl.addEventListener('click', function (e) {
+        if (e.detail !== 0) return;  // 보조기기(스크린리더)가 만든 click 접근성
+        if (Date.now() - lastKeyThumb < 400) return;
+        thumbHit(b);
+      });
+      bEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    });
+    if (thumbToggle) thumbToggle.addEventListener('click', function () { setThumb(!state.thumb); });
+    if (metroToggle) metroToggle.addEventListener('click', function () { setMetro(!state.metro); });
+
     // 첫 터치에서 AudioContext 잠금 해제 (iOS·Android 공통)
     ['pointerdown', 'touchstart', 'mousedown', 'keydown'].forEach(function (ev) {
       document.addEventListener(ev, function () {
@@ -1911,6 +2204,19 @@
       mode: state.mode,
       badge: diffBadge ? diffBadge.textContent : null,
       help: { open: helpOpen(), seen: helpSeen(), neverChk: helpNeverChk ? !!helpNeverChk.checked : null },
+      thumb: {
+        on: state.thumb, visible: thumbPad ? !thumbPad.hidden : false,
+        cols: thumbPad ? (thumbPad.classList.contains('cols-3') ? 3 : 2) : 0,
+        toggleText: thumbToggle ? thumbToggle.textContent.replace(/\s+/g, ' ').trim() : null,
+        pressed: thumbToggle ? thumbToggle.getAttribute('aria-pressed') : null,
+        disabled: thumbToggle ? thumbToggle.disabled : null,
+        note: (thumbNote && !thumbNote.hidden) ? thumbNote.textContent : null
+      },
+      metro: {
+        on: state.metro, scheduled: G.metroScheduled || 0, active: metroVoices.length,
+        toggleText: metroToggle ? metroToggle.textContent.replace(/\s+/g, ' ').trim() : null,
+        pressed: metroToggle ? metroToggle.getAttribute('aria-pressed') : null
+      },
       speed: {
         bpm: state.bpm, mult: G.mult, locked: gameLocked(),
         hudText: hudSpeedVal ? hudSpeedVal.textContent : null,
@@ -1980,6 +2286,12 @@
     gameSpeedBlock = $('gameSpeedBlock'); gameBpmVal = $('gameBpmVal'); gameSpeedMult = $('gameSpeedMult');
     gameBpmSlider = $('gameBpmSlider'); gameBpmDown = $('gameBpmDown'); gameBpmUp = $('gameBpmUp'); gameSpeedNote = $('gameSpeedNote');
     speedSlowBtn = $('speedSlowBtn'); speedNormBtn = $('speedNormBtn'); speedFastBtn = $('speedFastBtn');
+    thumbPad = $('thumbPad'); thumbNote = $('thumbNote'); thumbToggle = $('thumbToggle');
+    metroToggle = $('metroToggle'); helpJudges = $('helpJudges');
+    THUMB_BTNS.forEach(function (b) {
+      b.el = $(b.id);
+      b.ring = b.el ? b.el.querySelector('.th-ring') : null;
+    });
 
     ['crash', 'ride', 'htom', 'ltom', 'hho', 'hhc', 'snare', 'rim', 'kick'].forEach(function (id) {
       pieceEls[id] = document.getElementById('pc-' + id);
@@ -1987,6 +2299,7 @@
 
     loadRecords();
     loadSync();
+    loadPrefs();
     paintSync();
     decorateKit();
     buildAutoTags();
@@ -2004,6 +2317,8 @@
     updateTransportUI();
     paintDiffBadge();
     paintSpeedUI();
+    paintHelpJudges();
+    paintToggles();
 
     window.__drumTest = {
       snapshot: snapshot,
