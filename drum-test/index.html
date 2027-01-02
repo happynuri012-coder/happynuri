@@ -138,6 +138,10 @@
         <div class="hud-stat"><span class="hk">마디</span><strong id="hudBars">0/4</strong></div>
         <div class="hud-stat"><span class="hk">정확도</span><strong id="hudAcc">100%</strong></div>
       </div>
+      <div class="hud-guide">
+        <span id="diffBadge" class="hud-badge" aria-live="polite">입문: 킥 · 스네어 2개만 치면 돼요!</span>
+        <button id="gameHelpBtn" class="btn-help" type="button" aria-haspopup="dialog" aria-controls="helpOverlay">❓ 게임 방법</button>
+      </div>
       <div class="hud-actions">
         <button id="gameStartBtn" class="btn-gstart" type="button">▶ 시작</button>
         <button id="gameStopBtn" class="btn-gstop" type="button" disabled>⏹ 그만하기</button>
@@ -343,6 +347,79 @@
       <button id="nextBeatBtn" type="button">➡️ 다음 비트</button>
     </div>
     <button id="resCloseBtn" class="res-close" type="button">✕ 닫기</button>
+  </div>
+</div>
+
+<!-- 게임 방법 안내 모달 (v3.1) -->
+<div id="helpOverlay" class="help-overlay" hidden>
+  <div class="help-card" id="helpCard" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <button id="helpCloseBtn" class="help-x" type="button" aria-label="게임 방법 닫기">✕</button>
+    <h3 id="helpTitle" class="help-title">❓ 게임 방법</h3>
+    <p class="help-sub">딱 3가지만 알면 바로 칠 수 있어요!</p>
+    <ol class="help-steps">
+      <li class="help-step">
+        <span class="hs-num">1</span>
+        <div class="hs-body">
+          <p class="hs-head">입문 난이도는 <b>킥 · 스네어 2개만</b> 쳐요</p>
+          <p class="hs-desc">나머지 피스는 <b>자동 반주</b>로 울려요. 흐리게 보이는 피스는 안 쳐도 돼요! (스네어 테두리 림샷도 스네어예요)</p>
+          <div class="hs-chips">
+            <span class="hs-chip-row"><em>입문</em><i class="ch-on">킥</i><i class="ch-on">스네어</i><i class="ch-auto">나머지 자동</i></span>
+            <span class="hs-chip-row"><em>초급</em><i class="ch-on">킥</i><i class="ch-on">스네어</i><i class="ch-on">하이햇</i><i class="ch-auto">심벌·탐 자동</i></span>
+            <span class="hs-chip-row"><em>풀세트</em><i class="ch-on">모든 북 · 심벌</i></span>
+          </div>
+        </div>
+      </li>
+      <li class="help-step">
+        <span class="hs-num">2</span>
+        <div class="hs-body">
+          <p class="hs-head"><b>노란 링</b>이 테두리 점선에 겹칠 때 톡!</p>
+          <p class="hs-desc">큰 노란 링이 점선 테두리 위로 줄어들어요. 겹치는 순간 두드리면 <b>PERFECT</b>!</p>
+          <div class="hs-demo">
+            <svg viewBox="0 0 250 88" role="img" aria-label="큰 노란 링이 점선 테두리 위로 줄어드는 그림">
+              <defs>
+                <marker id="hsArrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M0 0L10 5L0 10z" fill="#E5C158"/>
+                </marker>
+              </defs>
+              <circle class="demo-target" cx="58" cy="44" r="24"/>
+              <circle class="demo-start" cx="58" cy="44" r="24"/>
+              <circle class="demo-ring" cx="58" cy="44" r="24"/>
+              <circle class="demo-spark" cx="58" cy="44" r="24"/>
+              <line class="demo-arrow" x1="112" y1="44" x2="141" y2="44" marker-end="url(#hsArrow)"/>
+              <circle class="demo-target" cx="194" cy="44" r="24"/>
+              <circle class="demo-hit" cx="194" cy="44" r="24"/>
+              <g class="demo-burst">
+                <line x1="194" y1="12" x2="194" y2="4"/>
+                <line x1="194" y1="76" x2="194" y2="84"/>
+                <line x1="162" y1="44" x2="154" y2="44"/>
+                <line x1="226" y1="44" x2="234" y2="44"/>
+                <line x1="171" y1="21" x2="165" y2="15"/>
+                <line x1="217" y1="21" x2="223" y2="15"/>
+                <line x1="171" y1="67" x2="165" y2="73"/>
+                <line x1="217" y1="67" x2="223" y2="73"/>
+              </g>
+            </svg>
+            <p class="hs-demo-cap">겹치는 순간 <b>톡!</b> → PERFECT</p>
+          </div>
+        </div>
+      </li>
+      <li class="help-step">
+        <span class="hs-num">3</span>
+        <div class="hs-body">
+          <p class="hs-head">틀려도 괜찮아요! <b>4마디 완주</b>하면 <b>S·A·B·C</b> 등급</p>
+          <p class="hs-desc"><i class="pill-perfect">PERFECT ±85ms</i> <i class="pill-good">GOOD ±170ms</i> 안에 치면 점수! 놓친 노트는 MISS로 넘어가요.</p>
+          <div class="hs-grades">
+            <span class="hg g-S">S</span><span class="hg g-A">A</span><span class="hg g-B">B</span><span class="hg g-C">C</span>
+            <span class="hg-note">정확도 90 / 80 / 65% 이상</span>
+          </div>
+        </div>
+      </li>
+    </ol>
+    <button id="helpOkBtn" class="help-ok" type="button">알겠어요 · 바로 시작</button>
+    <label class="help-never" for="helpNeverChk">
+      <input id="helpNeverChk" type="checkbox" checked>
+      <span>다음부터 자동 열지 않기</span>
+    </label>
   </div>
 </div>
 
