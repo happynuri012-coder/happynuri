@@ -7,8 +7,8 @@
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="theme-color" content="#0B1426">
 <meta name="format-detection" content="telephone=no">
-<title>🥁 키타런 드럼 랩 (테스트)</title>
-<meta name="description" content="기존 키타런과 분리된 독립 테스트 화면 — 16스텝 리듬판과 8칸 드럼 패드로 리듬을 두드려 보는 드럼 테스트 웹앱입니다.">
+<title>🥁 키타런 드럼 랩 v2 (테스트)</title>
+<meta name="description" content="기존 키타런과 분리된 독립 테스트 화면 v2 — 위에서 내려다보는 탑뷰 드럼 세트, 카테고리별 드럼 비트 18종, 1클릭 필인, 16/12스텝 리듬판으로 리듬을 두드려 보는 드럼 테스트 웹앱입니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="./drum.css">
@@ -17,17 +17,21 @@
 <main class="wrap">
 
   <header class="hero">
-    <div class="hero-badge">KITARUN DRUM LAB · TEST</div>
-    <h1>🥁 키타런 드럼 랩 <span class="t">(테스트)</span></h1>
-    <p class="sub">기존 키타런과 분리된 테스트 화면입니다</p>
+    <div class="hero-badge">KITARUN DRUM LAB · v2 TEST</div>
+    <h1>🥁 키타런 드럼 랩 <span class="t">v2 (테스트)</span></h1>
+    <p class="sub">탑뷰 드럼 세트 · 드럼 비트 18종 · 1클릭 필인</p>
   </header>
 
+  <div class="board">
+    <div class="col-main">
   <!-- 1. 컨트롤 바 -->
   <section class="card control" aria-label="재생 컨트롤">
     <div class="transport">
       <button id="playBtn" class="btn-play" type="button" aria-pressed="false">▶ 재생</button>
       <button id="stopBtn" class="btn-stop" type="button" disabled>⏹ 정지</button>
+      <button id="fillBtn" class="btn-fill" type="button" disabled aria-label="필인 — 재생 중에 누르면 다음 마디 끝에 탐·스네어·크래시 필인이 한 번 들어가요">🔥 필인</button>
     </div>
+    <p id="fillNote" class="fill-note">재생 중 <strong>🔥 필인</strong>을 누르면 다음 마디 끝에 <strong>탐→탐→로우탐→스네어</strong> 필인, 이어서 크래시가 한 번 들어가요.</p>
 
     <div class="tempo">
       <div class="tempo-top">
@@ -43,22 +47,34 @@
     </div>
 
     <div class="presets-head">
-      <span class="lbl">장르 프리셋</span>
+      <span class="lbl">드럼 비트 <strong>18종</strong></span>
       <button id="clearBtn" class="btn-clear" type="button">🧹 지우기</button>
     </div>
-    <div id="presetChips" class="chips" role="group" aria-label="장르 프리셋 6종"></div>
+    <div id="catTabs" class="cat-tabs" role="tablist" aria-label="드럼 비트 카테고리 4종"></div>
+    <div id="presetChips" class="chips" role="group" aria-label="드럼 비트 프리셋"></div>
 
     <div id="rhythmPoint" class="point" role="status" aria-live="polite">
       <span class="point-tag">한 줄 리듬 포인트</span>
-      <span id="pointText">장르를 고르면 리듬 포인트가 여기에 나와요.</span>
+      <span id="pointText">프리셋을 고르면 리듬 포인트가 여기에 나와요.</span>
+      <div class="point-meta">
+        <span id="pointBpm" class="meta-pill">권장 BPM 84</span>
+        <span id="pointGuitar" class="meta-pill guitar">🎸 기타 주법: 고고 8비트 (4/4)</span>
+      </div>
+      <div class="point-actions">
+        <label class="auto-bpm" for="autoBpmChk">
+          <input type="checkbox" id="autoBpmChk" checked>
+          <span>권장 BPM 자동 적용</span>
+        </label>
+        <button id="applyBpmBtn" class="btn-apply" type="button">권장 BPM 적용됨</button>
+      </div>
     </div>
   </section>
 
-  <!-- 2. 16스텝 리듬 시퀀서 -->
-  <section class="card seq" aria-label="16스텝 리듬 시퀀서">
+  <!-- 3. 리듬 시퀀서 -->
+  <section class="card seq" aria-label="리듬 시퀀서">
     <div class="sec-head">
-      <h2>16스텝 리듬판</h2>
-      <span class="hint">칸을 누르면 켜지고 꺼져요</span>
+      <h2 id="seqTitle">16스텝 리듬판</h2>
+      <span class="hint" id="seqHint">칸을 누르면 켜지고 꺼져요</span>
     </div>
     <div id="seqGrid" class="seq-grid"></div>
     <div class="seq-legend">
@@ -67,22 +83,189 @@
     </div>
   </section>
 
-  <!-- 3. 하단 드럼 패드 8칸 -->
-  <section class="card pads" aria-label="드럼 패드 8칸">
-    <div class="sec-head">
-      <h2>드럼 패드</h2>
-      <span class="hint">두드리면 바로 소리!</span>
     </div>
-    <div id="padGrid" class="pad-grid"></div>
+
+  <!-- 2. 드럼 세트 (탑뷰 / 패드) -->
+  <section class="card drums" aria-label="드럼 세트">
+    <div class="sec-head">
+      <h2 id="drumTitle">🥁 드럼 세트 <span class="t">탑뷰</span></h2>
+      <span class="hint" id="drumHint">두드리면 바로 소리!</span>
+    </div>
+    <div class="view-switch" role="group" aria-label="드럼 보기 방식">
+      <button id="viewTopBtn" class="vbtn active" type="button" aria-pressed="true">🥁 드럼 세트(탑뷰)</button>
+      <button id="viewPadBtn" class="vbtn" type="button" aria-pressed="false">🔊 패드</button>
+    </div>
+
+    <div id="topPane" class="pane">
+      <div class="kit-stage">
+        <svg id="kitSvg" class="kit-svg" viewBox="0 0 400 530" role="group" aria-label="탑뷰 드럼 세트 — 심벌과 북, 킥 페달을 눌러 소리를 내세요">
+          <defs>
+            <radialGradient id="gCym" cx="36%" cy="30%" r="78%">
+              <stop offset="0%" stop-color="#FFF4CC"/>
+              <stop offset="22%" stop-color="#F3D57C"/>
+              <stop offset="48%" stop-color="#E2BC55"/>
+              <stop offset="76%" stop-color="#C09534"/>
+              <stop offset="100%" stop-color="#8E6A20"/>
+            </radialGradient>
+            <radialGradient id="gBell" cx="40%" cy="35%" r="72%">
+              <stop offset="0%" stop-color="#FFFBE8"/>
+              <stop offset="45%" stop-color="#F5D97E"/>
+              <stop offset="100%" stop-color="#B88A2C"/>
+            </radialGradient>
+            <radialGradient id="gHead" cx="38%" cy="32%" r="82%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="55%" stop-color="#F1ECDF"/>
+              <stop offset="86%" stop-color="#D6CEBB"/>
+              <stop offset="100%" stop-color="#B3AA95"/>
+            </radialGradient>
+            <linearGradient id="gRim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F7E29A"/>
+              <stop offset="45%" stop-color="#E5C158"/>
+              <stop offset="100%" stop-color="#9A7626"/>
+            </linearGradient>
+            <linearGradient id="gPedal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#223C6C"/>
+              <stop offset="100%" stop-color="#0E1B34"/>
+            </linearGradient>
+            <filter id="fShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4.5" flood-color="#020713" flood-opacity="0.62"/>
+            </filter>
+          </defs>
+
+          <!-- 크래시 심벌 (위쪽 왼편) -->
+          <g class="piece cym" id="pc-crash" data-inst="crash" role="button" tabindex="0" aria-label="크래시 심벌 — 누르면 소리가 나요">
+            <circle class="glow" cx="82" cy="92" r="70"/>
+            <g class="art">
+              <circle cx="82" cy="92" r="62" fill="url(#gCym)" stroke="url(#gRim)" stroke-width="2.5" filter="url(#fShadow)"/>
+              <g class="lathe" data-cx="82" data-cy="92" data-r0="13" data-r1="60" data-n="48" pointer-events="none"></g>
+              <circle cx="82" cy="92" r="60.5" fill="none" stroke="#FFF1C0" stroke-opacity=".35" stroke-width="1"/>
+              <circle cx="82" cy="92" r="11" fill="url(#gBell)" stroke="#FFE9A6" stroke-width="1.5"/>
+              <circle cx="82" cy="92" r="3" fill="#6E5216"/>
+            </g>
+            <circle class="ripple" cx="82" cy="92" r="62"/>
+            <text class="plabel" x="82" y="19">크래시</text>
+          </g>
+
+          <!-- 라이드 심벌 (위쪽 오른편) -->
+          <g class="piece cym" id="pc-ride" data-inst="ride" role="button" tabindex="0" aria-label="라이드 심벌 — 누르면 소리가 나요">
+            <circle class="glow" cx="308" cy="98" r="82"/>
+            <g class="art">
+              <circle cx="308" cy="98" r="74" fill="url(#gCym)" stroke="url(#gRim)" stroke-width="2.5" filter="url(#fShadow)"/>
+              <g class="lathe" data-cx="308" data-cy="98" data-r0="16" data-r1="72" data-n="64" pointer-events="none"></g>
+              <circle cx="308" cy="98" r="72.5" fill="none" stroke="#FFF1C0" stroke-opacity=".35" stroke-width="1"/>
+              <circle cx="308" cy="98" r="12" fill="url(#gBell)" stroke="#FFE9A6" stroke-width="1.5"/>
+              <circle cx="308" cy="98" r="3.2" fill="#6E5216"/>
+            </g>
+            <circle class="ripple" cx="308" cy="98" r="74"/>
+            <text class="plabel" x="308" y="19">라이드</text>
+          </g>
+
+          <!-- 하이탐 -->
+          <g class="piece drum" id="pc-htom" data-inst="htom" role="button" tabindex="0" aria-label="하이탐 — 누르면 소리가 나요">
+            <circle class="glow" cx="146" cy="220" r="53"/>
+            <g class="art">
+              <circle cx="146" cy="220" r="48" fill="url(#gRim)" filter="url(#fShadow)"/>
+              <circle cx="146" cy="220" r="42" fill="url(#gHead)" stroke="#8E8470" stroke-width="1.2"/>
+              <circle cx="146" cy="220" r="42" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1"/>
+              <g class="lugs" data-cx="146" data-cy="220" data-r="45" data-n="6" data-size="2" pointer-events="none"></g>
+            </g>
+            <circle class="ripple" cx="146" cy="220" r="48"/>
+            <text class="plabel onhead" x="146" y="225">하이탐</text>
+          </g>
+
+          <!-- 로우탐 -->
+          <g class="piece drum" id="pc-ltom" data-inst="ltom" role="button" tabindex="0" aria-label="로우탐 — 누르면 소리가 나요">
+            <circle class="glow" cx="254" cy="228" r="59"/>
+            <g class="art">
+              <circle cx="254" cy="228" r="54" fill="url(#gRim)" filter="url(#fShadow)"/>
+              <circle cx="254" cy="228" r="48" fill="url(#gHead)" stroke="#8E8470" stroke-width="1.2"/>
+              <circle cx="254" cy="228" r="48" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1"/>
+              <g class="lugs" data-cx="254" data-cy="228" data-r="51" data-n="8" data-size="2.1" pointer-events="none"></g>
+            </g>
+            <circle class="ripple" cx="254" cy="228" r="54"/>
+            <text class="plabel onhead" x="254" y="233">로우탐</text>
+          </g>
+
+          <!-- 하이햇 — 바깥 링=열림, 안쪽 원=닫힘 -->
+          <g class="piece cym ring" id="pc-hho" data-inst="hho" role="button" tabindex="0" aria-label="열림 하이햇 — 하이햇 바깥 테두리를 누르면 소리가 나요">
+            <path class="glow" fill-rule="evenodd" d="M14 330a56 56 0 1 0 112 0a56 56 0 1 0-112 0ZM42 330a28 28 0 1 1 56 0a28 28 0 1 1-56 0Z"/>
+            <g class="art">
+              <path d="M14 330a56 56 0 1 0 112 0a56 56 0 1 0-112 0ZM42 330a28 28 0 1 1 56 0a28 28 0 1 1-56 0Z" fill="url(#gCym)" fill-rule="evenodd" stroke="url(#gRim)" stroke-width="2.2" filter="url(#fShadow)"/>
+              <g class="lathe" data-cx="70" data-cy="330" data-r0="30" data-r1="54.5" data-n="36" pointer-events="none"></g>
+              <circle cx="70" cy="330" r="54.5" fill="none" stroke="#FFF1C0" stroke-opacity=".32" stroke-width="1"/>
+            </g>
+            <path class="ripple" fill-rule="evenodd" d="M14 330a56 56 0 1 0 112 0a56 56 0 1 0-112 0ZM42 330a28 28 0 1 1 56 0a28 28 0 1 1-56 0Z"/>
+            <text class="plabel onring" x="70" y="293" style="font-size:10.5px">열림</text>
+            <text class="plabel" x="70" y="263">하이햇</text>
+          </g>
+          <g class="piece cym" id="pc-hhc" data-inst="hhc" role="button" tabindex="0" aria-label="닫힘 하이햇 — 하이햇 안쪽 원을 누르면 소리가 나요">
+            <circle class="glow" cx="70" cy="330" r="31"/>
+            <g class="art">
+              <circle cx="70" cy="330" r="28" fill="url(#gCym)" stroke="url(#gRim)" stroke-width="2.2" filter="url(#fShadow)"/>
+              <g class="lathe" data-cx="70" data-cy="330" data-r0="9.5" data-r1="26" data-n="20" pointer-events="none"></g>
+              <circle cx="70" cy="330" r="7" fill="url(#gBell)" stroke="#FFE9A6" stroke-width="1.2"/>
+            </g>
+            <circle class="ripple" cx="70" cy="330" r="28"/>
+            <text class="plabel onring" x="70" y="348" style="font-size:9.5px">닫힘</text>
+          </g>
+
+          <!-- 스네어 (가운데) + 테두리 림샷 -->
+          <g class="piece drum" id="pc-snare" data-inst="snare" role="button" tabindex="0" aria-label="스네어 — 누르면 소리가 나요">
+            <circle class="glow" cx="200" cy="348" r="51"/>
+            <g class="art">
+              <circle cx="200" cy="348" r="47" fill="url(#gHead)" stroke="#8E8470" stroke-width="1.2" filter="url(#fShadow)"/>
+              <circle cx="200" cy="348" r="47" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1"/>
+            </g>
+            <circle class="ripple" cx="200" cy="348" r="47"/>
+            <text class="plabel onhead" x="200" y="353">스네어</text>
+          </g>
+          <g class="piece ring" id="pc-rim" data-inst="rim" role="button" tabindex="0" aria-label="림샷 — 스네어 바깥 테두리를 누르면 소리가 나요">
+            <path class="glow" fill-rule="evenodd" d="M136 348a64 64 0 1 0 128 0a64 64 0 1 0-128 0ZM153 348a47 47 0 1 1 94 0a47 47 0 1 1-94 0Z"/>
+            <g class="art">
+              <path d="M136 348a64 64 0 1 0 128 0a64 64 0 1 0-128 0ZM153 348a47 47 0 1 1 94 0a47 47 0 1 1-94 0Z" fill="url(#gRim)" fill-rule="evenodd" stroke="#F5D97E" stroke-width="1.2" filter="url(#fShadow)"/>
+              <g class="lugs" data-cx="200" data-cy="348" data-r="55.5" data-n="10" data-size="1.9" pointer-events="none"></g>
+            </g>
+            <path class="ripple" fill-rule="evenodd" d="M136 348a64 64 0 1 0 128 0a64 64 0 1 0-128 0ZM153 348a47 47 0 1 1 94 0a47 47 0 1 1-94 0Z"/>
+            <text class="plabel onring" x="200" y="408" style="font-size:10.5px">림샷</text>
+          </g>
+
+          <!-- 킥(베이스 드럼) 페달 (하단 가운데) -->
+          <g class="piece pedal" id="pc-kick" data-inst="kick" role="button" tabindex="0" aria-label="킥 베이스 드럼 페달 — 누르면 소리가 나요">
+            <rect class="glow" x="88" y="424" width="224" height="94" rx="28"/>
+            <g class="art">
+              <rect x="92" y="428" width="216" height="86" rx="24" fill="url(#gPedal)" stroke="url(#gRim)" stroke-width="2.5" filter="url(#fShadow)"/>
+              <line x1="190" y1="444" x2="286" y2="444" stroke="#3D5C94" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+              <line x1="190" y1="456" x2="286" y2="456" stroke="#3D5C94" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+              <line x1="190" y1="468" x2="286" y2="468" stroke="#3D5C94" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+              <line x1="190" y1="480" x2="286" y2="480" stroke="#3D5C94" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+              <line x1="190" y1="492" x2="286" y2="492" stroke="#3D5C94" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+              <circle cx="138" cy="471" r="27" fill="url(#gHead)" stroke="url(#gRim)" stroke-width="2.5"/>
+              <circle cx="138" cy="471" r="19" fill="none" stroke="#A79E8A" stroke-width="1.2" opacity=".8"/>
+              <circle cx="138" cy="471" r="6" fill="#C79A34" opacity=".9"/>
+              <text class="plabel pedaltxt" x="238" y="480">킥</text>
+            </g>
+            <rect class="ripple" x="92" y="428" width="216" height="86" rx="24"/>
+          </g>
+        </svg>
+      </div>
+      <p class="kit-hint">드럼을 위에서 내려다본 세트예요 · 심벌·북·킥 페달을 직접 두드려 보세요 (스네어 테두리와 하이햇 바깥 링은 각각 림샷·열림햇!)</p>
+    </div>
+
+    <div id="padPane" class="pane" hidden>
+      <div id="padGrid" class="pad-grid"></div>
+    </div>
   </section>
+
+  </div>
 
   <footer class="foot">
     <div id="soundStatus" class="status" data-state="loading">드럼 소리 준비 중…</div>
-    <p class="credit">실드럼 샘플 8종 · Virtuosity Drums (Versilian Studios · Karoryfer Samples) · CC0 1.0 퍼블릭 도메인</p>
+    <p class="credit">실드럼 샘플 9종 · Virtuosity Drums (Versilian Studios · Karoryfer Samples) · CC0 1.0 퍼블릭 도메인</p>
     <p class="credit">테스트 전용 화면 · 검색 노출 안 함(noindex) · 기존 키타런과 완전히 분리되어 있습니다</p>
   </footer>
 
 </main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="./drum.js"></script>
 </body>
 </html>

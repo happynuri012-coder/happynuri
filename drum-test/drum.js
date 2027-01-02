@@ -1,6 +1,9 @@
-/* 🥁 키타런 드럼 랩 (테스트) — drum.js
-   독립 테스트용 드럼 머신. 기존 kitarun/ 과는 완전히 분리된 화면(drum-test/)에서만 동작한다.
-   · 실드럼 샘플 8종(CC0, Virtuosity Drums) + Web Audio 스케줄러
+/* 🥁 키타런 드럼 랩 v2 (테스트) — drum.js
+   독립 테스트용 드럼 머신 v2. 기존 kitarun/ 과는 완전히 분리된 화면(drum-test/)에서만 동작한다.
+   · 탑뷰(Top-down) SVG 드럼 세트 + 패드 보기 전환
+   · 카테고리 4개 · 드럼 비트 18종(패턴·권장 BPM·한 줄 리듬 포인트·기타 주법 연결)
+   · 1클릭 필인(탐→탐→로우탐→스네어 → 다음 마디 크래시)
+   · 실드럼 샘플 9종(CC0, Virtuosity Drums) + Web Audio 스케줄러
    · 샘플을 못 불러오면 같은 이름의 합성 드럼으로 대체 재생 */
 (function () {
   'use strict';
@@ -9,89 +12,219 @@
   var INSTRUMENTS = [
     { id: 'kick',  ko: '킥',     en: 'KICK',     file: 'samples/kick.wav',  gain: 0.85 },
     { id: 'snare', ko: '스네어', en: 'SNARE',    file: 'samples/snare.wav', gain: 1.00 },
-    { id: 'hhc',   ko: '닫힘햇', en: 'HI-HAT',   file: 'samples/hhc.wav',   gain: 0.42 },
-    { id: 'hho',   ko: '열림햇', en: 'OPEN HAT', file: 'samples/hho.wav',   gain: 0.55 },
-    { id: 'crash', ko: '크래시', en: 'CRASH',    file: 'samples/crash.wav', gain: 0.50 },
+    { id: 'rim',   ko: '림샷',   en: 'RIM SHOT', file: 'samples/rim.wav',   gain: 0.80 },
+    { id: 'hhc',   ko: '닫힘햇', en: 'HI-HAT',   file: 'samples/hhc.wav',   gain: 0.44 },
+    { id: 'hho',   ko: '열림햇', en: 'OPEN HAT', file: 'samples/hho.wav',   gain: 0.52 },
+    { id: 'crash', ko: '크래시', en: 'CRASH',    file: 'samples/crash.wav', gain: 0.46 },
+    { id: 'ride',  ko: '라이드', en: 'RIDE',     file: 'samples/ride.wav',  gain: 0.72 },
     { id: 'htom',  ko: '하이탐', en: 'HIGH TOM', file: 'samples/htom.wav',  gain: 0.80 },
-    { id: 'ltom',  ko: '로우탐', en: 'LOW TOM',  file: 'samples/ltom.wav',  gain: 0.80 },
-    { id: 'rim',   ko: '림샷',   en: 'RIM SHOT', file: 'samples/rim.wav',   gain: 0.80 }
+    { id: 'ltom',  ko: '로우탐', en: 'LOW TOM',  file: 'samples/ltom.wav',  gain: 0.80 }
   ];
   var TRACKS = INSTRUMENTS.map(function (i) { return i.id; });
   var BY_ID = {};
   INSTRUMENTS.forEach(function (i) { BY_ID[i.id] = i; });
-  var STEPS = 16;
+  var MAX_STEPS = 16;
 
-  // ───────────────────────── 장르 프리셋 6종 (스텝 0~15 = 16분음표) ─────────────────────────
-  // swing: 한 박(4스텝) 안의 2·3번째 스텝을 swing*스텝만큼 늦춰 '쿵-다' 셔플 굴림을 만든다.
+  // ───────────────────────── 카테고리 4개 ─────────────────────────
+  var CATS = [
+    { id: 'folk',   name: '기본·포크' },
+    { id: 'ballad', name: '가요·발라드' },
+    { id: 'rock',   name: '록·팝' },
+    { id: 'groove', name: '그루브·트로트' }
+  ];
+
+  // ───────────────────────── 드럼 비트 18종 ─────────────────────────
+  // steps: 0부터 시작하는 스텝 번호. beats × perBeat = 한 마디 스텝 수.
+  //   기본 4/4 = 4박 × 4스텝(16분음표) = 16스텝
+  //   왈츠 3/4 = 3박 × 4스텝 = 12스텝
+  //   슬로우록 12/8 = 4박 × 3스텝(8분 셋잇단) = 12스텝
+  // swing: 한 박 안의 뒷 8분음표(스텝 2·3)를 swing*스텝만큼 늦춰 셔플·스윙 굴림을 만든다.
   var PRESETS = [
+    // ── 기본·포크 (5) ──
     {
-      id: 'eight', name: '8비트', swing: 0,
+      id: 'eight', cat: 'folk', name: '8비트 기본', bpm: 84, beats: 4, perBeat: 4, swing: 0,
       point: '1·3박 킥, 2·4박 스네어! 통기타 스트럼의 기본 뼈대예요.',
+      guitar: '고고 8비트 (4/4)',
       steps: { kick: [0, 8], snare: [4, 12], hhc: [0, 2, 4, 6, 8, 10, 12], hho: [14] }
     },
     {
-      id: 'sixteen', name: '16비트', swing: 0,
-      point: '하이햇이 16분음표로 쉬지 않고 달려요! 오른손 스트럼을 촘촘한 16비트로 굴릴 때예요.',
-      steps: { kick: [0, 8], snare: [4, 12], hhc: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15], hho: [14] }
-    },
-    {
-      id: 'ballad', name: '발라드', swing: 0,
-      point: '1박과 3박 앤드에 킥, 2·4박은 가벼운 림샷! 잔잔하게 부르는 발라드 반주예요.',
-      steps: { kick: [0, 10], rim: [4, 12], hhc: [0, 2, 4, 6, 8, 10, 12], hho: [14] }
-    },
-    {
-      id: 'slowrock', name: '슬로우록', swing: 0,
-      point: "3박 앤드에 킥을 한 번 더! '쿵-짝-쿵쿵-짝' 묵직하게 끌고 가는 슬로우록이에요.",
+      id: 'gogo', cat: 'folk', name: '8비트 변형(고고)', bpm: 112, beats: 4, perBeat: 4, swing: 0,
+      point: "3박 앤드에 킥을 한 번 더! '쿵-짝-쿵따-짝' 경쾌한 고고 리듬이에요.",
+      guitar: '고고 커팅 (4/4)',
       steps: { kick: [0, 8, 10], snare: [4, 12], hhc: [0, 2, 4, 6, 8, 10, 12], hho: [14] }
     },
     {
-      id: 'shuffle', name: '셔플', swing: 0.667,
+      id: 'sixteen', cat: 'folk', name: '16비트 기본', bpm: 100, beats: 4, perBeat: 4, swing: 0,
+      point: '하이햇이 16분음표로 쉬지 않고 달려요! 촘촘한 16비트 스트럼에 딱이에요.',
+      guitar: '소울 16비트풍 (4/4)',
+      steps: { kick: [0, 8], snare: [4, 12], hhc: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15], hho: [14] }
+    },
+    {
+      id: 'calypso', cat: 'folk', name: '칼립소', bpm: 104, beats: 4, perBeat: 4, swing: 0,
+      point: "2박 앤드(2&)에 킥이 살짝 끼는 당김음! '다운-다운업-업다운업' 칼립소 스트럼과 찰떡이에요.",
+      guitar: '칼립소 (4/4)',
+      steps: { kick: [0, 6, 8], rim: [4, 12], hhc: [0, 2, 4, 6, 8, 10, 12, 14] }
+    },
+    {
+      id: 'waltz', cat: 'folk', name: '왈츠 (3/4 · 12스텝)', bpm: 96, beats: 3, perBeat: 4, swing: 0,
+      point: "3박자 '쿵-짝-짝'! 1박 킥, 2·3박 림샷, 하이햇은 8분음표로 셋을 세요.",
+      guitar: '왈츠 (3/4)',
+      steps: { kick: [0], rim: [4, 8], hhc: [0, 2, 4, 6, 8, 10] }
+    },
+
+    // ── 가요·발라드 (4) ──
+    {
+      id: 'ballad', cat: 'ballad', name: '발라드 기본', bpm: 70, beats: 4, perBeat: 4, swing: 0,
+      point: '1박과 3박 앤드에 킥, 2·4박은 가벼운 림샷! 잔잔하게 부르는 발라드 반주예요.',
+      guitar: '슬로우고고 (4/4)',
+      steps: { kick: [0, 10], rim: [4, 12], hhc: [0, 2, 4, 6, 8, 10, 12], hho: [14] }
+    },
+    {
+      id: 'slowballad', cat: 'ballad', name: '슬로우 발라드', bpm: 62, beats: 4, perBeat: 4, swing: 0,
+      point: '스네어(림샷)가 3박에 한 번 떨어지는 하프타임! 한 박씩 길게 늘어지는 슬로우 발라드예요.',
+      guitar: '발라드 서정 아르 (아르페지오)',
+      steps: { kick: [0, 8, 11], rim: [8], hhc: [0, 2, 4, 6, 8, 10, 12, 14] }
+    },
+    {
+      id: 'mediumpop', cat: 'ballad', name: '미디엄 팝', bpm: 104, beats: 4, perBeat: 4, swing: 0,
+      point: '라이드 심벌로 8분음표를 타고 가는 밝은 팝 비트! 4박 앤드 킥이 통통 튀어요.',
+      guitar: '포크 스트럼 (4/4)',
+      steps: { kick: [0, 8, 14], snare: [4, 12], ride: [0, 2, 4, 6, 8, 10, 12, 14] }
+    },
+    {
+      id: 'bossa', cat: 'ballad', name: '보사노바', bpm: 96, beats: 4, perBeat: 4, swing: 0,
+      point: "하이햇 8분음표 위에 킥 '쿵·쿵쿵·쿵', 크로스 스틱(림샷) 클라베! 이파네마 같은 보사노바예요.",
+      guitar: '보사노바 스트럼',
+      steps: { kick: [0, 6, 8, 14], rim: [0, 6, 12], hhc: [0, 2, 4, 6, 8, 10, 12, 14] }
+    },
+
+    // ── 록·팝 (5) ──
+    {
+      id: 'slowrock', cat: 'rock', name: '슬로우록 (12/8)', bpm: 66, beats: 4, perBeat: 3, swing: 0,
+      point: "한 박을 셋으로 쪼개는 12/8 셋잇단 흔들림! '쿵…딱…쿵쿵' 킥이 굴러가요.",
+      guitar: '슬로우록 (6/8)',
+      steps: { kick: [0, 5, 6], snare: [3, 9], hhc: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
+    },
+    {
+      id: 'hardrock', cat: 'rock', name: '하드록', bpm: 132, beats: 4, perBeat: 4, swing: 0,
+      point: '쉬지 않고 달리는 8비트 하이햇에 1박·2&·3박·3& 킥! 묵직하게 밀어붙여요.',
+      guitar: '고고 커팅 (4/4)',
+      steps: { kick: [0, 3, 8, 10], snare: [4, 12], hhc: [0, 2, 4, 6, 8, 10, 12, 14] }
+    },
+    {
+      id: 'disco', cat: 'rock', name: '디스코 (4온더플로어)', bpm: 118, beats: 4, perBeat: 4, swing: 0,
+      point: "킥을 네 박 모두 '쿵쿵쿵쿵'(4온더플로어)! 2·4박 스네어와 박 사이 열린 하이햇이 디스코예요.",
+      guitar: '고고 커팅 (4/4)',
+      steps: { kick: [0, 4, 8, 12], snare: [4, 12], hhc: [0, 4, 8, 12], hho: [2, 6, 10, 14] }
+    },
+    {
+      id: 'funk', cat: 'rock', name: '펑크 (Funk)', bpm: 104, beats: 4, perBeat: 4, swing: 0,
+      point: '16분음표 하이햇과 당김음 킥! 스네어는 2·4박에 딱, 어깨가 들썩이는 펑크예요.',
+      guitar: '소울 16비트풍 (4/4)',
+      steps: { kick: [0, 3, 6, 10], snare: [4, 12], hhc: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15], hho: [14] }
+    },
+    {
+      id: 'reggae', cat: 'rock', name: '레게', bpm: 76, beats: 4, perBeat: 4, swing: 0.2,
+      point: "1박은 비우고 3박에 킥+림샷이 '툭'! 하이햇이 살짝 늘어지는 원드롭 레게예요.",
+      guitar: '레게 오프비트',
+      steps: { kick: [8], rim: [8], hhc: [0, 2, 4, 6, 8, 10, 12, 14] }
+    },
+
+    // ── 그루브·트로트 (4) ──
+    {
+      id: 'shuffle', cat: 'groove', name: '셔플', bpm: 88, beats: 4, perBeat: 4, swing: 0.667,
       point: "하이햇이 '쿵-다-짝-다' 3연음으로 굴러가요! 블루스·어쿠스틱 셔플의 맛이에요.",
+      guitar: '셔플/바운스 (4/4)',
       steps: { kick: [0, 8], snare: [4, 12], hhc: [0, 2, 4, 6, 8, 10, 12, 14] }
     },
     {
-      id: 'trot', name: '트로트', swing: 0,
-      point: "1·3박 쿵, 2박 짝, 3박 앤드 '쿵따', 4박 앤드 '짝'! 트로트 특유의 흥을 돋우는 리듬이에요.",
+      id: 'swingjazz', cat: 'groove', name: '스윙 재즈', bpm: 120, beats: 4, perBeat: 4, swing: 0.667,
+      point: "라이드 '딩-딩가딩' 패턴에 2·4박 풋 하이햇! 스윙 재즈 특유의 '딩가딩가' 리듬이에요.",
+      guitar: '스윙 컴핑 (4분음표)',
+      steps: { kick: [0, 4, 8, 12], hhc: [4, 12], ride: [0, 4, 6, 8, 12, 14] }
+    },
+    {
+      id: 'trot', cat: 'groove', name: '트로트 (세미)', bpm: 112, beats: 4, perBeat: 4, swing: 0,
+      point: "킥 네 박 '쿵쿵쿵쿵' + 박 사이 '&'마다 스네어 '짝짝짝짝'! 어머나 같은 세미 트로트예요.",
+      guitar: '트로트 (2/4·4/4)',
+      steps: { kick: [0, 4, 8, 12], snare: [2, 6, 10, 14], hhc: [0, 2, 4, 6, 8, 10, 12, 14] }
+    },
+    {
+      id: 'ppongjjak', cat: 'groove', name: '뽕짝 (정통)', bpm: 96, beats: 4, perBeat: 4, swing: 0,
+      point: "1·3박 '쿵', 2박 '짝', 3박 앤드 '쿵따', 4박 앤드 '짝'! 정통 뽕짝의 흥을 돋우는 리듬이에요.",
+      guitar: '트로트 (2/4·4/4)',
       steps: { kick: [0, 8, 10], snare: [4, 12, 14], rim: [11], hhc: [0, 2, 4, 6, 8, 12], hho: [10] }
     }
   ];
 
+  // 필인: 마디의 마지막 박(perBeat 스텝)에 탐→탐→로우탐→스네어, 다음 마디 1박에 크래시
+  var FILL_NOTES = { 4: ['htom', 'htom', 'ltom', 'snare'], 3: ['htom', 'ltom', 'snare'] };
+
   // ───────────────────────── DOM ─────────────────────────
   var $ = function (id) { return document.getElementById(id); };
-  var playBtn, stopBtn, bpmSlider, bpmValue, bpmDown, bpmUp, tapBtn, clearBtn;
-  var presetChips, rhythmPoint, pointText, seqGrid, padGrid, soundStatus;
-  var hcellEls = [], cellEls = [], rowEls = [], padEls = {}, chipEls = {};
+  var playBtn, stopBtn, fillBtn, bpmSlider, bpmValue, bpmDown, bpmUp, tapBtn, clearBtn;
+  var presetChips, catTabs, rhythmPoint, pointText, pointBpm, pointGuitar, applyBpmBtn, autoBpmChk;
+  var seqGrid, seqTitle, padGrid, soundStatus, toastEl;
+  var viewTopBtn, viewPadBtn, topPane, padPane, drumTitle, drumHint, kitSvg;
+  var hcellEls = [], cellEls = [], rowEls = [], padEls = {}, chipEls = {}, pieceEls = {};
 
   // ───────────────────────── 상태 ─────────────────────────
   var state = {
     bpm: 84,
     swing: 0,
     preset: null,
+    category: 'folk',
     pattern: emptyPattern(),
+    beats: 4,
+    perBeat: 4,
+    len: 16,
     playing: false,
     currentStep: -1,
     ready: false,
     loaded: [],
-    failed: []
+    failed: [],
+    view: 'top',
+    autoBpm: true,
+    fillArmed: false,
+    fillBar: -1,
+    fillCrashBar: -1,
+    fillRequests: 0,
+    fillEvents: []
   };
 
   function emptyPattern() {
     var p = [];
     for (var r = 0; r < TRACKS.length; r++) {
       var row = [];
-      for (var s = 0; s < STEPS; s++) row.push(false);
+      for (var s = 0; s < MAX_STEPS; s++) row.push(false);
       p.push(row);
     }
     return p;
   }
-  function patternFromSteps(map) {
+  function patternFromSteps(map, len) {
     var p = emptyPattern();
     Object.keys(map).forEach(function (id) {
       var r = TRACKS.indexOf(id);
       if (r < 0) return;
-      map[id].forEach(function (s) { if (s >= 0 && s < STEPS) p[r][s] = true; });
+      map[id].forEach(function (s) { if (s >= 0 && s < len) p[r][s] = true; });
     });
     return p;
+  }
+  function getPreset(id) {
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === id) return PRESETS[i];
+    return null;
+  }
+  function meterLabel(p) {
+    if (p.beats === 3) return '3/4';
+    if (p.perBeat === 3) return '12/8';
+    return '4/4';
+  }
+  function signatureOf(p) {
+    var len = p.beats * p.perBeat;
+    var pat = patternFromSteps(p.steps, len);
+    return pat.map(function (row) {
+      return row.slice(0, len).map(function (v) { return v ? '1' : '0'; }).join('');
+    });
   }
 
   // ───────────────────────── 오디오 엔진 ─────────────────────────
@@ -128,7 +261,6 @@
       noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
       var d = noiseBuf.getChannelData(0);
       for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-      if (ctx.addEventListener) ctx.addEventListener('statechange', function () {});
     }
     if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
     return ctx;
@@ -167,7 +299,7 @@
     state.ready = (n === total);
     if (n === total) {
       soundStatus.dataset.state = 'ready';
-      soundStatus.textContent = '소리 준비 완료 · CC0 실드럼 샘플 8종';
+      soundStatus.textContent = '소리 준비 완료 · CC0 실드럼 샘플 ' + total + '종';
     } else if (n > 0) {
       soundStatus.dataset.state = 'partial';
       soundStatus.textContent = '샘플 ' + n + '/' + total + ' 로드 · 나머지는 합성음으로 재생돼요';
@@ -266,6 +398,7 @@
       case 'hhc': noise(0.05, 'highpass', 7000, 0.9, 0.35); break;
       case 'hho': noise(0.32, 'highpass', 6000, 0.9, 0.32); break;
       case 'crash': noise(1.1, 'highpass', 4500, 0.6, 0.5); noise(1.1, 'bandpass', 7500, 0.4, 0.3); break;
+      case 'ride': noise(0.9, 'highpass', 5200, 1.1, 0.36); noise(0.45, 'bandpass', 3600, 2.2, 0.24); tone(5200, 5000, 0.04, 0.14); break;
       case 'htom': tone(200, 125, 0.30, 0.75); break;
       case 'ltom': tone(130, 78, 0.42, 0.8); break;
       case 'rim': noise(0.03, 'bandpass', 1900, 6, 0.5); tone(900, 600, 0.04, 0.3); break;
@@ -275,27 +408,61 @@
   // ───────────────────────── 시퀀서 스케줄러 ─────────────────────────
   var TIMER = null, raf = null;
   var LOOKAHEAD = 0.12;       // 앞으로 0.12초까지 미리 예약
-  var nextStep = 0, nextTime = 0;
-  var queue = [];             // { step, time } 화면 점등용
+  var nextStep = 0, nextTime = 0, nextBar = 0;
+  var queue = [];             // { step, time, hits } 화면 점등용
 
-  function stepDur() { return 60 / state.bpm / 4; }
-  function swingOffset(n) { return (state.swing > 0 && (n % 4) >= 2) ? state.swing : 0; }
+  function stepDur() { return 60 / state.bpm / state.perBeat; }
+  function swingOffset(n) {
+    if (state.swing > 0 && state.perBeat === 4 && (n % 4) >= 2) return state.swing;
+    return 0;
+  }
 
   function scheduler() {
     if (!state.playing || !ctx) return;
     var guard = 0;
     while (nextTime < ctx.currentTime + LOOKAHEAD && guard++ < 64) {
-      var step = nextStep;
-      var t = nextTime;
-      for (var i = 0; i < TRACKS.length; i++) {
-        if (state.pattern[i][step]) trigger(TRACKS[i], t, 1);
+      var step = nextStep, t = nextTime, bar = nextBar;
+      var len = state.len, per = state.perBeat;
+      var hits = [];
+      var fillStart = len - per;
+
+      // ① 필인 마디의 마지막 박: 패턴 대신 탐→탐→로우탐→스네어
+      if (state.fillBar === bar && step >= fillStart) {
+        var notes = FILL_NOTES[per] || FILL_NOTES[4];
+        var idx = Math.max(0, Math.min(notes.length - 1, step - fillStart));
+        var fid = notes[idx];
+        trigger(fid, t, 1);
+        hits.push(fid);
+        state.fillEvents.push({ bar: bar, step: step, inst: fid, kind: 'fill' });
+        if (step === len - 1) {
+          state.fillBar = -1;
+          state.fillCrashBar = bar + 1;
+        }
+      } else {
+        for (var i = 0; i < TRACKS.length; i++) {
+          if (state.pattern[i][step]) { trigger(TRACKS[i], t, 1); hits.push(TRACKS[i]); }
+        }
       }
-      queue.push({ step: step, time: t });
+
+      // ② 필인 다음 마디 1박: 크래시 한 번 착지 + 원래 비트 복귀
+      if (step === 0 && state.fillCrashBar === bar) {
+        trigger('crash', t, 1);
+        hits.push('crash');
+        state.fillEvents.push({ bar: bar, step: 0, inst: 'crash', kind: 'crash' });
+        state.fillCrashBar = -1;
+        state.fillArmed = false;
+        updateTransportUI();
+      }
+
+      queue.push({ step: step, time: t, hits: hits });
+
       var d = stepDur();
       var curOff = swingOffset(step);
-      var nxtOff = swingOffset((step + 1) % STEPS);
+      var nxt = (step + 1) % len;
+      var nxtOff = swingOffset(nxt);
       nextTime = t + d * (1 + nxtOff - curOff);
-      nextStep = (step + 1) % STEPS;
+      if (step === len - 1) { nextBar = bar + 1; nextStep = 0; }
+      else { nextStep = step + 1; }
     }
   }
 
@@ -306,7 +473,7 @@
     while (queue.length && queue[0].time <= now + 0.001) {
       var q = queue.shift();
       paintStep(q.step);
-      flashRowPads(q.step);
+      for (var k = 0; k < q.hits.length; k++) flashInstrument(q.hits[k], 140);
     }
     raf = requestAnimationFrame(uiLoop);
   }
@@ -318,8 +485,10 @@
     if (state.playing) return;
     state.playing = true;
     nextStep = 0;
+    nextBar = 0;
     nextTime = c.currentTime + 0.06;
     queue.length = 0;
+    cancelFill(true);
     if (TIMER) clearInterval(TIMER);
     TIMER = setInterval(scheduler, 25);
     scheduler();
@@ -334,7 +503,15 @@
     if (raf) { cancelAnimationFrame(raf); raf = null; }
     killVoices();
     clearStepHighlight();
+    cancelFill(true);
     updateTransportUI();
+  }
+
+  function cancelFill(silent) {
+    state.fillArmed = false;
+    state.fillBar = -1;
+    state.fillCrashBar = -1;
+    if (!silent) updateFillUI();
   }
 
   function killVoices() {
@@ -353,13 +530,23 @@
   function updateTransportUI() {
     playBtn.setAttribute('aria-pressed', state.playing ? 'true' : 'false');
     stopBtn.disabled = !state.playing;
+    fillBtn.disabled = !state.playing;
+    fillBtn.classList.toggle('armed', !!state.fillArmed);
+    fillBtn.dataset.armed = state.fillArmed ? 'true' : 'false';
+    fillBtn.setAttribute('aria-label', state.fillArmed
+      ? '필인 예약됨 — 다음 마디 끝에 필인이 들어가요'
+      : '필인 — 재생 중에 누르면 다음 마디 끝에 탐·스네어·크래시 필인이 한 번 들어가요');
   }
+  function updateFillUI() { updateTransportUI(); }
 
   // ───────────────────────── 화면 그리기 ─────────────────────────
   function buildSeq() {
     seqGrid.innerHTML = '';
+    seqGrid.style.setProperty('--beats', String(state.beats));
+    seqGrid.style.setProperty('--perBeat', String(state.perBeat));
     hcellEls = []; cellEls = []; rowEls = [];
 
+    var len = state.len, beats = state.beats, per = state.perBeat;
     var head = document.createElement('div');
     head.className = 'seq-headline';
     var hl = document.createElement('div');
@@ -368,11 +555,11 @@
     head.appendChild(hl);
     var hb = document.createElement('div');
     hb.className = 'beats';
-    for (var b = 0; b < 4; b++) {
+    for (var b = 0; b < beats; b++) {
       var beat = document.createElement('div');
       beat.className = 'beat';
-      for (var k = 0; k < 4; k++) {
-        var s = b * 4 + k;
+      for (var k = 0; k < per; k++) {
+        var s = b * per + k;
         var hc = document.createElement('span');
         hc.className = 'hcell' + (k === 0 ? ' num' : ' dot');
         hc.dataset.step = String(s);
@@ -387,7 +574,7 @@
     head.appendChild(hb);
     seqGrid.appendChild(head);
 
-    var SUB = ['', ' e', ' &', ' a'];
+    var SUB = (per === 3) ? ['', ' 둘째', ' 셋째'] : ['', ' e', ' &', ' a'];
     for (var r = 0; r < TRACKS.length; r++) {
       var inst = INSTRUMENTS[r];
       var row = document.createElement('div');
@@ -397,30 +584,31 @@
       lab.className = 'seq-label';
       lab.textContent = inst.ko;
       row.appendChild(lab);
-      var beats = document.createElement('div');
-      beats.className = 'beats';
+      var beatsEl = document.createElement('div');
+      beatsEl.className = 'beats';
       cellEls[r] = [];
-      for (var b2 = 0; b2 < 4; b2++) {
+      for (var b2 = 0; b2 < beats; b2++) {
         var bt = document.createElement('div');
         bt.className = 'beat';
-        for (var k2 = 0; k2 < 4; k2++) {
-          var s2 = b2 * 4 + k2;
+        for (var k2 = 0; k2 < per; k2++) {
+          var s2 = b2 * per + k2;
           var c = document.createElement('button');
           c.type = 'button';
           c.className = 'cell';
           c.dataset.track = inst.id;
           c.dataset.step = String(s2);
-          c.setAttribute('aria-label', inst.ko + ' ' + (b2 + 1) + '박' + SUB[k2] + ' 칸');
+          c.setAttribute('aria-label', inst.ko + ' ' + (b2 + 1) + '박' + (SUB[k2] || '') + ' 칸');
           c.setAttribute('aria-pressed', 'false');
           bt.appendChild(c);
           cellEls[r][s2] = c;
         }
-        beats.appendChild(bt);
+        beatsEl.appendChild(bt);
       }
-      row.appendChild(beats);
+      row.appendChild(beatsEl);
       seqGrid.appendChild(row);
       rowEls[r] = row;
     }
+    paintPattern();
   }
 
   function buildPads() {
@@ -441,46 +629,82 @@
     });
   }
 
+  function buildCats() {
+    catTabs.innerHTML = '';
+    CATS.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cat-tab';
+      b.dataset.cat = c.id;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', 'false');
+      b.textContent = c.name;
+      catTabs.appendChild(b);
+    });
+    paintCats();
+  }
+
+  function paintCats() {
+    var tabs = catTabs.querySelectorAll('.cat-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].dataset.cat === state.category;
+      tabs[i].classList.toggle('active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+  }
+
   function buildChips() {
     presetChips.innerHTML = '';
     chipEls = {};
-    PRESETS.forEach(function (p) {
+    var list = PRESETS.filter(function (p) { return p.cat === state.category; });
+    list.forEach(function (p) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip';
       b.dataset.preset = p.id;
-      b.textContent = p.name;
       b.setAttribute('aria-pressed', 'false');
+      var nm = document.createElement('span');
+      nm.className = 'cname';
+      nm.textContent = p.name;
+      var mt = document.createElement('span');
+      mt.className = 'cmeta';
+      mt.textContent = p.bpm + ' BPM · ' + meterLabel(p);
+      b.appendChild(nm); b.appendChild(mt);
       presetChips.appendChild(b);
       chipEls[p.id] = b;
     });
   }
 
   function paintChips() {
-    PRESETS.forEach(function (p) {
-      var active = (state.preset === p.id);
-      chipEls[p.id].classList.toggle('active', active);
-      chipEls[p.id].setAttribute('aria-pressed', active ? 'true' : 'false');
+    Object.keys(chipEls).forEach(function (id) {
+      var active = (state.preset === id);
+      chipEls[id].classList.toggle('active', active);
+      chipEls[id].setAttribute('aria-pressed', active ? 'true' : 'false');
     });
   }
 
   function paintPattern() {
+    var len = state.len;
     for (var r = 0; r < TRACKS.length; r++) {
       var any = false;
-      for (var s = 0; s < STEPS; s++) {
+      var row = cellEls[r] || [];
+      for (var s = 0; s < len; s++) {
         var on = !!state.pattern[r][s];
-        var el = cellEls[r][s];
+        var el = row[s];
+        if (!el) continue;
         el.classList.toggle('on', on);
         el.setAttribute('aria-pressed', on ? 'true' : 'false');
         if (on) any = true;
       }
-      rowEls[r].classList.toggle('is-on', any);
+      if (rowEls[r]) rowEls[r].classList.toggle('is-on', any);
     }
   }
 
   function paintStep(step) {
-    for (var s = 0; s < STEPS; s++) {
+    var len = state.len;
+    for (var s = 0; s < len; s++) {
       var h = hcellEls[s];
+      if (!h) continue;
       if (s === step) {
         h.classList.add('now');
         h.textContent = (h.dataset.dot === '1') ? '●' : h.dataset.num;
@@ -490,71 +714,164 @@
       }
     }
     for (var r = 0; r < TRACKS.length; r++) {
-      var row = cellEls[r];
-      for (var c2 = 0; c2 < STEPS; c2++) {
-        row[c2].classList.toggle('now', c2 === step);
+      var row = cellEls[r] || [];
+      for (var c2 = 0; c2 < len; c2++) {
+        if (row[c2]) row[c2].classList.toggle('now', c2 === step);
       }
     }
     state.currentStep = step;
   }
 
   function clearStepHighlight() {
-    for (var s = 0; s < STEPS; s++) {
-      hcellEls[s].classList.remove('now');
-      hcellEls[s].textContent = hcellEls[s].dataset.num;
+    var len = state.len;
+    for (var s = 0; s < len; s++) {
+      var h = hcellEls[s];
+      if (!h) continue;
+      h.classList.remove('now');
+      h.textContent = h.dataset.num;
     }
     for (var r = 0; r < TRACKS.length; r++) {
-      for (var c2 = 0; c2 < STEPS; c2++) cellEls[r][c2].classList.remove('now');
+      var row = cellEls[r] || [];
+      for (var c2 = 0; c2 < len; c2++) {
+        if (row[c2]) row[c2].classList.remove('now');
+      }
     }
     state.currentStep = -1;
   }
 
-  var padTimers = {};
-  function flashPad(id, cls, ms) {
-    var el = padEls[id];
-    if (!el) return;
-    el.classList.add(cls);
-    clearTimeout(padTimers[id + cls]);
-    padTimers[id + cls] = setTimeout(function () { el.classList.remove(cls); }, ms);
-  }
-  function flashRowPads(step) {
-    for (var r = 0; r < TRACKS.length; r++) {
-      if (state.pattern[r][step]) flashPad(TRACKS[r], 'hit', 100);
+  var hitTimers = {};
+  function flashInstrument(id, ms, padCls) {
+    var el = pieceEls[id];
+    if (el) {
+      el.classList.remove('hit');
+      void el.getBoundingClientRect();   // 같은 피스를 연달아 쳐도 애니메이션이 다시 시작되게
+      el.classList.add('hit');
+      clearTimeout(hitTimers['p:' + id]);
+      hitTimers['p:' + id] = setTimeout(function () { el.classList.remove('hit'); }, ms);
+    }
+    var pad = padEls[id];
+    if (pad) {
+      var cls = padCls || 'hit';
+      pad.classList.add(cls);
+      clearTimeout(hitTimers['d:' + id]);
+      hitTimers['d:' + id] = setTimeout(function () { pad.classList.remove(cls); }, ms);
     }
   }
 
-  // ───────────────────────── 프리셋·패턴 ─────────────────────────
+  // ───────────────────────── 탑뷰 SVG 장식 ─────────────────────────
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS(SVG_NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+    return el;
+  }
+  function decorateKit() {
+    var lathes = document.querySelectorAll('#kitSvg .lathe');
+    for (var i = 0; i < lathes.length; i++) {
+      var g = lathes[i];
+      var cx = +g.dataset.cx, cy = +g.dataset.cy, r0 = +g.dataset.r0, r1 = +g.dataset.r1;
+      var n = +g.dataset.n || 36;
+      for (var k = 0; k < n; k++) {
+        var a = (Math.PI * 2 * k) / n;
+        g.appendChild(svgEl('line', {
+          x1: (cx + Math.cos(a) * r0).toFixed(1), y1: (cy + Math.sin(a) * r0).toFixed(1),
+          x2: (cx + Math.cos(a) * r1).toFixed(1), y2: (cy + Math.sin(a) * r1).toFixed(1)
+        }));
+      }
+      [0.35, 0.62, 0.86].forEach(function (f) {
+        g.appendChild(svgEl('circle', { cx: cx, cy: cy, r: (r0 + (r1 - r0) * f).toFixed(1) }));
+      });
+    }
+    var lugs = document.querySelectorAll('#kitSvg .lugs');
+    for (var j = 0; j < lugs.length; j++) {
+      var lg = lugs[j];
+      var lcx = +lg.dataset.cx, lcy = +lg.dataset.cy, lr = +lg.dataset.r;
+      var ln = +lg.dataset.n || 6, ls = +lg.dataset.size || 2;
+      for (var m = 0; m < ln; m++) {
+        var la = (Math.PI * 2 * m) / ln + Math.PI / 6;
+        lg.appendChild(svgEl('circle', {
+          cx: (lcx + Math.cos(la) * lr).toFixed(1), cy: (lcy + Math.sin(la) * lr).toFixed(1), r: ls
+        }));
+      }
+    }
+  }
+
+  // ───────────────────────── 프리셋·카테고리 ─────────────────────────
+  function updateSeqTitle() {
+    if (state.len === 16) seqTitle.textContent = '16스텝 리듬판';
+    else if (state.beats === 3) seqTitle.textContent = '3/4 왈츠 · 12스텝 리듬판';
+    else if (state.perBeat === 3) seqTitle.textContent = '12/8 셋잇단 · 12스텝 리듬판';
+    else seqTitle.textContent = state.len + '스텝 리듬판';
+  }
+
   function selectPreset(id) {
-    var p = null;
-    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === id) p = PRESETS[i];
+    var p = getPreset(id);
     if (!p) return;
+    var prevLen = state.len, prevBeats = state.beats, prevPer = state.perBeat;
     state.preset = p.id;
+    if (state.category !== p.cat) { state.category = p.cat; buildChips(); }
     state.swing = p.swing || 0;
-    state.pattern = patternFromSteps(p.steps);
+    state.beats = p.beats || 4;
+    state.perBeat = p.perBeat || 4;
+    state.len = state.beats * state.perBeat;
+    var geomChanged = (prevLen !== state.len || prevBeats !== state.beats || prevPer !== state.perBeat);
+    state.pattern = patternFromSteps(p.steps, state.len);
+    if (geomChanged) {
+      buildSeq();
+      cancelFill(true);
+      if (state.playing) {
+        nextStep = 0; nextBar = 0; queue.length = 0;
+        if (ctx) nextTime = Math.max(nextTime, ctx.currentTime + 0.05);
+      }
+    }
+    if (state.autoBpm) setBpm(p.bpm);
     paintPattern();
     paintChips();
+    paintCats();
     pointText.textContent = p.point;
     rhythmPoint.dataset.preset = p.id;
+    pointBpm.textContent = '권장 BPM ' + p.bpm;
+    pointBpm.hidden = false;
+    pointGuitar.textContent = '🎸 기타 주법: ' + p.guitar;
+    pointGuitar.hidden = false;
+    updateApplyBtn();
+    updateSeqTitle();
+  }
+
+  function selectCategory(catId) {
+    if (state.category === catId) { paintCats(); return; }
+    state.category = catId;
+    buildChips();
+    paintCats();
+    var list = PRESETS.filter(function (p) { return p.cat === catId; });
+    if (list.length) selectPreset(list[0].id);
   }
 
   function markCustom() {
     state.preset = null;
     paintChips();
     rhythmPoint.dataset.preset = 'custom';
-    pointText.textContent = '직접 만든 리듬이에요! 칸을 다시 누르면 고치고, 아래 드럼 패드를 두드려도 돼요.';
+    pointText.textContent = '직접 만든 리듬이에요! 칸을 다시 누르면 고치고, 드럼 세트를 두드려도 돼요.';
+    pointBpm.hidden = true;
+    pointGuitar.hidden = true;
+    applyBpmBtn.hidden = true;
   }
 
   function clearPattern() {
     state.pattern = emptyPattern();
     state.preset = null;
     state.swing = 0;
+    cancelFill(true);
     paintPattern();
     paintChips();
     rhythmPoint.dataset.preset = 'none';
-    pointText.textContent = '패턴을 비웠어요. 칸을 찍거나 아래 드럼 패드를 두드려 나만의 리듬을 만들어 보세요.';
+    pointText.textContent = '패턴을 비웠어요. 칸을 찍거나 드럼 세트를 두드려 나만의 리듬을 만들어 보세요.';
+    pointBpm.hidden = true;
+    pointGuitar.hidden = true;
+    applyBpmBtn.hidden = true;
   }
 
-  // ───────────────────────── BPM · TAP ─────────────────────────
+  // ───────────────────────── BPM · TAP · 권장 BPM ─────────────────────────
   function setBpm(v) {
     v = Math.round(Number(v));
     if (!isFinite(v)) return;
@@ -564,6 +881,20 @@
     bpmValue.textContent = String(v);
     var pct = ((v - 60) / (160 - 60)) * 100;
     bpmSlider.style.setProperty('--pct', pct.toFixed(1) + '%');
+    updateApplyBtn();
+  }
+
+  function updateApplyBtn() {
+    var p = getPreset(state.preset);
+    if (!p) { applyBpmBtn.hidden = true; return; }
+    applyBpmBtn.hidden = false;
+    if (state.bpm === p.bpm) {
+      applyBpmBtn.disabled = true;
+      applyBpmBtn.textContent = '권장 BPM 적용됨';
+    } else {
+      applyBpmBtn.disabled = false;
+      applyBpmBtn.textContent = '권장 ' + p.bpm + ' BPM 적용';
+    }
   }
 
   var taps = [];
@@ -583,18 +914,62 @@
     setTimeout(function () { tapBtn.classList.remove('pulse'); }, 110);
   }
 
-  // ───────────────────────── 패드 두드리기 ─────────────────────────
-  function hitPad(id) {
+  // ───────────────────────── 드럼 두드리기 ─────────────────────────
+  function hitInstrument(id) {
+    if (!BY_ID[id]) return;
     ensureCtx();
     trigger(id, undefined, 1);
-    flashPad(id, 'down', 130);
+    flashInstrument(id, 300);
     if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
+  }
+
+  // ───────────────────────── 필인 ─────────────────────────
+  function requestFill() {
+    if (!state.playing || !ctx) return;
+    if (state.fillArmed) {
+      toast('이미 필인이 예약되어 있어요! 이어서 들어갑니다 🔥');
+      return;
+    }
+    var len = state.len, per = state.perBeat;
+    var bar = nextBar;
+    // 지금 마디의 필인 자리(마지막 박)가 이미 예약됐으면 다음 마디에 필인
+    if (nextStep >= len - per) bar = nextBar + 1;
+    state.fillBar = bar;
+    state.fillArmed = true;
+    state.fillRequests++;
+    updateTransportUI();
+    toast('🔥 다음 마디 끝에 필인이 들어가요!');
+  }
+
+  // ───────────────────────── 보기 전환 (탑뷰 / 패드) ─────────────────────────
+  function setView(v) {
+    state.view = (v === 'pad') ? 'pad' : 'top';
+    var top = state.view === 'top';
+    topPane.hidden = !top;
+    padPane.hidden = top;
+    viewTopBtn.classList.toggle('active', top);
+    viewPadBtn.classList.toggle('active', !top);
+    viewTopBtn.setAttribute('aria-pressed', top ? 'true' : 'false');
+    viewPadBtn.setAttribute('aria-pressed', top ? 'false' : 'true');
+    if (drumTitle) drumTitle.innerHTML = top ? '🥁 드럼 세트 <span class="t">탑뷰</span>' : '🔊 드럼 패드 <span class="t">9칸</span>';
+    if (drumHint) drumHint.textContent = top ? '두드리면 바로 소리!' : '패드를 두드리면 바로 소리!';
+  }
+
+  // ───────────────────────── 토스트 ─────────────────────────
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1900);
   }
 
   // ───────────────────────── 이벤트 연결 ─────────────────────────
   function bind() {
     playBtn.addEventListener('click', function () { ensureCtx(); play(); });
     stopBtn.addEventListener('click', function () { stop(); });
+    fillBtn.addEventListener('click', function () { ensureCtx(); requestFill(); });
     bpmSlider.addEventListener('input', function () { setBpm(bpmSlider.value); });
     bpmDown.addEventListener('click', function () { setBpm(state.bpm - 1); });
     bpmUp.addEventListener('click', function () { setBpm(state.bpm + 1); });
@@ -608,11 +983,32 @@
 
     clearBtn.addEventListener('click', clearPattern);
 
+    autoBpmChk.addEventListener('change', function () {
+      state.autoBpm = !!autoBpmChk.checked;
+      toast(state.autoBpm ? '프리셋을 고르면 권장 BPM으로 자동으로 맞춰요' : '프리셋을 골라도 BPM은 그대로 둘게요');
+    });
+
+    applyBpmBtn.addEventListener('click', function () {
+      var p = getPreset(state.preset);
+      if (!p) return;
+      setBpm(p.bpm);
+      toast('권장 BPM ' + p.bpm + '로 맞췄어요!');
+    });
+
+    catTabs.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.cat-tab') : null;
+      if (!b) return;
+      ensureCtx();
+      selectCategory(b.dataset.cat);
+    });
+
     presetChips.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('.chip') : null;
       if (!b) return;
       ensureCtx();
+      var p = getPreset(b.dataset.preset);
       selectPreset(b.dataset.preset);
+      if (p && state.autoBpm && state.bpm === p.bpm) toast(p.name + ' · 권장 BPM ' + p.bpm + '으로 맞췄어요');
     });
 
     seqGrid.addEventListener('click', function (e) {
@@ -621,26 +1017,56 @@
       ensureCtx();
       var r = TRACKS.indexOf(c.dataset.track);
       var s = Number(c.dataset.step);
-      if (r < 0 || !(s >= 0 && s < STEPS)) return;
+      if (r < 0 || !(s >= 0 && s < state.len)) return;
       state.pattern[r][s] = !state.pattern[r][s];
       paintPattern();
       markCustom();
       if (state.pattern[r][s]) trigger(TRACKS[r], undefined, 0.8);  // 켤 때 소리 미리듣기
     });
 
+    // 탑뷰 SVG 피스 두드리기
+    kitSvg.addEventListener('pointerdown', function (e) {
+      var g = e.target.closest ? e.target.closest('[data-inst]') : null;
+      if (!g) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      hitInstrument(g.getAttribute('data-inst'));
+    });
+    var lastKeyHit = 0;
+    kitSvg.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+      var g = e.target.closest ? e.target.closest('[data-inst]') : null;
+      if (!g) return;
+      e.preventDefault();
+      lastKeyHit = Date.now();
+      hitInstrument(g.getAttribute('data-inst'));
+    });
+    kitSvg.addEventListener('click', function (e) {
+      if (e.detail !== 0) return;  // 보조기기(스크린리더)가 만든 click 접근성
+      if (Date.now() - lastKeyHit < 400) return;  // Enter/Space keydown과 겹쳐 두 번 울리지 않게
+      var g = e.target.closest ? e.target.closest('[data-inst]') : null;
+      if (!g) return;
+      hitInstrument(g.getAttribute('data-inst'));
+    });
+    kitSvg.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+    // 패드 보기 두드리기
     padGrid.addEventListener('pointerdown', function (e) {
       var p = e.target.closest ? e.target.closest('.pad') : null;
       if (!p) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       e.preventDefault();
-      hitPad(p.dataset.inst);
+      hitInstrument(p.dataset.inst);
     });
     padGrid.addEventListener('click', function (e) {
       var p = e.target.closest ? e.target.closest('.pad') : null;
       if (!p) return;
-      if (e.detail === 0) hitPad(p.dataset.inst);  // 키보드 Enter/Space 접근성
+      if (e.detail === 0) hitInstrument(p.dataset.inst);  // 키보드 Enter/Space 접근성
     });
     padGrid.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+    viewTopBtn.addEventListener('click', function () { setView('top'); });
+    viewPadBtn.addEventListener('click', function () { setView('pad'); });
 
     // 첫 터치에서 AudioContext 잠금 해제 (iOS·Android 공통)
     ['pointerdown', 'touchstart', 'mousedown', 'keydown'].forEach(function (ev) {
@@ -659,6 +1085,7 @@
 
   // ───────────────────────── 검증용 스냅샷 (읽기 전용) ─────────────────────────
   function snapshot() {
+    var p = getPreset(state.preset);
     return {
       ready: state.ready,
       loaded: state.loaded.slice(),
@@ -667,13 +1094,23 @@
       bpm: state.bpm,
       swing: state.swing,
       preset: state.preset,
+      presetName: p ? p.name : null,
+      presetBpm: p ? p.bpm : null,
+      presetGuitar: p ? p.guitar : null,
+      presetPoint: p ? p.point : null,
+      category: state.category,
+      view: state.view,
+      beats: state.beats,
+      perBeat: state.perBeat,
+      stepLen: state.len,
+      autoBpm: state.autoBpm,
       playing: state.playing,
       currentStep: state.currentStep,
       pattern: state.pattern.map(function (row) {
-        return row.map(function (v) { return v ? '1' : '0'; }).join('');
+        return row.slice(0, state.len).map(function (v) { return v ? '1' : '0'; }).join('');
       }),
       activeCount: state.pattern.reduce(function (n, row) {
-        return n + row.filter(Boolean).length;
+        return n + row.slice(0, state.len).filter(Boolean).length;
       }, 0),
       triggerCounts: Object.assign({}, triggerCounts),
       synthCount: synthCount,
@@ -683,31 +1120,59 @@
         o[k] = Math.round(buffers[k].duration * 1000) / 1000;
         return o;
       }, {}),
-      pointText: pointText ? pointText.textContent : ''
+      pointText: pointText ? pointText.textContent : '',
+      fillArmed: state.fillArmed,
+      fillBar: state.fillBar,
+      fillCrashBar: state.fillCrashBar,
+      fillRequests: state.fillRequests,
+      fillEvents: state.fillEvents.slice(-24)
     };
   }
 
   // ───────────────────────── 시작 ─────────────────────────
   function init() {
-    playBtn = $('playBtn'); stopBtn = $('stopBtn');
+    playBtn = $('playBtn'); stopBtn = $('stopBtn'); fillBtn = $('fillBtn');
     bpmSlider = $('bpmSlider'); bpmValue = $('bpmValue');
     bpmDown = $('bpmDown'); bpmUp = $('bpmUp'); tapBtn = $('tapBtn');
-    clearBtn = $('clearBtn'); presetChips = $('presetChips');
+    clearBtn = $('clearBtn'); presetChips = $('presetChips'); catTabs = $('catTabs');
     rhythmPoint = $('rhythmPoint'); pointText = $('pointText');
-    seqGrid = $('seqGrid'); padGrid = $('padGrid'); soundStatus = $('soundStatus');
+    pointBpm = $('pointBpm'); pointGuitar = $('pointGuitar');
+    applyBpmBtn = $('applyBpmBtn'); autoBpmChk = $('autoBpmChk');
+    seqGrid = $('seqGrid'); seqTitle = $('seqTitle'); padGrid = $('padGrid'); soundStatus = $('soundStatus');
+    toastEl = $('toast');
+    viewTopBtn = $('viewTopBtn'); viewPadBtn = $('viewPadBtn');
+    topPane = $('topPane'); padPane = $('padPane');
+    drumTitle = $('drumTitle'); drumHint = $('drumHint');
+    kitSvg = $('kitSvg');
 
+    ['crash', 'ride', 'htom', 'ltom', 'hho', 'hhc', 'snare', 'rim', 'kick'].forEach(function (id) {
+      pieceEls[id] = document.getElementById('pc-' + id);
+    });
+
+    decorateKit();
     buildSeq();
     buildPads();
+    buildCats();
     buildChips();
     bind();
 
+    setView('top');
     setBpm(84);
+    state.category = 'folk';
+    buildChips();
     selectPreset('eight');
     updateTransportUI();
 
     window.__drumTest = {
       snapshot: snapshot,
-      presets: PRESETS.map(function (p) { return { id: p.id, name: p.name, point: p.point, swing: p.swing }; }),
+      presets: PRESETS.map(function (p) {
+        return {
+          id: p.id, cat: p.cat, name: p.name, bpm: p.bpm, beats: p.beats, perBeat: p.perBeat,
+          stepLen: p.beats * p.perBeat, swing: p.swing, point: p.point, guitar: p.guitar,
+          signature: signatureOf(p)
+        };
+      }),
+      categories: CATS.map(function (c) { return { id: c.id, name: c.name }; }),
       instruments: INSTRUMENTS.map(function (i) { return { id: i.id, ko: i.ko, en: i.en }; })
     };
 
