@@ -1,9 +1,10 @@
-/* 🥁 키타런 드럼 랩 v2 (테스트) — drum.js
-   독립 테스트용 드럼 머신 v2. 기존 kitarun/ 과는 완전히 분리된 화면(drum-test/)에서만 동작한다.
-   · 탑뷰(Top-down) SVG 드럼 세트 + 패드 보기 전환
-   · 카테고리 4개 · 드럼 비트 18종(패턴·권장 BPM·한 줄 리듬 포인트·기타 주법 연결)
-   · 1클릭 필인(탐→탐→로우탐→스네어 → 다음 마디 크래시)
-   · 실드럼 샘플 9종(CC0, Virtuosity Drums) + Web Audio 스케줄러
+/* 🥁 키타런 드럼 랩 v3 (테스트) — drum.js
+   독립 테스트용 드럼 머신 v3. 기존 kitarun/ 과는 완전히 분리된 화면(drum-test/)에서만 동작한다.
+   · (v2 그대로) 탑뷰(Top-down) SVG 드럼 세트 + 패드 보기 전환
+   · (v2 그대로) 카테고리 4개 · 드럼 비트 18종 · 1클릭 필인 · 실드럼 샘플 9종 · 16/12스텝 리듬판
+   · (v3 신규) 🎮 리듬 게임(탑뷰 따라 치기): 18종 비트 자동 채보 · 난이도 3단계(입문/초급/풀세트)
+     · 4/8마디 · 4·3·2·1 카운트인 · 예고 링 수축 · PERFECT/GOOD/MISS · 콤보/점수/정확도/등급
+     · localStorage 최고 기록(18비트×3난이도)·싱크 보정(-150~+150ms)
    · 샘플을 못 불러오면 같은 이름의 합성 드럼으로 대체 재생 */
 (function () {
   'use strict';
@@ -166,6 +167,10 @@
   var presetChips, catTabs, rhythmPoint, pointText, pointBpm, pointGuitar, applyBpmBtn, autoBpmChk;
   var seqGrid, seqTitle, padGrid, soundStatus, toastEl;
   var viewTopBtn, viewPadBtn, topPane, padPane, drumTitle, drumHint, kitSvg;
+  var modeFreeBtn, modeGameBtn, gameHud, gameSettings, kitHint, kitHintOrig = '';
+  var hudScore, hudCombo, hudBars, hudAcc, gameStartBtn, gameStopBtn;
+  var diffIntroBtn, diffBasicBtn, diffFullBtn, diffNote, bars4Btn, bars8Btn, syncSlider, syncVal;
+  var countInEl, judgeFlash, gameRings, resultOverlay, resGrade, resSub, resScore, resPerfect, resGood, resMiss, resCombo, resBest, retryBtn, nextBeatBtn, resCloseBtn;
   var hcellEls = [], cellEls = [], rowEls = [], padEls = {}, chipEls = {}, pieceEls = {};
 
   // ───────────────────────── 상태 ─────────────────────────
@@ -184,6 +189,7 @@
     loaded: [],
     failed: [],
     view: 'top',
+    mode: 'free',
     autoBpm: true,
     fillArmed: false,
     fillBar: -1,
@@ -666,13 +672,20 @@
       var nm = document.createElement('span');
       nm.className = 'cname';
       nm.textContent = p.name;
+      var metaRow = document.createElement('span');
+      metaRow.className = 'chip-meta';
       var mt = document.createElement('span');
       mt.className = 'cmeta';
       mt.textContent = p.bpm + ' BPM · ' + meterLabel(p);
-      b.appendChild(nm); b.appendChild(mt);
+      var gr = document.createElement('span');
+      gr.className = 'cgrade';
+      gr.hidden = true;
+      metaRow.appendChild(mt); metaRow.appendChild(gr);
+      b.appendChild(nm); b.appendChild(metaRow);
       presetChips.appendChild(b);
       chipEls[p.id] = b;
     });
+    paintGrades();
   }
 
   function paintChips() {
@@ -681,6 +694,7 @@
       chipEls[id].classList.toggle('active', active);
       chipEls[id].setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+    paintGrades();
   }
 
   function paintPattern() {
@@ -807,6 +821,8 @@
   function selectPreset(id) {
     var p = getPreset(id);
     if (!p) return;
+    // 게임 모드에서 진행 중에 다른 비트를 고르면 지금 판은 정리한다
+    if (state.mode === 'game' && (G.phase === 'countin' || G.phase === 'play')) stopGame(true);
     var prevLen = state.len, prevBeats = state.beats, prevPer = state.perBeat;
     state.preset = p.id;
     if (state.category !== p.cat) { state.category = p.cat; buildChips(); }
@@ -824,10 +840,11 @@
         if (ctx) nextTime = Math.max(nextTime, ctx.currentTime + 0.05);
       }
     }
-    if (state.autoBpm) setBpm(p.bpm);
+    if (state.autoBpm || state.mode === 'game') setBpm(p.bpm);
     paintPattern();
     paintChips();
     paintCats();
+    updateGameInfo();
     pointText.textContent = p.point;
     rhythmPoint.dataset.preset = p.id;
     pointBpm.textContent = '권장 BPM ' + p.bpm;
@@ -920,6 +937,7 @@
     ensureCtx();
     trigger(id, undefined, 1);
     flashInstrument(id, 300);
+    if (state.mode === 'game') gameTap(id);
     if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
   }
 
@@ -953,6 +971,551 @@
     viewPadBtn.setAttribute('aria-pressed', top ? 'false' : 'true');
     if (drumTitle) drumTitle.innerHTML = top ? '🥁 드럼 세트 <span class="t">탑뷰</span>' : '🔊 드럼 패드 <span class="t">9칸</span>';
     if (drumHint) drumHint.textContent = top ? '두드리면 바로 소리!' : '패드를 두드리면 바로 소리!';
+  }
+
+  // ═════════════════════ v3 · 🎮 리듬 게임 (탑뷰 따라 치기) ═════════════════════
+  var DIFFS = [
+    { id: 'intro', name: '입문',   tracks: ['kick', 'snare', 'rim'],                     note: '입문 — 킥 + 스네어(림샷)만 내가 치고, 나머지는 반주로 들려요.' },
+    { id: 'basic', name: '초급',   tracks: ['kick', 'snare', 'rim', 'hhc', 'hho'],        note: '초급 — 킥 + 스네어(림샷) + 닫힘/열림 하이햇까지 내가 쳐요.' },
+    { id: 'full',  name: '풀세트', tracks: TRACKS.slice(),                               note: '풀세트 — 선택한 비트의 모든 트랙(심벌·탐 포함)을 내가 쳐요.' }
+  ];
+  var G_PERFECT = 0.085;   // ±85ms
+  var G_GOOD = 0.170;      // ±170ms
+  var G_P_SCORE = 100;
+  var G_G_SCORE = 60;
+  var LS_RECORDS = 'kitarun_drum_v3_records';
+  var LS_SYNC = 'kitarun_drum_v3_sync';
+
+  // 예고 링의 목표 테두리 (탑뷰 SVG viewBox 400×530 좌표)
+  var TARGET_GEOM = {
+    crash: { type: 'c', cx: 82,  cy: 92,  r: 62 },
+    ride:  { type: 'c', cx: 308, cy: 98,  r: 74 },
+    htom:  { type: 'c', cx: 146, cy: 220, r: 48 },
+    ltom:  { type: 'c', cx: 254, cy: 228, r: 54 },
+    hho:   { type: 'c', cx: 70,  cy: 330, r: 56 },
+    hhc:   { type: 'c', cx: 70,  cy: 330, r: 28 },
+    snare: { type: 'c', cx: 200, cy: 348, r: 47 },
+    rim:   { type: 'c', cx: 200, cy: 348, r: 64 },
+    kick:  { type: 'r', cx: 200, cy: 471, x: 92, y: 428, w: 216, h: 86, rx: 24 }
+  };
+
+  var G = {
+    phase: 'idle', diff: 'intro', bars: 4, syncMs: 0, syncSec: 0,
+    tStart: 0, t0: 0, tEnd: 0, beatDur: 0, stepDur: 0, barDur: 0,
+    notes: [], back: [], backPtr: 0,
+    total: 0, judged: 0, perfect: 0, good: 0, miss: 0, score: 0, combo: 0, maxCombo: 0,
+    curBar: 0, countNum: -1, lastJudge: null, result: null,
+    records: {}
+  };
+  var gRaf = null;
+
+  function getDiff(id) {
+    for (var i = 0; i < DIFFS.length; i++) if (DIFFS[i].id === id) return DIFFS[i];
+    return DIFFS[0];
+  }
+  function gradeOf(acc) { return acc >= 90 ? 'S' : acc >= 80 ? 'A' : acc >= 65 ? 'B' : 'C'; }
+  function gradeRank(g) { return ({ C: 1, B: 2, A: 3, S: 4 })[g] || 0; }
+  function accuracyNow() {
+    if (!G.judged) return 100;
+    return (G.perfect * 100 + G.good * G_G_SCORE) / G.judged;
+  }
+
+  // localStorage (기록·싱크 보정)
+  function loadRecords() {
+    try {
+      var raw = localStorage.getItem(LS_RECORDS);
+      var o = raw ? JSON.parse(raw) : {};
+      G.records = (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+    } catch (e) { G.records = {}; }
+  }
+  function saveRecords() {
+    try { localStorage.setItem(LS_RECORDS, JSON.stringify(G.records)); } catch (e) {}
+  }
+  function loadSync() {
+    try {
+      var v = parseInt(localStorage.getItem(LS_SYNC), 10);
+      if (isFinite(v)) G.syncMs = Math.max(-150, Math.min(150, v));
+    } catch (e) {}
+    G.syncSec = G.syncMs / 1000;
+  }
+  function saveSync() {
+    try { localStorage.setItem(LS_SYNC, String(G.syncMs)); } catch (e) {}
+  }
+  function paintSync() {
+    if (!syncSlider || !syncVal) return;
+    syncSlider.value = String(G.syncMs);
+    syncVal.textContent = (G.syncMs > 0 ? '+' : '') + G.syncMs + 'ms';
+  }
+  function recordBetter(a, b) {
+    if (!b) return true;
+    if (gradeRank(a.grade) !== gradeRank(b.grade)) return gradeRank(a.grade) > gradeRank(b.grade);
+    if (a.acc !== b.acc) return a.acc > b.acc;
+    return a.score > b.score;
+  }
+
+  // 프리셋 칩 옆 최고 등급 배지 (현재 난이도 기준 · 18종 × 3난이도)
+  function paintGrades() {
+    Object.keys(chipEls).forEach(function (id) {
+      var chip = chipEls[id];
+      var el = chip.querySelector ? chip.querySelector('.cgrade') : null;
+      if (!el) return;
+      var rec = G.records[id + '|' + G.diff];
+      if (rec && rec.grade) {
+        el.hidden = false;
+        el.textContent = rec.grade;
+        el.className = 'cgrade g-' + rec.grade;
+        el.setAttribute('title', '최고 기록 ' + rec.grade + ' · ' + rec.score + '점 (정확도 ' + rec.acc + '%)');
+        el.setAttribute('aria-label', '최고 등급 ' + rec.grade);
+      } else {
+        el.hidden = true;
+        el.textContent = '';
+        el.className = 'cgrade';
+        el.removeAttribute('title');
+      }
+    });
+  }
+
+  // 18종 비트 자동 채보: 패턴의 스텝 → 절대 시각(sec). 스윙은 스케줄러와 같은 방식으로 누적.
+  function chartFor(p, diffId, bpm, bars) {
+    var per = p.perBeat || 4;
+    var len = (p.beats || 4) * per;
+    var d = 60 / bpm / per;
+    var swing = p.swing || 0;
+    function off(n) { return (swing > 0 && per === 4 && (n % 4) >= 2) ? swing : 0; }
+    var st = [0];
+    for (var n = 1; n < len; n++) st[n] = st[n - 1] + d * (1 + off(n) - off(n - 1));
+    var barDur = len * d;
+    var mine = getDiff(diffId).tracks;
+    var notes = [], back = [];
+    for (var b = 0; b < bars; b++) {
+      for (var s = 0; s < len; s++) {
+        var t = b * barDur + st[s];
+        for (var r = 0; r < TRACKS.length; r++) {
+          var id = TRACKS[r];
+          if (!(p.steps[id] && p.steps[id].indexOf(s) >= 0)) continue;
+          if (mine.indexOf(id) >= 0) notes.push({ inst: id, bar: b, step: s, t: t });
+          else back.push({ inst: id, bar: b, step: s, t: t });
+        }
+      }
+    }
+    back.sort(function (a, b2) { return a.t - b2.t; });
+    return { notes: notes, back: back, barDur: barDur, beatDur: 60 / bpm, stepDur: d, len: len };
+  }
+
+  // ── 예고 링 ──
+  function clearRings() {
+    if (gameRings) gameRings.innerHTML = '';
+  }
+  function buildRings(notes) {
+    clearRings();
+    notes.forEach(function (n) {
+      var geo = TARGET_GEOM[n.inst];
+      if (!geo || !gameRings) return;
+      var grp = svgEl('g', { 'class': 'note-ring', 'data-inst': n.inst });
+      var tgt, shr;
+      if (geo.type === 'r') {
+        tgt = svgEl('rect', { 'class': 'ring-target', x: geo.x, y: geo.y, width: geo.w, height: geo.h, rx: geo.rx });
+        shr = svgEl('rect', { 'class': 'ring-shrink', x: geo.x, y: geo.y, width: geo.w, height: geo.h, rx: geo.rx });
+      } else {
+        tgt = svgEl('circle', { 'class': 'ring-target', cx: geo.cx, cy: geo.cy, r: geo.r });
+        shr = svgEl('circle', { 'class': 'ring-shrink', cx: geo.cx, cy: geo.cy, r: geo.r });
+      }
+      grp.appendChild(tgt); grp.appendChild(shr);
+      gameRings.appendChild(grp);
+      n.el = grp; n.shrink = shr; n.geo = geo; n.shown = false; n.snapped = false; n.lastScale = 0;
+    });
+  }
+  function hideRing(n, flashClass) {
+    if (!n.el) return;
+    n.el.classList.remove('show', 'snap');
+    n.shown = false;
+    if (flashClass) {
+      n.el.classList.add(flashClass);
+      (function (el, cls) { setTimeout(function () { el.classList.remove(cls); }, 190); })(n.el, flashClass);
+    }
+  }
+  function updateRings(now) {
+    var ahead = G.beatDur;
+    for (var i = 0; i < G.notes.length; i++) {
+      var n = G.notes[i];
+      if (!n.el || n.judged) continue;
+      var dt = n.at - now;
+      if (dt <= ahead && dt >= -0.09) {
+        if (!n.shown) { n.shown = true; n.el.classList.add('show'); }
+        var frac = Math.max(0, Math.min(1, dt / ahead));
+        var s = 1 + 0.55 * frac;          // 1박 전 1.55배 → 겹치는 순간 1.0배
+        n.lastScale = Math.round(s * 1000) / 1000;
+        n.shrink.setAttribute('transform',
+          'translate(' + n.geo.cx + ' ' + n.geo.cy + ') scale(' + s.toFixed(3) + ') translate(' + (-n.geo.cx) + ' ' + (-n.geo.cy) + ')');
+        if (!n.snapped && dt <= 0.022) { n.snapped = true; n.el.classList.add('snap'); }
+        if (n.snapped && dt > 0.06) { n.snapped = false; n.el.classList.remove('snap'); }
+      } else if (n.shown) {
+        n.shown = false; n.el.classList.remove('show', 'snap');
+      }
+    }
+  }
+
+  // ── 판정 · HUD ──
+  function flashJudge(res) {
+    if (!judgeFlash) return;
+    judgeFlash.textContent = res;
+    judgeFlash.className = 'judge-flash ' + res.toLowerCase();
+    void judgeFlash.offsetWidth;
+    judgeFlash.classList.add('show');
+  }
+  function bumpStat(el) {
+    if (!el || !el.parentNode) return;
+    var p = el.parentNode;
+    p.classList.remove('bump');
+    void p.offsetWidth;
+    p.classList.add('bump');
+  }
+  function updateHud(bump) {
+    if (!hudScore) return;
+    hudScore.textContent = String(G.score);
+    hudCombo.textContent = String(G.combo);
+    hudBars.textContent = (G.curBar < 0 ? 0 : G.curBar) + '/' + G.bars;
+    hudAcc.textContent = (G.judged ? Math.round(accuracyNow()) : 100) + '%';
+    if (bump) { bumpStat(hudScore); bumpStat(hudCombo); }
+  }
+  function updateGameButtons() {
+    if (!gameStartBtn) return;
+    var playing = (G.phase === 'countin' || G.phase === 'play');
+    gameStartBtn.disabled = playing;
+    gameStopBtn.disabled = !playing;
+    gameStartBtn.textContent = (G.phase === 'result') ? '▶ 다시 시작' : '▶ 시작';
+  }
+  function updateGameInfo() {
+    if (!diffNote) return;
+    var d = getDiff(G.diff);
+    var txt = d.note;
+    if (state.mode === 'game') {
+      var p = getPreset(state.preset);
+      if (p) {
+        var ch = chartFor(p, G.diff, p.bpm, G.bars);
+        txt += ' · 이 비트 노트 ' + ch.notes.length + '개';
+      }
+    }
+    diffNote.textContent = txt;
+  }
+
+  function judge(n, res, now) {
+    if (n.judged) return;
+    n.judged = true;
+    n.result = res;
+    if (res === 'PERFECT') { G.perfect++; G.score += G_P_SCORE; G.combo++; }
+    else if (res === 'GOOD') { G.good++; G.score += G_G_SCORE; G.combo++; }
+    else { G.miss++; G.combo = 0; }
+    if (G.combo > G.maxCombo) G.maxCombo = G.combo;
+    G.judged++;
+    G.lastJudge = {
+      inst: n.inst, res: res, bar: n.bar, step: n.step,
+      rawMs: Math.round((now - n.time) * 1000),
+      adjMs: Math.round((now - n.at) * 1000),
+      syncMs: G.syncMs
+    };
+    if (res === 'MISS') hideRing(n, 'miss');
+    else hideRing(n, 'hit');
+    flashJudge(res);
+    updateHud(true);
+  }
+  function processMisses(now) {
+    for (var i = 0; i < G.notes.length; i++) {
+      var n = G.notes[i];
+      if (n.judged) continue;
+      if (now > n.at + G_GOOD) judge(n, 'MISS', now);
+    }
+  }
+  // 탑뷰 피스 터치 → 그 순간 가장 가까운 내 노트를 판정 (벌점 없는 빈 터치는 그냥 소리만)
+  function gameTap(id) {
+    if (G.phase !== 'play' || !ctx) return;
+    var now = ctx.currentTime;
+    var best = null, bestAbs = 1e9;
+    for (var i = 0; i < G.notes.length; i++) {
+      var n = G.notes[i];
+      if (n.judged || n.inst !== id) continue;
+      if (n.at - now > G_GOOD) continue;
+      var ab = Math.abs(now - n.at);
+      if (ab <= G_GOOD && ab < bestAbs) { best = n; bestAbs = ab; }
+    }
+    if (!best) return;
+    judge(best, bestAbs <= G_PERFECT ? 'PERFECT' : 'GOOD', now);
+  }
+
+  function showCount(n) {
+    if (G.countNum === n || !countInEl) return;
+    G.countNum = n;
+    countInEl.hidden = false;
+    countInEl.innerHTML = '<span>' + n + '</span>';
+  }
+
+  function gameLoop() {
+    gRaf = null;
+    if (G.phase !== 'countin' && G.phase !== 'play') return;
+    if (!ctx) return;
+    var now = ctx.currentTime;
+    if (G.phase === 'countin') {
+      var idx = Math.floor((now - G.tStart) / G.beatDur);
+      if (idx >= 0) showCount(4 - Math.min(3, idx));
+      if (now >= G.t0) { G.phase = 'play'; if (countInEl) countInEl.hidden = true; }
+    }
+    if (G.phase === 'play') {
+      var bar = Math.min(G.bars, Math.floor((now - G.t0) / G.barDur) + 1);
+      if (bar !== G.curBar) { G.curBar = bar; updateHud(); }
+      updateRings(now);
+      processMisses(now);
+      while (G.backPtr < G.back.length && G.back[G.backPtr].time <= now) {
+        flashInstrument(G.back[G.backPtr].inst, 130);
+        G.backPtr++;
+      }
+      if (now >= G.tEnd) { finishGame(); return; }
+    }
+    gRaf = requestAnimationFrame(gameLoop);
+  }
+
+  function resetGameIdle() {
+    if (gRaf) { cancelAnimationFrame(gRaf); gRaf = null; }
+    G.phase = 'idle';
+    G.notes = []; G.back = []; G.backPtr = 0; G.total = 0;
+    G.judged = 0; G.perfect = 0; G.good = 0; G.miss = 0; G.score = 0; G.combo = 0; G.maxCombo = 0;
+    G.curBar = 0; G.countNum = -1; G.lastJudge = null; G.result = null;
+    if (countInEl) countInEl.hidden = true;
+    clearRings();
+    updateHud();
+    updateGameButtons();
+  }
+
+  function startGame() {
+    if (state.mode !== 'game') return;
+    var c = ensureCtx();
+    if (!c) { toast('이 기기에서는 소리를 낼 수 없어요'); return; }
+    if (c.state === 'suspended') { try { c.resume(); } catch (e) {} }
+    if (state.playing) stop();
+    hideResult();
+    var p = getPreset(state.preset);
+    if (!p) { selectPreset('eight'); p = getPreset('eight'); }
+    if (!p) return;
+    setBpm(p.bpm);                       // 게임은 비트의 권장 BPM으로 진행
+    if (gRaf) { cancelAnimationFrame(gRaf); gRaf = null; }
+    killVoices();
+    G.syncSec = G.syncMs / 1000;
+    var chart = chartFor(p, G.diff, state.bpm, G.bars);
+    var beat = 60 / state.bpm;
+    var tStart = c.currentTime + 0.14;
+    var t0 = tStart + 4 * beat;
+    G.beatDur = beat; G.stepDur = chart.stepDur; G.barDur = chart.barDur;
+    G.tStart = tStart; G.t0 = t0; G.tEnd = t0 + G.bars * chart.barDur;
+    G.notes = chart.notes.map(function (n) {
+      var time = t0 + n.t;
+      return { inst: n.inst, bar: n.bar, step: n.step, time: time, at: time + G.syncSec, judged: false, result: null, el: null, shrink: null, geo: null, shown: false, snapped: false, lastScale: 0 };
+    });
+    G.back = chart.back.map(function (b) { return { inst: b.inst, time: t0 + b.t }; });
+    G.backPtr = 0;
+    G.total = G.notes.length; G.judged = 0; G.perfect = 0; G.good = 0; G.miss = 0;
+    G.score = 0; G.combo = 0; G.maxCombo = 0; G.curBar = 0; G.countNum = -1;
+    G.lastJudge = null; G.result = null;
+    G.phase = 'countin';
+    buildRings(G.notes);
+    // 4·3·2·1 카운트인 (림샷 클릭, "1"은 크게)
+    for (var k = 0; k < 4; k++) trigger('rim', tStart + k * beat, k === 3 ? 1 : 0.78);
+    // 반주 트랙은 자동으로 예약 재생
+    for (var bi = 0; bi < G.back.length; bi++) trigger(G.back[bi].inst, G.back[bi].time, 0.72);
+    if (countInEl) { countInEl.hidden = false; countInEl.innerHTML = ''; }
+    G.countNum = -1;
+    showCount(4);                 // 시작하자마자 "4"부터 크게 표시
+    updateGameInfo();
+    updateHud();
+    updateGameButtons();
+    if (!gRaf) gRaf = requestAnimationFrame(gameLoop);
+  }
+
+  function stopGame(silent) {
+    if (gRaf) { cancelAnimationFrame(gRaf); gRaf = null; }
+    var wasRunning = (G.phase === 'countin' || G.phase === 'play');
+    if (wasRunning) killVoices();
+    resetGameIdle();
+    if (wasRunning && !silent) toast('리듬 게임을 그만뒀어요');
+  }
+
+  function finishGame() {
+    if (gRaf) { cancelAnimationFrame(gRaf); gRaf = null; }
+    var now = ctx ? ctx.currentTime : 0;
+    for (var i = 0; i < G.notes.length; i++) if (!G.notes[i].judged) judge(G.notes[i], 'MISS', now);
+    G.phase = 'result';
+    G.curBar = G.bars;
+    if (countInEl) countInEl.hidden = true;
+    for (var j = 0; j < G.notes.length; j++) if (G.notes[j].el) { G.notes[j].el.classList.remove('show', 'snap', 'hit', 'miss'); G.notes[j].shown = false; }
+    var acc = accuracyNow();
+    var accR = Math.round(acc * 10) / 10;
+    var grade = gradeOf(acc);
+    var p = getPreset(state.preset);
+    var key = state.preset + '|' + G.diff;
+    var prev = G.records[key] || null;
+    var cand = { grade: grade, score: G.score, acc: accR, maxCombo: G.maxCombo, bars: G.bars, at: Date.now() };
+    var isBest = recordBetter(cand, prev);
+    if (isBest) { G.records[key] = cand; saveRecords(); }
+    var best = G.records[key] || cand;
+    G.result = {
+      preset: state.preset, presetName: p ? p.name : '', diff: G.diff, bars: G.bars,
+      grade: grade, acc: accR, score: G.score, perfect: G.perfect, good: G.good, miss: G.miss,
+      maxCombo: G.maxCombo, total: G.total, isBest: isBest, prevBest: !!prev,
+      bestGrade: best.grade, bestScore: best.score
+    };
+    updateHud();
+    updateGameButtons();
+    paintGrades();
+    showResult(G.result);
+  }
+
+  function showResult(res) {
+    if (!resultOverlay) return;
+    resGrade.textContent = res.grade;
+    resGrade.className = 'result-grade g-' + res.grade;
+    resSub.textContent = res.presetName + ' · ' + getDiff(res.diff).name + ' · ' + res.bars + '마디 · 정확도 ' + res.acc + '%';
+    resScore.textContent = String(res.score);
+    resPerfect.textContent = String(res.perfect);
+    resGood.textContent = String(res.good);
+    resMiss.textContent = String(res.miss);
+    resCombo.textContent = String(res.maxCombo);
+    if (res.isBest) resBest.textContent = (res.prevBest ? '🏆 신기록! ' : '🏆 첫 기록! ') + res.grade + ' · ' + res.score + '점';
+    else resBest.textContent = '최고 기록 ' + res.bestGrade + ' · ' + res.bestScore + '점 (이번 ' + res.grade + ' · ' + res.score + '점)';
+    resultOverlay.hidden = false;
+    try { retryBtn.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function hideResult() {
+    if (resultOverlay) resultOverlay.hidden = true;
+  }
+  function closeResult() {
+    hideResult();
+    if (G.phase === 'result') { G.phase = 'idle'; updateGameButtons(); }
+  }
+  function retryGame() {
+    hideResult();
+    startGame();
+  }
+  function nextBeat() {
+    var idx = -1;
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === state.preset) { idx = i; break; }
+    var nxt = PRESETS[(idx + 1) % PRESETS.length];
+    hideResult();
+    if (G.phase === 'result') G.phase = 'idle';
+    selectPreset(nxt.id);
+    toast('다음 비트 · ' + nxt.name);
+    startGame();
+  }
+
+  // ── 난이도 · 마디 · 싱크 보정 ──
+  function setDiff(id) {
+    if (G.phase === 'countin' || G.phase === 'play') { toast('게임 중에는 난이도를 바꿀 수 없어요'); return; }
+    G.diff = getDiff(id).id;
+    [[diffIntroBtn, 'intro'], [diffBasicBtn, 'basic'], [diffFullBtn, 'full']].forEach(function (pair) {
+      if (!pair[0]) return;
+      var on = pair[1] === G.diff;
+      pair[0].classList.toggle('active', on);
+      pair[0].setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    updateGameInfo();
+    paintGrades();
+  }
+  function setBars(n) {
+    if (G.phase === 'countin' || G.phase === 'play') { toast('게임 중에는 마디 수를 바꿀 수 없어요'); return; }
+    G.bars = (Number(n) === 8) ? 8 : 4;
+    [[bars4Btn, 4], [bars8Btn, 8]].forEach(function (pair) {
+      if (!pair[0]) return;
+      var on = pair[1] === G.bars;
+      pair[0].classList.toggle('active', on);
+      pair[0].setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    updateGameInfo();
+    updateHud();
+  }
+  function setSyncMs(v) {
+    v = Math.max(-150, Math.min(150, Math.round(Number(v))));
+    if (!isFinite(v)) v = 0;
+    G.syncMs = v;
+    G.syncSec = v / 1000;
+    paintSync();
+    saveSync();
+    if (G.phase === 'countin' || G.phase === 'play') {
+      for (var i = 0; i < G.notes.length; i++) G.notes[i].at = G.notes[i].time + G.syncSec;
+    }
+  }
+
+  // ── 모드 전환 (🥁 자유 연주 · 리듬판 | 🎮 리듬 게임) ──
+  function paintMode() {
+    var game = state.mode === 'game';
+    if (modeFreeBtn) {
+      modeFreeBtn.classList.toggle('active', !game);
+      modeFreeBtn.setAttribute('aria-selected', game ? 'false' : 'true');
+      modeFreeBtn.setAttribute('aria-pressed', game ? 'false' : 'true');
+      modeGameBtn.classList.toggle('active', game);
+      modeGameBtn.setAttribute('aria-selected', game ? 'true' : 'false');
+      modeGameBtn.setAttribute('aria-pressed', game ? 'true' : 'false');
+    }
+  }
+  function setMode(mode) {
+    mode = (mode === 'game') ? 'game' : 'free';
+    if (state.mode === mode) { paintMode(); return; }
+    state.mode = mode;
+    document.body.classList.toggle('mode-game', mode === 'game');
+    if (mode === 'game') {
+      if (state.playing) stop();
+      setView('top');
+      if (gameHud) gameHud.hidden = false;
+      if (gameSettings) gameSettings.hidden = false;
+      if (drumTitle) drumTitle.innerHTML = '🎮 리듬 게임 <span class="t">탑뷰 따라 치기</span>';
+      if (drumHint) drumHint.textContent = '골드 링이 겹치는 순간 두드려요!';
+      if (kitHint) kitHint.textContent = '골드 링이 북·심벌 위로 수축해요 · 링이 겹치는 순간 톡 치면 PERFECT! (반주 트랙은 자동으로 울려요)';
+      var p = getPreset(state.preset);
+      if (p) setBpm(p.bpm);
+      resetGameIdle();
+      updateGameInfo();
+      paintGrades();
+      updateGameButtons();
+    } else {
+      stopGame(true);
+      hideResult();
+      if (gameHud) gameHud.hidden = true;
+      if (gameSettings) gameSettings.hidden = true;
+      clearRings();
+      if (kitHint) kitHint.textContent = kitHintOrig;
+      setView(state.view);
+    }
+    paintMode();
+  }
+
+  // 검증용 리듬 게임 스냅샷 (읽기 전용)
+  function gameSnapshot() {
+    var now = ctx ? ctx.currentTime : 0;
+    var next = null, rings = [];
+    for (var i = 0; i < G.notes.length; i++) {
+      var n = G.notes[i];
+      if (!next && !n.judged) {
+        next = { inst: n.inst, bar: n.bar, step: n.step, time: n.time, at: n.at, remainMs: Math.round((n.at - now) * 1000) };
+      }
+      if (n.el && n.el.classList.contains('show')) rings.push({ inst: n.inst, bar: n.bar, step: n.step, scale: n.lastScale, snap: n.el.classList.contains('snap') });
+    }
+    return {
+      phase: G.phase, diff: G.diff, bars: G.bars, syncMs: G.syncMs,
+      score: G.score, combo: G.combo, maxCombo: G.maxCombo,
+      perfect: G.perfect, good: G.good, miss: G.miss, judged: G.judged, total: G.total,
+      accuracy: Math.round(accuracyNow() * 10) / 10, curBar: G.curBar,
+      now: Math.round(now * 1000) / 1000, tStart: G.tStart, t0: G.t0, tEnd: G.tEnd,
+      beatDur: G.beatDur, barDur: G.barDur, countNum: G.countNum, rings: rings,
+      next: next, lastJudge: G.lastJudge, result: G.result, records: Object.assign({}, G.records)
+    };
+  }
+  function chartInfo(presetId, diffId, bars) {
+    var p = getPreset(presetId) || getPreset('eight');
+    var chart = chartFor(p, getDiff(diffId).id, p.bpm, bars || 4);
+    var counts = {}, bcounts = {};
+    chart.notes.forEach(function (n) { counts[n.inst] = (counts[n.inst] || 0) + 1; });
+    chart.back.forEach(function (n) { bcounts[n.inst] = (bcounts[n.inst] || 0) + 1; });
+    return {
+      preset: p.id, diff: getDiff(diffId).id, bars: bars || 4, bpm: p.bpm, len: chart.len,
+      barDur: chart.barDur, total: chart.notes.length, counts: counts,
+      backTotal: chart.back.length, backCounts: bcounts, notes: chart.notes
+    };
   }
 
   // ───────────────────────── 토스트 ─────────────────────────
@@ -1008,7 +1571,11 @@
       ensureCtx();
       var p = getPreset(b.dataset.preset);
       selectPreset(b.dataset.preset);
-      if (p && state.autoBpm && state.bpm === p.bpm) toast(p.name + ' · 권장 BPM ' + p.bpm + '으로 맞췄어요');
+      if (state.mode === 'game') {
+        if (p) toast(p.name + ' 선택 · ▶ 시작을 누르세요');
+      } else if (p && state.autoBpm && state.bpm === p.bpm) {
+        toast(p.name + ' · 권장 BPM ' + p.bpm + '으로 맞췄어요');
+      }
     });
 
     seqGrid.addEventListener('click', function (e) {
@@ -1068,6 +1635,22 @@
     viewTopBtn.addEventListener('click', function () { setView('top'); });
     viewPadBtn.addEventListener('click', function () { setView('pad'); });
 
+    // ── v3: 모드 전환 · 리듬 게임 ──
+    modeFreeBtn.addEventListener('click', function () { ensureCtx(); setMode('free'); });
+    modeGameBtn.addEventListener('click', function () { ensureCtx(); setMode('game'); });
+    gameStartBtn.addEventListener('click', function () { ensureCtx(); startGame(); });
+    gameStopBtn.addEventListener('click', function () { stopGame(false); });
+    diffIntroBtn.addEventListener('click', function () { setDiff('intro'); });
+    diffBasicBtn.addEventListener('click', function () { setDiff('basic'); });
+    diffFullBtn.addEventListener('click', function () { setDiff('full'); });
+    bars4Btn.addEventListener('click', function () { setBars(4); });
+    bars8Btn.addEventListener('click', function () { setBars(8); });
+    syncSlider.addEventListener('input', function () { setSyncMs(syncSlider.value); });
+    retryBtn.addEventListener('click', function () { ensureCtx(); retryGame(); });
+    nextBeatBtn.addEventListener('click', function () { ensureCtx(); nextBeat(); });
+    resCloseBtn.addEventListener('click', function () { closeResult(); });
+    resultOverlay.addEventListener('click', function (e) { if (e.target === resultOverlay) closeResult(); });
+
     // 첫 터치에서 AudioContext 잠금 해제 (iOS·Android 공통)
     ['pointerdown', 'touchstart', 'mousedown', 'keydown'].forEach(function (ev) {
       document.addEventListener(ev, function () {
@@ -1125,7 +1708,9 @@
       fillBar: state.fillBar,
       fillCrashBar: state.fillCrashBar,
       fillRequests: state.fillRequests,
-      fillEvents: state.fillEvents.slice(-24)
+      fillEvents: state.fillEvents.slice(-24),
+      mode: state.mode,
+      game: gameSnapshot()
     };
   }
 
@@ -1144,11 +1729,27 @@
     topPane = $('topPane'); padPane = $('padPane');
     drumTitle = $('drumTitle'); drumHint = $('drumHint');
     kitSvg = $('kitSvg');
+    kitHint = $('kitHint');
+    if (kitHint) kitHintOrig = kitHint.textContent;
+    modeFreeBtn = $('modeFreeBtn'); modeGameBtn = $('modeGameBtn');
+    gameHud = $('gameHud'); gameSettings = $('gameSettings');
+    hudScore = $('hudScore'); hudCombo = $('hudCombo'); hudBars = $('hudBars'); hudAcc = $('hudAcc');
+    gameStartBtn = $('gameStartBtn'); gameStopBtn = $('gameStopBtn');
+    diffIntroBtn = $('diffIntroBtn'); diffBasicBtn = $('diffBasicBtn'); diffFullBtn = $('diffFullBtn');
+    diffNote = $('diffNote'); bars4Btn = $('bars4Btn'); bars8Btn = $('bars8Btn');
+    syncSlider = $('syncSlider'); syncVal = $('syncVal');
+    countInEl = $('countIn'); judgeFlash = $('judgeFlash'); gameRings = $('gameRings');
+    resultOverlay = $('resultOverlay'); resGrade = $('resGrade'); resSub = $('resSub'); resScore = $('resScore');
+    resPerfect = $('resPerfect'); resGood = $('resGood'); resMiss = $('resMiss'); resCombo = $('resCombo');
+    resBest = $('resBest'); retryBtn = $('retryBtn'); nextBeatBtn = $('nextBeatBtn'); resCloseBtn = $('resCloseBtn');
 
     ['crash', 'ride', 'htom', 'ltom', 'hho', 'hhc', 'snare', 'rim', 'kick'].forEach(function (id) {
       pieceEls[id] = document.getElementById('pc-' + id);
     });
 
+    loadRecords();
+    loadSync();
+    paintSync();
     decorateKit();
     buildSeq();
     buildPads();
@@ -1165,6 +1766,9 @@
 
     window.__drumTest = {
       snapshot: snapshot,
+      game: gameSnapshot,
+      chart: chartInfo,
+      diffs: DIFFS.map(function (d) { return { id: d.id, name: d.name, tracks: d.tracks.slice() }; }),
       presets: PRESETS.map(function (p) {
         return {
           id: p.id, cat: p.cat, name: p.name, bpm: p.bpm, beats: p.beats, perBeat: p.perBeat,

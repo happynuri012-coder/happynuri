@@ -7,8 +7,8 @@
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="theme-color" content="#0B1426">
 <meta name="format-detection" content="telephone=no">
-<title>🥁 키타런 드럼 랩 v2 (테스트)</title>
-<meta name="description" content="기존 키타런과 분리된 독립 테스트 화면 v2 — 위에서 내려다보는 탑뷰 드럼 세트, 카테고리별 드럼 비트 18종, 1클릭 필인, 16/12스텝 리듬판으로 리듬을 두드려 보는 드럼 테스트 웹앱입니다.">
+<title>🥁 키타런 드럼 랩 v3 (테스트) — 탑뷰 드럼 · 리듬 게임</title>
+<meta name="description" content="기존 키타런과 분리된 독립 테스트 화면 v3 — 위에서 내려다보는 탑뷰 드럼 세트, 카테고리별 드럼 비트 18종, 1클릭 필인, 16/12스텝 리듬판에 더해 예고 링을 따라 치는 🎮 탑뷰 리듬 게임(입문·초급·풀세트)을 즐기는 드럼 테스트 웹앱입니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="./drum.css">
@@ -17,10 +17,16 @@
 <main class="wrap">
 
   <header class="hero">
-    <div class="hero-badge">KITARUN DRUM LAB · v2 TEST</div>
-    <h1>🥁 키타런 드럼 랩 <span class="t">v2 (테스트)</span></h1>
-    <p class="sub">탑뷰 드럼 세트 · 드럼 비트 18종 · 1클릭 필인</p>
+    <div class="hero-badge">KITARUN DRUM LAB · v3 TEST</div>
+    <h1>🥁 키타런 드럼 랩 <span class="t">v3 (테스트)</span></h1>
+    <p class="sub">탑뷰 드럼 세트 · 드럼 비트 18종 · 🎮 리듬 게임</p>
   </header>
+
+  <!-- 0. 모드 전환 (자유 연주 / 리듬 게임) -->
+  <nav class="mode-switch" id="modeSwitch" role="tablist" aria-label="플레이 모드 전환">
+    <button id="modeFreeBtn" class="mode-btn active" type="button" role="tab" aria-selected="true" aria-pressed="true" data-mode="free">🥁 자유 연주 · 리듬판</button>
+    <button id="modeGameBtn" class="mode-btn" type="button" role="tab" aria-selected="false" aria-pressed="false" data-mode="game">🎮 리듬 게임</button>
+  </nav>
 
   <div class="board">
     <div class="col-main">
@@ -43,6 +49,38 @@
         <button id="bpmDown" class="btn-step" type="button" aria-label="BPM 1 내리기">−</button>
         <input id="bpmSlider" type="range" min="60" max="160" step="1" value="84" aria-label="BPM 60에서 160">
         <button id="bpmUp" class="btn-step" type="button" aria-label="BPM 1 올리기">+</button>
+      </div>
+    </div>
+
+    <!-- 1-0. 리듬 게임 설정 (게임 모드 전용) -->
+    <div id="gameSettings" class="game-settings" hidden>
+      <div class="gs-head">
+        <h2>🎮 리듬 게임 설정</h2>
+        <span class="hint">비트를 고르고 ▶ 시작!</span>
+      </div>
+      <div class="gs-row">
+        <span class="lbl">난이도</span>
+        <div class="seg" role="group" aria-label="난이도 3단계">
+          <button id="diffIntroBtn" class="seg-btn active" type="button" data-diff="intro" aria-pressed="true">입문</button>
+          <button id="diffBasicBtn" class="seg-btn" type="button" data-diff="basic" aria-pressed="false">초급</button>
+          <button id="diffFullBtn" class="seg-btn" type="button" data-diff="full" aria-pressed="false">풀세트</button>
+        </div>
+      </div>
+      <p id="diffNote" class="gs-note">입문 — 킥 + 스네어(림샷)만 내가 치고, 나머지는 반주로 들려요.</p>
+      <div class="gs-row">
+        <span class="lbl">길이</span>
+        <div class="seg seg-two" role="group" aria-label="마디 수">
+          <button id="bars4Btn" class="seg-btn active" type="button" data-bars="4" aria-pressed="true">4마디</button>
+          <button id="bars8Btn" class="seg-btn" type="button" data-bars="8" aria-pressed="false">8마디</button>
+        </div>
+      </div>
+      <div class="gs-sync">
+        <div class="gs-sync-top">
+          <label class="lbl" for="syncSlider">⚙️ 싱크 보정</label>
+          <strong id="syncVal">0ms</strong>
+        </div>
+        <input id="syncSlider" type="range" min="-150" max="150" step="5" value="0" aria-label="싱크 보정 -150ms에서 150ms — 소리가 밀리면 오른쪽(+)으로">
+        <p class="gs-hint">블루투스 이어폰은 소리가 조금 밀릴 수 있어요. 폰 스피커를 권장해요.</p>
       </div>
     </div>
 
@@ -91,7 +129,22 @@
       <h2 id="drumTitle">🥁 드럼 세트 <span class="t">탑뷰</span></h2>
       <span class="hint" id="drumHint">두드리면 바로 소리!</span>
     </div>
-    <div class="view-switch" role="group" aria-label="드럼 보기 방식">
+
+    <!-- 2-0. 리듬 게임 HUD -->
+    <div id="gameHud" class="game-hud" hidden>
+      <div class="hud-stats">
+        <div class="hud-stat"><span class="hk">점수</span><strong id="hudScore">0</strong></div>
+        <div class="hud-stat"><span class="hk">콤보</span><strong id="hudCombo">0</strong></div>
+        <div class="hud-stat"><span class="hk">마디</span><strong id="hudBars">0/4</strong></div>
+        <div class="hud-stat"><span class="hk">정확도</span><strong id="hudAcc">100%</strong></div>
+      </div>
+      <div class="hud-actions">
+        <button id="gameStartBtn" class="btn-gstart" type="button">▶ 시작</button>
+        <button id="gameStopBtn" class="btn-gstop" type="button" disabled>⏹ 그만하기</button>
+      </div>
+    </div>
+
+    <div class="view-switch" id="viewSwitch" role="group" aria-label="드럼 보기 방식">
       <button id="viewTopBtn" class="vbtn active" type="button" aria-pressed="true">🥁 드럼 세트(탑뷰)</button>
       <button id="viewPadBtn" class="vbtn" type="button" aria-pressed="false">🔊 패드</button>
     </div>
@@ -246,9 +299,14 @@
             </g>
             <rect class="ripple" x="92" y="428" width="216" height="86" rx="24"/>
           </g>
+
+          <!-- 리듬 게임 예고 링 오버레이 (v3) -->
+          <g id="gameRings" class="game-rings" pointer-events="none"></g>
         </svg>
+        <div id="countIn" class="count-in" hidden aria-hidden="true"></div>
+        <div id="judgeFlash" class="judge-flash" aria-hidden="true"></div>
       </div>
-      <p class="kit-hint">드럼을 위에서 내려다본 세트예요 · 심벌·북·킥 페달을 직접 두드려 보세요 (스네어 테두리와 하이햇 바깥 링은 각각 림샷·열림햇!)</p>
+      <p class="kit-hint" id="kitHint">드럼을 위에서 내려다본 세트예요 · 심벌·북·킥 페달을 직접 두드려 보세요 (스네어 테두리와 하이햇 바깥 링은 각각 림샷·열림햇!)</p>
     </div>
 
     <div id="padPane" class="pane" hidden>
@@ -265,6 +323,29 @@
   </footer>
 
 </main>
+
+<!-- 리듬 게임 결과 카드 (v3) -->
+<div id="resultOverlay" class="result-overlay" hidden>
+  <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="result-grade" id="resGrade">S</div>
+    <h3 id="resultTitle">🎮 리듬 게임 결과</h3>
+    <p id="resSub" class="res-sub"></p>
+    <div class="res-score"><span>점수</span><strong id="resScore">0</strong></div>
+    <div class="res-grid">
+      <div class="res-perfect"><span>PERFECT</span><strong id="resPerfect">0</strong></div>
+      <div class="res-good"><span>GOOD</span><strong id="resGood">0</strong></div>
+      <div class="res-miss"><span>MISS</span><strong id="resMiss">0</strong></div>
+      <div class="res-combo"><span>최대 콤보</span><strong id="resCombo">0</strong></div>
+    </div>
+    <p id="resBest" class="res-best"></p>
+    <div class="res-actions">
+      <button id="retryBtn" type="button">🔄 다시 도전</button>
+      <button id="nextBeatBtn" type="button">➡️ 다음 비트</button>
+    </div>
+    <button id="resCloseBtn" class="res-close" type="button">✕ 닫기</button>
+  </div>
+</div>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="./drum.js"></script>
 </body>
