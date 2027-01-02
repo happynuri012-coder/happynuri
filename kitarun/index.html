@@ -4248,6 +4248,44 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
   /* 가사 오버레이는 전체 화면을 덮되 본문은 760px 칼럼으로 */
   .lyrics-overlay { padding-left: max(16px, calc(50vw - 380px + 16px)); padding-right: max(16px, calc(50vw - 380px + 16px)); }
 }
+
+/* ═══════════ 🥁 연주 탭 악기 스위치(🎸 기타 | 🥁 드럼) + 드럼 스튜디오 래퍼 (2027-01-02 드럼 통합) ═══════════ */
+/* 스위치 바 — 🎸 연주 탭(.app.page-play)에서만 보인다. 44px 이상 터치 타깃 · 390/360 한 줄 */
+.kr-play-mode-bar{ display:none; flex-wrap:wrap; align-items:stretch; gap:6px; padding:8px 10px 4px; }
+.app.page-play .kr-play-mode-bar{ display:flex; }
+.kr-play-mode-btn{ flex:1 1 0; min-width:0; min-height:46px; height:46px; padding:0 8px; border-radius:12px;
+  border:1px solid rgba(212,166,58,.45); background:linear-gradient(180deg,#1b2e52 0%,#131f38 100%);
+  color:#c8d4e6; font-family:inherit; font-size:14px; font-weight:800; letter-spacing:-.01em; line-height:1;
+  cursor:pointer; touch-action:manipulation; white-space:nowrap;
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  transition:transform .06s ease, background .15s ease, box-shadow .15s ease, color .15s ease; }
+.kr-play-mode-btn:active{ transform:scale(.98); }
+.kr-play-mode-btn.active{ background:linear-gradient(135deg,#f7dc8a 0%,#e5c158 46%,#c79a34 100%); color:#1c1503; border-color:#ffe9a6;
+  box-shadow:0 4px 14px rgba(229,193,88,.30), inset 0 1px 0 rgba(255,255,255,.35); }
+.kr-play-mode-btn[aria-busy="true"]{ opacity:.72; }
+.kr-play-mode-note{ display:none; flex:1 1 100%; margin:0; font-size:11.5px; font-weight:700; color:#ffb3b3; text-align:center; }
+.kr-play-mode-note.show{ display:block; }
+/* 드럼 스튜디오 래퍼 — .app.play-drum 일 때만 표시하고, 그때 기타 연주 덱(.workspace)은 숨긴다 */
+#krDrumView[hidden]{ display:none !important; }
+#krDrumView{ display:none; }
+.app.play-drum #krDrumView:not([hidden]){ display:block; }
+.app.play-drum .workspace{ display:none !important; }
+/* 드럼 화면 맨 위 — 대표님 확정 위트 배너 (딥네이비 · 골드) */
+.kr-drum-wit{ display:flex; align-items:center; justify-content:center; gap:8px; margin:0 0 10px; padding:11px 12px; border-radius:14px;
+  background:linear-gradient(135deg,#1a2d52 0%,#0e1b33 55%,#1b2a4a 100%);
+  border:1px solid rgba(229,193,88,.58);
+  box-shadow:0 8px 22px rgba(2,7,19,.45), inset 0 1px 0 rgba(255,255,255,.07); }
+.kr-drum-wit-text{ margin:0; min-width:0; text-align:center; font-size:15px; font-weight:900; letter-spacing:-.02em; line-height:1.3;
+  color:#F5D97E; text-shadow:0 0 14px rgba(229,193,88,.38); word-break:keep-all; }
+.kr-drum-wit-ico{ flex:0 0 auto; font-size:17px; line-height:1; }
+#krDrumView.mode-game .kr-drum-wit{ display:none; }
+/* 👂 비트 퀴즈: 정답 해설이 펼쳐지면 드럼 카드가 자연스럽게 늘어나게 — 작은 화면에서 해설·다음 문제 버튼이 하단 푸터에 가리지 않도록 */
+#krDrumView.mode-game.sub-quiz .drums{ height:auto; min-height:calc(100dvh - 104px - var(--krd-top, 0px)); }
+@media (max-width:370px){
+  .kr-drum-wit-text{ font-size:13.6px; }
+  .kr-drum-wit{ gap:6px; padding:10px 9px; }
+  .kr-play-mode-btn{ font-size:13.5px; min-height:44px; height:44px; }
+}
 </style>
 </head>
 <body>
@@ -4532,6 +4570,587 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     <button type="button" class="kr-soft-reset-btn" id="krSoftResetBtn" title="소리·화면 설정만 처음 상태로 되돌립니다 (곡·MR 보관함은 그대로)">🔄 소리·화면만 초기화 <small>BPM·음색·지판·EQ·볼륨·반복·속도·키만 되돌림 · 🎸 코드 악보함·🎵 MR 보관함 유지</small></button>
     <div class="kr-soft-reset-status" id="krSoftResetStatus" aria-live="polite"></div>
   </section>
+
+  <!-- 🎸🥁 연주 탭 악기 스위치 — 기본값은 🎸 기타(기존 연주 화면 그대로), 🥁 드럼을 처음 누를 때 드럼 CSS·JS를 지연 로딩 -->
+  <div class="kr-play-mode-bar" id="krPlayModeBar" role="group" aria-label="연주 악기 선택">
+    <button type="button" class="kr-play-mode-btn active" id="krPlayModeGuitar" data-playmode="guitar" aria-pressed="true">🎸 기타</button>
+    <button type="button" class="kr-play-mode-btn" id="krPlayModeDrum" data-playmode="drum" aria-pressed="false">🥁 드럼</button>
+    <p class="kr-play-mode-note" id="krPlayModeNote" role="status" aria-live="polite"></p>
+  </div>
+
+<!-- 🥁 드럼 스튜디오 (연주 탭 안 · 🥁 드럼 스위치 첫 클릭 시 drum/drum.css · drum/drum.js 지연 로딩) -->
+<div id="krDrumView" hidden>
+<div class="wrap">
+
+  <!-- 🥁 대표님 확정 위트 배너 -->
+  <div class="kr-drum-wit" id="krDrumWit" role="note">
+    <span class="kr-drum-wit-ico" aria-hidden="true">🥁</span>
+    <p class="kr-drum-wit-text">기타만 있는 줄 알았죠? 드럼도 연습해요!</p>
+    <span class="kr-drum-wit-ico" aria-hidden="true">🥁</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-badge">KITARUN DRUM STUDIO</div>
+    <h1>🥁 키타런 드럼 스튜디오 <span class="t">드럼 랩</span></h1>
+    <p class="sub">탑뷰 드럼 세트 · 드럼 비트 32종 · 🎮 리듬 게임 3종</p>
+  </header>
+
+  <!-- 0. 모드 전환 (자유 연주 / 리듬 게임) -->
+  <nav class="mode-switch" id="krd_modeSwitch" role="tablist" aria-label="플레이 모드 전환">
+    <button id="krd_modeFreeBtn" class="mode-btn active" type="button" role="tab" aria-selected="true" aria-pressed="true" data-mode="free">🥁 자유 연주 · 리듬판</button>
+    <button id="krd_modeGameBtn" class="mode-btn" type="button" role="tab" aria-selected="false" aria-pressed="false" data-mode="game">🎮 리듬 게임</button>
+  </nav>
+
+  <!-- 0-1. 리듬 게임 선택 3탭 서브바 (v4.0 · 게임 모드 전용) -->
+  <nav id="krd_gameSubBar" class="game-subbar" role="tablist" aria-label="리듬 게임 3종 선택" hidden>
+    <button id="krd_gameSubTop" class="sub-btn active" type="button" role="tab" aria-selected="true" aria-pressed="true" data-sub="top">🥁 탑뷰 따라 치기</button>
+    <button id="krd_gameSubLane" class="sub-btn" type="button" role="tab" aria-selected="false" aria-pressed="false" data-sub="lane">⚡ 노트 레인</button>
+    <button id="krd_gameSubQuiz" class="sub-btn" type="button" role="tab" aria-selected="false" aria-pressed="false" data-sub="quiz">👂 비트 퀴즈</button>
+  </nav>
+
+  <div class="board">
+    <div class="col-main">
+  <!-- 1. 컨트롤 바 -->
+  <section class="card control" aria-label="재생 컨트롤">
+    <div class="transport">
+      <button id="krd_playBtn" class="btn-play" type="button" aria-pressed="false">▶ 재생</button>
+      <button id="krd_stopBtn" class="btn-stop" type="button" disabled>⏹ 정지</button>
+      <button id="krd_fillBtn" class="btn-fill" type="button" disabled aria-label="필인 — 재생 중에 누르면 다음 마디 끝에 탐·스네어·크래시 필인이 한 번 들어가요">🔥 필인</button>
+    </div>
+    <p id="krd_fillNote" class="fill-note">재생 중 <strong>🔥 필인</strong>을 누르면 다음 마디 끝에 <strong>탐→탐→로우탐→스네어</strong> 필인, 이어서 크래시가 한 번 들어가요.</p>
+
+    <div class="tempo">
+      <div class="tempo-top">
+        <span class="lbl">템포</span>
+        <span class="bpm-val"><strong id="krd_bpmValue">84</strong> BPM</span>
+        <button id="krd_tapBtn" class="btn-tap" type="button" aria-label="탭 템포 — 박자에 맞춰 두드리면 BPM이 맞춰져요">TAP</button>
+      </div>
+      <div class="tempo-ctl">
+        <button id="krd_bpmDown" class="btn-step" type="button" aria-label="BPM 1 내리기">−</button>
+        <input id="krd_bpmSlider" type="range" min="60" max="160" step="1" value="84" aria-label="BPM 60에서 160">
+        <button id="krd_bpmUp" class="btn-step" type="button" aria-label="BPM 1 올리기">+</button>
+      </div>
+    </div>
+
+    <!-- 1-0. 리듬 게임 설정 (게임 모드 전용) -->
+    <div id="krd_gameSettings" class="game-settings" hidden>
+      <div class="gs-head">
+        <h2>🎮 리듬 게임 설정</h2>
+        <span class="hint">비트를 고르고 ▶ 시작!</span>
+      </div>
+      <div class="gs-row" id="krd_diffRow">
+        <span class="lbl">난이도</span>
+        <div class="seg" role="group" aria-label="난이도 3단계">
+          <button id="krd_diffIntroBtn" class="seg-btn active" type="button" data-diff="intro" aria-pressed="true">입문</button>
+          <button id="krd_diffBasicBtn" class="seg-btn" type="button" data-diff="basic" aria-pressed="false">초급</button>
+          <button id="krd_diffFullBtn" class="seg-btn" type="button" data-diff="full" aria-pressed="false">풀세트</button>
+        </div>
+      </div>
+      <p id="krd_diffNote" class="gs-note">입문 — 킥 + 스네어(림샷)만 내가 치고, 나머지는 반주로 들려요.</p>
+      <div class="gs-row">
+        <span class="lbl">길이</span>
+        <div class="seg seg-two" role="group" aria-label="마디 수">
+          <button id="krd_bars4Btn" class="seg-btn active" type="button" data-bars="4" aria-pressed="true">4마디</button>
+          <button id="krd_bars8Btn" class="seg-btn" type="button" data-bars="8" aria-pressed="false">8마디</button>
+        </div>
+      </div>
+      <!-- v3.2: 속도 조절 (원터치 배속 · −/+ · BPM 슬라이더) -->
+      <div id="krd_gameSpeedBlock" class="gs-speed" aria-label="게임 속도 조절">
+        <div class="gs-speed-top">
+          <span class="lbl" id="krd_gameSpeedLbl">속도 (BPM)</span>
+          <span class="gs-speed-now"><strong id="krd_gameBpmVal">84</strong> BPM</span>
+          <span id="krd_gameSpeedMult" class="gs-mult" aria-live="polite">×1.00</span>
+        </div>
+        <div class="spd-chips" role="group" aria-label="원터치 배속 — 권장 BPM 기준">
+          <button id="krd_speedSlowBtn" class="spd-chip" type="button" data-mult="0.75" aria-pressed="false"><span class="spd-l">🐢 느리게</span><b>0.75×</b></button>
+          <button id="krd_speedNormBtn" class="spd-chip" type="button" data-mult="1" aria-pressed="false"><span class="spd-l">● 보통</span><b>1.0×</b></button>
+          <button id="krd_speedFastBtn" class="spd-chip" type="button" data-mult="1.25" aria-pressed="false"><span class="spd-l">🐇 빠르게</span><b>1.25×</b></button>
+        </div>
+        <div class="gs-speed-ctl">
+          <button id="krd_gameBpmDown" class="btn-step gs-step" type="button" aria-label="게임 속도 BPM 1 내리기">−</button>
+          <input id="krd_gameBpmSlider" type="range" min="60" max="160" step="1" value="84" aria-label="게임 속도 BPM 60에서 160">
+          <button id="krd_gameBpmUp" class="btn-step gs-step" type="button" aria-label="게임 속도 BPM 1 올리기">+</button>
+        </div>
+        <p id="krd_gameSpeedNote" class="gs-speed-note">권장 84 BPM 기준 · 🐢 63 · ● 84 · 🐇 105</p>
+      </div>
+      <div class="gs-sync">
+        <div class="gs-sync-top">
+          <label class="lbl" for="krd_syncSlider">⚙️ 싱크 보정</label>
+          <strong id="krd_syncVal">0ms</strong>
+        </div>
+        <input id="krd_syncSlider" type="range" min="-150" max="150" step="5" value="0" aria-label="싱크 보정 -150ms에서 150ms — 소리가 밀리면 오른쪽(+)으로">
+        <p class="gs-hint">블루투스 이어폰은 소리가 조금 밀릴 수 있어요. 폰 스피커를 권장해요.</p>
+      </div>
+    </div>
+
+    <div class="presets-head">
+      <span class="lbl">드럼 비트 <strong>32종</strong></span>
+      <button id="krd_clearBtn" class="btn-clear" type="button">🧹 지우기</button>
+    </div>
+    <div id="krd_catTabs" class="cat-tabs" role="tablist" aria-label="드럼 비트 카테고리 5종"></div>
+    <div id="krd_presetChips" class="chips" role="group" aria-label="드럼 비트 프리셋"></div>
+
+    <div id="krd_rhythmPoint" class="point" role="status" aria-live="polite">
+      <span class="point-tag">한 줄 리듬 포인트</span>
+      <span id="krd_pointText">프리셋을 고르면 리듬 포인트가 여기에 나와요.</span>
+      <div class="point-meta">
+        <span id="krd_pointBpm" class="meta-pill">권장 BPM 84</span>
+        <span id="krd_pointGuitar" class="meta-pill guitar">🎸 기타 주법: 고고 8비트 (4/4)</span>
+      </div>
+      <div class="point-actions">
+        <label class="auto-bpm" for="krd_autoBpmChk">
+          <input type="checkbox" id="krd_autoBpmChk" checked>
+          <span>권장 BPM 자동 적용</span>
+        </label>
+        <button id="krd_applyBpmBtn" class="btn-apply" type="button">권장 BPM 적용됨</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 리듬 시퀀서 -->
+  <section class="card seq" aria-label="리듬 시퀀서">
+    <div class="sec-head">
+      <h2 id="krd_seqTitle">16스텝 리듬판</h2>
+      <span class="hint" id="krd_seqHint">칸을 누르면 켜지고 꺼져요</span>
+    </div>
+    <div id="krd_seqGrid" class="seq-grid"></div>
+    <div class="seq-legend">
+      <span><i class="lg lg-on"></i>켜진 칸</span>
+      <span><i class="lg lg-now"></i>지금 흐르는 칸</span>
+    </div>
+  </section>
+
+    </div>
+
+  <!-- 2. 드럼 세트 (탑뷰 / 패드) -->
+  <section class="card drums" aria-label="드럼 세트">
+    <div class="sec-head">
+      <h2 id="krd_drumTitle">🥁 드럼 세트 <span class="t">탑뷰</span></h2>
+      <span class="hint" id="krd_drumHint">두드리면 바로 소리!</span>
+    </div>
+
+    <!-- 2-0. 리듬 게임 HUD -->
+    <div id="krd_gameHud" class="game-hud" hidden>
+      <div class="hud-stats">
+        <div class="hud-stat"><span class="hk">점수</span><strong id="krd_hudScore">0</strong></div>
+        <div class="hud-stat"><span class="hk">콤보</span><strong id="krd_hudCombo">0</strong></div>
+        <div class="hud-stat"><span class="hk">마디</span><strong id="krd_hudBars">0/4</strong></div>
+        <div class="hud-stat"><span class="hk">정확도</span><strong id="krd_hudAcc">100%</strong></div>
+      </div>
+      <div class="hud-guide">
+        <span id="krd_diffBadge" class="hud-badge" aria-live="polite">입문: 킥 · 스네어 2개만 치면 돼요!</span>
+        <button id="krd_gameHelpBtn" class="btn-help" type="button" aria-haspopup="dialog" aria-controls="krd_helpOverlay">❓ 게임 방법</button>
+      </div>
+      <div class="hud-actions">
+        <button id="krd_hudSpeedBtn" class="btn-gspeed" type="button" aria-label="게임 속도 84 BPM — 눌러서 조절">
+          <span class="hgs-k">⚡ 속도 <i id="krd_hudSpeedMul">×1.00</i></span>
+          <strong id="krd_hudSpeedVal">84 BPM</strong>
+        </button>
+        <button id="krd_gameStartBtn" class="btn-gstart" type="button">▶ 시작</button>
+        <button id="krd_gameStopBtn" class="btn-gstop" type="button" disabled>⏹ 그만하기</button>
+      </div>
+      <!-- v3.3: 게임 보조 토글 (양엄지 버튼 · 메트로놈 클릭) -->
+      <div class="hud-toggles" role="group" aria-label="게임 보조 토글">
+        <button id="krd_thumbToggle" class="toggle-chip on" type="button" aria-pressed="true" aria-label="양엄지 버튼 켜짐 — 누르면 끄기">🎮 엄지 버튼 <b>ON</b></button>
+        <button id="krd_metroToggle" class="toggle-chip on" type="button" aria-pressed="true" aria-label="메트로놈 켜짐 — 누르면 끄기">🥁 메트로놈 <b>ON</b></button>
+      </div>
+    </div>
+
+    <div class="view-switch" id="krd_viewSwitch" role="group" aria-label="드럼 보기 방식">
+      <button id="krd_viewTopBtn" class="vbtn active" type="button" aria-pressed="true">🥁 드럼 세트(탑뷰)</button>
+      <button id="krd_viewPadBtn" class="vbtn" type="button" aria-pressed="false">🔊 패드</button>
+    </div>
+
+    <div id="krd_topPane" class="pane">
+      <div class="kit-stage">
+        <svg id="krd_kitSvg" class="kit-svg" viewBox="0 0 400 530" role="group" aria-label="탑뷰 드럼 세트 — 심벌과 북, 킥 페달을 눌러 소리를 내세요">
+          <defs>
+            <radialGradient id="krd_gCym" cx="36%" cy="30%" r="78%">
+              <stop offset="0%" stop-color="#FFF4CC"/>
+              <stop offset="22%" stop-color="#F3D57C"/>
+              <stop offset="48%" stop-color="#E2BC55"/>
+              <stop offset="76%" stop-color="#C09534"/>
+              <stop offset="100%" stop-color="#8E6A20"/>
+            </radialGradient>
+            <radialGradient id="krd_gBell" cx="40%" cy="35%" r="72%">
+              <stop offset="0%" stop-color="#FFFBE8"/>
+              <stop offset="45%" stop-color="#F5D97E"/>
+              <stop offset="100%" stop-color="#B88A2C"/>
+            </radialGradient>
+            <radialGradient id="krd_gHead" cx="38%" cy="32%" r="82%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="55%" stop-color="#F1ECDF"/>
+              <stop offset="86%" stop-color="#D6CEBB"/>
+              <stop offset="100%" stop-color="#B3AA95"/>
+            </radialGradient>
+            <linearGradient id="krd_gRim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F7E29A"/>
+              <stop offset="45%" stop-color="#E5C158"/>
+              <stop offset="100%" stop-color="#9A7626"/>
+            </linearGradient>
+            <linearGradient id="krd_gPedal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#223C6C"/>
+              <stop offset="100%" stop-color="#0E1B34"/>
+            </linearGradient>
+            <filter id="krd_fShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4.5" flood-color="#020713" flood-opacity="0.62"/>
+            </filter>
+          </defs>
+
+          <!-- 크래시 심벌 (위쪽 왼편) -->
+          <g class="piece cym" id="krd_pc-crash" data-inst="crash" role="button" tabindex="0" aria-label="크래시 심벌 — 누르면 소리가 나요">
+            <circle class="glow" cx="82" cy="92" r="70"/>
+            <g class="art">
+              <circle cx="82" cy="92" r="62" fill="url(#gCym)" stroke="url(#gRim)" stroke-width="2.5" filter="url(#fShadow)"/>
+              <g class="lathe" data-cx="82" data-cy="92" data-r0="13" data-r1="60" data-n="48" pointer-events="none"></g>
+              <circle cx="82" cy="92" r="60.5" fill="none" stroke="#FFF1C0" stroke-opacity=".35" stroke-width="1"/>
+              <circle cx="82" cy="92" r="11" fill="url(#gBell)" stroke="#FFE9A6" stroke-width="1.5"/>
+              <circle cx="82" cy="92" r="3" fill="#6E5216"/>
+            </g>
+            <circle class="ripple" cx="82" cy="92" r="62"/>
+            <text class="plabel" x="82" y="19">크래시</text>
+          </g>
+
+          <!-- 라이드 심벌 (위쪽 오른편) -->
+          <g class="piece cym" id="krd_pc-ride" data-inst="ride" role="button" tabindex="0" aria-label="라이드 심벌 — 누르면 소리가 나요">
+            <circle class="glow" cx="308" cy="98" r="82"/>
+            <g class="art">
+              <circle cx="308" cy="98" r="74" fill="url(#gCym)" stroke="url(#gRim)" stroke-width="2.5" filter="url(#fShadow)"/>
+              <g class="lathe" data-cx="308" data-cy="98" data-r0="16" data-r1="72" data-n="64" pointer-events="none"></g>
+              <circle cx="308" cy="98" r="72.5" fill="none" stroke="#FFF1C0" stroke-opacity=".35" stroke-width="1"/>
+              <circle cx="308" cy="98" r="12" fill="url(#gBell)" stroke="#FFE9A6" stroke-width="1.5"/>
+              <circle cx="308" cy="98" r="3.2" fill="#6E5216"/>
+            </g>
+            <circle class="ripple" cx="308" cy="98" r="74"/>
+            <text class="plabel" x="308" y="19">라이드</text>
+          </g>
+
+          <!-- 하이탐 -->
+          <g class="piece drum" id="krd_pc-htom" data-inst="htom" role="button" tabindex="0" aria-label="하이탐 — 누르면 소리가 나요">
+            <circle class="glow" cx="146" cy="220" r="53"/>
+            <g class="art">
+              <circle cx="146" cy="220" r="48" fill="url(#gRim)" filter="url(#fShadow)"/>
+              <circle cx="146" cy="220" r="42" fill="url(#gHead)" stroke="#8E8470" stroke-width="1.2"/>
+              <circle cx="146" cy="220" r="42" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1"/>
+              <g class="lugs" data-cx="146" data-cy="220" data-r="45" data-n="6" data-size="2" pointer-events="none"></g>
+            </g>
+            <circle class="ripple" cx="146" cy="220" r="48"/>
+            <text class="plabel onhead" x="146" y="225">하이탐</text>
+          </g>
+
+          <!-- 로우탐 -->
+          <g class="piece drum" id="krd_pc-ltom" data-inst="ltom" role="button" tabindex="0" aria-label="로우탐 — 누르면 소리가 나요">
+            <circle class="glow" cx="254" cy="228" r="59"/>
+            <g class="art">
+              <circle cx="254" cy="228" r="54" fill="url(#gRim)" filter="url(#fShadow)"/>
+              <circle cx="254" cy="228" r="48" fill="url(#gHead)" stroke="#8E8470" stroke-width="1.2"/>
+              <circle cx="254" cy="228" r="48" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1"/>
+              <g class="lugs" data-cx="254" data-cy="228" data-r="51" data-n="8" data-size="2.1" pointer-events="none"></g>
+            </g>
+            <circle class="ripple" cx="254" cy="228" r="54"/>
+            <text class="plabel onhead" x="254" y="233">로우탐</text>
+          </g>
+
+          <!-- 하이햇 — 바깥 링=열림, 안쪽 원=닫힘 -->
+          <g class="piece cym ring" id="krd_pc-hho" data-inst="hho" role="button" tabindex="0" aria-label="열림 하이햇 — 하이햇 바깥 테두리를 누르면 소리가 나요">
+            <path class="glow" fill-rule="evenodd" d="M14 330a56 56 0 1 0 112 0a56 56 0 1 0-112 0ZM42 330a28 28 0 1 1 56 0a28 28 0 1 1-56 0Z"/>
+            <g class="art">
+              <path d="M14 330a56 56 0 1 0 112 0a56 56 0 1 0-112 0ZM42 330a28 28 0 1 1 56 0a28 28 0 1 1-56 0Z" fill="url(#gCym)" fill-rule="evenodd" stroke="url(#gRim)" stroke-width="2.2" filter="url(#fShadow)"/>
+              <g class="lathe" data-cx="70" data-cy="330" data-r0="30" data-r1="54.5" data-n="36" pointer-events="none"></g>
+              <circle cx="70" cy="330" r="54.5" fill="none" stroke="#FFF1C0" stroke-opacity=".32" stroke-width="1"/>
+            </g>
+            <path class="ripple" fill-rule="evenodd" d="M14 330a56 56 0 1 0 112 0a56 56 0 1 0-112 0ZM42 330a28 28 0 1 1 56 0a28 28 0 1 1-56 0Z"/>
+            <text class="plabel onring" x="70" y="293" style="font-size:10.5px">열림</text>
+            <text class="plabel" x="70" y="263">하이햇</text>
+          </g>
+          <g class="piece cym" id="krd_pc-hhc" data-inst="hhc" role="button" tabindex="0" aria-label="닫힘 하이햇 — 하이햇 안쪽 원을 누르면 소리가 나요">
+            <circle class="glow" cx="70" cy="330" r="31"/>
+            <g class="art">
+              <circle cx="70" cy="330" r="28" fill="url(#gCym)" stroke="url(#gRim)" stroke-width="2.2" filter="url(#fShadow)"/>
+              <g class="lathe" data-cx="70" data-cy="330" data-r0="9.5" data-r1="26" data-n="20" pointer-events="none"></g>
+              <circle cx="70" cy="330" r="7" fill="url(#gBell)" stroke="#FFE9A6" stroke-width="1.2"/>
+            </g>
+            <circle class="ripple" cx="70" cy="330" r="28"/>
+            <text class="plabel onring" x="70" y="348" style="font-size:9.5px">닫힘</text>
+          </g>
+
+          <!-- 스네어 (가운데) + 테두리 림샷 -->
+          <g class="piece drum" id="krd_pc-snare" data-inst="snare" role="button" tabindex="0" aria-label="스네어 — 누르면 소리가 나요">
+            <circle class="glow" cx="200" cy="348" r="51"/>
+            <g class="art">
+              <circle cx="200" cy="348" r="47" fill="url(#gHead)" stroke="#8E8470" stroke-width="1.2" filter="url(#fShadow)"/>
+              <circle cx="200" cy="348" r="47" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1"/>
+            </g>
+            <circle class="ripple" cx="200" cy="348" r="47"/>
+            <text class="plabel onhead" x="200" y="353">스네어</text>
+          </g>
+          <g class="piece ring" id="krd_pc-rim" data-inst="rim" role="button" tabindex="0" aria-label="림샷 — 스네어 바깥 테두리를 누르면 소리가 나요">
+            <path class="glow" fill-rule="evenodd" d="M136 348a64 64 0 1 0 128 0a64 64 0 1 0-128 0ZM153 348a47 47 0 1 1 94 0a47 47 0 1 1-94 0Z"/>
+            <g class="art">
+              <path d="M136 348a64 64 0 1 0 128 0a64 64 0 1 0-128 0ZM153 348a47 47 0 1 1 94 0a47 47 0 1 1-94 0Z" fill="url(#gRim)" fill-rule="evenodd" stroke="#F5D97E" stroke-width="1.2" filter="url(#fShadow)"/>
+              <g class="lugs" data-cx="200" data-cy="348" data-r="55.5" data-n="10" data-size="1.9" pointer-events="none"></g>
+            </g>
+            <path class="ripple" fill-rule="evenodd" d="M136 348a64 64 0 1 0 128 0a64 64 0 1 0-128 0ZM153 348a47 47 0 1 1 94 0a47 47 0 1 1-94 0Z"/>
+            <text class="plabel onring" x="200" y="408" style="font-size:10.5px">림샷</text>
+          </g>
+
+          <!-- 킥(베이스 드럼) 페달 (하단 가운데) -->
+          <g class="piece pedal" id="krd_pc-kick" data-inst="kick" role="button" tabindex="0" aria-label="킥 베이스 드럼 페달 — 누르면 소리가 나요">
+            <rect class="glow" x="88" y="424" width="224" height="94" rx="28"/>
+            <g class="art">
+              <rect x="92" y="428" width="216" height="86" rx="24" fill="url(#gPedal)" stroke="url(#gRim)" stroke-width="2.5" filter="url(#fShadow)"/>
+              <line x1="190" y1="444" x2="286" y2="444" stroke="#3D5C94" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+              <line x1="190" y1="456" x2="286" y2="456" stroke="#3D5C94" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+              <line x1="190" y1="468" x2="286" y2="468" stroke="#3D5C94" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+              <line x1="190" y1="480" x2="286" y2="480" stroke="#3D5C94" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+              <line x1="190" y1="492" x2="286" y2="492" stroke="#3D5C94" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+              <circle cx="138" cy="471" r="27" fill="url(#gHead)" stroke="url(#gRim)" stroke-width="2.5"/>
+              <circle cx="138" cy="471" r="19" fill="none" stroke="#A79E8A" stroke-width="1.2" opacity=".8"/>
+              <circle cx="138" cy="471" r="6" fill="#C79A34" opacity=".9"/>
+              <text class="plabel pedaltxt" x="238" y="480">킥</text>
+            </g>
+            <rect class="ripple" x="92" y="428" width="216" height="86" rx="24"/>
+          </g>
+
+          <!-- 리듬 게임 예고 링 오버레이 (v3) -->
+          <g id="krd_gameRings" class="game-rings" pointer-events="none"></g>
+        </svg>
+        <div id="krd_countIn" class="count-in" hidden aria-hidden="true"></div>
+        <div id="krd_judgeFlash" class="judge-flash" aria-hidden="true"></div>
+      </div>
+      <p class="kit-hint" id="krd_kitHint">드럼을 위에서 내려다본 세트예요 · 심벌·북·킥 페달을 직접 두드려 보세요 (스네어 테두리와 하이햇 바깥 링은 각각 림샷·열림햇!)</p>
+    </div>
+
+    <div id="krd_padPane" class="pane" hidden>
+      <div id="krd_padGrid" class="pad-grid"></div>
+    </div>
+
+    <!-- v3.3: 양엄지 버튼 (게임 모드 · 입문 2개 / 초급 3개 / 풀세트는 탑뷰 직접) -->
+    <div id="krd_thumbPad" class="thumb-pad cols-2" role="group" aria-label="양엄지 버튼" hidden>
+      <button id="krd_thSnare" class="th-btn th-snare" type="button" data-group="snare" data-inst="snare" aria-label="왼엄지 스네어 버튼 — 누르면 스네어 소리와 판정">
+        <span class="th-target" aria-hidden="true"></span>
+        <span class="th-ring" aria-hidden="true"></span>
+        <span class="th-key">왼엄지</span>
+        <span class="th-main"><i class="th-ic" aria-hidden="true">⚪</i><strong class="th-name">스네어</strong></span>
+      </button>
+      <button id="krd_thHihat" class="th-btn th-hihat" type="button" data-group="hh" data-inst="hhc" aria-label="가운데 하이햇 버튼 — 누르면 하이햇 소리와 판정" hidden>
+        <span class="th-target" aria-hidden="true"></span>
+        <span class="th-ring" aria-hidden="true"></span>
+        <span class="th-key">가운데</span>
+        <span class="th-main"><i class="th-ic" aria-hidden="true">🔵</i><strong class="th-name">하이햇</strong></span>
+      </button>
+      <button id="krd_thKick" class="th-btn th-kick" type="button" data-group="kick" data-inst="kick" aria-label="오른엄지 킥 버튼 — 누르면 킥 소리와 판정">
+        <span class="th-target" aria-hidden="true"></span>
+        <span class="th-ring" aria-hidden="true"></span>
+        <span class="th-key">오른엄지</span>
+        <span class="th-main"><i class="th-ic" aria-hidden="true">🟡</i><strong class="th-name">킥</strong></span>
+      </button>
+    </div>
+    <p id="krd_thumbNote" class="thumb-note" hidden>풀세트는 위 탑뷰 드럼 세트를 직접 두드려요!</p>
+
+    <!-- v4.0 신규 ①: ⚡ 노트 레인 (위에서 떨어지는 오락실 리듬게임) -->
+    <div id="krd_lanePane" class="lane-pane" hidden>
+      <p id="krd_laneHint" class="lane-hint">노트가 금빛 판정선에 닿을 때 아래 칸을 톡!</p>
+      <div class="lane-beat">
+        <span id="krd_laneBeatInfo" class="lane-beat-info">🎵 8비트 기본 · 84 BPM · 4마디</span>
+        <span id="krd_laneBest" class="lane-best" hidden></span>
+      </div>
+      <div class="lane-hud" aria-live="polite">
+        <div class="lh-stat"><span class="lk">점수</span><strong id="krd_laneScore">0</strong></div>
+        <div class="lh-stat"><span class="lk">콤보</span><strong id="krd_laneCombo">0</strong></div>
+        <div class="lh-stat"><span class="lk">마디</span><strong id="krd_laneBars">0/4</strong></div>
+        <div class="lh-stat"><span class="lk">정확도</span><strong id="krd_laneAcc">100%</strong></div>
+      </div>
+      <div id="krd_laneStage" class="lane-stage">
+        <canvas id="krd_laneCanvas" class="lane-canvas" role="img" aria-label="노트 레인 무대 — 위에서 떨어지는 노트를 아래 금빛 판정선에 맞춰 치세요"></canvas>
+        <div id="krd_laneCount" class="count-in lane-count" hidden aria-hidden="true"></div>
+        <div id="krd_laneJudge" class="judge-flash lane-judge" aria-hidden="true"></div>
+        <div id="krd_laneIdle" class="lane-idle">▶ 시작을 누르면 4·3·2·1 카운트인 후 노트가 떨어져요</div>
+      </div>
+      <div id="krd_lanePads" class="lane-pads cols-2" role="group" aria-label="노트 레인 터치 패드">
+        <button id="krd_lanePad0" class="lane-pad lp-0" type="button" data-lane="0" aria-label="1번 줄 킥 패드"><i class="lp-ic" aria-hidden="true">🟡</i><strong class="lp-name">킥</strong></button>
+        <button id="krd_lanePad1" class="lane-pad lp-1" type="button" data-lane="1" aria-label="2번 줄 스네어 패드"><i class="lp-ic" aria-hidden="true">⚪</i><strong class="lp-name">스네어</strong></button>
+        <button id="krd_lanePad2" class="lane-pad lp-2" type="button" data-lane="2" aria-label="3번 줄 하이햇 패드" hidden><i class="lp-ic" aria-hidden="true">🔵</i><strong class="lp-name">하이햇</strong></button>
+        <button id="krd_lanePad3" class="lane-pad lp-3" type="button" data-lane="3" aria-label="4번 줄 심벌 탐 패드" hidden><i class="lp-ic" aria-hidden="true">🔔</i><strong class="lp-name">심벌/탐</strong></button>
+      </div>
+      <div class="lane-ctl">
+        <div class="seg seg-two lane-seg" role="group" aria-label="노트 레인 난이도 줄 수">
+          <button id="krd_lane2Btn" class="seg-btn active" type="button" data-lanes="2" aria-pressed="true">2줄 (쉬움)</button>
+          <button id="krd_lane4Btn" class="seg-btn" type="button" data-lanes="4" aria-pressed="false">4줄 (보통)</button>
+        </div>
+        <button id="krd_laneMetroToggle" class="toggle-chip on lane-metro" type="button" aria-pressed="true" aria-label="메트로놈 켜짐 — 누르면 끄기">🥁 메트로놈 <b>ON</b></button>
+      </div>
+      <div class="lane-actions">
+        <button id="krd_laneStartBtn" class="btn-gstart" type="button">▶ 시작</button>
+        <button id="krd_laneStopBtn" class="btn-gstop" type="button" disabled>⏹ 그만하기</button>
+      </div>
+    </div>
+
+    <!-- v4.0 신규 ②: 👂 비트 퀴즈 (소리만 듣고 맞히는 4지선다 주법 퀴즈) -->
+    <div id="krd_quizPane" class="quiz-pane" hidden>
+      <div class="seg seg-two qz-pool" role="group" aria-label="문제 풀 난이도">
+        <button id="krd_qzEasyBtn" class="seg-btn active" type="button" data-pool="easy" aria-pressed="true">쉬움 · 대표 10종</button>
+        <button id="krd_qzAllBtn" class="seg-btn" type="button" data-pool="all" aria-pressed="false">전체 · 32종</button>
+      </div>
+      <div class="qz-hud" aria-live="polite">
+        <div class="qh-stat"><span class="qk">점수</span><strong id="krd_qzScore">0</strong></div>
+        <div class="qh-stat"><span class="qk">연속 정답</span><strong id="krd_qzStreak">0</strong></div>
+        <div class="qh-stat qh-prog"><span class="qk">진행도</span><strong id="krd_qzProg">0/10</strong><span class="qz-bar"><i id="krd_qzBarFill"></i></span></div>
+      </div>
+      <div class="qz-prompt">
+        <span class="qz-ear" aria-hidden="true">👂</span>
+        <div class="qz-prompt-txt">
+          <strong id="krd_qzAsk">어떤 드럼 비트일까요?</strong>
+          <span id="krd_qzPlayState" class="qz-playstate" data-state="idle">🔊 문제 소리를 듣고 4개 중에 골라요</span>
+        </div>
+      </div>
+      <div class="qz-listen">
+        <button id="krd_qzReplayBtn" class="qz-listen-btn qz-replay" type="button">🔁 다시 듣기</button>
+        <button id="krd_qzSlowBtn" class="qz-listen-btn qz-slow" type="button">⚡ 0.75× 느리게 듣기</button>
+      </div>
+      <div id="krd_qzChoices" class="qz-choices" role="group" aria-label="정답 4지선다"></div>
+      <div id="krd_qzFeed" class="qz-feed" hidden>
+        <p id="krd_qzVerdict" class="qz-verdict"></p>
+        <p id="krd_qzPoint" class="qz-point"></p>
+        <p id="krd_qzGuitar" class="qz-guitar"></p>
+        <button id="krd_qzNextBtn" class="qz-next" type="button">다음 문제 ▶</button>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <footer class="foot">
+    <div id="krd_soundStatus" class="status" data-state="loading">드럼 소리 준비 중…</div>
+    <p class="credit">실드럼 샘플 9종 · Virtuosity Drums (Versilian Studios · Karoryfer Samples) · CC0 1.0 퍼블릭 도메인</p>
+    <p class="credit">키타런 드럼 스튜디오 · 🎸 기타 스위치를 누르면 언제든 기타 연주로 돌아가요</p>
+  </footer>
+
+</div>
+
+<!-- 리듬 게임 결과 카드 (v3) -->
+<div id="krd_resultOverlay" class="result-overlay" hidden>
+  <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="krd_resultTitle">
+    <div class="result-grade" id="krd_resGrade">S</div>
+    <h3 id="krd_resultTitle">🎮 리듬 게임 결과</h3>
+    <p id="krd_resSub" class="res-sub"></p>
+    <div class="res-score"><span>점수</span><strong id="krd_resScore">0</strong></div>
+    <div class="res-grid">
+      <div class="res-perfect"><span>PERFECT</span><strong id="krd_resPerfect">0</strong></div>
+      <div class="res-good"><span>GOOD</span><strong id="krd_resGood">0</strong></div>
+      <div class="res-miss"><span>MISS</span><strong id="krd_resMiss">0</strong></div>
+      <div class="res-combo"><span>최대 콤보</span><strong id="krd_resCombo">0</strong></div>
+    </div>
+    <p id="krd_resBest" class="res-best"></p>
+    <div class="res-actions">
+      <button id="krd_retryBtn" type="button">🔄 다시 도전</button>
+      <button id="krd_nextBeatBtn" type="button">➡️ 다음 비트</button>
+    </div>
+    <button id="krd_resCloseBtn" class="res-close" type="button">✕ 닫기</button>
+  </div>
+</div>
+
+<!-- 👂 비트 퀴즈 결과 카드 (v4.0) -->
+<div id="krd_quizResultOverlay" class="result-overlay" hidden>
+  <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="krd_qzResultTitle">
+    <div class="result-grade" id="krd_qzResGrade">S</div>
+    <h3 id="krd_qzResultTitle">👂 비트 퀴즈 결과</h3>
+    <p id="krd_qzResSub" class="res-sub"></p>
+    <div class="res-score"><span>정답</span><strong id="krd_qzResCorrect">0 / 10</strong></div>
+    <div class="res-grid res-grid-3">
+      <div class="res-combo"><span>최대 연속 정답</span><strong id="krd_qzResStreak">0</strong></div>
+      <div class="res-miss"><span>오답</span><strong id="krd_qzResWrong">0</strong></div>
+      <div class="res-perfect"><span>정답률</span><strong id="krd_qzResRate">0%</strong></div>
+    </div>
+    <p id="krd_qzResBest" class="res-best"></p>
+    <div class="res-actions">
+      <button id="krd_qzRetryBtn" type="button">🔄 새 퀴즈 도전</button>
+      <button id="krd_qzCloseBtn" type="button">✕ 닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 게임 방법 안내 모달 (v3.1) -->
+<div id="krd_helpOverlay" class="help-overlay" hidden>
+  <div class="help-card" id="krd_helpCard" role="dialog" aria-modal="true" aria-labelledby="krd_helpTitle">
+    <button id="krd_helpCloseBtn" class="help-x" type="button" aria-label="게임 방법 닫기">✕</button>
+    <h3 id="krd_helpTitle" class="help-title">❓ 게임 방법</h3>
+    <p class="help-sub">딱 3가지만 알면 바로 칠 수 있어요!</p>
+    <ol class="help-steps">
+      <li class="help-step">
+        <span class="hs-num">1</span>
+        <div class="hs-body">
+          <p class="hs-head">입문 난이도는 <b>킥 · 스네어 2개만</b> 쳐요</p>
+          <p class="hs-desc">나머지 피스는 <b>자동 반주</b>로 울려요. 흐리게 보이는 피스는 안 쳐도 돼요! (스네어 테두리 림샷도 스네어예요) 입문·초급은 <b>아래 양엄지 버튼</b>으로 쳐도 돼요!</p>
+          <div class="hs-chips">
+            <span class="hs-chip-row"><em>입문</em><i class="ch-on">킥</i><i class="ch-on">스네어</i><i class="ch-auto">나머지 자동</i></span>
+            <span class="hs-chip-row"><em>초급</em><i class="ch-on">킥</i><i class="ch-on">스네어</i><i class="ch-on">하이햇</i><i class="ch-auto">심벌·탐 자동</i></span>
+            <span class="hs-chip-row"><em>풀세트</em><i class="ch-on">모든 북 · 심벌</i></span>
+          </div>
+        </div>
+      </li>
+      <li class="help-step">
+        <span class="hs-num">2</span>
+        <div class="hs-body">
+          <p class="hs-head"><b>노란 링</b>이 테두리 점선에 겹칠 때 톡!</p>
+          <p class="hs-desc">큰 노란 링이 점선 테두리 위로 줄어들어요. 겹치는 순간 두드리면 <b>PERFECT</b>!</p>
+          <div class="hs-demo">
+            <svg viewBox="0 0 250 88" role="img" aria-label="큰 노란 링이 점선 테두리 위로 줄어드는 그림">
+              <defs>
+                <marker id="krd_hsArrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M0 0L10 5L0 10z" fill="#E5C158"/>
+                </marker>
+              </defs>
+              <circle class="demo-target" cx="58" cy="44" r="24"/>
+              <circle class="demo-start" cx="58" cy="44" r="24"/>
+              <circle class="demo-ring" cx="58" cy="44" r="24"/>
+              <circle class="demo-spark" cx="58" cy="44" r="24"/>
+              <line class="demo-arrow" x1="112" y1="44" x2="141" y2="44" marker-end="url(#hsArrow)"/>
+              <circle class="demo-target" cx="194" cy="44" r="24"/>
+              <circle class="demo-hit" cx="194" cy="44" r="24"/>
+              <g class="demo-burst">
+                <line x1="194" y1="12" x2="194" y2="4"/>
+                <line x1="194" y1="76" x2="194" y2="84"/>
+                <line x1="162" y1="44" x2="154" y2="44"/>
+                <line x1="226" y1="44" x2="234" y2="44"/>
+                <line x1="171" y1="21" x2="165" y2="15"/>
+                <line x1="217" y1="21" x2="223" y2="15"/>
+                <line x1="171" y1="67" x2="165" y2="73"/>
+                <line x1="217" y1="67" x2="223" y2="73"/>
+              </g>
+            </svg>
+            <p class="hs-demo-cap">겹치는 순간 <b>톡!</b> → PERFECT</p>
+          </div>
+        </div>
+      </li>
+      <li class="help-step">
+        <span class="hs-num">3</span>
+        <div class="hs-body">
+          <p class="hs-head">틀려도 괜찮아요! <b>4마디 완주</b>하면 <b>S·A·B·C</b> 등급</p>
+          <div class="hs-desc">난이도마다 판정 범위가 달라요(초보일수록 넉넉!). 안에 치면 점수, 놓친 노트는 MISS로 넘어가요.
+            <div class="hs-judges" id="krd_helpJudges">
+              <div class="hj-row" data-diff="intro"><em>입문</em><i class="pill-perfect">PERFECT ±150ms</i><i class="pill-good">GOOD ±280ms</i></div>
+              <div class="hj-row" data-diff="basic"><em>초급</em><i class="pill-perfect">PERFECT ±120ms</i><i class="pill-good">GOOD ±220ms</i></div>
+              <div class="hj-row" data-diff="full"><em>풀세트</em><i class="pill-perfect">PERFECT ±85ms</i><i class="pill-good">GOOD ±170ms</i></div>
+            </div>
+          </div>
+          <div class="hs-grades">
+            <span class="hg g-S">S</span><span class="hg g-A">A</span><span class="hg g-B">B</span><span class="hg g-C">C</span>
+            <span class="hg-note">정확도 90 / 80 / 65% 이상</span>
+          </div>
+        </div>
+      </li>
+    </ol>
+    <button id="krd_helpOkBtn" class="help-ok" type="button">알겠어요 · 바로 시작</button>
+    <label class="help-never" for="krd_helpNeverChk">
+      <input id="krd_helpNeverChk" type="checkbox" checked>
+      <span>다음부터 자동 열지 않기</span>
+    </label>
+  </div>
+</div>
+
+<div id="krd_toast" class="toast" role="status" aria-live="polite"></div>
+</div>
 
   <main class="workspace">
     <section class="left-zone">
@@ -7747,6 +8366,8 @@ button.kr-aihub-item:focus-visible { outline: 2px solid #fde68a; outline-offset:
     if (page === 'play' || page === 'stroke') updateKrNowSongBar();
     else if (page === 'songai') updateSongAiStatus();
     syncStartBtnState(); // (v12.26.4) 페이지 전환 때마다 시작 버튼 활성/비활성 동기화
+    // (2027.01.02) 🥁 드럼 스위치 연동 — 연주 탭을 벗어나면 드럼 재생을 멈추고 기타 모드로 복귀
+    if (typeof window.krPlayModeSync === 'function') { try { window.krPlayModeSync(activeMain); } catch (e) {} }
   }
 
   document.querySelectorAll('.main-tab-btn').forEach(btn => {
@@ -15870,5 +16491,104 @@ Dm            G
 </script>
 <!-- 🎊 2027 새해 인사 팝업 (해피누리) — assets/newyear2027/popup.js · 2027-01-01~01-31 KST 노출 -->
 <script src="../assets/newyear2027/popup.js?v=20270101" defer></script>
+<!-- 🎸🥁 연주 탭 스위치 ↔ 드럼 스튜디오 지연 로딩 · 오디오 상호 배타 (2027-01-02 드럼 통합) -->
+<script>
+(() => {
+  const app = document.querySelector('.app');
+  const view = document.getElementById('krDrumView');
+  const bar = document.getElementById('krPlayModeBar');
+  const btnG = document.getElementById('krPlayModeGuitar');
+  const btnD = document.getElementById('krPlayModeDrum');
+  const note = document.getElementById('krPlayModeNote');
+  if (!app || !view || !bar || !btnG || !btnD) return;
+  let mode = 'guitar';
+  let cssP = null, jsP = null;
+
+  function setNote(msg) {
+    if (!note) return;
+    note.textContent = msg || '';
+    note.classList.toggle('show', !!msg);
+  }
+  function loadCss() {
+    if (cssP) return cssP;
+    if (document.getElementById('krDrumCss')) { cssP = Promise.resolve(true); return cssP; }
+    cssP = new Promise((resolve) => {
+      const link = document.createElement('link');
+      link.id = 'krDrumCss';
+      link.rel = 'stylesheet';
+      link.href = 'drum/drum.css?v=20270102';
+      link.onload = () => resolve(true);
+      link.onerror = () => resolve(false);
+      document.head.appendChild(link);
+    });
+    return cssP;
+  }
+  function loadJs() {
+    if (jsP) return jsP;
+    if (document.getElementById('krDrumJs')) { jsP = Promise.resolve(!!window.KRDrum); return jsP; }
+    jsP = new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.id = 'krDrumJs';
+      s.src = 'drum/drum.js?v=20270102';
+      s.async = true;
+      s.onload = () => resolve(!!window.KRDrum);
+      s.onerror = () => resolve(false);
+      document.body.appendChild(s);
+    });
+    return jsP;
+  }
+  // 기타 자동 진행(▶ 시작 → 정지) · MR 반주가 재생 중이면 정지 버튼을 눌러 멈춘다 (소리 겹침 방지)
+  function stopGuitarAudio() {
+    try {
+      const pb = document.getElementById('playBtn');
+      if (pb && !pb.disabled && String(pb.textContent || '').indexOf('정지') >= 0) pb.click();
+      const mb = document.getElementById('mrPlayBtn');
+      if (mb && String(mb.textContent || '').indexOf('정지') >= 0) mb.click();
+    } catch (e) {}
+  }
+  function paint() {
+    const drum = mode === 'drum';
+    btnG.classList.toggle('active', !drum);
+    btnD.classList.toggle('active', drum);
+    btnG.setAttribute('aria-pressed', drum ? 'false' : 'true');
+    btnD.setAttribute('aria-pressed', drum ? 'true' : 'false');
+  }
+  function enterGuitar() {
+    if (window.KRDrum && window.KRDrum.stopAll) { try { window.KRDrum.stopAll(); } catch (e) {} }
+    app.classList.remove('play-drum');
+    view.hidden = true;
+    mode = 'guitar';
+    setNote('');
+    paint();
+  }
+  function enterDrum() {
+    if (mode === 'drum' && !view.hidden) return;
+    stopGuitarAudio();
+    mode = 'drum';
+    paint();
+    setNote('');
+    btnD.setAttribute('aria-busy', 'true');
+    Promise.all([loadCss(), loadJs()]).then((res) => {
+      const cssOk = res[0], jsOk = res[1];
+      btnD.removeAttribute('aria-busy');
+      if (mode !== 'drum') return;
+      if (!cssOk || !jsOk) {
+        mode = 'guitar'; paint();
+        setNote('드럼을 불러오지 못했어요. 잠시 후 다시 눌러 주세요.');
+        return;
+      }
+      view.hidden = false;
+      app.classList.add('play-drum');
+      if (window.KRDrum && window.KRDrum.refreshChrome) { try { window.KRDrum.refreshChrome(); } catch (e) {} }
+    });
+  }
+  btnG.addEventListener('click', () => { if (mode !== 'guitar') enterGuitar(); });
+  btnD.addEventListener('click', () => { if (mode !== 'drum' || view.hidden) enterDrum(); });
+  // 키타런 본체 switchMainPage() 끝에서 호출 — 연주 탭을 벗어나면 드럼 재생 정지 + 기타 모드로 복귀
+  window.krPlayModeSync = (mainPage) => {
+    if (mainPage !== 'play' && mode === 'drum') enterGuitar();
+  };
+})();
+</script>
 </body>
 </html>
