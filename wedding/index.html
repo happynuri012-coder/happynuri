@@ -68,7 +68,7 @@
       "browserRequirements": "최신 모바일·PC 웹 브라우저 (JavaScript 필요)",
       "inLanguage": "ko-KR",
       "isAccessibleForFree": true,
-      "softwareVersion": "v1.4",
+      "softwareVersion": "v1.5",
       "image": "https://happy-nuri.kr/wedding/og_wedding.jpg",
       "featureList": [
         "결미체: 결혼생활 미리 체크리스트 간단 20문항·상세 50문항, 상대와의 비교 결과와 부부 합의 카드",
@@ -282,6 +282,32 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
 .sfulist li{margin:6px 0}
 .sfulist a,footer a{color:#e8c96a}
 #sfResult{scroll-margin-top:140px}
+/* v1.5 비교표 · D-day · 질문 10선 · 멘트함 */
+.okprompt{margin:0 0 6px;border-color:#7bd88f;color:#7bd88f;font-weight:700}
+.cmptbl{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px}
+.cmptbl th,.cmptbl td{padding:8px 4px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.cmptbl tr[data-kind]>*{border-top:1px solid rgba(212,175,55,.28)}
+.cmptbl th{font-weight:700}
+.cmptbl .vcol{width:104px}
+.cmptbl td.verdict{text-align:right}
+.cmptbl .verdict .badge{margin-right:0;white-space:nowrap;font-size:11px;padding:2px 6px}
+.cmptbl .ansline td{padding-top:0;color:#b9c2d6}
+.cmptbl .ansline p{margin:2px 0}
+.farlist{margin:4px 0 12px;padding-left:18px}
+#gmAreas,#gmResShare,#dday{scroll-margin-top:160px}
+.ddstage{display:block}
+.ddstage>summary{min-height:48px;cursor:pointer;line-height:1.8}
+.ddstage>summary .ddlabel{font-weight:700;color:#e8c96a;margin-right:6px}
+.ddstage>summary .count{margin:0}
+.ddstage[data-state=past]{opacity:.65}
+.ddstage[data-state=now]{border-color:#e8c96a;border-width:2px}
+.ddnow{display:block;color:#e8c96a;font-weight:700}
+#ddSummary{margin-top:14px}
+.btn.line{border-style:dashed}
+.extraq .btn,.phitem .btn{min-width:96px}
+.phitem{margin-top:14px;padding-top:10px;border-top:1px solid rgba(212,175,55,.2)}
+.phitem h4{margin:0;font-size:15px}
+.phtext{margin:4px 0 8px}
 @media (max-width:370px){.tabs button{font-size:12px}}
 
 </style>
@@ -317,6 +343,20 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
       <button type="button" class="btn ghost" id="gmCloseShared">상대 결과 닫기</button>
     </div>
   </div>
+  <div id="gmResShare" class="card" hidden>
+    <h3>둘의 가치관 비교 결과</h3>
+    <p id="gmResShareMsg" role="status"></p>
+    <div id="gmResBody">
+      <div id="gmResStats"></div>
+      <h3>대화 꼭 필요한 문항</h3>
+      <ul id="gmResFar" class="farlist"></ul>
+      <div id="gmResChips" class="chips" role="group" aria-label="공유받은 비교표 필터"></div>
+      <p class="muted" id="gmResCount"></p>
+      <table id="gmResTbl" class="cmptbl" aria-label="공유받은 2인 가치관 비교표"></table>
+    </div>
+    <button type="button" class="btn gold full" id="gmResShareGo">나도 내 답으로 풀어 비교해 보기</button>
+    <button type="button" class="btn ghost full" id="gmResShareClose">닫기</button>
+  </div>
   <div id="gmTopSlot"></div>
   <div class="seg" role="group" aria-label="문항 수">
     <button type="button" id="modeSimple" aria-pressed="true">간단 20문항</button>
@@ -329,6 +369,7 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
   </div>
   <div id="gmAreas"></div>
   <div class="card">
+    <div id="gmDonePrompt" class="card okprompt" hidden></div>
     <button type="button" class="btn gold full" id="gmShare">상대에게 내 결과 링크 보내기</button>
     <div id="gmShareBox" hidden>
       <label for="gmLink">내 결과 링크 (길게 눌러 복사할 수도 있어요)</label>
@@ -344,6 +385,31 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
       <h2>둘의 비교 결과</h2>
       <p class="muted" id="gmScope"></p>
       <div id="gmSummary"></div>
+      <div id="gmTableView" hidden>
+        <div class="card">
+          <h3>한눈에 보는 가치관 비교표</h3>
+          <p class="muted" id="gmTblHint">문항별로 둘의 답과 판정을 한 줄씩 볼 수 있어요. 표의 판정 배지는 위 요약과 같은 기준(일치/조금 다름/대화 꼭 필요)입니다.</p>
+          <div id="gmTblChips" class="chips" role="group" aria-label="비교표 필터"></div>
+          <p class="muted" id="gmTblCount"></p>
+          <table id="gmTbl" class="cmptbl" aria-label="2인 가치관 비교표"></table>
+        </div>
+        <div class="card">
+          <h3>이 비교 결과 보내기</h3>
+          <p class="muted">링크에는 고른 답이 아니라 문항별 일치 여부만 담겨요. 보여 주고 싶은 사람에게만 보내세요.</p>
+          <div class="row">
+            <button type="button" class="btn gold" id="gmResMake">🔗 비교 결과 링크 만들기</button>
+            <button type="button" class="btn" id="gmSumCopy">📋 카톡용 요약 문구 복사</button>
+            <button type="button" class="btn" id="gmNatShare" hidden>공유…</button>
+          </div>
+          <p class="ok" id="gmSumMsg" role="status"></p>
+          <div id="gmResBox" hidden>
+            <label for="gmResLink">비교 결과 링크</label>
+            <textarea id="gmResLink" readonly rows="3"></textarea>
+            <button type="button" class="btn full" id="gmResCopy">링크 복사</button>
+            <p class="ok" id="gmResCopyMsg" role="status"></p>
+          </div>
+        </div>
+      </div>
       <div id="gmItems"></div>
       <div class="card">
         <h3>상견례 전 부부 합의 카드</h3>
@@ -374,6 +440,20 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
 
 <!-- 탭2 -->
 <section id="panel-sm" class="panel" role="tabpanel" aria-labelledby="tab-sm" hidden>
+  <h2 id="dday">예식일 기준 D-day 역산 타임라인</h2>
+  <p class="tip">예식일만 넣으면 오늘 기준으로 '지금 해야 할 단계'를 D-day로 역산해 보여 드려요. 날짜를 먼저 정해야 박람회·홀·스드메 시기가 잡힙니다.</p>
+  <div class="card">
+    <label for="ddDate">예식일</label>
+    <input type="date" id="ddDate">
+    <button type="button" class="btn ghost full" id="ddClear">날짜 지우기</button>
+    <a class="btn line full" id="ddGoTaekil" href="#taekil">🔮 2027 손 없는 날 보고 예식일 정하기 →</a>
+    <p class="ptext" id="ddSummary" role="status"></p>
+    <p class="muted" id="ddLate" hidden>예식 후 한 달이 지났어요.</p>
+    <p class="muted" id="ddProg" hidden></p>
+    <button type="button" class="btn ghost full" id="ddReset" hidden>체크 전체 해제</button>
+  </div>
+  <div id="ddTimeline"></div>
+
   <h2>스드메·웨딩 준비 체크리스트</h2>
   <p class="tip">예식 6개월 전에 스드메·웨딩홀을 먼저 잡아야 원하는 날짜를 얻습니다.</p>
   <div class="card">
@@ -414,6 +494,22 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
       <p class="disclose">이 링크를 통해 무료초대권을 신청·상담하면 해피누리가 소정의 제휴 수수료를 지급받습니다.</p>
     </div>
   </div>
+
+  <h2 id="extra10">스드메 추가금 방어 질문 10선</h2>
+  <p class="tip">상담 현장에서 견적서를 받았을 때 이 질문들을 하나씩 물어보세요. 업체마다 조건이 다르니 확인용으로만 쓰세요. 가격은 업체마다 달라 예시를 적지 않습니다.</p>
+  <div class="card">
+    <p class="ptext" id="exqProg"></p>
+    <div class="bar" aria-hidden="true"><i id="exqBar"></i></div>
+    <button type="button" class="btn full" id="exqCopyAll">10선 전체 복사</button>
+    <p class="ok" id="exqMsg" role="status"></p>
+    <button type="button" class="btn ghost full" id="exqReset">체크 전체 해제</button>
+  </div>
+  <div id="exqList"></div>
+
+  <h2 id="phrasebox">상견례·예단 복붙 멘트함</h2>
+  <p class="tip">상황에 맞는 문장을 복사해 카톡·문자에 붙여넣고 [ ] 안만 바꿔 쓰세요. 정답이 아니라 말문을 여는 참고 문장입니다.</p>
+  <div id="phBox"></div>
+  <p class="ok" id="phMsg" role="status"></p>
   <button type="button" class="btn ghost full topbtn" data-top="1">↑ 맨 위로</button>
 </section>
 
@@ -613,7 +709,7 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
 </aside>
 
 <footer class="wrap">
-  <p>혼전필수체크 v1.4 · happy-nuri.kr/wedding · 결미체·스드메·프로포즈 입력은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 안전점검 답변은 저장되지 않고 화면을 닫으면 사라집니다.<br>
+  <p>혼전필수체크 v1.5 · happy-nuri.kr/wedding · 결미체·스드메·프로포즈 입력은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 안전점검 답변은 저장되지 않고 화면을 닫으면 사라집니다.<br>
   이 도구는 참고용이며 법적·세무·의학 조언이 아닙니다.<br>
   <a href="/family/">해피누리 자매사이트 모음 ↗</a></p>
 </footer>
@@ -3401,6 +3497,8 @@ function showTab(name) {
 }
 function route() {
   const h = location.hash.slice(1);
+  if (h.startsWith('gmc=')) { showTab('gm'); openResultShare(h.slice(4)); return; }
+  $('gmResShare').hidden = true;
   if (h.startsWith('gm=')) { showTab('gm'); openShared(h.slice(3)); return; }
   showTab(TABS.includes(h) ? h : 'gm');
 }
@@ -3477,7 +3575,7 @@ function renderQuestions() {
         input.addEventListener('change', () => {
           answers[qid(n)] = i + 1;
           save('gm_answers', answers);
-          updateProgress(); hideShare(); renderCompare();
+          updateProgress(); updateDonePrompt(); hideShare(); renderCompare();
         });
         fs.appendChild(el('label', { class: 'opt' }, input, el('span', { text: 'ABCD'[i] + '. ' + o })));
       });
@@ -3486,6 +3584,7 @@ function renderQuestions() {
     box.appendChild(el('div', { class: 'card area' }, el('h3', { class: 'areah' }, head), body));
   });
   updateProgress();
+  updateDonePrompt();
 }
 function updateProgress() {
   const detail = mode === 'detail';
@@ -3608,6 +3707,7 @@ function renderCompare() {
   const show = !!res && res.judged > 0;
   $('gmCompare').hidden = !show;
   $('gmGoResult').hidden = !show;
+  renderTableView(show ? res : null);
   if (!show) return;
   $('gmScope').textContent = (res.rows.length === 20 ? '공통 20문항 기준 비교' : '상세 50문항 기준 비교') + ' · 미응답 ' + res.c.none + '개는 비교에서 제외';
   const sum = $('gmSummary');
@@ -3635,6 +3735,143 @@ function renderCompare() {
       el('p', { text: '내 선택: ' + 'ABCD'[r.me - 1] + '. ' + q[r.me] }),
       el('p', { text: '상대 선택: ' + 'ABCD'[r.you - 1] + '. ' + q[r.you] })));
   });
+}
+
+/* ---------- v1.5 완료 안내 · 비교표 · 결과 공유 ---------- */
+function updateDonePrompt() {
+  const total = mode === 'detail' ? 50 : 20;
+  let done = true;
+  for (let n = 1; n <= total; n++) if (!answers[qid(n)]) { done = false; break; }
+  $('gmDonePrompt').hidden = !done;
+  $('gmDonePrompt').textContent = done ? '🎉 ' + total + '문항을 다 골랐어요! 이제 상대에게 링크를 보내면 둘의 비교표가 나와요.' : '';
+}
+const KIND_ORDER = { far: 0, near: 1, same: 2 };
+const CHIP_DEFS = [['all', '전체'], ['far', '🔥 대화 꼭 필요'], ['near', '조금 다름'], ['same', '일치']];
+const judgedRows = (rows) => rows.filter((r) => r.k !== 'none').sort((x, y) => KIND_ORDER[x.k] - KIND_ORDER[y.k] || x.n - y.n);
+const tblState = { gmTbl: 'all', gmResTbl: 'all' };
+const tblDraw = {};
+/* tableId 표를 다시 그린다. withAnswers가 false면 답 텍스트 없이 문항과 판정만 */
+function drawVerdictTable(tableId, chipsId, countId, rows, withAnswers) {
+  tblDraw[tableId] = () => drawVerdictTable(tableId, chipsId, countId, rows, withAnswers);
+  const filter = tblState[tableId];
+  const chips = $(chipsId);
+  if (!chips.children.length) {
+    for (const [key] of CHIP_DEFS) {
+      const b = el('button', { type: 'button', class: 'chip', 'data-filter': key });
+      b.addEventListener('click', () => { tblState[tableId] = key; tblDraw[tableId](); });
+      chips.appendChild(b);
+    }
+  }
+  CHIP_DEFS.forEach(([key, name], i) => {
+    const b = chips.children[i];
+    b.textContent = name + ' ' + (key === 'all' ? rows.length : rows.filter((r) => r.k === key).length);
+    b.setAttribute('aria-pressed', String(filter === key));
+  });
+  const list = filter === 'all' ? rows : rows.filter((r) => r.k === filter);
+  $(countId).textContent = '표시 ' + list.length + '개 / 전체 ' + rows.length + '개';
+  const body = el('tbody');
+  for (const r of list) {
+    const q = Q[r.n - 1];
+    body.appendChild(el('tr', { 'data-kind': r.k, 'data-q': qid(r.n) },
+      el('th', { scope: 'row', text: qid(r.n) + '. ' + q[0] }),
+      el('td', { class: 'verdict' }, el('span', { class: 'badge ' + r.k, text: LABEL[r.k] }))));
+    if (withAnswers) {
+      body.appendChild(el('tr', { class: 'ansline' }, el('td', { colspan: '2' },
+        el('p', { text: '내 답: ' + 'ABCD'[r.me - 1] + '. ' + q[r.me] }),
+        el('p', { text: '상대 답: ' + 'ABCD'[r.you - 1] + '. ' + q[r.you] }))));
+    }
+  }
+  if (!list.length) body.appendChild(el('tr', {}, el('td', { colspan: '2', text: '해당하는 문항이 없어요.' })));
+  $(tableId).replaceChildren(el('colgroup', {}, el('col'), el('col', { class: 'vcol' })), body);
+}
+function renderTableView(res) {
+  $('gmResBox').hidden = true; $('gmResCopyMsg').textContent = ''; $('gmSumMsg').textContent = '';
+  $('gmTableView').hidden = !res;
+  if (res) drawVerdictTable('gmTbl', 'gmTblChips', 'gmTblCount', judgedRows(res.rows), true);
+}
+const VCODE = { none: 0, same: 1, near: 2, far: 3 };
+const VKIND = ['none', 'same', 'near', 'far'];
+function encodeVerdicts(rows) {
+  const digits = new Array(50).fill(0);
+  for (const r of rows) digits[r.n - 1] = VCODE[r.k];
+  return b64url(digits.join(''));
+}
+function b64url(text) {
+  const bytes = new TextEncoder().encode(text);
+  return btoa(String.fromCharCode(...bytes)).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+}
+function decodeVerdicts(code) {
+  if (typeof code !== 'string' || code.length > 100 || !/^[A-Za-z0-9_-]+$/.test(code)) return null;
+  try {
+    const bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
+    const s = new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+    /* 다시 인코딩한 값이 같아야 인정 (끝 글자의 남는 비트만 바뀐 링크 거르기) */
+    return /^[0-3]{50}$/.test(s) && b64url(s) === code ? Array.from(s, Number) : null;
+  } catch (e) { return null; }
+}
+function resultLink(res) {
+  const base = location.protocol === 'file:' ? 'https://happy-nuri.kr/wedding/' : location.origin + location.pathname;
+  return base + '#gmc=' + encodeVerdicts(res.rows);
+}
+function summaryText(res) {
+  const far = judgedRows(res.rows).filter((r) => r.k === 'far');
+  const lines = ['[혼전필수체크 · 우리 결혼이야기 비교]',
+    '일치 ' + res.c.same + ' · 조금 다름 ' + res.c.near + ' · 대화 꼭 필요 ' + res.c.far + ' (일치율 ' + res.rate + '%)'];
+  if (far.length) lines.push('대화가 필요한 질문', ...far.map((r) => '· ' + qid(r.n) + '. ' + Q[r.n - 1][0]));
+  else lines.push('대화가 필요한 질문 없음 🎉');
+  lines.push('내 결과 링크: ' + resultLink(res));
+  return lines.join('\n');
+}
+function openResultShare(code) {
+  const dec = decodeVerdicts(code);
+  const ok = !!dec && dec.some(Boolean);
+  $('gmResShare').hidden = false;
+  $('gmResBody').hidden = !ok;
+  $('gmResShareMsg').textContent = ok ? '링크로 받은 결과예요. 고른 답은 담겨 있지 않고, 문항별 판정만 보여요.' : '공유 링크가 올바르지 않아요. 다시 받아 주세요.';
+  $('gmResStats').replaceChildren(); $('gmResFar').replaceChildren(); $('gmResTbl').replaceChildren();
+  if (!ok) return;
+  const rows = judgedRows(dec.map((v, i) => ({ n: i + 1, k: VKIND[v] })));
+  const count = (k) => rows.filter((r) => r.k === k).length;
+  $('gmResStats').append(
+    el('div', { class: 'grid3' }, stat('일치', count('same'), 'same'), stat('조금 다름', count('near'), 'near'), stat('대화 꼭 필요', count('far'), 'far')),
+    el('p', { class: 'ptext center', text: '전체 일치율 ' + Math.round(count('same') / rows.length * 100) + '%' }));
+  const far = rows.filter((r) => r.k === 'far');
+  if (!far.length) $('gmResFar').appendChild(el('li', { text: '대화가 꼭 필요한 문항이 없어요 🎉' }));
+  for (const r of far) $('gmResFar').appendChild(el('li', { text: qid(r.n) + '. ' + Q[r.n - 1][0] }));
+  tblState.gmResTbl = 'all';
+  drawVerdictTable('gmResTbl', 'gmResChips', 'gmResCount', rows, false);
+}
+function initResultShare() {
+  const COPY_FAIL = '복사하지 못했어요. 직접 길게 눌러 복사해 주세요.';
+  $('gmResMake').addEventListener('click', () => {
+    if (!partner) return;
+    $('gmResLink').value = resultLink(compare());
+    $('gmResBox').hidden = false;
+  });
+  $('gmResCopy').addEventListener('click', () => {
+    copyText($('gmResLink').value).then((ok) => flash('gmResCopyMsg', ok ? '카톡에 붙여넣어 보내 보세요!' : COPY_FAIL));
+  });
+  $('gmSumCopy').addEventListener('click', () => {
+    if (!partner) return;
+    const text = summaryText(compare());
+    copyText(text).then((ok) => {
+      flash('gmSumMsg', ok ? '카톡에 붙여넣어 보내 보세요!' : COPY_FAIL);
+      /* 실패하면 길게 눌러 복사할 수 있게 글상자에 보여 준다 */
+      if (!ok) { $('gmResLink').value = text; $('gmResBox').hidden = false; }
+    });
+  });
+  if (navigator.share) {
+    $('gmNatShare').hidden = false;
+    $('gmNatShare').addEventListener('click', () => {
+      if (partner) navigator.share({ text: summaryText(compare()) }).catch(() => {});
+    });
+  }
+  $('gmResShareGo').addEventListener('click', () => {
+    $('gmResShare').hidden = true;
+    location.hash = 'gm';
+    $('gmAreas').scrollIntoView();
+  });
+  $('gmResShareClose').addEventListener('click', () => { $('gmResShare').hidden = true; location.hash = 'gm'; });
 }
 
 /* ---------- 합의 카드 ---------- */
@@ -3804,6 +4041,169 @@ document.querySelectorAll('[data-region]').forEach((b) => b.addEventListener('cl
   const [meal, gift] = b.getAttribute('data-region').split(',');
   $('cMeal').value = meal; $('cGift').value = gift; calc();
 }));
+
+/* ---------- v1.5 D-day 타임라인 ---------- */
+const DDAY_STAGES = [{"id":1,"from":365,"to":181,"label":"① D-365 ~ D-181 · 예식 12~6개월 전","tag":"1년 전 · 큰 틀 잡기 · 박람회 골든타임","items":["예식 예산 총액과 양가 분담 범위를 대략 정하기","웨딩홀 후보 3곳 추리기 (지역·하객 수·날짜)","스튜디오·드레스·메이크업 예산 범위 정하기","신혼집·신혼여행 큰 그림과 예산 정하기","웨딩박람회에서 여러 업체 비교·상담 받아 보기","양가 부모님께 결혼 준비 계획 먼저 공유하기"],"_n":6},{"id":2,"from":180,"to":121,"label":"② D-180 ~ D-121 · 예식 6~4개월 전","tag":"6개월 전 · 예식장·스드메 계약","items":["웨딩홀 투어 후 계약하고 예식 날짜·시간 확정하기","스드메 업체 계약과 일정 확정하기 (견적서·추가금 항목 서면으로 받기)","스튜디오 촬영일 확정하기","신혼집 계약·입주일 확인하기","예단·이바지 범위 양가와 협의 시작하기","혼수·가전 리스트 작성하기"],"_n":6},{"id":3,"from":120,"to":61,"label":"③ D-120 ~ D-61 · 예식 4~2개월 전","tag":"4개월 전 · 촬영·가봉 시작","items":["스튜디오 촬영하기 (의상·소품·헤어 메이크업 준비)","드레스 1차 가봉 (후보 3벌로 좁히기)","메이크업·헤어 리허설 예약하기","청첩장(모바일·종이) 시안 고르기","신혼여행 항공·숙소 예약하기","상견례 날짜·장소 정하기"],"_n":6},{"id":4,"from":60,"to":31,"label":"④ D-60 ~ D-31 · 예식 2~1개월 전","tag":"2개월 전 · 청첩장·본식 준비","items":["청첩장 발주·발송하기","본식 드레스 최종 가봉하기","본식 헤어·메이크업 확정하기","식순·사회자·축가 섭외하기","답례품·감사 인사 준비하기","상견례에서 예단·예식 세부 협의 마무리하기","혼수·가전 구매하고 배송일 지정하기"],"_n":7},{"id":5,"from":30,"to":8,"label":"⑤ D-30 ~ D-8 · 예식 한 달 전","tag":"한 달 전 · 마무리 점검","items":["최종 하객 수·식대 확정하기","좌석표·테이블 배치 정하기","예단·이바지 전달하기","예식장 리허설(동선·음향) 예약하기","반지·예물 최종 확인하기","신혼여행 캐리어·환전 준비하기","혼주 정장·헤어 예약하기"],"_n":7},{"id":6,"from":7,"to":1,"label":"⑥ D-7 ~ D-1 · 예식 일주일 전","tag":"일주일 전 · 최종 확인","items":["드레스·턱시도·소품 가방 싸기","당일 진행표·담당자 연락처 저장하기","사회자·축사 원고 최종 확인하기","음향·영상(식전 영상) 파일 점검하기","주차·셔틀 안내 문구 공유하기","감사 인사(부모님·도우미) 정리하기"],"_n":6},{"id":7,"from":0,"to":0,"label":"⑦ D-DAY · 예식 당일","tag":"예식 당일","items":["일찍 도착해 리허설·동선 확인하기","진행표·담당자 연락처 다시 확인하기","부모님·도움 주신 분들께 감사 인사 전하기","식대·잔금 정산 시작하기","짐·선물·화환 정리 맡을 사람 정하기"],"_n":5},{"id":8,"from":-1,"to":-30,"label":"⑧ D+1 ~ D+30 · 예식 후","tag":"예식 후 · 정산과 감사","items":["잔금·팁 정산 확인하기","답례 문자 보내기","사진·영상 수령 일정 확인하기","혼인신고 (기한·서류는 주민센터 안내 확인하기)","신혼집 정리·가전 등록 확인하기","감사 인사와 후기 남기기"],"_n":6}];
+const DD_TOTAL = DDAY_STAGES.reduce((a, s) => a + s.items.length, 0);
+const ddKeys = [];
+DDAY_STAGES.forEach((s) => s.items.forEach((_, i) => ddKeys.push(s.id + '-' + (i + 1))));
+let ddChecks = {};
+let ddDrawn = null;
+function parseDay(v) {
+  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+  const [y, m, d] = v.split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? t : null;
+}
+function daysLeft(t) {
+  const now = new Date();
+  return Math.round((t.getTime() - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+}
+function stageFor(D) {
+  if (D >= 366) return 0;
+  if (D < 0) return 8;
+  return DDAY_STAGES.find((s) => D <= s.from && D >= s.to).id;
+}
+function ddProgress() {
+  $('ddProg').textContent = '타임라인 체크 ' + ddKeys.filter((k) => ddChecks[k]).length + '/' + DD_TOTAL + ' 완료';
+  document.querySelectorAll('#ddTimeline .ddstage').forEach((card) => {
+    const boxes = card.querySelectorAll('input[data-dd]');
+    card.querySelector('.count').textContent = card.querySelectorAll('input[data-dd]:checked').length + '/' + boxes.length;
+  });
+}
+function goldenCpa() {
+  return [el('p', { class: 'tip', text: '이 구간은 웨딩박람회에서 여러 업체를 한 번에 비교 상담하기 좋은 시기예요.' }),
+    el('div', { class: 'aff' },
+      el('a', { class: 'btn affbtn', href: 'https://replyalba.com/pt/TpAY6JfKK8', target: '_blank', rel: 'sponsored noopener', text: '내 지역 웨딩박람회 무료초대권 확인하기 ↗' }),
+      el('p', { class: 'affsub', text: '2026~2027 전국 웨딩 박람회 일정·무료초대권' }),
+      el('p', { class: 'disclose', text: '이 링크를 통해 무료초대권을 신청·상담하면 해피누리가 소정의 제휴 수수료를 지급받습니다.' }))];
+}
+function renderDday() {
+  const value = $('ddDate').value;
+  const t = parseDay(value);
+  const D = t ? daysLeft(t) : null;
+  const mark = t ? value + '|' + D : '';
+  if (mark === ddDrawn) return;
+  ddDrawn = mark;
+  const box = $('ddTimeline');
+  box.replaceChildren();
+  $('ddProg').hidden = !t; $('ddReset').hidden = !t; box.hidden = !t;
+  $('ddLate').hidden = !(t && D < -30);
+  if (!t) { $('ddSummary').textContent = '예식일을 입력하면 지금 할 일과 남은 날을 알려 드려요.'; return; }
+  const now = stageFor(D);
+  const head = value + ' (' + '일월화수목금토'[t.getUTCDay()] + ') · ';
+  const cur = DDAY_STAGES[now - 1];
+  $('ddSummary').textContent = head + (D === 0 ? 'D-DAY · 오늘이 예식일이에요!'
+    : D < 0 ? 'D+' + (-D) + ' · 예식이 끝났어요. 정산·감사 단계예요.'
+    : !cur ? 'D-' + D + ' · 아직 타임라인 시작 전이에요.'
+    : 'D-' + D + ' · 지금은 「' + cur.label.charAt(0) + ' ' + cur.tag + '」 구간이에요.');
+  if (!now) box.appendChild(el('p', { class: 'card', id: 'ddPre', text: '예식까지 1년 넘게 남았어요. 우선 예산과 양가 협의부터 시작해 보세요.' }));
+  for (const s of DDAY_STAGES) {
+    const state = !now || s.id > now ? 'future' : s.id < now ? 'past' : 'now';
+    const card = el('details', { class: 'card ddstage', 'data-stage': String(s.id), 'data-state': state },
+      el('summary', {},
+        el('span', { class: 'ddlabel', text: s.label }),
+        el('span', { class: 'badge concept', text: s.tag }),
+        el('span', { class: 'count' }),
+        state === 'now' ? el('span', { class: 'ddnow', text: '📍 지금 이 구간' + (s.id === 1 ? ' · 🔥 지금이 박람회 골든타임' : '') }) : null));
+    if (state === 'now') { card.setAttribute('data-current', '1'); card.setAttribute('open', ''); }
+    s.items.forEach((text, i) => {
+      const key = s.id + '-' + (i + 1);
+      const input = el('input', { type: 'checkbox', 'data-dd': key });
+      input.checked = !!ddChecks[key];
+      input.addEventListener('change', () => {
+        if (input.checked) ddChecks[key] = true; else delete ddChecks[key];
+        save('dday_checks', ddChecks); ddProgress();
+      });
+      card.appendChild(el('label', { class: 'check' }, input, el('span', { text: (i + 1) + '. ' + text })));
+    });
+    if (s.id === 1) card.append(...goldenCpa());
+    box.appendChild(card);
+  }
+  ddProgress();
+}
+function initDday() {
+  const saved = load('dday_checks', {});
+  if (isObj(saved)) for (const k of ddKeys) if (saved[k] === true) ddChecks[k] = true;
+  const date = load('dday_date', '');
+  if (parseDay(date)) $('ddDate').value = date;
+  const changed = () => { save('dday_date', parseDay($('ddDate').value) ? $('ddDate').value : ''); renderDday(); };
+  $('ddDate').addEventListener('input', changed);
+  $('ddDate').addEventListener('change', changed);
+  $('ddClear').addEventListener('click', () => { $('ddDate').value = ''; changed(); });
+  $('ddReset').addEventListener('click', () => {
+    if (!window.confirm('타임라인 체크를 모두 해제할까요?')) return;
+    ddChecks = {}; save('dday_checks', ddChecks);
+    document.querySelectorAll('#ddTimeline input[data-dd]').forEach((c) => { c.checked = false; });
+    ddProgress();
+  });
+  /* 날짜가 바뀐 뒤 스드메 탭으로 돌아오면 D-day를 다시 계산 */
+  $('tab-sm').addEventListener('click', renderDday);
+  renderDday();
+}
+
+/* ---------- v1.5 추가금 방어 질문 10선 ---------- */
+const EXTRA_Q = [{"q":"견적서에 없는 추가 항목에는 어떤 것들이 있나요? (헬퍼비·출장비·주차비·초과 시간 등)","why":"나중에 붙는 대표 항목이라 처음에 목록으로 받아 두면 좋아요."},{"q":"헬퍼비·보정본·앨범 추가 비용은 견적에 포함되어 있나요?","why":"'포함'이라고 생각했던 항목이 따로 청구되는 경우가 많아요."},{"q":"드레스는 몇 벌까지 포함이고, 추가 벌·본식 스냅 비용은 어떻게 되나요?","why":"드레스 추가와 본식 스냅이 대표적인 추가금 항목이에요."},{"q":"메이크업·헤어는 몇 회까지 포함인가요? (촬영·본식·혼주·가족, 리허설·추가 시간)","why":"혼주 메이크업과 리허설이 포함인지에 따라 총액이 달라져요."},{"q":"원본 파일과 보정본은 몇 장, 어떤 파일로 받나요? 원본 전체를 받으려면 비용이 더 드나요?","why":"원본 전체 수령과 추가 보정은 비용이 달라질 수 있어요."},{"q":"촬영·본식 시간이 초과되면 시간당 비용이 있나요?","why":"초과 시간 요금은 미리 알아야 일정을 맞출 수 있어요."},{"q":"계약금·중도금·잔금 일정과, 취소·일정 변경 시 위약금 기준은 어떻게 되나요?","why":"일정이 바뀔 때 생길 수 있는 비용을 계약 전에 확인해요."},{"q":"지금 말씀하신 추가 항목과 금액을 계약서(또는 견적서)에 적어 주실 수 있나요?","why":"말로만 들은 조건은 나중에 확인하기 어려워요. 서면이 가장 중요해요."},{"q":"스튜디오·드레스·메이크업을 한곳에서 계약할 때와 따로 할 때 총액은 어떻게 달라지나요?","why":"묶음 계약과 개별 계약의 총액을 비교해 보는 질문이에요."},{"q":"오늘 바로 결정하지 않아도 같은 조건이 유지되나요? 다시 방문해서 견적을 다시 받을 수 있나요?","why":"하루 비교해 보고 결정해도 되는지 확인하는 질문이에요."}];
+let exChecks = {};
+function exProgress() {
+  const n = Object.keys(exChecks).length;
+  $('exqProg').textContent = n + '/10 물어봤어요';
+  $('exqBar').style.width = (n * 10) + '%';
+}
+function copyWithMsg(text, msgId, anchor, okText) {
+  copyText(text).then((ok) => {
+    anchor.after($(msgId));
+    flash(msgId, ok ? okText : '자동 복사가 안 돼요. 길게 눌러 복사해 주세요.');
+  });
+}
+function renderExtra() {
+  const box = $('exqList');
+  box.replaceChildren();
+  EXTRA_Q.forEach((item, i) => {
+    const no = i + 1;
+    const input = el('input', { type: 'checkbox', id: 'exq' + no, 'data-exq': String(no) });
+    input.checked = !!exChecks[no];
+    input.addEventListener('change', () => {
+      if (input.checked) exChecks[no] = true; else delete exChecks[no];
+      save('extra_asked', exChecks); exProgress();
+    });
+    const btn = el('button', { type: 'button', class: 'btn ghost', 'data-exqcopy': String(no), text: '질문 복사' });
+    btn.addEventListener('click', () => copyWithMsg(item.q, 'exqMsg', btn, '복사했어요!'));
+    box.appendChild(el('article', { class: 'card extraq', 'data-q': String(no) },
+      el('label', { class: 'check' }, input, el('span', {}, el('b', { text: no + '. ' + item.q }))),
+      el('p', { class: 'muted', text: '왜 묻나요 · ' + item.why }),
+      btn));
+  });
+  exProgress();
+}
+function initExtra() {
+  const saved = load('extra_asked', {});
+  if (isObj(saved)) for (let i = 1; i <= 10; i++) if (saved[i] === true) exChecks[i] = true;
+  $('exqCopyAll').addEventListener('click', () => copyWithMsg(EXTRA_Q.map((x, i) => (i + 1) + '. ' + x.q).join('\n'), 'exqMsg', $('exqCopyAll'), '복사했어요!'));
+  $('exqReset').addEventListener('click', () => {
+    if (!window.confirm('체크를 모두 해제할까요?')) return;
+    exChecks = {}; save('extra_asked', exChecks);
+    document.querySelectorAll('#exqList input[data-exq]').forEach((c) => { c.checked = false; });
+    exProgress();
+  });
+  renderExtra();
+}
+
+/* ---------- v1.5 상견례·예단 멘트함 ---------- */
+const PHRASES = [{"cat":"상견례","title":"첫 인사","text":"안녕하세요, 부모님. 바쁘신 중에 자리해 주셔서 감사합니다. 오늘 편하게 이야기 나눴으면 좋겠습니다."},{"cat":"상견례","title":"시작 멘트","text":"저희 둘이 먼저 이야기해 본 내용을 정리해 왔어요. 부족한 부분은 편하게 말씀해 주세요."},{"cat":"상견례","title":"예단·예물 화제 꺼내기","text":"예단·예물은 서로 부담이 안 되게, 양가에서 편하게 말씀해 주시는 대로 맞추고 싶어요."},{"cat":"상견례","title":"비용 이야기 꺼내기","text":"예식 비용은 저희가 정리해 볼게요. 부모님께서 도와주실 부분은 무리하지 않으셔도 돼요. 어떻게 나누면 좋을까요?"},{"cat":"예단·이바지","title":"범위 정하기","text":"예단은 품목을 늘리기보다 필요한 것으로 간단히 준비하고 싶어요. 어머니께서 생각하시는 범위를 알려 주세요."},{"cat":"예단·이바지","title":"금액 이야기","text":"예단·이바지 비용은 저희 예산 안에서 무리 없이 맞추고 싶어요. 부담스러우시면 편하게 말씀해 주세요."},{"cat":"예단·이바지","title":"의견이 다를 때","text":"서로 생각이 조금 다르다는 거 알아요. 양가 모두 편한 쪽으로 맞출 수 있게 한 번만 더 이야기 나눠 주실 수 있을까요?"},{"cat":"예단·이바지","title":"고마움 표현","text":"이바지 챙겨 주셔서 정말 감사해요. 정성은 잊지 않고 오래 기억할게요."},{"cat":"업체 문의","title":"상담 첫 연락","text":"안녕하세요, [예식 예정일]에 결혼을 준비 중인 예비신부입니다. 기본 견적과 추가금 항목을 안내받을 수 있을까요?"},{"cat":"업체 문의","title":"추가금 미리 확인","text":"견적서에 포함되지 않는 추가 항목(헬퍼비·원본·출장비·초과 시간 등)을 미리 알려 주시면 감사하겠습니다."},{"cat":"업체 문의","title":"상담 후 정리","text":"오늘 설명해 주신 견적과 추가 항목을 서면(견적서)으로 받아볼 수 있을까요?"},{"cat":"업체 문의","title":"바로 결정이 어려울 때","text":"오늘 바로 결정하기 어려워서 하루 이틀 비교해 본 뒤에 연락드려도 될까요?"},{"cat":"업체 문의","title":"계약 전 확인","text":"말씀하신 추가 항목과 금액을 계약서에 적어 주시면 감사하겠습니다."},{"cat":"양가 부모님께","title":"감사 인사","text":"부모님, 결혼 준비하는 동안 챙겨 주셔서 진심으로 감사해요. 덕분에 잘 준비하고 있습니다."},{"cat":"양가 부모님께","title":"의견 여쭙기","text":"양가 생각이 다를 수 있어서요. 부모님 생각을 먼저 듣고 맞춰 나가고 싶어요."},{"cat":"양가 부모님께","title":"부담 덜어 드리기","text":"예단·예식 비용은 너무 무리하지 않으셔도 돼요. 저희가 준비할 부분을 정리해서 말씀드릴게요."}];
+function initPhrases() {
+  const box = $('phBox');
+  const cards = {};
+  for (const p of PHRASES) {
+    if (!cards[p.cat]) {
+      cards[p.cat] = el('div', { class: 'card phcat', 'data-cat': p.cat }, el('h3', { text: p.cat }));
+      box.appendChild(cards[p.cat]);
+    }
+    const btn = el('button', { type: 'button', class: 'btn ghost', 'data-phcopy': p.cat + '|' + p.title, text: '복사' });
+    btn.addEventListener('click', () => copyWithMsg(p.text, 'phMsg', btn, '복사했어요! 카톡에 붙여넣어 보세요.'));
+    cards[p.cat].appendChild(el('div', { class: 'phitem' }, el('h4', { text: p.title }), el('p', { class: 'phtext', text: p.text }), btn));
+  }
+}
 
 /* ---------- 프로포즈 (v1.2: 컨셉 탐색 + 자유 다중 선택 + 상황 체크 → 나만의 AI 질문문 + 10개씩 페이지 번호) ---------- */
 const CONCEPTS = ['로맨틱', '감성·추억', '유쾌·이색', '프라이빗·홈', '럭셔리·호텔', '자연·액티비티', '문화·음악·예술', '가족·지인', '시즌·기념일', '가성비·소박'];
@@ -4413,6 +4813,10 @@ calc();
 initPropose();
 initCalendar();
 initSafety();
+initDday();
+initExtra();
+initPhrases();
+initResultShare();
 window.addEventListener('hashchange', route);
 route();
 })();
