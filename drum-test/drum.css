@@ -235,7 +235,8 @@ button:focus-visible, input:focus-visible{ outline:2px solid var(--gold-hi); out
 
 /* 카테고리 탭 4개 */
 .cat-tabs{
-  display:grid; grid-template-columns:repeat(4, minmax(0,1fr));
+  /* v3.4: 카테고리 5개 — 글자 길이에 맞춘 비례 칸으로 360·390에서도 한 줄에 들어간다 */
+  display:grid; grid-template-columns:0.95fr 1.12fr 0.72fr 1.36fr 1.02fr;
   gap:4px; margin-top:8px;
 }
 .cat-tab{
