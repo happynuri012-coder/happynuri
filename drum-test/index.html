@@ -7,8 +7,8 @@
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="theme-color" content="#0B1426">
 <meta name="format-detection" content="telephone=no">
-<title>🥁 키타런 드럼 랩 v3 (테스트) — 탑뷰 드럼 · 리듬 게임</title>
-<meta name="description" content="기존 키타런과 분리된 독립 테스트 화면 v3 — 위에서 내려다보는 탑뷰 드럼 세트, 카테고리별 드럼 비트 32종, 1클릭 필인, 16/12스텝 리듬판에 더해 예고 링을 따라 치는 🎮 탑뷰 리듬 게임(입문·초급·풀세트)을 즐기는 드럼 테스트 웹앱입니다.">
+<title>🥁 키타런 드럼 랩 v4 (테스트) — 탑뷰 드럼 · 노트 레인 · 비트 퀴즈</title>
+<meta name="description" content="기존 키타런과 분리된 독립 테스트 화면 v4 — 위에서 내려다보는 탑뷰 드럼 세트, 카테고리별 드럼 비트 32종, 1클릭 필인, 16/12스텝 리듬판에 더해 🎮 리듬 게임 3종(탑뷰 따라 치기 · ⚡ 노트 레인 · 👂 비트 퀴즈)을 즐기는 드럼 테스트 웹앱입니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="./drum.css">
@@ -17,15 +17,22 @@
 <main class="wrap">
 
   <header class="hero">
-    <div class="hero-badge">KITARUN DRUM LAB · v3 TEST</div>
-    <h1>🥁 키타런 드럼 랩 <span class="t">v3 (테스트)</span></h1>
-    <p class="sub">탑뷰 드럼 세트 · 드럼 비트 32종 · 🎮 리듬 게임</p>
+    <div class="hero-badge">KITARUN DRUM LAB · v4 TEST</div>
+    <h1>🥁 키타런 드럼 랩 <span class="t">v4 (테스트)</span></h1>
+    <p class="sub">탑뷰 드럼 세트 · 드럼 비트 32종 · 🎮 리듬 게임 3종</p>
   </header>
 
   <!-- 0. 모드 전환 (자유 연주 / 리듬 게임) -->
   <nav class="mode-switch" id="modeSwitch" role="tablist" aria-label="플레이 모드 전환">
     <button id="modeFreeBtn" class="mode-btn active" type="button" role="tab" aria-selected="true" aria-pressed="true" data-mode="free">🥁 자유 연주 · 리듬판</button>
     <button id="modeGameBtn" class="mode-btn" type="button" role="tab" aria-selected="false" aria-pressed="false" data-mode="game">🎮 리듬 게임</button>
+  </nav>
+
+  <!-- 0-1. 리듬 게임 선택 3탭 서브바 (v4.0 · 게임 모드 전용) -->
+  <nav id="gameSubBar" class="game-subbar" role="tablist" aria-label="리듬 게임 3종 선택" hidden>
+    <button id="gameSubTop" class="sub-btn active" type="button" role="tab" aria-selected="true" aria-pressed="true" data-sub="top">🥁 탑뷰 따라 치기</button>
+    <button id="gameSubLane" class="sub-btn" type="button" role="tab" aria-selected="false" aria-pressed="false" data-sub="lane">⚡ 노트 레인</button>
+    <button id="gameSubQuiz" class="sub-btn" type="button" role="tab" aria-selected="false" aria-pressed="false" data-sub="quiz">👂 비트 퀴즈</button>
   </nav>
 
   <div class="board">
@@ -58,7 +65,7 @@
         <h2>🎮 리듬 게임 설정</h2>
         <span class="hint">비트를 고르고 ▶ 시작!</span>
       </div>
-      <div class="gs-row">
+      <div class="gs-row" id="diffRow">
         <span class="lbl">난이도</span>
         <div class="seg" role="group" aria-label="난이도 3단계">
           <button id="diffIntroBtn" class="seg-btn active" type="button" data-diff="intro" aria-pressed="true">입문</button>
@@ -367,6 +374,75 @@
       </button>
     </div>
     <p id="thumbNote" class="thumb-note" hidden>풀세트는 위 탑뷰 드럼 세트를 직접 두드려요!</p>
+
+    <!-- v4.0 신규 ①: ⚡ 노트 레인 (위에서 떨어지는 오락실 리듬게임) -->
+    <div id="lanePane" class="lane-pane" hidden>
+      <p id="laneHint" class="lane-hint">노트가 금빛 판정선에 닿을 때 아래 칸을 톡!</p>
+      <div class="lane-beat">
+        <span id="laneBeatInfo" class="lane-beat-info">🎵 8비트 기본 · 84 BPM · 4마디</span>
+        <span id="laneBest" class="lane-best" hidden></span>
+      </div>
+      <div class="lane-hud" aria-live="polite">
+        <div class="lh-stat"><span class="lk">점수</span><strong id="laneScore">0</strong></div>
+        <div class="lh-stat"><span class="lk">콤보</span><strong id="laneCombo">0</strong></div>
+        <div class="lh-stat"><span class="lk">마디</span><strong id="laneBars">0/4</strong></div>
+        <div class="lh-stat"><span class="lk">정확도</span><strong id="laneAcc">100%</strong></div>
+      </div>
+      <div id="laneStage" class="lane-stage">
+        <canvas id="laneCanvas" class="lane-canvas" role="img" aria-label="노트 레인 무대 — 위에서 떨어지는 노트를 아래 금빛 판정선에 맞춰 치세요"></canvas>
+        <div id="laneCount" class="count-in lane-count" hidden aria-hidden="true"></div>
+        <div id="laneJudge" class="judge-flash lane-judge" aria-hidden="true"></div>
+        <div id="laneIdle" class="lane-idle">▶ 시작을 누르면 4·3·2·1 카운트인 후 노트가 떨어져요</div>
+      </div>
+      <div id="lanePads" class="lane-pads cols-2" role="group" aria-label="노트 레인 터치 패드">
+        <button id="lanePad0" class="lane-pad lp-0" type="button" data-lane="0" aria-label="1번 줄 킥 패드"><i class="lp-ic" aria-hidden="true">🟡</i><strong class="lp-name">킥</strong></button>
+        <button id="lanePad1" class="lane-pad lp-1" type="button" data-lane="1" aria-label="2번 줄 스네어 패드"><i class="lp-ic" aria-hidden="true">⚪</i><strong class="lp-name">스네어</strong></button>
+        <button id="lanePad2" class="lane-pad lp-2" type="button" data-lane="2" aria-label="3번 줄 하이햇 패드" hidden><i class="lp-ic" aria-hidden="true">🔵</i><strong class="lp-name">하이햇</strong></button>
+        <button id="lanePad3" class="lane-pad lp-3" type="button" data-lane="3" aria-label="4번 줄 심벌 탐 패드" hidden><i class="lp-ic" aria-hidden="true">🔔</i><strong class="lp-name">심벌/탐</strong></button>
+      </div>
+      <div class="lane-ctl">
+        <div class="seg seg-two lane-seg" role="group" aria-label="노트 레인 난이도 줄 수">
+          <button id="lane2Btn" class="seg-btn active" type="button" data-lanes="2" aria-pressed="true">2줄 (쉬움)</button>
+          <button id="lane4Btn" class="seg-btn" type="button" data-lanes="4" aria-pressed="false">4줄 (보통)</button>
+        </div>
+        <button id="laneMetroToggle" class="toggle-chip on lane-metro" type="button" aria-pressed="true" aria-label="메트로놈 켜짐 — 누르면 끄기">🥁 메트로놈 <b>ON</b></button>
+      </div>
+      <div class="lane-actions">
+        <button id="laneStartBtn" class="btn-gstart" type="button">▶ 시작</button>
+        <button id="laneStopBtn" class="btn-gstop" type="button" disabled>⏹ 그만하기</button>
+      </div>
+    </div>
+
+    <!-- v4.0 신규 ②: 👂 비트 퀴즈 (소리만 듣고 맞히는 4지선다 주법 퀴즈) -->
+    <div id="quizPane" class="quiz-pane" hidden>
+      <div class="seg seg-two qz-pool" role="group" aria-label="문제 풀 난이도">
+        <button id="qzEasyBtn" class="seg-btn active" type="button" data-pool="easy" aria-pressed="true">쉬움 · 대표 10종</button>
+        <button id="qzAllBtn" class="seg-btn" type="button" data-pool="all" aria-pressed="false">전체 · 32종</button>
+      </div>
+      <div class="qz-hud" aria-live="polite">
+        <div class="qh-stat"><span class="qk">점수</span><strong id="qzScore">0</strong></div>
+        <div class="qh-stat"><span class="qk">연속 정답</span><strong id="qzStreak">0</strong></div>
+        <div class="qh-stat qh-prog"><span class="qk">진행도</span><strong id="qzProg">0/10</strong><span class="qz-bar"><i id="qzBarFill"></i></span></div>
+      </div>
+      <div class="qz-prompt">
+        <span class="qz-ear" aria-hidden="true">👂</span>
+        <div class="qz-prompt-txt">
+          <strong id="qzAsk">어떤 드럼 비트일까요?</strong>
+          <span id="qzPlayState" class="qz-playstate" data-state="idle">🔊 문제 소리를 듣고 4개 중에 골라요</span>
+        </div>
+      </div>
+      <div class="qz-listen">
+        <button id="qzReplayBtn" class="qz-listen-btn qz-replay" type="button">🔁 다시 듣기</button>
+        <button id="qzSlowBtn" class="qz-listen-btn qz-slow" type="button">⚡ 0.75× 느리게 듣기</button>
+      </div>
+      <div id="qzChoices" class="qz-choices" role="group" aria-label="정답 4지선다"></div>
+      <div id="qzFeed" class="qz-feed" hidden>
+        <p id="qzVerdict" class="qz-verdict"></p>
+        <p id="qzPoint" class="qz-point"></p>
+        <p id="qzGuitar" class="qz-guitar"></p>
+        <button id="qzNextBtn" class="qz-next" type="button">다음 문제 ▶</button>
+      </div>
+    </div>
   </section>
 
   </div>
@@ -398,6 +474,26 @@
       <button id="nextBeatBtn" type="button">➡️ 다음 비트</button>
     </div>
     <button id="resCloseBtn" class="res-close" type="button">✕ 닫기</button>
+  </div>
+</div>
+
+<!-- 👂 비트 퀴즈 결과 카드 (v4.0) -->
+<div id="quizResultOverlay" class="result-overlay" hidden>
+  <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="qzResultTitle">
+    <div class="result-grade" id="qzResGrade">S</div>
+    <h3 id="qzResultTitle">👂 비트 퀴즈 결과</h3>
+    <p id="qzResSub" class="res-sub"></p>
+    <div class="res-score"><span>정답</span><strong id="qzResCorrect">0 / 10</strong></div>
+    <div class="res-grid res-grid-3">
+      <div class="res-combo"><span>최대 연속 정답</span><strong id="qzResStreak">0</strong></div>
+      <div class="res-miss"><span>오답</span><strong id="qzResWrong">0</strong></div>
+      <div class="res-perfect"><span>정답률</span><strong id="qzResRate">0%</strong></div>
+    </div>
+    <p id="qzResBest" class="res-best"></p>
+    <div class="res-actions">
+      <button id="qzRetryBtn" type="button">🔄 새 퀴즈 도전</button>
+      <button id="qzCloseBtn" type="button">✕ 닫기</button>
+    </div>
   </div>
 </div>
 

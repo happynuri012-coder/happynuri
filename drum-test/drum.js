@@ -1,5 +1,11 @@
-/* 🥁 키타런 드럼 랩 v3.4 (테스트) — drum.js
-   독립 테스트용 드럼 머신 v3.4. 기존 kitarun/ 과는 완전히 분리된 화면(drum-test/)에서만 동작한다.
+/* 🥁 키타런 드럼 랩 v4.0 (테스트) — drum.js
+   독립 테스트용 드럼 머신 v4.0. 기존 kitarun/ 과는 완전히 분리된 화면(drum-test/)에서만 동작한다.
+   · (v4.0) 🎮 리듬 게임 3탭 서브바: 🥁 탑뷰 따라 치기 · ⚡ 노트 레인 · 👂 비트 퀴즈
+     · ⚡ 노트 레인: 2줄(쉬움)/4줄(보통) · 위→아래 떨어지는 노트 · 금빛 판정선 · 큰 터치 패드
+       · 32종 비트 공유 · 4/8마디 · 속도(0.75/1.0/1.25× · 60~160 BPM) · 메트로놈 · 싱크 보정
+       · localStorage kitarun_drum_v4_lane_records
+     · 👂 비트 퀴즈: 쉬움(대표 10종)/전체(32종) · 1세트 10문제 · 2마디 자동 재생 · 다시 듣기 · 0.75× 느리게
+       · 4지선다 · 정답/오답·리듬 포인트·기타 주법 해설 · localStorage kitarun_drum_v4_quiz_best
    · (v2 그대로) 탑뷰(Top-down) SVG 드럼 세트 + 패드 보기 전환
    · (v3.4) 카테고리 5개 · 드럼 비트 32종(샤프트 포함) · 1클릭 필인 · 실드럼 샘플 9종 · 16/12스텝 리듬판
    · (v3) 🎮 리듬 게임(탑뷰 따라 치기): 32종 비트 자동 채보 · 난이도 3단계(입문/초급/풀세트)
@@ -266,6 +272,15 @@
   var speedSlowBtn, speedNormBtn, speedFastBtn;
   var thumbPad, thumbNote, thumbToggle, metroToggle, helpJudges;
   var lastHelpFocus = null;
+  // v4.0 DOM
+  var gameSubBar, gameSubTop, gameSubLane, gameSubQuiz;
+  var lanePane, laneHint, laneBeatInfo, laneBest, laneScore, laneCombo, laneBars, laneAcc;
+  var laneStage, laneCanvas, laneCount, laneJudge, laneIdle, lanePads, lane2Btn, lane4Btn, laneMetroToggle, laneStartBtn, laneStopBtn, diffRow;
+  var laneCtx = null;
+  var quizPane, qzEasyBtn, qzAllBtn, qzScore, qzStreak, qzProg, qzBarFill, qzAsk, qzPlayState, qzReplayBtn, qzSlowBtn, qzChoices, qzFeed, qzVerdict, qzPoint, qzGuitar, qzNextBtn;
+  var quizResultOverlay, qzResGrade, qzResSub, qzResCorrect, qzResStreak, qzResWrong, qzResRate, qzResBest, qzRetryBtn, qzCloseBtn;
+  var resultTitle; // #resultTitle (탑뷰/노트 레인 결과 제목 전환용)
+  var LANE_PADS = [];
   var hcellEls = [], cellEls = [], rowEls = [], padEls = {}, chipEls = {}, pieceEls = {};
 
   // ───────────────────────── 상태 ─────────────────────────
@@ -285,6 +300,7 @@
     failed: [],
     view: 'top',
     mode: 'free',
+    subview: 'top',
     autoBpm: true,
     thumb: true,
     metro: true,
@@ -920,6 +936,7 @@
     if (!p) return;
     // 게임 모드에서 진행 중에 다른 비트를 고르면 지금 판은 정리한다
     if (state.mode === 'game' && (G.phase === 'countin' || G.phase === 'play')) stopGame(true);
+    if (state.mode === 'game' && state.subview === 'lane' && (L.phase === 'countin' || L.phase === 'play')) stopLane(true);
     var prevLen = state.len, prevBeats = state.beats, prevPer = state.perBeat;
     state.preset = p.id;
     if (state.category !== p.cat) { state.category = p.cat; buildChips(); }
@@ -951,6 +968,8 @@
     pointGuitar.hidden = false;
     updateApplyBtn();
     updateSeqTitle();
+    paintLaneMeta();
+    if (state.subview === 'lane') drawLane();
   }
 
   function selectCategory(catId) {
@@ -1003,7 +1022,10 @@
 
   // ── v3.2: 🎮 리듬 게임 속도 조절 (원터치 배속 칩 · BPM 슬라이더 · HUD 속도 배지) ──
   function gameLocked() {
-    return state.mode === 'game' && (G.phase === 'countin' || G.phase === 'play');
+    if (state.mode !== 'game') return false;
+    if (state.subview === 'lane') return (L.phase === 'countin' || L.phase === 'play');
+    if (state.subview === 'quiz') return false;
+    return (G.phase === 'countin' || G.phase === 'play');
   }
   function clampBpm(v) {
     v = Math.round(Number(v));
@@ -1059,6 +1081,7 @@
         ? '게임 중에는 속도를 바꿀 수 없어요 (' + state.bpm + ' BPM)'
         : '게임 속도 ' + state.bpm + ' BPM — 눌러서 조절');
     }
+    paintLaneMeta();     // v4.0: 노트 레인 정보줄의 BPM 표시도 같이 갱신
   }
   function applySpeedMult(mult) {
     if (gameLocked()) { toast('게임 중에는 속도를 바꿀 수 없어요'); return; }
@@ -1437,6 +1460,7 @@
   }
   function updateGameInfo() {
     if (!diffNote) return;
+    if (state.mode === 'game' && state.subview === 'lane') { diffNote.textContent = laneInfoText(); return; }
     var d = getDiff(G.diff);
     var txt = d.note;
     if (state.mode === 'game') {
@@ -1498,7 +1522,7 @@
 
   // ── v3.3: 양엄지 버튼 ──
   function thumbVisible() {
-    return state.mode === 'game' && state.thumb && G.diff !== 'full';
+    return state.mode === 'game' && state.subview === 'top' && state.thumb && G.diff !== 'full';
   }
   function resetThumbRings() {
     THUMB_BTNS.forEach(function (b) {
@@ -1526,7 +1550,7 @@
       }
     });
     if (thumbNote) {
-      var showNote = game && !show;
+      var showNote = game && state.subview === 'top' && !show;
       thumbNote.hidden = !showNote;
       if (showNote) {
         thumbNote.textContent = (G.diff === 'full')
@@ -1660,6 +1684,10 @@
         var k = Math.max(0, Math.ceil((ctx.currentTime - G.tStart) / G.beatDur));
         scheduleMetroFrom(k);
       }
+      if ((L.phase === 'countin' || L.phase === 'play') && ctx) {     // v4.0: 노트 레인 플레이 중에도 남은 박부터 다시 예약
+        var k2 = Math.max(0, Math.ceil((ctx.currentTime - L.tStart) / L.beatDur));
+        laneMetroFrom(k2);
+      }
       toast('🥁 메트로놈 ON — 박마다 딸깍 소리로 박자를 알려줘요');
     }
     paintToggles();
@@ -1671,6 +1699,16 @@
       var mb = metroToggle.querySelector('b');
       if (mb) mb.textContent = state.metro ? 'ON' : 'OFF';
       metroToggle.setAttribute('aria-label', state.metro ? '메트로놈 켜짐 — 누르면 끄기' : '메트로놈 꺼짐 — 누르면 켜기');
+    }
+    // v4.0: 노트 레인에도 같은 메트로놈 토글(공유 상태)
+    if (laneMetroToggle) {
+      var lLocked = gameLocked();
+      laneMetroToggle.classList.toggle('on', state.metro);
+      laneMetroToggle.setAttribute('aria-pressed', state.metro ? 'true' : 'false');
+      var lb = laneMetroToggle.querySelector('b');
+      if (lb) lb.textContent = state.metro ? 'ON' : 'OFF';
+      laneMetroToggle.disabled = false; // 메트로놈은 플레이 중에도 켜고 끌 수 있어요(v3.3과 동일)
+      laneMetroToggle.setAttribute('aria-label', (state.metro ? '메트로놈 켜짐 — 누르면 끄기' : '메트로놈 꺼짐 — 누르면 켜기') + (lLocked ? ' (메트로놈은 플레이 중에도 바꿀 수 있어요)' : ''));
     }
     paintThumbPad();
   }
@@ -1826,7 +1864,13 @@
     if (!resultOverlay) return;
     resGrade.textContent = res.grade;
     resGrade.className = 'result-grade g-' + res.grade;
-    resSub.textContent = res.presetName + ' · ' + getDiff(res.diff).name + ' · ' + res.bars + '마디 · 정확도 ' + res.acc + '%';
+    if (res.mode === 'lane') {
+      resSub.textContent = res.presetName + ' · 노트 레인 ' + res.lanesName + ' · ' + res.bars + '마디 · 정확도 ' + res.acc + '%';
+      if (resultTitle) resultTitle.textContent = '⚡ 노트 레인 결과';
+    } else {
+      resSub.textContent = res.presetName + ' · ' + getDiff(res.diff).name + ' · ' + res.bars + '마디 · 정확도 ' + res.acc + '%';
+      if (resultTitle) resultTitle.textContent = '🎮 리듬 게임 결과';
+    }
     resScore.textContent = String(res.score);
     resPerfect.textContent = String(res.perfect);
     resGood.textContent = String(res.good);
@@ -1843,9 +1887,11 @@
   function closeResult() {
     hideResult();
     if (G.phase === 'result') { G.phase = 'idle'; updateGameButtons(); }
+    if (L.phase === 'result') { L.phase = 'idle'; updateLaneButtons(); drawLane(); }
   }
   function retryGame() {
     hideResult();
+    if (state.subview === 'lane') { startLane(); return; }
     startGame();
   }
 
@@ -1898,8 +1944,10 @@
     var nxt = PRESETS[(idx + 1) % PRESETS.length];
     hideResult();
     if (G.phase === 'result') G.phase = 'idle';
+    if (L.phase === 'result') L.phase = 'idle';
     selectPreset(nxt.id);
     toast('다음 비트 · ' + nxt.name);
+    if (state.subview === 'lane') { startLane(); return; }
     startGame();
   }
 
@@ -1920,8 +1968,9 @@
     paintHelpJudges();
   }
   function setBars(n) {
-    if (G.phase === 'countin' || G.phase === 'play') { toast('게임 중에는 마디 수를 바꿀 수 없어요'); return; }
+    if (gameLocked()) { toast('게임 중에는 마디 수를 바꿀 수 없어요'); return; }
     G.bars = (Number(n) === 8) ? 8 : 4;
+    if (L.phase === 'result') { L.phase = 'idle'; updateLaneButtons(); }
     [[bars4Btn, 4], [bars8Btn, 8]].forEach(function (pair) {
       if (!pair[0]) return;
       var on = pair[1] === G.bars;
@@ -1930,6 +1979,8 @@
     });
     updateGameInfo();
     updateHud();
+    paintLaneMeta();
+    drawLane();
   }
   function setSyncMs(v) {
     v = Math.max(-150, Math.min(150, Math.round(Number(v))));
@@ -1940,6 +1991,9 @@
     saveSync();
     if (G.phase === 'countin' || G.phase === 'play') {
       for (var i = 0; i < G.notes.length; i++) G.notes[i].at = G.notes[i].time + G.syncSec;
+    }
+    if (L.phase === 'countin' || L.phase === 'play') {
+      for (var j = 0; j < L.notes.length; j++) L.notes[j].at = L.notes[j].time + G.syncSec;
     }
   }
 
@@ -1976,17 +2030,27 @@
       paintDiffBadge();
       updateGameButtons();
       paintToggles();
+      applySubview();          // v4.0: 마지막 서브뷰(탑뷰/노트 레인/비트 퀴즈) 화면 반영
+      paintSubBar();
+      if (state.subview === 'lane') { resetLaneIdle(); paintLaneMeta(); }
+      if (state.subview === 'quiz') quizEnter();
       if (!helpSeen()) openHelp();      // 처음 🎮 리듬 게임에 들어올 때 딱 1회 자동 안내
+      applySubview();
     } else {
       stopGame(true);
+      stopLane(true);
+      quizLeave();
       hideResult();
+      hideQuizResult();
       if (helpOverlay) helpOverlay.hidden = true;
       if (gameHud) gameHud.hidden = true;
       if (gameSettings) gameSettings.hidden = true;
       clearRings();
       paintActivePieces();
       if (kitHint) kitHint.textContent = kitHintOrig;
+      applySubview();
       setView(state.view);
+      paintSubBar();
       paintToggles();
     }
     paintMode();
@@ -2044,6 +2108,866 @@
       barDur: chart.barDur, total: chart.notes.length, counts: counts,
       backTotal: chart.back.length, backCounts: bcounts, notes: chart.notes,
       back: chart.back.map(function (n) { return { inst: n.inst, bar: n.bar, step: n.step, t: n.t }; })
+    };
+  }
+
+  // ═════════════════════ v4.0 · 게임 선택 3탭 서브바 (탑뷰 따라 치기 / ⚡ 노트 레인 / 👂 비트 퀴즈) ═════════════════════
+  function paintSubBar() {
+    var sv = state.subview;
+    [[gameSubTop, 'top'], [gameSubLane, 'lane'], [gameSubQuiz, 'quiz']].forEach(function (pair) {
+      var btn = pair[0]; if (!btn) return;
+      var on = pair[1] === sv;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  // 서브뷰(탑뷰/노트 레인/비트 퀴즈) 표시를 한 곳에서 맞춘다
+  function applySubview() {
+    var game = state.mode === 'game';
+    var sv = game ? state.subview : 'free';
+    document.body.classList.toggle('sub-top', sv === 'top');
+    document.body.classList.toggle('sub-lane', sv === 'lane');
+    document.body.classList.toggle('sub-quiz', sv === 'quiz');
+    if (gameSubBar) gameSubBar.hidden = !game;
+    if (lanePane) lanePane.hidden = sv !== 'lane';
+    if (quizPane) quizPane.hidden = sv !== 'quiz';
+    if (gameHud) gameHud.hidden = !(game && sv === 'top');
+    if (game) {
+      var topOn = sv === 'top';
+      if (topPane) topPane.hidden = !topOn;
+      if (padPane) padPane.hidden = true;
+    }
+    paintSubBar();
+    paintThumbPad();
+  }
+
+  function setSubview(v) {
+    v = (v === 'lane' || v === 'quiz') ? v : 'top';
+    if (state.mode !== 'game') { state.subview = v; applySubview(); return; }
+    if (state.subview === v) { applySubview(); return; }
+    var prev = state.subview;
+    if (prev === 'top') { stopGame(true); hideResult(); if (helpOverlay) helpOverlay.hidden = true; }
+    else if (prev === 'lane') { stopLane(true); hideResult(); }
+    else if (prev === 'quiz') { quizLeave(); }
+    state.subview = v;
+    applySubview();
+    if (v === 'top') {
+      updateGameInfo(); updateGameButtons(); paintGrades(); paintDiffBadge(); paintSpeedUI(); paintToggles();
+    } else if (v === 'lane') {
+      resetLaneIdle(); paintLaneMeta(); updateGameInfo(); paintSpeedUI(); paintToggles(); drawLane();
+    } else if (v === 'quiz') {
+      paintSpeedUI(); quizEnter();
+    }
+  }
+
+  // ═════════════════════ v4.0 ① · ⚡ 노트 레인 (위에서 떨어지는 리듬게임) ═════════════════════
+  // 9트랙을 레인에 매핑: 2줄 = 킥 | 스네어(+림샷) · 4줄 = 킥 | 스네어(+림샷) | 하이햇(닫힘+열림) | 심벌·탐(크래시·라이드·하이탐·로우탐)
+  var LANE_DIFFS = {
+    '2': { id: '2', name: '2줄 (쉬움)', short: '2줄', perfect: 0.150, good: 0.280,
+      lanes: [
+        { name: '킥', ic: '🟡', insts: ['kick'], def: 'kick' },
+        { name: '스네어', ic: '⚪', insts: ['snare', 'rim'], def: 'snare' }
+      ],
+      back: ['hhc', 'hho', 'crash', 'ride', 'htom', 'ltom'] },
+    '4': { id: '4', name: '4줄 (보통)', short: '4줄', perfect: 0.120, good: 0.220,
+      lanes: [
+        { name: '킥', ic: '🟡', insts: ['kick'], def: 'kick' },
+        { name: '스네어', ic: '⚪', insts: ['snare', 'rim'], def: 'snare' },
+        { name: '하이햇', ic: '🔵', insts: ['hho', 'hhc'], def: 'hhc' },
+        { name: '심벌/탐', ic: '🔔', insts: ['crash', 'ride', 'htom', 'ltom'], def: 'crash' }
+      ],
+      back: [] }
+  };
+  var LS_LANE = 'kitarun_drum_v4_lane_records';
+  var LANE_FALL_BEATS = 2;
+  var L = {
+    lanes: '2', phase: 'idle', notes: [], back: [], backPtr: 0,
+    tStart: 0, t0: 0, tEnd: 0, beatDur: 0, barDur: 0, stepDur: 0, len: 16, fall: 1.2,
+    total: 0, judged: 0, perfect: 0, good: 0, miss: 0, score: 0, combo: 0, maxCombo: 0,
+    curBar: 0, countNum: -1, lastJudge: null, result: null, records: {},
+    metroScheduled: 0, pressT: [-9, -9, -9, -9], fx: []
+  };
+  var lRaf = null;
+
+  function laneDiff(id) { return LANE_DIFFS[id === '4' ? '4' : '2']; }
+  function laneWin() { var ld = laneDiff(L.lanes); return { perfect: ld.perfect, good: ld.good }; }
+  function laneAccuracy() {
+    if (!L.judged) return 100;
+    return (L.perfect * 100 + L.good * G_G_SCORE) / L.judged;
+  }
+  function loadLaneRecords() {
+    try {
+      var raw = localStorage.getItem(LS_LANE);
+      var o = raw ? JSON.parse(raw) : {};
+      L.records = (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+    } catch (e) { L.records = {}; }
+  }
+  function saveLaneRecords() {
+    try { localStorage.setItem(LS_LANE, JSON.stringify(L.records)); } catch (e) {}
+  }
+  function laneRecordKey() { return state.preset + '|' + L.lanes; }
+
+  // 32종 비트 → 레인별 노트 + (2줄은) 자동 반주. 스윙은 스케줄러와 같은 방식으로 누적.
+  function laneChartFor(p, lanesId, bpm, bars) {
+    var ld = laneDiff(lanesId);
+    var per = p.perBeat || 4;
+    var len = (p.beats || 4) * per;
+    var d = 60 / bpm / per;
+    var swing = p.swing || 0;
+    function off(n) { return (swing > 0 && per === 4 && (n % 4) >= 2) ? swing : 0; }
+    var st = [0];
+    for (var n = 1; n < len; n++) st[n] = st[n - 1] + d * (1 + off(n) - off(n - 1));
+    var barDur = len * d;
+    var notes = [], back = [];
+    for (var b = 0; b < bars; b++) {
+      for (var s = 0; s < len; s++) {
+        var t = b * barDur + st[s];
+        for (var li = 0; li < ld.lanes.length; li++) {
+          var got = [];
+          var insts = ld.lanes[li].insts;
+          for (var k = 0; k < insts.length; k++) {
+            var id = insts[k];
+            if (p.steps[id] && p.steps[id].indexOf(s) >= 0) got.push(id);
+          }
+          if (got.length) notes.push({ lane: li, inst: got[0], insts: got, bar: b, step: s, t: t });
+        }
+        for (var bi = 0; bi < ld.back.length; bi++) {
+          var bid = ld.back[bi];
+          if (p.steps[bid] && p.steps[bid].indexOf(s) >= 0) back.push({ inst: bid, bar: b, step: s, t: t });
+        }
+      }
+    }
+    back.sort(function (a, b2) { return a.t - b2.t; });
+    return { notes: notes, back: back, barDur: barDur, stepDur: d, len: len };
+  }
+  function laneChartInfo(presetId, lanesId, bars, bpmOpt) {
+    var p = getPreset(presetId) || getPreset('eight');
+    var useBpm = clampBpm(bpmOpt || p.bpm);
+    var lid = lanesId === '4' ? '4' : '2';
+    var chart = laneChartFor(p, lid, useBpm, bars || 4);
+    var counts = {}, bcounts = {};
+    chart.notes.forEach(function (n) { counts[n.inst] = (counts[n.inst] || 0) + 1; });
+    chart.back.forEach(function (n) { bcounts[n.inst] = (bcounts[n.inst] || 0) + 1; });
+    return {
+      preset: p.id, lanes: lid, bars: bars || 4, bpm: useBpm, presetBpm: p.bpm,
+      len: chart.len, barDur: chart.barDur, total: chart.notes.length, counts: counts,
+      backTotal: chart.back.length, backCounts: bcounts, notes: chart.notes,
+      back: chart.back.map(function (n) { return { inst: n.inst, bar: n.bar, step: n.step, t: n.t }; })
+    };
+  }
+  function laneInfoText() {
+    var p = getPreset(state.preset);
+    var ld = laneDiff(L.lanes);
+    var txt = '노트 레인 ' + ld.name + ' — 판정 PERFECT ±' + Math.round(ld.perfect * 1000) + 'ms · GOOD ±' + Math.round(ld.good * 1000) + 'ms';
+    if (p) txt += ' · 이 비트 노트 ' + laneChartFor(p, L.lanes, state.bpm, G.bars).notes.length + '개';
+    return txt;
+  }
+
+  function paintLaneMeta() {
+    var p = getPreset(state.preset);
+    if (laneBeatInfo) {
+      laneBeatInfo.textContent = '🎵 ' + (p ? p.name : '비트 없음') + ' · ' + state.bpm + ' BPM · ' + G.bars + '마디';
+    }
+    if (laneBest) {
+      var rec = L.records[laneRecordKey()];
+      if (rec && rec.grade) {
+        laneBest.hidden = false;
+        laneBest.textContent = '🏆 최고 ' + rec.grade + ' · ' + rec.score + '점';
+      } else {
+        laneBest.hidden = true;
+        laneBest.textContent = '';
+      }
+    }
+  }
+  function updateLaneHud(bump) {
+    if (laneScore) laneScore.textContent = String(L.score);
+    if (laneCombo) laneCombo.textContent = String(L.combo);
+    if (laneBars) laneBars.textContent = (L.curBar < 0 ? 0 : Math.min(L.curBar, G.bars)) + '/' + G.bars;
+    if (laneAcc) laneAcc.textContent = (L.judged ? Math.round(laneAccuracy()) : 100) + '%';
+    if (bump) { bumpStat(laneScore); bumpStat(laneCombo); }
+  }
+  function updateLaneButtons() {
+    if (!laneStartBtn) return;
+    var running = (L.phase === 'countin' || L.phase === 'play');
+    laneStartBtn.disabled = running;
+    laneStopBtn.disabled = !running;
+    laneStartBtn.textContent = (L.phase === 'result') ? '▶ 다시 시작' : '▶ 시작';
+    [[lane2Btn, '2'], [lane4Btn, '4']].forEach(function (pair) {
+      if (!pair[0]) return;
+      var on = pair[1] === L.lanes;
+      pair[0].classList.toggle('active', on);
+      pair[0].setAttribute('aria-pressed', on ? 'true' : 'false');
+      pair[0].disabled = running;
+    });
+    if (laneIdle) laneIdle.hidden = (L.phase !== 'idle');
+  }
+  function paintLanePads() {
+    var ld = laneDiff(L.lanes);
+    if (lanePads) {
+      lanePads.classList.toggle('cols-2', ld.lanes.length === 2);
+      lanePads.classList.toggle('cols-4', ld.lanes.length === 4);
+    }
+    LANE_PADS.forEach(function (btn, i) {
+      if (!btn) return;
+      var lane = ld.lanes[i];
+      btn.hidden = !lane;
+      if (!lane) return;
+      btn.dataset.inst = lane.def;
+      var nm = btn.querySelector('.lp-name'); if (nm) nm.textContent = lane.name;
+      var ic = btn.querySelector('.lp-ic'); if (ic) ic.textContent = lane.ic;
+      btn.setAttribute('aria-label', (i + 1) + '번 줄 ' + lane.name + ' 패드 — 누르면 ' + lane.name + ' 소리와 판정');
+    });
+  }
+  function resetLaneIdle() {
+    if (lRaf) { cancelAnimationFrame(lRaf); lRaf = null; }
+    L.phase = 'idle';
+    L.notes = []; L.back = []; L.backPtr = 0; L.total = 0;
+    L.judged = 0; L.perfect = 0; L.good = 0; L.miss = 0; L.score = 0; L.combo = 0; L.maxCombo = 0;
+    L.curBar = 0; L.countNum = -1; L.lastJudge = null; L.result = null;
+    L.metroScheduled = 0; L.fx = []; L.pressT = [-9, -9, -9, -9];
+    if (laneCount) laneCount.hidden = true;
+    killMetro();
+    updateLaneHud(); updateLaneButtons(); paintLanePads(); paintLaneMeta(); paintToggles(); paintSpeedUI();
+    drawLane();
+  }
+
+  function laneRoundRect(g, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.lineTo(x + w - r, y); g.arcTo(x + w, y, x + w, y + r, r);
+    g.lineTo(x + w, y + h - r); g.arcTo(x + w, y + h, x + w - r, y + h, r);
+    g.lineTo(x + r, y + h); g.arcTo(x, y + h, x, y + h - r, r);
+    g.lineTo(x, y + r); g.arcTo(x, y, x + r, y, r);
+    g.closePath();
+  }
+  // 캔버스에 레인·금빛 판정선·떨어지는 노트를 그린다 (Web Audio currentTime 기준)
+  function drawLane(nowOpt) {
+    if (!laneCanvas || !laneStage || state.mode !== 'game' || state.subview !== 'lane') return;
+    var w = laneStage.clientWidth, h = laneStage.clientHeight;
+    if (!w || !h) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+    if (laneCanvas.width !== pw || laneCanvas.height !== ph) { laneCanvas.width = pw; laneCanvas.height = ph; }
+    if (!laneCtx) { try { laneCtx = laneCanvas.getContext('2d'); } catch (e) { laneCtx = null; } }
+    var g = laneCtx; if (!g) return;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+
+    var ld = laneDiff(L.lanes);
+    var n = ld.lanes.length;
+    var lw = w / n;
+    var lineY = h - 44;
+    var topPad = 34;
+    var now = (typeof nowOpt === 'number') ? nowOpt : (ctx ? ctx.currentTime : 0);
+    var win = laneWin();
+
+    for (var i = 0; i < n; i++) {
+      g.fillStyle = (i % 2 === 0) ? 'rgba(20,36,64,.92)' : 'rgba(14,27,51,.92)';
+      g.fillRect(i * lw, 0, lw, h);
+      if (i > 0) { g.fillStyle = 'rgba(120,160,220,.18)'; g.fillRect(i * lw - 0.5, 0, 1, h); }
+      g.fillStyle = 'rgba(245,217,126,.06)';
+      g.fillRect(i * lw + 1, lineY, lw - 2, h - lineY);
+      var since = now - (L.pressT[i] == null ? -9 : L.pressT[i]);
+      if (since >= 0 && since < 0.18) {
+        var a = 1 - since / 0.18;
+        g.fillStyle = 'rgba(245,217,126,' + (a * 0.32).toFixed(3) + ')';
+        g.fillRect(i * lw + 2, lineY, lw - 4, h - lineY - 2);
+      }
+    }
+    g.font = '800 11.5px "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#A7B6CF';
+    for (var t = 0; t < n; t++) g.fillText(ld.lanes[t].name, t * lw + lw / 2, 16);
+
+    g.save();
+    g.shadowColor = 'rgba(245,217,126,.95)'; g.shadowBlur = 12;
+    g.fillStyle = '#F5D97E';
+    g.fillRect(0, lineY - 2, w, 4);
+    g.restore();
+
+    // 떨어지는 노트 (dt=0 일 때 판정선) — 짝수 줄 금빛 · 홀수 줄 민트
+    var nh = Math.max(20, Math.min(26, lw * 0.34));
+    for (var k = 0; k < L.notes.length; k++) {
+      var note = L.notes[k];
+      if (note.judged) continue;
+      var dt = note.at - now;
+      if (dt > L.fall || dt < -win.good - 0.02) continue;
+      var y = lineY - (dt / L.fall) * (lineY - topPad);
+      var nx = note.lane * lw + 5, nw = lw - 10;
+      var gold = (note.lane % 2 === 0);
+      var grad = g.createLinearGradient(0, y - nh / 2, 0, y + nh / 2);
+      if (gold) { grad.addColorStop(0, '#FFF1C4'); grad.addColorStop(0.5, '#F5D97E'); grad.addColorStop(1, '#C79A34'); }
+      else { grad.addColorStop(0, '#D8FFF8'); grad.addColorStop(0.5, '#7FE7D9'); grad.addColorStop(1, '#3FA99C'); }
+      var near = Math.abs(dt) <= win.perfect;
+      g.save();
+      if (near) { g.shadowColor = 'rgba(255,246,216,.95)'; g.shadowBlur = 10; }
+      g.fillStyle = grad;
+      laneRoundRect(g, nx, y - nh / 2, nw, nh, 7);
+      g.fill();
+      g.restore();
+      g.save();
+      g.strokeStyle = near ? '#FFFFFF' : 'rgba(255,255,255,.35)';
+      g.lineWidth = near ? 2 : 1;
+      laneRoundRect(g, nx + 0.5, y - nh / 2 + 0.5, nw - 1, nh - 1, 6.5);
+      g.stroke();
+      g.restore();
+    }
+
+    // 히트 불꽃 (판정 순간 판정선에서 퍼지는 링)
+    for (var f = L.fx.length - 1; f >= 0; f--) {
+      var fx = L.fx[f];
+      var age = now - fx.t0;
+      if (age > 0.26) { L.fx.splice(f, 1); continue; }
+      if (age < 0) continue;
+      var p2 = age / 0.26;
+      var rr = 8 + p2 * lw * 0.42;
+      g.save();
+      g.globalAlpha = (1 - p2) * 0.95;
+      g.strokeStyle = fx.res === 'PERFECT' ? '#FFE28A' : '#7FE7D9';
+      g.lineWidth = 3;
+      g.beginPath();
+      g.arc(fx.lane * lw + lw / 2, lineY, rr, 0, Math.PI * 2);
+      g.stroke();
+      g.restore();
+    }
+  }
+
+  function showLaneCount(n) {
+    if (L.countNum === n || !laneCount) return;
+    L.countNum = n;
+    laneCount.hidden = false;
+    laneCount.innerHTML = '<span>' + n + '</span>';
+  }
+  function flashLaneJudge(res) {
+    if (!laneJudge) return;
+    laneJudge.textContent = res;
+    laneJudge.className = 'judge-flash lane-judge ' + res.toLowerCase();
+    void laneJudge.offsetWidth;
+    laneJudge.classList.add('show');
+  }
+  function laneJudgeNote(n, res, now) {
+    if (n.judged) return;
+    n.judged = true;
+    n.result = res;
+    if (res === 'PERFECT') { L.perfect++; L.score += G_P_SCORE; L.combo++; }
+    else if (res === 'GOOD') { L.good++; L.score += G_G_SCORE; L.combo++; }
+    else { L.miss++; L.combo = 0; }
+    if (L.combo > L.maxCombo) L.maxCombo = L.combo;
+    L.judged++;
+    L.lastJudge = {
+      lane: n.lane, inst: n.inst, res: res, bar: n.bar, step: n.step,
+      rawMs: Math.round((now - n.time) * 1000),
+      adjMs: Math.round((now - n.at) * 1000),
+      syncMs: G.syncMs
+    };
+    if (res !== 'MISS') L.fx.push({ lane: n.lane, t0: now, res: res });
+    flashLaneJudge(res);
+    updateLaneHud(true);
+  }
+  function laneProcessMisses(now) {
+    var win = laneWin();
+    for (var i = 0; i < L.notes.length; i++) {
+      var n = L.notes[i];
+      if (n.judged) continue;
+      if (now > n.at + win.good) laneJudgeNote(n, 'MISS', now);
+    }
+  }
+  // 아래 큰 터치 패드: 소리 1회 + 불빛 + 진동 15ms + 판정 (벌점 없는 빈 터치는 소리만)
+  function lanePadDown(li) {
+    if (state.mode !== 'game' || state.subview !== 'lane') return;
+    ensureCtx();
+    var ld = laneDiff(L.lanes);
+    var lane = ld.lanes[li];
+    if (!lane) return;
+    var now = ctx ? ctx.currentTime : 0;
+    var soundInst = lane.def, vel = 0.85;
+    if (L.phase === 'play') {
+      var win = laneWin();
+      var best = null, bestAbs = 1e9;
+      for (var i = 0; i < L.notes.length; i++) {
+        var n = L.notes[i];
+        if (n.judged || n.lane !== li) continue;
+        if (n.at - now > win.good) continue;
+        var ab = Math.abs(now - n.at);
+        if (ab <= win.good && ab < bestAbs) { best = n; bestAbs = ab; }
+      }
+      if (best) {
+        soundInst = best.inst; vel = 1;
+        laneJudgeNote(best, bestAbs <= win.perfect ? 'PERFECT' : 'GOOD', now);
+      }
+    }
+    trigger(soundInst, undefined, vel);
+    L.pressT[li] = now;
+    var btn = LANE_PADS[li];
+    if (btn) {
+      btn.classList.remove('jhit');
+      void btn.offsetWidth;
+      btn.classList.add('jhit');
+      clearTimeout(hitTimers['lp:' + li]);
+      hitTimers['lp:' + li] = setTimeout(function () { btn.classList.remove('jhit'); }, 240);
+    }
+    if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
+    drawLane();
+  }
+  function laneMetroFrom(k0) {
+    if (!state.metro || !ctx) return;
+    if (L.phase !== 'countin' && L.phase !== 'play') return;
+    var p = getPreset(state.preset);
+    var bpb = p ? (p.beats || 4) : 4;
+    var total = 4 + G.bars * bpb;
+    var start = Math.max(0, k0 || 0);
+    for (var k = start; k < total; k++) {
+      var accent = (k < 4) ? (k === 0) : (((k - 4) % bpb) === 0);
+      metroClick(L.tStart + k * L.beatDur, accent);
+      L.metroScheduled++;
+    }
+  }
+  function startLane() {
+    if (state.mode !== 'game' || state.subview !== 'lane') return;
+    var c = ensureCtx();
+    if (!c) { toast('이 기기에서는 소리를 낼 수 없어요'); return; }
+    if (c.state === 'suspended') { try { c.resume(); } catch (e) {} }
+    if (state.playing) stop();
+    if (G.phase === 'countin' || G.phase === 'play') stopGame(true);
+    hideResult();
+    var p = getPreset(state.preset);
+    if (!p) { selectPreset('eight'); p = getPreset('eight'); }
+    if (!p) return;
+    if (lRaf) { cancelAnimationFrame(lRaf); lRaf = null; }
+    killVoices();
+    var chart = laneChartFor(p, L.lanes, state.bpm, G.bars);
+    var beat = 60 / state.bpm;
+    var tStart = c.currentTime + 0.14;
+    var t0 = tStart + 4 * beat;
+    L.beatDur = beat; L.stepDur = chart.stepDur; L.barDur = chart.barDur; L.len = chart.len;
+    L.fall = LANE_FALL_BEATS * beat;
+    L.tStart = tStart; L.t0 = t0; L.tEnd = t0 + G.bars * chart.barDur;
+    L.notes = chart.notes.map(function (n) {
+      var time = t0 + n.t;
+      return { lane: n.lane, inst: n.inst, insts: n.insts, bar: n.bar, step: n.step, time: time, at: time + G.syncSec, judged: false, result: null };
+    });
+    L.back = chart.back.map(function (b) { return { inst: b.inst, time: t0 + b.t }; });
+    L.backPtr = 0;
+    L.total = L.notes.length; L.judged = 0; L.perfect = 0; L.good = 0; L.miss = 0;
+    L.score = 0; L.combo = 0; L.maxCombo = 0; L.curBar = 0; L.countNum = -1;
+    L.lastJudge = null; L.result = null; L.fx = []; L.pressT = [-9, -9, -9, -9];
+    L.phase = 'countin';
+    // 4·3·2·1 카운트인 (림샷 클릭, 마지막 "1"은 크게)
+    for (var k = 0; k < 4; k++) trigger('rim', tStart + k * beat, k === 3 ? 1 : 0.78);
+    // 2줄: 나머지 트랙은 반주로 자동 재생 / 4줄: 9트랙 전부 노트
+    for (var bi = 0; bi < L.back.length; bi++) trigger(L.back[bi].inst, L.back[bi].time, 0.72);
+    if (laneCount) { laneCount.hidden = false; laneCount.innerHTML = ''; }
+    L.countNum = -1;
+    showLaneCount(4);
+    L.metroScheduled = 0;
+    laneMetroFrom(0);
+    updateLaneHud(); updateLaneButtons(); paintLaneMeta(); paintToggles(); paintSpeedUI();
+    if (!lRaf) lRaf = requestAnimationFrame(laneLoop);
+    drawLane();
+  }
+  function stopLane(silent) {
+    if (lRaf) { cancelAnimationFrame(lRaf); lRaf = null; }
+    var wasRunning = (L.phase === 'countin' || L.phase === 'play');
+    if (wasRunning) killVoices();
+    resetLaneIdle();
+    if (wasRunning && !silent) toast('노트 레인을 그만뒀어요');
+  }
+  function laneLoop() {
+    lRaf = null;
+    if (L.phase !== 'countin' && L.phase !== 'play') return;
+    if (!ctx) return;
+    var now = ctx.currentTime;
+    if (L.phase === 'countin') {
+      var idx = Math.floor((now - L.tStart) / L.beatDur);
+      if (idx >= 0) showLaneCount(4 - Math.min(3, idx));
+      if (now >= L.t0) { L.phase = 'play'; if (laneCount) laneCount.hidden = true; updateLaneButtons(); }
+    }
+    if (L.phase === 'play') {
+      var bar = Math.min(G.bars, Math.floor((now - L.t0) / L.barDur) + 1);
+      if (bar !== L.curBar) { L.curBar = bar; updateLaneHud(); }
+      laneProcessMisses(now);
+      if (now >= L.tEnd) { finishLane(); return; }
+    }
+    drawLane(now);
+    lRaf = requestAnimationFrame(laneLoop);
+  }
+  function finishLane() {
+    if (lRaf) { cancelAnimationFrame(lRaf); lRaf = null; }
+    var now = ctx ? ctx.currentTime : 0;
+    for (var i = 0; i < L.notes.length; i++) if (!L.notes[i].judged) laneJudgeNote(L.notes[i], 'MISS', now);
+    L.phase = 'result';
+    L.curBar = G.bars;
+    if (laneCount) laneCount.hidden = true;
+    var ld = laneDiff(L.lanes);
+    var acc = laneAccuracy();
+    var accR = Math.round(acc * 10) / 10;
+    var grade = gradeOf(acc);
+    var p = getPreset(state.preset);
+    var key = laneRecordKey();
+    var prev = L.records[key] || null;
+    var cand = { grade: grade, score: L.score, acc: accR, maxCombo: L.maxCombo, bars: G.bars, lanes: L.lanes, at: Date.now() };
+    var isBest = recordBetter(cand, prev);
+    if (isBest) { L.records[key] = cand; saveLaneRecords(); }
+    var best = L.records[key] || cand;
+    L.result = {
+      mode: 'lane', preset: state.preset, presetName: p ? p.name : '', lanes: L.lanes, lanesName: ld.name,
+      bars: G.bars, grade: grade, acc: accR, score: L.score, perfect: L.perfect, good: L.good, miss: L.miss,
+      maxCombo: L.maxCombo, total: L.total, isBest: isBest, prevBest: !!prev,
+      bestGrade: best.grade, bestScore: best.score
+    };
+    updateLaneHud(); updateLaneButtons(); paintLaneMeta(); paintSpeedUI(); killMetro();
+    drawLane();
+    showResult(L.result);
+  }
+  function setLaneLanes(id) {
+    if (state.mode === 'game' && state.subview === 'lane' && (L.phase === 'countin' || L.phase === 'play')) {
+      toast('플레이 중에는 줄 수를 바꿀 수 없어요'); return;
+    }
+    id = (id === '4') ? '4' : '2';
+    if (L.lanes !== id) {
+      L.lanes = id;
+      if (L.phase === 'result') { L.phase = 'idle'; hideResult(); }
+      L.notes = []; L.fx = []; L.curBar = 0;
+      updateLaneHud();
+    }
+    updateLaneButtons(); paintLanePads(); paintLaneMeta(); updateGameInfo(); drawLane();
+    toast('노트 레인 ' + laneDiff(L.lanes).name + ' — ' + (L.lanes === '4' ? '킥 · 스네어 · 하이햇 · 심벌/탐 4줄' : '킥 · 스네어 2줄 (나머지는 반주)'));
+  }
+  function laneSnapshot() {
+    var now = ctx ? ctx.currentTime : 0;
+    var win = laneWin();
+    var next = null, visible = 0;
+    var laneNext = [], seenLane = {};
+    for (var i = 0; i < L.notes.length; i++) {
+      var n = L.notes[i];
+      if (n.judged) continue;
+      var dt = n.at - now;
+      if (dt <= L.fall && dt >= -win.good) visible++;
+      if (!seenLane[n.lane]) { seenLane[n.lane] = true; laneNext[n.lane] = { inst: n.inst, remainMs: Math.round(dt * 1000) }; }
+      if (!next) next = { lane: n.lane, inst: n.inst, insts: n.insts.slice(), bar: n.bar, step: n.step, time: n.time, at: n.at, remainMs: Math.round(dt * 1000) };
+    }
+    return {
+      phase: L.phase, lanes: L.lanes, lanesName: laneDiff(L.lanes).name, bars: G.bars,
+      bpm: state.bpm, mult: G.mult, locked: gameLocked(),
+      score: L.score, combo: L.combo, maxCombo: L.maxCombo, perfect: L.perfect, good: L.good, miss: L.miss,
+      judged: L.judged, total: L.total, accuracy: Math.round(laneAccuracy() * 10) / 10, curBar: L.curBar,
+      now: Math.round(now * 1000) / 1000, tStart: L.tStart, t0: L.t0, tEnd: L.tEnd,
+      beatDur: L.beatDur, barDur: L.barDur, fall: L.fall, countNum: L.countNum,
+      visibleNotes: visible, next: next,
+      laneNext: laneDiff(L.lanes).lanes.map(function (v, li2) { return laneNext[li2] || null; }),
+      lastJudge: L.lastJudge, result: L.result,
+      records: Object.assign({}, L.records),
+      win: { perfectMs: Math.round(win.perfect * 1000), goodMs: Math.round(win.good * 1000) },
+      metro: { on: state.metro, scheduled: L.metroScheduled || 0, active: metroVoices.length },
+      pads: LANE_PADS.map(function (b) {
+        if (!b) return null;
+        var r = b.getBoundingClientRect();
+        var nm = b.querySelector('.lp-name');
+        return { hidden: b.hidden, name: nm ? nm.textContent : '', inst: b.dataset.inst || '',
+          h: Math.round(r.height), w: Math.round(r.width), top: Math.round(r.top), left: Math.round(r.left), right: Math.round(r.right), bottom: Math.round(r.bottom) };
+      }),
+      canvas: laneCanvas ? { w: laneCanvas.width, h: laneCanvas.height } : null,
+      idleMsg: (laneIdle && !laneIdle.hidden) ? laneIdle.textContent : null
+    };
+  }
+
+  // ═════════════════════ v4.0 ② · 👂 비트 퀴즈 (소리만 듣고 맞히는 4지선다 주법 퀴즈) ═════════════════════
+  var LS_QUIZ = 'kitarun_drum_v4_quiz_best';
+  var QZ_EASY = ['eight', 'sixteen', 'ballad', 'waltz', 'shuffle', 'trot', 'hardrock', 'reggae', 'shaft', 'bossa'];
+  var QZ_SET_SIZE = 10;
+  var QZ = {
+    pool: 'easy', set: [], idx: 0, correct: 0, streak: 0, maxStreak: 0, score: 0,
+    answered: false, chosen: null, current: null,
+    playing: false, playRate: 1, playStart: 0, playEnd: 0, played: 0,
+    best: {}, done: false, lastJudge: null, result: null, started: false
+  };
+  var qzRaf = null;
+
+  function quizPoolIds(pool) {
+    if (pool === 'all') return PRESETS.map(function (p) { return p.id; });
+    return QZ_EASY.slice();
+  }
+  function quizGrade(correct) { return correct >= 9 ? 'S' : correct >= 7 ? 'A' : correct >= 5 ? 'B' : 'C'; }
+  function loadQuizBest() {
+    try {
+      var raw = localStorage.getItem(LS_QUIZ);
+      var o = raw ? JSON.parse(raw) : {};
+      QZ.best = (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+    } catch (e) { QZ.best = {}; }
+  }
+  function saveQuizBest() {
+    try { localStorage.setItem(LS_QUIZ, JSON.stringify(QZ.best)); } catch (e) {}
+  }
+  function quizShuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function paintQuizPool() {
+    [[qzEasyBtn, 'easy'], [qzAllBtn, 'all']].forEach(function (pair) {
+      if (!pair[0]) return;
+      var on = pair[1] === QZ.pool;
+      pair[0].classList.toggle('active', on);
+      pair[0].setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function setQuizPlayState(stateName, text) {
+    if (!qzPlayState) return;
+    qzPlayState.dataset.state = stateName;
+    qzPlayState.textContent = text;
+  }
+  function updateQuizHud() {
+    var total = QZ.set.length || QZ_SET_SIZE;
+    if (qzScore) qzScore.textContent = String(QZ.score);
+    if (qzStreak) qzStreak.textContent = String(QZ.streak);
+    if (qzProg) qzProg.textContent = Math.min(QZ.idx + 1, total) + '/' + total;
+    if (qzBarFill) qzBarFill.style.width = Math.round(((QZ.idx + (QZ.answered ? 1 : 0)) / total) * 100) + '%';
+  }
+  function paintQuizChoices() {
+    if (!qzChoices) return;
+    var q = QZ.current;
+    if (!q) { qzChoices.innerHTML = ''; return; }
+    var letters = ['A', 'B', 'C', 'D'];
+    qzChoices.innerHTML = '';
+    q.options.forEach(function (id, i) {
+      var op = getPreset(id);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'qz-choice';
+      b.dataset.preset = id;
+      var num = document.createElement('span'); num.className = 'qc-num'; num.textContent = letters[i];
+      var nm = document.createElement('span'); nm.className = 'qc-name'; nm.textContent = op ? op.name : id;
+      b.appendChild(num); b.appendChild(nm);
+      b.setAttribute('aria-label', letters[i] + '번 선택지 ' + (op ? op.name : id));
+      if (QZ.answered) {
+        b.disabled = true;
+        if (id === q.answer) b.classList.add('correct');
+        else if (id === QZ.chosen) b.classList.add('wrong');
+        else b.classList.add('dim');
+      }
+      qzChoices.appendChild(b);
+    });
+  }
+  function paintQuizFeedback() {
+    var q = QZ.current;
+    if (!q) return;
+    var p = getPreset(q.answer);
+    var correct = (QZ.chosen === q.answer);
+    if (qzVerdict) {
+      qzVerdict.className = 'qz-verdict ' + (correct ? 'ok' : 'no');
+      qzVerdict.textContent = correct ? ('⭕ 정답! · ' + p.name) : ('❌ 아쉬워요 — 정답은 ' + p.name);
+    }
+    if (qzPoint) qzPoint.textContent = '💡 ' + p.point;
+    if (qzGuitar) qzGuitar.textContent = '🎸 기타 주법: ' + p.guitar;
+    if (qzNextBtn) qzNextBtn.textContent = QZ.done ? '🔄 새 퀴즈 도전' : ((QZ.idx >= QZ.set.length - 1) ? '결과 보기 ▶' : '다음 문제 ▶');
+    if (qzFeed) qzFeed.hidden = false;
+  }
+  function quizRenderQuestion() {
+    var q = QZ.current;
+    if (!q) return;
+    if (qzAsk) qzAsk.textContent = '어떤 드럼 비트일까요? (' + (QZ.idx + 1) + '번 문제)';
+    paintQuizChoices();
+    if (QZ.answered) paintQuizFeedback();
+    else {
+      if (qzFeed) qzFeed.hidden = true;
+      if (qzNextBtn) qzNextBtn.textContent = QZ.done ? '🔄 새 퀴즈 도전' : ((QZ.idx >= QZ.set.length - 1) ? '결과 보기 ▶' : '다음 문제 ▶');
+    }
+    updateQuizHud();
+  }
+  function quizNewSet() {
+    var pool = quizPoolIds(QZ.pool);
+    var poolShuf = quizShuffle(pool.slice());
+    var answers = [];
+    if (poolShuf.length >= QZ_SET_SIZE) answers = poolShuf.slice(0, QZ_SET_SIZE);
+    else { for (var i = 0; i < QZ_SET_SIZE; i++) answers.push(poolShuf[i % poolShuf.length]); }
+    QZ.set = answers.map(function (aid) {
+      var others = quizShuffle(pool.filter(function (id) { return id !== aid; }));
+      var opts = quizShuffle([aid].concat(others.slice(0, 3)));
+      return { answer: aid, options: opts };
+    });
+    QZ.idx = 0; QZ.correct = 0; QZ.streak = 0; QZ.maxStreak = 0; QZ.score = 0;
+    QZ.done = false; QZ.result = null; QZ.lastJudge = null; QZ.answered = false; QZ.chosen = null;
+    QZ.started = true;
+    hideQuizResult();
+    quizShowQuestion(true);
+  }
+  function quizShowQuestion(autoplay) {
+    var q = QZ.set[QZ.idx];
+    if (!q) return;
+    QZ.current = q;
+    QZ.answered = false; QZ.chosen = null;
+    quizRenderQuestion();
+    setQuizPlayState('idle', '🔊 문제 소리를 듣고 4개 중에 골라요');
+    if (autoplay) quizPlay(1);
+  }
+  // 문제 비트 2마디를 실드럼으로 자동 재생 (rate 0.75 = 느리게 듣기)
+  function quizPlay(rate) {
+    if (state.mode !== 'game' || state.subview !== 'quiz' || !QZ.current) return;
+    var c = ensureCtx();
+    if (!c) return;
+    if (c.state === 'suspended') { try { c.resume(); } catch (e) {} }
+    var p = getPreset(QZ.current.answer);
+    if (!p) return;
+    killVoices();
+    var r = (rate === 0.75) ? 0.75 : 1;
+    var bpm = p.bpm * r;
+    var per = p.perBeat || 4;
+    var len = (p.beats || 4) * per;
+    var d = 60 / bpm / per;
+    var swing = p.swing || 0;
+    function off(n) { return (swing > 0 && per === 4 && (n % 4) >= 2) ? swing : 0; }
+    var st = [0];
+    for (var n = 1; n < len; n++) st[n] = st[n - 1] + d * (1 + off(n) - off(n - 1));
+    var barDur = len * d;
+    var t0 = c.currentTime + 0.22;
+    var count = 0;
+    for (var b = 0; b < 2; b++) {
+      for (var s = 0; s < len; s++) {
+        var t = t0 + b * barDur + st[s];
+        for (var ti = 0; ti < TRACKS.length; ti++) {
+          var id = TRACKS[ti];
+          if (p.steps[id] && p.steps[id].indexOf(s) >= 0) { trigger(id, t, 1); count++; }
+        }
+      }
+    }
+    QZ.playing = true; QZ.playRate = r; QZ.playStart = t0; QZ.playEnd = t0 + 2 * barDur; QZ.played = count;
+    setQuizPlayState('playing', (r === 0.75 ? '⚡ 0.75× 느리게 재생 중…' : '🔊 문제 소리를 재생 중이에요…') + ' (' + Math.round(bpm) + ' BPM · 2마디)');
+    if (!qzRaf) {
+      var tick = function () {
+        qzRaf = null;
+        if (!QZ.playing || state.mode !== 'game' || state.subview !== 'quiz') { QZ.playing = false; return; }
+        var now = ctx ? ctx.currentTime : 0;
+        if (now >= QZ.playEnd) {
+          QZ.playing = false;
+          setQuizPlayState('done', '🔇 소리가 끝났어요 — 🔁 다시 듣기로 또 들어요');
+          return;
+        }
+        qzRaf = requestAnimationFrame(tick);
+      };
+      qzRaf = requestAnimationFrame(tick);
+    }
+  }
+  function quizAnswer(id) {
+    if (state.mode !== 'game' || state.subview !== 'quiz') return;
+    if (QZ.answered || QZ.done || !QZ.current) return;
+    var q = QZ.current;
+    if (q.options.indexOf(id) < 0) return;
+    QZ.answered = true; QZ.chosen = id;
+    var correct = (id === q.answer);
+    if (correct) { QZ.correct++; QZ.streak++; if (QZ.streak > QZ.maxStreak) QZ.maxStreak = QZ.streak; QZ.score += 100; }
+    else { QZ.streak = 0; }
+    QZ.lastJudge = { idx: QZ.idx, chosen: id, answer: q.answer, correct: correct, correctCount: QZ.correct, streak: QZ.streak };
+    quizRenderQuestion();
+  }
+  function quizNext() {
+    if (!QZ.started) return;
+    if (QZ.done) { quizNewSet(); return; }     // 결과 카드를 닫은 뒤에는 '🔄 새 퀴즈 도전'
+    if (!QZ.answered) return;
+    if (QZ.idx >= QZ.set.length - 1) { quizFinish(); return; }
+    QZ.idx++;
+    quizShowQuestion(true);
+  }
+  function quizFinish() {
+    QZ.done = true;
+    QZ.playing = false;
+    if (qzRaf) { cancelAnimationFrame(qzRaf); qzRaf = null; }
+    var total = QZ.set.length || QZ_SET_SIZE;
+    var correct = QZ.correct;
+    var grade = quizGrade(correct);
+    var rate = Math.round((correct / total) * 100);
+    var prev = QZ.best[QZ.pool] || null;
+    var cand = { grade: grade, correct: correct, maxStreak: QZ.maxStreak, total: total, pool: QZ.pool, at: Date.now() };
+    var isBest = !prev || correct > (prev.correct || 0) || (correct === prev.correct && QZ.maxStreak > (prev.maxStreak || 0));
+    if (isBest) { QZ.best[QZ.pool] = cand; saveQuizBest(); }
+    var best = QZ.best[QZ.pool] || cand;
+    QZ.result = {
+      pool: QZ.pool, poolName: QZ.pool === 'all' ? '전체 · 32종' : '쉬움 · 대표 10종',
+      correct: correct, total: total, wrong: total - correct, grade: grade, rate: rate,
+      maxStreak: QZ.maxStreak, isBest: isBest, prevBest: !!prev, bestCorrect: best.correct, bestGrade: best.grade
+    };
+    updateQuizHud();
+    showQuizResult(QZ.result);
+  }
+  function showQuizResult(res) {
+    if (!quizResultOverlay || !res) return;
+    qzResGrade.textContent = res.grade;
+    qzResGrade.className = 'result-grade g-' + res.grade;
+    qzResSub.textContent = res.poolName + ' · 정답률 ' + res.rate + '%';
+    qzResCorrect.textContent = res.correct + ' / ' + res.total;
+    qzResStreak.textContent = String(res.maxStreak);
+    qzResWrong.textContent = String(res.wrong);
+    qzResRate.textContent = res.rate + '%';
+    if (res.isBest) qzResBest.textContent = (res.prevBest ? '🏆 신기록! ' : '🏆 첫 기록! ') + res.grade + ' · ' + res.correct + '/' + res.total + ' 정답';
+    else qzResBest.textContent = '최고 기록 ' + res.bestGrade + ' · ' + res.bestCorrect + '/' + res.total + ' 정답 (이번 ' + res.grade + ' · ' + res.correct + '/' + res.total + ')';
+    quizResultOverlay.hidden = false;
+    try { qzRetryBtn.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function hideQuizResult() { if (quizResultOverlay) quizResultOverlay.hidden = true; }
+  function closeQuizResult() { hideQuizResult(); quizRenderQuestion(); }
+  function quizLeave() {
+    QZ.playing = false;
+    if (qzRaf) { cancelAnimationFrame(qzRaf); qzRaf = null; }
+    killVoices();
+    hideQuizResult();
+    setQuizPlayState('idle', '🔊 문제 소리를 듣고 4개 중에 골라요');
+  }
+  function quizEnter() {
+    paintQuizPool();
+    if (!QZ.set.length) { quizNewSet(); return; }
+    quizRenderQuestion();
+  }
+  function setQuizPool(pool) {
+    pool = (pool === 'all') ? 'all' : 'easy';
+    if (QZ.pool === pool && QZ.set.length && !QZ.done) { paintQuizPool(); return; }
+    QZ.pool = pool;
+    paintQuizPool();
+    toast(pool === 'all' ? '전체 32종으로 새 퀴즈를 시작해요!' : '쉬움 · 대표 10종으로 새 퀴즈를 시작해요!');
+    quizNewSet();
+  }
+  function quizSnapshot() {
+    var now = ctx ? ctx.currentTime : 0;
+    var q = QZ.current;
+    var choices = [];
+    if (qzChoices) {
+      var btns = qzChoices.querySelectorAll('.qz-choice');
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        var nm = b.querySelector('.qc-name');
+        choices.push({ preset: b.dataset.preset, name: nm ? nm.textContent : '', correct: b.classList.contains('correct'), wrong: b.classList.contains('wrong'), dim: b.classList.contains('dim'), disabled: b.disabled });
+      }
+    }
+    return {
+      pool: QZ.pool, started: QZ.started, done: QZ.done, idx: QZ.idx, total: QZ.set.length || QZ_SET_SIZE,
+      correct: QZ.correct, streak: QZ.streak, maxStreak: QZ.maxStreak, score: QZ.score,
+      answered: QZ.answered, chosen: QZ.chosen,
+      answer: q ? q.answer : null, answerName: q ? (getPreset(q.answer) || {}).name : null,
+      options: q ? q.options.slice() : [], choices: choices,
+      questionIds: QZ.set.map(function (x) { return x.answer; }),
+      optionSetOk: q ? (q.options.length === 4 && q.options.indexOf(q.answer) >= 0 && q.options.filter(function (v, i2, a) { return a.indexOf(v) === i2; }).length === 4) : false,
+      playing: QZ.playing, playRate: QZ.playRate, played: QZ.played,
+      playRemainMs: QZ.playing ? Math.max(0, Math.round((QZ.playEnd - now) * 1000)) : 0,
+      playState: qzPlayState ? qzPlayState.dataset.state : null, playText: qzPlayState ? qzPlayState.textContent : null,
+      lastJudge: QZ.lastJudge, result: QZ.result, best: Object.assign({}, QZ.best),
+      feedHidden: qzFeed ? qzFeed.hidden : null,
+      verdict: qzVerdict ? qzVerdict.textContent : null, verdictCls: qzVerdict ? qzVerdict.className : null,
+      point: qzPoint ? qzPoint.textContent : null, guitar: qzGuitar ? qzGuitar.textContent : null,
+      hud: { score: qzScore ? qzScore.textContent : null, streak: qzStreak ? qzStreak.textContent : null, prog: qzProg ? qzProg.textContent : null },
+      poolButtons: [[qzEasyBtn, 'easy'], [qzAllBtn, 'all']].map(function (pair) {
+        return pair[0] ? { pool: pair[1], active: pair[0].classList.contains('active'), pressed: pair[0].getAttribute('aria-pressed') } : null;
+      }),
+      resultCard: quizResultOverlay ? {
+        hidden: quizResultOverlay.hidden, grade: qzResGrade ? qzResGrade.textContent : null,
+        gradeCls: qzResGrade ? qzResGrade.className : null,
+        sub: qzResSub ? qzResSub.textContent : null, correct: qzResCorrect ? qzResCorrect.textContent : null,
+        streak: qzResStreak ? qzResStreak.textContent : null, wrong: qzResWrong ? qzResWrong.textContent : null,
+        rate: qzResRate ? qzResRate.textContent : null, best: qzResBest ? qzResBest.textContent : null,
+        retry: qzRetryBtn ? qzRetryBtn.textContent.trim() : null, close: qzCloseBtn ? qzCloseBtn.textContent.trim() : null
+      } : null
     };
   }
 
@@ -2231,6 +3155,66 @@
     if (thumbToggle) thumbToggle.addEventListener('click', function () { setThumb(!state.thumb); });
     if (metroToggle) metroToggle.addEventListener('click', function () { setMetro(!state.metro); });
 
+    // ── v4.0: 게임 선택 3탭 서브바 ──
+    [[gameSubTop, 'top'], [gameSubLane, 'lane'], [gameSubQuiz, 'quiz']].forEach(function (pair) {
+      if (!pair[0]) return;
+      pair[0].addEventListener('click', function () { ensureCtx(); setSubview(pair[1]); });
+    });
+
+    // ── v4.0 ①: ⚡ 노트 레인 터치 패드 ──
+    LANE_PADS.forEach(function (btn, i) {
+      if (!btn) return;
+      var lastKeyPad = 0;
+      btn.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.preventDefault();
+        btn.classList.add('down');
+        lanePadDown(i);
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+        btn.addEventListener(ev, function () { btn.classList.remove('down'); });
+      });
+      btn.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+        e.preventDefault();
+        lastKeyPad = Date.now();
+        btn.classList.add('down');
+        lanePadDown(i);
+      });
+      btn.addEventListener('keyup', function () { btn.classList.remove('down'); });
+      btn.addEventListener('click', function (e) {
+        if (e.detail !== 0) return;            // 보조기기(스크린리더)가 만든 click 접근성
+        if (Date.now() - lastKeyPad < 400) return;
+        lanePadDown(i);
+      });
+      btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    });
+    if (lane2Btn) lane2Btn.addEventListener('click', function () { ensureCtx(); setLaneLanes('2'); });
+    if (lane4Btn) lane4Btn.addEventListener('click', function () { ensureCtx(); setLaneLanes('4'); });
+    if (laneStartBtn) laneStartBtn.addEventListener('click', function () { ensureCtx(); startLane(); });
+    if (laneStopBtn) laneStopBtn.addEventListener('click', function () { stopLane(false); });
+    if (laneMetroToggle) laneMetroToggle.addEventListener('click', function () { ensureCtx(); setMetro(!state.metro); });
+
+    // ── v4.0 ②: 👂 비트 퀴즈 ──
+    if (qzEasyBtn) qzEasyBtn.addEventListener('click', function () { ensureCtx(); setQuizPool('easy'); });
+    if (qzAllBtn) qzAllBtn.addEventListener('click', function () { ensureCtx(); setQuizPool('all'); });
+    if (qzReplayBtn) qzReplayBtn.addEventListener('click', function () { ensureCtx(); quizPlay(1); });
+    if (qzSlowBtn) qzSlowBtn.addEventListener('click', function () { ensureCtx(); quizPlay(0.75); });
+    if (qzChoices) qzChoices.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.qz-choice') : null;
+      if (!b || b.disabled) return;
+      ensureCtx();
+      quizAnswer(b.dataset.preset);
+    });
+    if (qzNextBtn) qzNextBtn.addEventListener('click', function () { ensureCtx(); quizNext(); });
+    if (qzRetryBtn) qzRetryBtn.addEventListener('click', function () { ensureCtx(); hideQuizResult(); quizNewSet(); });
+    if (qzCloseBtn) qzCloseBtn.addEventListener('click', function () { closeQuizResult(); });
+    if (quizResultOverlay) quizResultOverlay.addEventListener('click', function (e) { if (e.target === quizResultOverlay) closeQuizResult(); });
+
+    window.addEventListener('resize', function () {
+      if (state.mode === 'game' && state.subview === 'lane') drawLane();
+    });
+
     // 첫 터치에서 AudioContext 잠금 해제 (iOS·Android 공통)
     ['pointerdown', 'touchstart', 'mousedown', 'keydown'].forEach(function (ev) {
       document.addEventListener(ev, function () {
@@ -2290,6 +3274,7 @@
       fillRequests: state.fillRequests,
       fillEvents: state.fillEvents.slice(-24),
       mode: state.mode,
+      subview: state.subview,
       badge: diffBadge ? diffBadge.textContent : null,
       help: { open: helpOpen(), seen: helpSeen(), neverChk: helpNeverChk ? !!helpNeverChk.checked : null },
       thumb: {
@@ -2385,9 +3370,28 @@
       pieceEls[id] = document.getElementById('pc-' + id);
     });
 
+    // v4.0 DOM
+    resultTitle = $('resultTitle');
+    gameSubBar = $('gameSubBar'); gameSubTop = $('gameSubTop'); gameSubLane = $('gameSubLane'); gameSubQuiz = $('gameSubQuiz');
+    lanePane = $('lanePane'); laneHint = $('laneHint'); laneBeatInfo = $('laneBeatInfo'); laneBest = $('laneBest');
+    laneScore = $('laneScore'); laneCombo = $('laneCombo'); laneBars = $('laneBars'); laneAcc = $('laneAcc');
+    laneStage = $('laneStage'); laneCanvas = $('laneCanvas'); laneCount = $('laneCount'); laneJudge = $('laneJudge'); laneIdle = $('laneIdle');
+    lanePads = $('lanePads'); lane2Btn = $('lane2Btn'); lane4Btn = $('lane4Btn'); laneMetroToggle = $('laneMetroToggle');
+    laneStartBtn = $('laneStartBtn'); laneStopBtn = $('laneStopBtn'); diffRow = $('diffRow');
+    LANE_PADS = [$('lanePad0'), $('lanePad1'), $('lanePad2'), $('lanePad3')];
+    quizPane = $('quizPane'); qzEasyBtn = $('qzEasyBtn'); qzAllBtn = $('qzAllBtn'); qzScore = $('qzScore'); qzStreak = $('qzStreak');
+    qzProg = $('qzProg'); qzBarFill = $('qzBarFill'); qzAsk = $('qzAsk'); qzPlayState = $('qzPlayState');
+    qzReplayBtn = $('qzReplayBtn'); qzSlowBtn = $('qzSlowBtn'); qzChoices = $('qzChoices'); qzFeed = $('qzFeed');
+    qzVerdict = $('qzVerdict'); qzPoint = $('qzPoint'); qzGuitar = $('qzGuitar'); qzNextBtn = $('qzNextBtn');
+    quizResultOverlay = $('quizResultOverlay'); qzResGrade = $('qzResGrade'); qzResSub = $('qzResSub'); qzResCorrect = $('qzResCorrect');
+    qzResStreak = $('qzResStreak'); qzResWrong = $('qzResWrong'); qzResRate = $('qzResRate'); qzResBest = $('qzResBest');
+    qzRetryBtn = $('qzRetryBtn'); qzCloseBtn = $('qzCloseBtn');
+
     loadRecords();
     loadSync();
     loadPrefs();
+    loadLaneRecords();
+    loadQuizBest();
     paintSync();
     decorateKit();
     buildAutoTags();
@@ -2407,11 +3411,19 @@
     paintSpeedUI();
     paintHelpJudges();
     paintToggles();
+    paintLanePads();
+    paintLaneMeta();
+    paintSubBar();
+    applySubview();
 
     window.__drumTest = {
       snapshot: snapshot,
       game: gameSnapshot,
       chart: chartInfo,
+      lane: laneSnapshot,
+      laneChart: laneChartInfo,
+      quiz: quizSnapshot,
+      quizPools: { easy: QZ_EASY.slice(), all: PRESETS.map(function (p) { return p.id; }) },
       diffs: DIFFS.map(function (d) { return { id: d.id, name: d.name, tracks: d.tracks.slice() }; }),
       presets: PRESETS.map(function (p) {
         return {

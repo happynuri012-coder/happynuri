@@ -1326,3 +1326,249 @@ body.mode-game.has-thumbs #toast{ bottom:104px; }
 @media (max-width:370px){
   body.mode-game.has-thumbs #toast{ bottom:94px; }
 }
+
+/* ═════════════════════════════════════════════════════════════════
+   v4.0 — 게임 선택 3탭 서브바 · ⚡ 노트 레인 · 👂 비트 퀴즈
+   ═════════════════════════════════════════════════════════════════ */
+
+/* ───────── 게임 선택 3탭 서브바 (모드 스위치 바로 아래 · 게임 모드 전용) ───────── */
+.game-subbar{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px;
+  max-width:520px; margin:0 auto 3px; padding:0 2px;
+}
+.game-subbar[hidden]{ display:none; }
+.sub-btn{
+  height:40px; min-width:0; padding:0 2px;
+  border-radius:12px; border:1px solid #2A4270;
+  background:#12233F; color:#C9D7EE;
+  font-family:inherit; font-size:12px; font-weight:800; letter-spacing:-.04em;
+  white-space:nowrap; cursor:pointer; touch-action:manipulation;
+  transition:transform .06s ease, background .14s ease, box-shadow .14s ease;
+}
+.sub-btn:active{ transform:scale(.97); }
+.sub-btn.active{
+  border-color:transparent; color:#1C1503;
+  background:linear-gradient(135deg, #F7DC8A 0%, var(--gold) 50%, var(--gold-lo) 100%);
+  box-shadow:0 3px 12px rgba(229,193,88,.28);
+}
+
+/* 게임 모드: 모드 스위치 여백을 줄여 서브바 자리를 만들고, 드럼 카드는 서브바 아래 ~ 화면 끝까지 */
+body.mode-game .mode-switch{ margin-bottom:3px; }
+body.mode-game .drums{
+  height:calc(100vh - 104px);
+  height:calc(100dvh - 104px);
+}
+
+/* 서브뷰별 표시 (JS가 hidden을 관리하고, 여기서는 레이아웃만 보정) */
+body.mode-game.sub-lane #diffRow{ display:none; }
+body.mode-game.sub-quiz .control{ display:none; }
+
+/* ───────── ⚡ 노트 레인 ───────── */
+.lane-pane{ display:flex; flex-direction:column; flex:1 1 auto; min-height:0; gap:5px; }
+.lane-pane[hidden]{ display:none; }
+.lane-hint{
+  margin:0 2px; flex:0 0 auto; text-align:center;
+  font-size:12px; font-weight:800; letter-spacing:-.02em; line-height:1.3;
+  color:#FFE9A6; white-space:nowrap;
+}
+.lane-beat{
+  display:flex; align-items:center; justify-content:space-between; gap:6px; margin:0 2px;
+  flex:0 0 auto; font-size:11px; font-weight:700; color:var(--muted); line-height:1.25; white-space:nowrap;
+}
+.lane-beat-info{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.lane-best{ flex:0 0 auto; color:var(--gold-hi); font-weight:800; }
+.lane-best[hidden]{ display:none; }
+.lane-hud{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:5px; flex:0 0 auto; }
+.lh-stat{
+  background:var(--card-deep); border:1px solid var(--line-soft); border-radius:10px;
+  padding:2px 2px 3px; text-align:center; min-width:0;
+}
+.lh-stat .lk{
+  display:block; font-size:9px; font-weight:800; color:var(--dim);
+  letter-spacing:.03em; line-height:1.1; white-space:nowrap;
+}
+.lh-stat strong{
+  display:block; font-size:15px; font-weight:800; color:var(--gold-hi);
+  font-variant-numeric:tabular-nums; line-height:1.2; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis;
+}
+.lane-stage{
+  position:relative; flex:1 1 auto; min-height:0;
+  background:#0A1529; border:1px solid var(--line-soft); border-radius:14px; overflow:hidden;
+  touch-action:none;
+}
+.lane-canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+.lane-idle{
+  position:absolute; left:8px; right:8px; top:34%; text-align:center;
+  font-size:11.5px; font-weight:700; color:var(--muted); line-height:1.4;
+  pointer-events:none;
+}
+.lane-idle[hidden]{ display:none; }
+.lane-judge{ top:34%; }
+
+.lane-pads{ display:grid; gap:6px; flex:0 0 auto; margin-top:2px; }
+.lane-pads.cols-2{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.lane-pads.cols-4{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:4px; }
+.lane-pad{
+  position:relative; z-index:0; min-width:0; height:84px; padding:0 4px;
+  border-radius:18px; border:2px solid rgba(229,193,88,.55);
+  background:linear-gradient(180deg,#1D335A 0%,#12213F 100%);
+  color:#FFFFFF; font-family:inherit;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  cursor:pointer; touch-action:manipulation;
+  user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+  box-shadow:0 4px 0 #081226, 0 8px 16px rgba(2,6,16,.45);
+  transition:transform .05s ease, background .07s ease, box-shadow .07s ease;
+}
+.lane-pad[hidden]{ display:none; }
+.lane-pad .lp-ic{ font-style:normal; font-size:16px; line-height:1; }
+.lane-pad .lp-name{ font-size:19px; font-weight:900; letter-spacing:-.02em; line-height:1.1; white-space:nowrap; }
+.lane-pads.cols-4 .lp-ic{ font-size:13px; }
+.lane-pads.cols-4 .lp-name{ font-size:14.5px; }
+.lp-0{ border-color:rgba(245,217,126,.88); } .lp-0 .lp-name{ color:var(--gold-hi); }
+.lp-1{ border-color:rgba(226,235,250,.78); } .lp-1 .lp-name{ color:#F2F6FF; }
+.lp-2{ border-color:rgba(120,186,255,.78); } .lp-2 .lp-name{ color:#BFE0FF; }
+.lp-3{ border-color:rgba(127,231,217,.8); } .lp-3 .lp-name{ color:#9FF3E4; }
+.lane-pad.down{ transform:translateY(3px) scale(.985); box-shadow:0 1px 0 #081226, 0 4px 10px rgba(2,6,16,.5); }
+.lp-0.down{ background:linear-gradient(180deg,#FBE7A6,var(--gold) 55%,var(--gold-lo)); border-color:var(--gold-hi); box-shadow:0 0 0 2px rgba(245,217,126,.55), 0 0 24px rgba(229,193,88,.6); }
+.lp-1.down{ background:linear-gradient(180deg,#FFFFFF,#C9D6EE); border-color:#FFFFFF; box-shadow:0 0 0 2px rgba(255,255,255,.45), 0 0 22px rgba(220,235,255,.6); }
+.lp-2.down{ background:linear-gradient(180deg,#CFE8FF,#6FB2F0); border-color:#E6F4FF; box-shadow:0 0 22px rgba(110,178,240,.6); }
+.lp-3.down{ background:linear-gradient(180deg,#C8FBF1,#4BB8A8); border-color:#E6FFF9; box-shadow:0 0 22px rgba(91,214,143,.55); }
+.lane-pad.down .lp-name{ color:#1C1503; }
+.lane-pad.jhit{ animation:lanePadHit .24s ease-out; }
+@keyframes lanePadHit{
+  0%{ box-shadow:0 0 0 0 rgba(245,217,126,.85); }
+  100%{ box-shadow:0 0 0 14px rgba(245,217,126,0); }
+}
+.lane-ctl{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; flex:0 0 auto; }
+.lane-ctl .seg-btn{ height:40px; }
+.lane-metro{ height:40px; padding:0 9px; }
+.lane-actions{ display:grid; grid-template-columns:1fr 1fr; gap:6px; flex:0 0 auto; }
+.lane-actions .btn-gstart, .lane-actions .btn-gstop{ height:44px; }
+
+/* ───────── 👂 비트 퀴즈 ───────── */
+.quiz-pane{ display:flex; flex-direction:column; flex:1 1 auto; min-height:0; gap:6px; }
+.quiz-pane[hidden]{ display:none; }
+.quiz-pane > *{ flex:0 0 auto; }
+.qz-pool .seg-btn{ height:40px; }
+.qz-hud{ display:grid; grid-template-columns:0.85fr 1fr 1.3fr; gap:5px; }
+.qh-stat{
+  background:var(--card-deep); border:1px solid var(--line-soft); border-radius:10px;
+  padding:2px 4px 3px; text-align:center; min-width:0;
+}
+.qh-stat .qk{
+  display:block; font-size:9px; font-weight:800; color:var(--dim);
+  letter-spacing:.03em; line-height:1.1; white-space:nowrap;
+}
+.qh-stat strong{
+  display:block; font-size:15.5px; font-weight:800; color:var(--gold-hi);
+  font-variant-numeric:tabular-nums; line-height:1.2; white-space:nowrap;
+}
+.qh-prog .qz-bar{ display:block; height:4px; margin-top:2px; border-radius:99px; background:#1C3054; overflow:hidden; }
+.qh-prog .qz-bar i{ display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg, var(--gold-lo), var(--gold-hi)); transition:width .2s ease; }
+.qz-prompt{
+  display:flex; align-items:center; gap:8px;
+  background:rgba(229,193,88,.1); border:1px solid rgba(229,193,88,.42); border-radius:12px;
+  padding:6px 10px;
+}
+.qz-ear{ flex:0 0 auto; font-size:24px; line-height:1; }
+.qz-prompt-txt{ flex:1 1 auto; min-width:0; }
+.qz-prompt-txt strong{ display:block; font-size:14px; font-weight:900; color:#FFE9A6; letter-spacing:-.02em; line-height:1.25; }
+.qz-playstate{
+  display:flex; align-items:center; gap:5px; margin-top:1px;
+  font-size:11px; font-weight:700; color:var(--muted); line-height:1.3;
+}
+.qz-playstate::before{
+  content:''; flex:0 0 auto; width:7px; height:7px; border-radius:50%; background:var(--dim);
+}
+.qz-playstate[data-state="playing"]{ color:#9FF3E4; }
+.qz-playstate[data-state="playing"]::before{ background:#5BD68F; box-shadow:0 0 8px rgba(91,214,143,.9); animation:qzPulse .7s ease-in-out infinite alternate; }
+.qz-playstate[data-state="done"]::before{ background:var(--gold); }
+@keyframes qzPulse{ from{ transform:scale(.8); opacity:.6; } to{ transform:scale(1.25); opacity:1; } }
+.qz-listen{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.qz-listen-btn{
+  height:52px; min-width:0; padding:0 4px; border-radius:14px;
+  font-family:inherit; font-size:13.5px; font-weight:800; letter-spacing:-.02em;
+  white-space:nowrap; cursor:pointer; touch-action:manipulation;
+}
+.qz-replay{ border:none; color:#1C1503; background:linear-gradient(135deg, #F7DC8A 0%, var(--gold) 50%, var(--gold-lo) 100%); box-shadow:0 4px 14px rgba(229,193,88,.28); }
+.qz-slow{ border:1px solid rgba(127,231,217,.55); background:rgba(127,231,217,.12); color:#9FF3E4; }
+.qz-listen-btn:active:not(:disabled){ transform:scale(.97); }
+.qz-listen-btn:disabled{ opacity:.5; cursor:default; }
+.qz-choices{ display:flex; flex-direction:column; gap:6px; }
+.qz-choice{
+  display:flex; align-items:center; gap:8px; width:100%; height:50px; min-width:0; padding:0 10px;
+  border-radius:14px; border:1.5px solid #2A4270; background:#162846; color:#F2F6FF;
+  font-family:inherit; font-size:14.5px; font-weight:800; letter-spacing:-.02em; text-align:left;
+  white-space:nowrap; cursor:pointer; touch-action:manipulation;
+  transition:transform .06s ease, background .14s ease, border-color .14s ease, opacity .14s ease;
+}
+.qz-choice .qc-num{
+  flex:0 0 24px; display:inline-flex; align-items:center; justify-content:center;
+  height:24px; border-radius:8px; background:#223B66; color:#BFD2F0; font-size:11.5px; font-weight:900;
+}
+.qz-choice .qc-name{ flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.qz-choice:active:not(:disabled){ transform:scale(.98); }
+.qz-choice:disabled{ opacity:1; cursor:default; }   /* 전역 button:disabled{opacity:.42}가 정답/오답 표시까지 흐리게 하지 않도록 */
+.qz-choice.correct{
+  border-color:#5BD68F; background:rgba(91,214,143,.26); color:#EAFFF2;
+  box-shadow:0 0 0 1px rgba(91,214,143,.5), 0 0 14px rgba(91,214,143,.25);
+}
+.qz-choice.correct .qc-num{ background:#2E7D52; color:#EFFFF5; }
+.qz-choice.wrong{ border-color:#FF7A7A; background:rgba(255,122,122,.24); color:#FFE4E4; }
+.qz-choice.wrong .qc-num{ background:#8E2F38; color:#FFE3E3; }
+.qz-choice.dim{ opacity:.5; }
+.qz-feed{
+  background:var(--card-deep); border:1px solid var(--line-soft); border-radius:14px;
+  padding:8px 10px; display:flex; flex-direction:column; gap:4px;
+}
+.qz-feed[hidden]{ display:none; }
+.qz-verdict{ margin:0; font-size:14px; font-weight:900; letter-spacing:-.02em; line-height:1.3; }
+.qz-verdict.ok{ color:#7BEBA8; }
+.qz-verdict.no{ color:#FF9F9F; }
+.qz-point{ margin:0; font-size:12px; font-weight:700; color:#E7EEFB; line-height:1.45; }
+.qz-guitar{ margin:0; font-size:12px; font-weight:800; color:var(--gold-hi); line-height:1.4; }
+.qz-next{
+  height:46px; margin-top:2px; border:none; border-radius:13px;
+  color:#1C1503; background:linear-gradient(135deg, #F7DC8A 0%, var(--gold) 50%, var(--gold-lo) 100%);
+  font-family:inherit; font-size:14.5px; font-weight:900; letter-spacing:-.02em;
+  cursor:pointer; touch-action:manipulation;
+}
+.qz-next:active{ transform:scale(.97); }
+
+/* ───────── 👂 비트 퀴즈 결과 카드 ───────── */
+.res-grid.res-grid-3{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+#qzRetryBtn{ border:none; color:#1C1503; background:linear-gradient(135deg, #F7DC8A 0%, var(--gold) 50%, var(--gold-lo) 100%); }
+#qzCloseBtn{ border:1px solid rgba(229,193,88,.6); background:rgba(229,193,88,.14); color:var(--gold-hi); }
+
+/* ───────── 좁은 화면(≤370px) v4.0 보정: 서브바 40px 자리를 HUD 간격으로 마련 ───────── */
+@media (max-width:370px){
+  body.mode-game .wrap{ padding-top:8px; }
+  body.mode-game .mode-switch{ margin-bottom:3px; }
+  body.mode-game .drums{
+    height:calc(100vh - 102px);
+    height:calc(100dvh - 102px);
+    padding:7px 9px 6px;
+  }
+  body.mode-game .game-hud{ gap:4px; margin-bottom:5px; }
+  body.mode-game .hud-stat{ padding:2px 2px 3px; }
+  body.mode-game .hud-stat .hk{ line-height:1.1; }
+  body.mode-game .hud-stat strong{ line-height:1.2; }
+  body.mode-game .hud-badge, body.mode-game .btn-help{ height:36px; }
+  body.mode-game .thumb-pad{ margin-top:4px; }
+  body.mode-game .hud-toggles{ gap:5px; }
+  .sub-btn{ font-size:11.5px; letter-spacing:-.05em; }
+  .lane-pad{ height:74px; border-radius:16px; }
+  .lane-pad .lp-name{ font-size:17px; }
+  .lane-pads.cols-4 .lp-name{ font-size:13px; }
+  .lane-ctl .seg-btn{ font-size:12px; }
+  .lane-metro{ height:40px; font-size:11px; }
+  .qz-listen-btn{ height:48px; font-size:12.5px; letter-spacing:-.03em; }
+  .qz-choice{ height:46px; font-size:13.5px; }
+  .qz-next{ height:44px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .lane-pad.jhit{ animation:none; }
+  .qz-playstate[data-state="playing"]::before{ animation:none; }
+  .qh-prog .qz-bar i{ transition:none; }
+}
