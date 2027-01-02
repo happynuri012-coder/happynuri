@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1426">
+<meta name="format-detection" content="telephone=no">
+<title>🥁 키타런 드럼 랩 (테스트)</title>
+<meta name="description" content="기존 키타런과 분리된 독립 테스트 화면 — 16스텝 리듬판과 8칸 드럼 패드로 리듬을 두드려 보는 드럼 테스트 웹앱입니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="./drum.css">
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="hero-badge">KITARUN DRUM LAB · TEST</div>
+    <h1>🥁 키타런 드럼 랩 <span class="t">(테스트)</span></h1>
+    <p class="sub">기존 키타런과 분리된 테스트 화면입니다</p>
+  </header>
+
+  <!-- 1. 컨트롤 바 -->
+  <section class="card control" aria-label="재생 컨트롤">
+    <div class="transport">
+      <button id="playBtn" class="btn-play" type="button" aria-pressed="false">▶ 재생</button>
+      <button id="stopBtn" class="btn-stop" type="button" disabled>⏹ 정지</button>
+    </div>
+
+    <div class="tempo">
+      <div class="tempo-top">
+        <span class="lbl">템포</span>
+        <span class="bpm-val"><strong id="bpmValue">84</strong> BPM</span>
+        <button id="tapBtn" class="btn-tap" type="button" aria-label="탭 템포 — 박자에 맞춰 두드리면 BPM이 맞춰져요">TAP</button>
+      </div>
+      <div class="tempo-ctl">
+        <button id="bpmDown" class="btn-step" type="button" aria-label="BPM 1 내리기">−</button>
+        <input id="bpmSlider" type="range" min="60" max="160" step="1" value="84" aria-label="BPM 60에서 160">
+        <button id="bpmUp" class="btn-step" type="button" aria-label="BPM 1 올리기">+</button>
+      </div>
+    </div>
+
+    <div class="presets-head">
+      <span class="lbl">장르 프리셋</span>
+      <button id="clearBtn" class="btn-clear" type="button">🧹 지우기</button>
+    </div>
+    <div id="presetChips" class="chips" role="group" aria-label="장르 프리셋 6종"></div>
+
+    <div id="rhythmPoint" class="point" role="status" aria-live="polite">
+      <span class="point-tag">한 줄 리듬 포인트</span>
+      <span id="pointText">장르를 고르면 리듬 포인트가 여기에 나와요.</span>
+    </div>
+  </section>
+
+  <!-- 2. 16스텝 리듬 시퀀서 -->
+  <section class="card seq" aria-label="16스텝 리듬 시퀀서">
+    <div class="sec-head">
+      <h2>16스텝 리듬판</h2>
+      <span class="hint">칸을 누르면 켜지고 꺼져요</span>
+    </div>
+    <div id="seqGrid" class="seq-grid"></div>
+    <div class="seq-legend">
+      <span><i class="lg lg-on"></i>켜진 칸</span>
+      <span><i class="lg lg-now"></i>지금 흐르는 칸</span>
+    </div>
+  </section>
+
+  <!-- 3. 하단 드럼 패드 8칸 -->
+  <section class="card pads" aria-label="드럼 패드 8칸">
+    <div class="sec-head">
+      <h2>드럼 패드</h2>
+      <span class="hint">두드리면 바로 소리!</span>
+    </div>
+    <div id="padGrid" class="pad-grid"></div>
+  </section>
+
+  <footer class="foot">
+    <div id="soundStatus" class="status" data-state="loading">드럼 소리 준비 중…</div>
+    <p class="credit">실드럼 샘플 8종 · Virtuosity Drums (Versilian Studios · Karoryfer Samples) · CC0 1.0 퍼블릭 도메인</p>
+    <p class="credit">테스트 전용 화면 · 검색 노출 안 함(noindex) · 기존 키타런과 완전히 분리되어 있습니다</p>
+  </footer>
+
+</main>
+<script src="./drum.js"></script>
+</body>
+</html>
