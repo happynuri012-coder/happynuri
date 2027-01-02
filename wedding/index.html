@@ -152,6 +152,7 @@ button{cursor:pointer}
 .card{background:#16233f;border:1px solid rgba(212,175,55,.28);border-radius:16px;padding:14px;margin:0 0 20px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .muted{color:#b9c2d6;font-size:14px}
 .ok{color:#7bd88f;margin:6px 0;min-height:1.2em}
+.sharemsg{color:#f2b84b;margin:0;min-height:1.2em;font-size:14px}
 .err{color:#ff7b7b}
 .warn,.tip{color:#f2b84b}
 .tip{font-size:14px}
@@ -371,6 +372,7 @@ footer{font-size:13px;color:#b9c2d6;padding-top:8px;padding-bottom:calc(24px + e
   <div class="card">
     <div id="gmDonePrompt" class="card okprompt" hidden></div>
     <button type="button" class="btn gold full" id="gmShare">상대에게 내 결과 링크 보내기</button>
+    <p id="gmShareMsg" class="sharemsg" role="status"></p>
     <div id="gmShareBox" hidden>
       <label for="gmLink">내 결과 링크 (길게 눌러 복사할 수도 있어요)</label>
       <textarea id="gmLink" readonly rows="3"></textarea>
@@ -3628,13 +3630,32 @@ function decodeAnswers(code) {
     return /^[0-4]{50}$/.test(s) ? Array.from(s, Number) : null;
   } catch (e) { return null; }
 }
-function hideShare() { $('gmShareBox').hidden = true; $('gmCopyMsg').textContent = ''; }
+function hideShare() { $('gmShareBox').hidden = true; $('gmLink').value = ''; $('gmCopyMsg').textContent = ''; $('gmShareMsg').textContent = ''; }
+const SHARE_EMPTY_MSG = '먼저 문항을 하나 이상 선택해 주세요.';
+/* 지금 모드에 담기는 범위(간단 20·상세 50)에서 고른 답이 하나라도 있는지 */
+function hasShareAnswers() {
+  const total = mode === 'detail' ? 50 : 20;
+  for (let n = 1; n <= total; n++) if (answers[qid(n)]) return true;
+  return false;
+}
 $('gmShare').addEventListener('click', () => {
+  if (!hasShareAnswers()) {
+    /* 빈 답(전부 0) 링크는 만들지도 복사하지도 않고 안내만 띄운다 */
+    $('gmShareBox').hidden = true; $('gmLink').value = ''; $('gmCopyMsg').textContent = '';
+    $('gmShareMsg').textContent = SHARE_EMPTY_MSG;
+    return;
+  }
+  $('gmShareMsg').textContent = '';
   const base = location.protocol === 'file:' ? 'https://happy-nuri.kr/wedding/' : location.origin + location.pathname;
   $('gmLink').value = base + '#gm=' + encodeAnswers(answers, mode);
   $('gmShareBox').hidden = false;
 });
 $('gmCopy').addEventListener('click', () => {
+  if (!hasShareAnswers()) {
+    $('gmShareBox').hidden = true; $('gmLink').value = ''; $('gmCopyMsg').textContent = '';
+    $('gmShareMsg').textContent = SHARE_EMPTY_MSG;
+    return;
+  }
   copyText($('gmLink').value).then((ok) => {
     $('gmCopyMsg').textContent = ok ? '링크가 복사됐어요! 카톡으로 보내 보세요' : '자동 복사가 안 돼요. 위 링크를 길게 눌러 복사해 주세요.';
   });
